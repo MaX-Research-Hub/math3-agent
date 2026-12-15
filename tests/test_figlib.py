@@ -444,3 +444,54 @@ def test_two_volumes_with_a_helper_of_the_same_name(tmp_path):
     a = figs._load(os.path.join(root, "figs/T3/t3-square.py"), "T3")[0]
     b = figs._load(os.path.join(root, "figs/T4/t4-chain.py"), "T4")[0]
     assert (a.tikz(), b.tikz()) == ("1", "chain")
+
+
+def test_a_new_clone_takes_the_figures_from_the_store(tmp_path):
+    """Each drawing goes to a store outside the clone, keyed by its stamp. A new clone, or a clone without .cache/,
+    draws no figure that did not change, and a helper that goes back to an old text takes the old drawing again. On
+    2026-12-15 a publish drew all 2903 figures and 1029 Vietnamese ones again (24 minutes) for a new hash."""
+    a, b = str(tmp_path / "a"), str(tmp_path / "b")
+    files = {
+        "figs/T3/header.py": "SIDE = 1\n",
+        "figs/T3/t3-square.py": '''
+            from header import SIDE
+
+            def tikz():
+                return rf"\\draw (0,0) rectangle ({SIDE},{SIDE});"
+            ''',
+    }
+    write(a, files)
+    write(b, files)
+    assert figs.run(a, "T3") == (1, [])
+    assert figs.run(b, "T3") == (0, [])                         # from the store
+    sq = figs.programs(b, "T3")[0]
+    assert figs.current(b, sq) and not figs.stale(b, sq)
+    assert os.path.exists(os.path.join(figs.cache_dir(b, "T3"), "t3-square.svg"))
+    write(b, {"figs/T3/header.py": "SIDE = 2\n"})
+    assert figs.run(b, "T3") == (1, [])
+    write(b, {"figs/T3/header.py": "SIDE = 1\n"})
+    assert figs.run(b, "T3") == (0, [])                         # the old drawing, from the store
+    assert figs.prune_store(days=0) >= 2 and figs.run(a, "T3") == (0, [])    # the cache of the clone stays
+
+
+def test_a_current_picture_beside_its_program_is_not_written_again(tmp_path, monkeypatch):
+    """The picture beside a program is made smaller (small_svg) and stamped only when the drawing is newer or the
+    record changed: on server1 this work took 2.6 s of the 4.4 s of a `mhb figs` of A1 with nothing to draw."""
+    root = str(tmp_path)
+    write(root, {"figs/T3/t3-square.py": 'def tikz():\n    return r"\\draw (0,0) rectangle (1,1);"\n'})
+    assert figs.run(root, "T3") == (1, [])
+    sq = figs.programs(root, "T3")[0]
+    pic = os.path.join(sq.folder, "t3-square.svg")
+    before = open(pic).read()
+    calls = []
+    real = figs.small_svg
+    monkeypatch.setattr(figs, "small_svg", lambda s: calls.append(1) or real(s))
+    assert figs.run(root, "T3") == (0, []) and not calls and open(pic).read() == before
+    base = os.path.join(figs.cache_dir(root, "T3"), "t3-square.svg")
+    os.utime(base, (os.path.getmtime(pic) + 5,) * 2)          # a drawing newer than the picture
+    assert figs.run(root, "T3") == (0, []) and calls and open(pic).read() == before
+    calls.clear()
+    with open(pic, "w") as f:                                  # a picture with an old record
+        f.write(before.replace('"sha256": "', '"sha256": "0'))
+    assert figs.run(root, "T3") == (0, []) and calls and open(pic).read() == before
+    assert not figs.stale(root, sq)
