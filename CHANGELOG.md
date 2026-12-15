@@ -4,6 +4,18 @@ All notable changes to math3-agent are in this file. The format follows [Keep a 
 
 ## [Unreleased]
 
+## [0.2.22] - 2026-12-16
+
+### Added
+
+- W008 (a warning): a box title with a subscript outside `$...$` and backticks, as `(The group S_4)`. The PDF printed the underscore in 15 titles (fixed in handbook #1046); the scan of main for this rule found 3 more, fixed in handbook #1050 before this release. A new rule of a check starts as a warning and comes with the scan of main, so that a release is never the first place where it fires.
+
+### Fixed
+
+- The hourly release skips a commit of main only when a run went to the end with it: the release published, the site deployed and verified (`hourly.last`). Before, it skipped each main with a release tag, so a release whose deploy or verify failed never reached the site. Now the next run makes no new tag: it deploys and verifies the site of that tag (`--release <tag> --no-books --ref <main>`), or only records it when the live `/version.json` already gives it. `hourly.sh --dry-run` says what a run would do. `tests/test_hourly.py` covers the skip, the release, the resume, `--force` and the dry run.
+- A figure label that is a word of the front matter of a sidecar (the label "source" of F4 `f4-ide-cache`) is a label again. `source` is the front matter only when its value is a path, and `source_hash` only when its value is a hash. Before, the entry `source: mã nguồn` was dropped, so the Vietnamese picture kept "source" and I006 asked for an entry that was already there.
+- The message of F003 and I006 for a picture that does not match its program says what the check compares: the sha256 in the record of the picture and the hash of the program and its helpers. It said "older than its program", which read as a comparison of file times; no check compares file times. The false I006 and F003 warnings after a pull came from mhb 0.2.15, the pin of EDITION, which did not know the hashes of mhb 0.2.16 and later (legacy_hash).
+
 ## [0.2.21] - 2026-12-16
 
 ### Added
@@ -416,7 +428,11 @@ All notable changes to math3-agent are in this file. The format follows [Keep a 
 - The check I003 of the strings of each language, the plural rule of each language, and the fixed words "Symbols" of the index and the landmarks of the EPUB in `strings.yaml`.
 - The test volume Z0 in `testdata/handbook/`, two short chapters on parity and sums of odd numbers that use each form of the format, with tests that it checks clean and builds to a PDF.
 
-[Unreleased]: https://github.com/tamnd/math3-agent/compare/v0.2.20...HEAD
+[Unreleased]: https://github.com/tamnd/math3-agent/compare/v0.2.22...HEAD
+
+[0.2.22]: https://github.com/tamnd/math3-agent/compare/v0.2.21...v0.2.22
+
+[0.2.21]: https://github.com/tamnd/math3-agent/compare/v0.2.20...v0.2.21
 
 [0.2.20]: https://github.com/tamnd/math3-agent/compare/v0.2.19...v0.2.20
 

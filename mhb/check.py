@@ -59,7 +59,7 @@ from .content import _line_of
 from .diag import FAULT, WARNING, Diag, Diags
 
 ALLOW = re.compile(r"^\s*(?:<!--|#)\s*mhb:allow\s+([A-Z][0-9]{3}(?:\s*,\s*[A-Z][0-9]{3})*)\s*(.*?)\s*(?:-->)?\s*$")
-WARNINGS = ("W003", "W004", "W005", "W006")
+WARNINGS = ("W003", "W004", "W005", "W006", "W008")
 
 
 @dataclass(frozen=True)
@@ -566,7 +566,8 @@ def counts(diags: Diags) -> tuple[int, int]:
 def figure_labels(book: Book, v, diags: Diags) -> None:
     """I006 (a warning): the labels of the figures of a translated volume that its sidecars do not translate, the
     entries of a sidecar that are no label of its figures (mhb/figlib/i18n.py), and a picture of the language beside
-    the program (figs/<code>/<name>.<folder>.svg) that is missing or older than its program."""
+    the program (figs/<code>/<name>.<folder>.svg) that is missing or drawn from another version of its program (by
+    the hash in its record, not the file times)."""
     from . import figs
 
     lang = book.lang
