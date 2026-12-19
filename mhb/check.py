@@ -21,8 +21,9 @@ Each diagnostic has a code of the list of codes, a file, a line and a column. Th
    program as it is now (F003); and the Lean checks of lean.py: each formal statement has a tie or a reason (L001),
    each tie has a proof at the levels that need one (L003, L004), and the Lean boxes agree with the ties (L006).
 5. A dry run of the web reader of reader.py on the same volumes, in English and in each language of the site, as
-   the deploy runs it (P001: a figure that the reader cannot use, or an error of the reader). It needs pandoc, and it
-   runs again only for a volume that changed after its last dry run that passed.
+   the deploy runs it (P001: a figure that the reader cannot use, or an error of the reader), and each formula of
+   its pages through KaTeX as the site renders it (P003, texcheck.py). It needs pandoc, and it runs again only for
+   a volume that changed after its last dry run that passed.
 6. For the whole series: the tables of symbols of every volume agree with the notation registry (C007, C008), also
    with `--volume`, because a new form of the registry can take the symbols of another volume; each entry of
    lean/book.json names a label of a matching kind (L002), book.json is clean and comes from the pin of EDITION
@@ -210,6 +211,30 @@ def _pictures(book: Book, code: str, diags: Diags):
                    f"run mhb figs --volume {code}, and commit the pictures")
 
 
+SVG_MAX = 300_000      # bytes: F006
+
+
+def _size(n: int) -> str:
+    return f"{n / 1e6:.1f} MB" if n >= 1e6 else f"{round(n / 1e3)} KB"
+
+
+def _heavy(book: Book, code: str, diags: Diags):
+    """F006: an SVG picture of a figure, in English or in a language (`<name>.<lang>.svg`), over SVG_MAX bytes. The
+    reader serves each picture as it is and the EPUB carries it, so a picture of 1 MB is 1 MB on each phone that opens
+    the page. A warning, at the picture."""
+    folder = os.path.join(book.root, "figs", code)
+    try:
+        names = sorted(n for n in os.listdir(folder) if n.endswith(".svg"))
+    except OSError:
+        return
+    for name in names:
+        n = os.path.getsize(os.path.join(folder, name))
+        if n > SVG_MAX:
+            diags.warn(f"figs/{code}/{name}", 1, 1, "F006", f"the picture is {_size(n)} ({n} bytes), over "
+                       f"{_size(SVG_MAX)}", "draw it with fewer points or paths, or with rounder coordinates, in "
+                       "the program; then run mhb figs")
+
+
 def _blurbs(book: Book, diags: Diags):
     """P002: a blurb of the plan that the site cannot show (catalogue.blurb_faults), found here and not by the check
     of the site at the end of a deploy."""
@@ -385,6 +410,12 @@ def check_builder_hash() -> str:
     return h.hexdigest()
 
 
+def texcheck_needed() -> bool:
+    """MHB_KATEX=need (mhb release and mhb publish set it): P003 must run with KaTeX, and with no node or npm it is a
+    fault, not the rule of thumb."""
+    return os.environ.get("MHB_KATEX", "") == "need"
+
+
 def check_key(book: Book, codes: list[str] | None, web_pages: bool) -> str:
     """What a check reads: mhb and pandoc, the arguments, the files of the handbook, the page counts of the budgets
     (budget.py, in the clone and in the shared store), and the names of the drawn pictures in .cache/figs/ (the dry
@@ -396,6 +427,11 @@ def check_key(book: Book, codes: list[str] | None, web_pages: bool) -> str:
     web = web_pages and os.environ.get("MHB_NO_WEB", "") in ("", "0") and shutil.which("pandoc") is not None
     for part in (check_builder_hash(), book.lang.tag if book.lang else "", ",".join(codes or ["*"]), str(web)):
         h.update(part.encode() + b"\0")
+    if web:     # P003: the KaTeX of the site, and whether it runs or the rule of thumb stands in for it
+        from .paths import asset
+        for f in ("texrender.mjs", "texcheck.mjs", "package-lock.json"):
+            h.update(open(asset("site", f), "rb").read() + b"\0")
+        h.update(f"node={shutil.which('node') is not None} need={texcheck_needed()}".encode() + b"\0")
     for rel in _handbook_files(book.root):
         p = os.path.join(book.root, rel)
         if os.path.isfile(p):
@@ -436,6 +472,7 @@ def run_checks(book: Book, codes: list[str] | None = None, web_pages: bool = Tru
         _anatomy(v, book.diags)
         budget.check(book.root, v, all_codes, book.diags)
         _pictures(book, v.code, book.diags)
+        _heavy(book, v.code, book.diags)
         lean.check_volume(book, v, conv, book.diags)
     # the tables of symbols of every volume, also with `codes`: a new form in notation/registry.yaml can take the
     # symbols of a table in another volume (C007, C008), and the check of all the tables takes less than a second
@@ -478,7 +515,7 @@ def web(book: Book, codes: list[str] | None, diags: Diags, english: bool = True)
     import shutil
     import tempfile
 
-    from . import reader, website
+    from . import reader, texcheck, website
 
     if os.environ.get("MHB_NO_WEB", "") not in ("", "0") or shutil.which("pandoc") is None:
         return
@@ -498,16 +535,19 @@ def web(book: Book, codes: list[str] | None, diags: Diags, english: bool = True)
             key = _web_key(b, v, prefix)
             done = os.path.join(web_store(), key)
             faults = []
+            math = []
             if not os.path.exists(done):
                 out = tempfile.mkdtemp(prefix="mhb-web-")
                 try:
                     _, faults = reader.run(b, os.path.join(out, "read"), volumes=v.code, prefix=prefix,
                                            downloads="yes")
+                    if not any(not f.startswith("warning:") for f in faults):
+                        math = texcheck.check(os.path.join(out, "read"), b.root, check_store())
                 except Exception as e:      # noqa: BLE001 - any error stops `mhb site pages`, so it is a fault here
                     faults = [f"{v.code}: the reader stops: {type(e).__name__}: {str(e).strip()[:500]}"]
                 finally:
                     shutil.rmtree(out, ignore_errors=True)
-                if not any(not f.startswith("warning:") for f in faults):
+                if not any(not f.startswith("warning:") for f in faults) and not math:
                     _touch(done)
             else:
                 _touch(done)        # in use: the prune of mhb publish keeps it
@@ -527,6 +567,9 @@ def web(book: Book, codes: list[str] | None, diags: Diags, english: bool = True)
                     hint = (f"commit the picture figs/{v.code}/{m.group(2)}.svg (or .png) beside the program, "
                             f"drawn with mhb figs --volume {v.code}")
                 diags.fault(path, 0, 0, "P001", f"{who}the web reader cannot make the pages: {f}", hint)
+            for path, line, msg, hint, fault in dict.fromkeys(math):
+                path = path or v.yaml_rel
+                (diags.fault if fault else diags.warn)(path, line, 0, "P003", who + msg, hint)
 
 
 def web_store() -> str:
@@ -544,13 +587,18 @@ def _web_key(b: Book, v, prefix: str) -> str:
     the volumes that changed."""
     import glob
     import hashlib
+    import shutil
 
     from .__main__ import web_builder_hash
+    from .paths import asset
     h = hashlib.sha256()
     for part in (web_builder_hash(), prefix, v.code, b.markdown(v)[0]):
         h.update(part.encode() + b"\0")
     files = glob.glob(os.path.join(b.root, "figs", v.code, "*")) + glob.glob(os.path.join(b.figdir(v), "*"))
     files += [os.path.join(b.root, "i18n", "languages.yaml")]
+    for f in ("texrender.mjs", "texcheck.mjs", "package-lock.json"):     # the KaTeX of P003
+        h.update(f.encode() + b"\0" + open(asset("site", f), "rb").read())
+    h.update(f"node={shutil.which('node') is not None} need={texcheck_needed()}".encode())   # rule of thumb or KaTeX
     if b.lang is not None:
         files += [os.path.join(b.root, "i18n", b.lang.folder, "strings.yaml")]
     for f in sorted(files):

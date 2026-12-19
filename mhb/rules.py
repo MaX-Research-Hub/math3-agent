@@ -111,6 +111,7 @@ RULES = (
          "picture with no record of its program is a warning"),
     Rule("F004", PLANNED, "Figures for each 1000 words of the chapter, against the target of the volume plan"),
     Rule("F005", PLANNED, "Text in a figure uses only symbols of the notation registry"),
+    Rule("F006", WARNING, "Each SVG picture of a figure, in English or in a language, is at most 300 KB"),
 
     Rule("W001", FAULT, "No em dash, no en dash, no ellipsis character"),
     Rule("W002", FAULT, "No word of the banned list"),
@@ -139,6 +140,8 @@ RULES = (
     Rule("P001", FAULT, "The web reader makes the pages of each volume, in English and in each language of the site"),
     Rule("P002", FAULT, "The blurb of a volume in the plan (\"Why read it.\") is one the site can show: paired `$`, "
          "closed braces, TeX only inside `$...$`, and no dash"),
+    Rule("P003", "fault, warning", "Each formula of the web reader renders with KaTeX as the site renders it; with no "
+         "node, a letter that KaTeX does not know inside \\text is a warning"),
 
     Rule("X001", FAULT, "A Go listing names `file=` and `region=` of a file in `examples/`, and is a copy of that "
          "region"),

@@ -285,6 +285,29 @@ def test_uses_where_and_index(tmp_path):
     assert "fig:pair" in text and "- t1-lone" in text and "- t1-old" in text
 
 
+def test_index_writes_only_the_index(handbook):
+    """`mhb figs --index` with no --volume rewrote pictures of other volumes and removed some vi pictures: it drew all
+    the volumes first. Now it writes the README.md files and changes no other file."""
+    from mhb.__main__ import main
+    root = handbook()
+    before = {}
+    for d, _, files in os.walk(os.path.join(root, "figs")):
+        for n in files:
+            p = os.path.join(d, n)
+            before[p] = open(p, "rb").read()
+    with open(os.path.join(root, "figs/Y1/y1-dots.py"), "a") as f:
+        f.write("# a change\n")        # a stale picture: a run that draws would write it again
+    before[os.path.join(root, "figs/Y1/y1-dots.py")] = open(os.path.join(root, "figs/Y1/y1-dots.py"), "rb").read()
+    assert main(["figs", "--index", "--root", root]) == 0
+    after = {}
+    for d, _, files in os.walk(os.path.join(root, "figs")):
+        for n in files:
+            p = os.path.join(d, n)
+            after[p] = open(p, "rb").read()
+    changed = {os.path.relpath(p, root) for p in set(before) | set(after) if before.get(p) != after.get(p)}
+    assert changed and all(p.endswith("README.md") for p in changed)
+
+
 def test_record_round_trip(tmp_path):
     root = book(tmp_path)
     p = next(p for p in figs.programs(root, "T1") if p.name == "t1-pair")
@@ -348,6 +371,22 @@ def test_check_reports_a_stale_picture(handbook):
     open(os.path.join(root, "figs/Y1/y1-dots.svg"), "w").write('<svg xmlns="http://www.w3.org/2000/svg"></svg>\n')
     got = [(d.code, d.level, d.msg) for d in check(Book(root)) if d.code == "F003"]
     assert got == [("F003", "warning", "1 picture of figs/Y1/ has no record of the program")]
+
+
+def test_check_warns_of_a_heavy_picture(handbook):
+    """F006: N2 had SVG pictures of 1.3 MB, 1.0 MB and 590 KB. A picture over 300 KB, English or a language, is a
+    warning at the picture, with its size."""
+    from mhb.book import Book
+    from mhb.check import check
+    root = handbook()
+    svg = '<svg xmlns="http://www.w3.org/2000/svg">{}</svg>\n'
+    for name, n in (("y1-mesh.vi.svg", 1_300_000), ("y1-cloud.svg", 590_000), ("y1-edge.svg", 300_000)):
+        body = svg.format("<!-- " + "x" * (n - len(svg.format("")) - 9) + " -->")
+        open(os.path.join(root, "figs/Y1", name), "w").write(body)
+        assert os.path.getsize(os.path.join(root, "figs/Y1", name)) == n
+    got = [(d.path, d.level, d.msg) for d in check(Book(root)) if d.code == "F006"]
+    assert got == [("figs/Y1/y1-cloud.svg", "warning", "the picture is 590 KB (590000 bytes), over 300 KB"),
+                   ("figs/Y1/y1-mesh.vi.svg", "warning", "the picture is 1.3 MB (1300000 bytes), over 300 KB")]
 
 
 def test_text_may_use_a_decorated_figure(handbook):
