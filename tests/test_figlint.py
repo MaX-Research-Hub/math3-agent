@@ -36,9 +36,13 @@ def kinds(name: str) -> list[str]:
         return [x.kind for x in figlint.lint_svg(f.read())]
 
 
-@pytest.mark.parametrize("name", ["clean", "halo", "halo-tint", "tint", "fraction", "twice"])
+@pytest.mark.parametrize(
+    "name", ["clean", "halo", "halo-tint", "tint", "fraction", "twice", "pieces", "fraction-wide", "mesh"]
+)
 def test_clean_pictures_have_no_fault(name):
-    # a label away from the line; on a white box over a line; inside a tinted region; a fraction bar between glyphs
+    # a label away from the line; on a white box over a line; inside a tinted region; a fraction bar between glyphs;
+    # a long arrow and a tall bracket of pieces that overlap; a wide numerator over a short denominator; a label on the
+    # thin outlines of the cells of a mesh
     assert kinds(name) == []
 
 
@@ -61,9 +65,25 @@ def test_ink_outside_the_viewbox():
     assert kinds("clipped") == ["outside"]
 
 
+def test_a_fill_over_an_axis():
+    # the tint hides the x axis from 20 to 90 and the y axis from 15 to 45; the score is the length hidden
+    faults = sorted(figlint.lint_svg(open(os.path.join(HERE, "fill-axis.svg"), encoding="utf-8").read()),
+                    key=lambda f: f.w)
+    assert [f.kind for f in faults] == ["fill-axis", "fill-axis"]
+    assert 28 <= faults[0].score <= 31 and 14 <= faults[0].y <= 16 and faults[0].h > 25     # the y axis
+    assert 68 <= faults[1].score <= 71 and 19 <= faults[1].x <= 21 and faults[1].w > 65     # the x axis
+
+
+def test_a_fill_under_an_axis_or_on_it_is_clean():
+    # the tint drawn first; a bar that stands on the axis (and a tick under it); a point on the axis
+    assert kinds("fill-under-axis") == []
+    assert kinds("bars-on-axis") == []
+
+
 def test_the_rule_of_a_fraction_counts_when_it_is_not_known(monkeypatch):
     monkeypatch.setattr(figlint, "RULE", 0.0)
     assert kinds("fraction") == ["text-drawing"]
+    assert kinds("fraction-wide") == ["text-drawing"]
 
 
 def test_contours_cut_holes():
