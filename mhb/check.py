@@ -49,6 +49,7 @@ from __future__ import annotations
 import contextlib
 import dataclasses
 import functools
+import glob
 import json
 import os
 import re
@@ -120,7 +121,7 @@ def _style(book: Book, diags: Diags):
                 _touch_file(f_)
         if found is None:
             text = raw.decode("utf-8")
-            found = style.check_text(text, md)
+            found = style.check_text(text, md) + style.dash_faults(text, md)
             if md:
                 words = words or prose.load_words(book.root, book.s.lang)
                 found += prose.check(text, words)
@@ -133,6 +134,17 @@ def _style(book: Book, diags: Diags):
         for f in found:
             add = diags.warn if f.code in WARNINGS else diags.fault
             add(rel, f.line, f.col, f.code, f.message, f.hint)
+
+
+def _registry_dashes(book: Book, diags: Diags):
+    """W009 in the text fields of refs/*.yaml and concepts/*.yaml, which the site, the EPUB and the PDF print: `--` and
+    `---`, which pandoc prints as dashes, and the em and en dashes, which W001 reads only under content/."""
+    for folder in ("refs", "concepts"):
+        for path in sorted(glob.glob(os.path.join(book.root, folder, "*.yaml"))):
+            text = open(path, encoding="utf-8").read()
+            rel = os.path.relpath(path, book.root).replace(os.sep, "/")
+            for f in style.dash_faults(text, False, dashes=True):
+                diags.fault(rel, f.line, f.col, f.code, f.message, f.hint)
 
 
 def _concepts(book: Book, v, conv, diags: Diags):
@@ -435,6 +447,39 @@ def _handbook_files(root: str) -> list[str]:
     return sorted(out)
 
 
+def _file_ids(root: str, rels: list[str]) -> dict[str, str]:
+    """The git blob id of each file of `rels` that is on the disk. For a file that is as the index of git has it, the id
+    comes from the index (git compares the size and the times), so a check in a fresh checkout does not read 30,000
+    files, most of them pictures, only for its key: on a busy check host that took most of the time of a check. A
+    changed file, a file that git does not track, a link, and a file that git was told not to look at are read."""
+    import hashlib
+    import subprocess
+
+    def git(*args: str) -> list[str] | None:
+        r = subprocess.run(["git", "-C", root, *args], capture_output=True)
+        return r.stdout.decode("utf-8", "surrogateescape").split("\0") if r.returncode == 0 else None
+
+    known: dict[str, str] = {}
+    entries, changed = git("ls-files", "-z", "-s", "-v"), git("diff-files", "-z", "--name-only")
+    if entries is not None and changed is not None:
+        dirty = set(changed)
+        for e in entries:                       # "H 100644 <id> 0\t<path>"; H: a file that git compares with the disk
+            head, _, rel = e.partition("\t")
+            part = head.split(" ")
+            if len(part) == 4 and part[0] == "H" and part[1].startswith("100") and part[3] == "0" and rel not in dirty:
+                known[rel] = part[2]
+    out = {}
+    for rel in rels:
+        p = os.path.join(root, rel)
+        if not os.path.isfile(p):
+            continue
+        if rel not in known:
+            data = open(p, "rb").read()
+            known[rel] = hashlib.sha1(b"blob %d\0" % len(data) + data, usedforsecurity=False).hexdigest()
+        out[rel] = known[rel]
+    return out
+
+
 @functools.cache
 def check_builder_hash() -> str:
     """A hash of mhb (each file of the package) and of the version of pandoc: a new mhb checks again."""
@@ -475,10 +520,8 @@ def check_key(book: Book, codes: list[str] | None, web_pages: bool) -> str:
     for f in ("texrender.mjs", "texcheck.mjs", "package-lock.json"):
         h.update(open(asset("site", f), "rb").read() + b"\0")
     h.update(f"node={shutil.which('node') is not None} need={texcheck_needed()}".encode() + b"\0")
-    for rel in _handbook_files(book.root):
-        p = os.path.join(book.root, rel)
-        if os.path.isfile(p):
-            h.update(rel.encode() + b"\0" + open(p, "rb").read() + b"\0")
+    for rel, blob in _file_ids(book.root, _handbook_files(book.root)).items():
+        h.update(rel.encode("utf-8", "surrogateescape") + b"\0" + blob.encode() + b"\0")
     pages = glob.glob(os.path.join(book.root, ".cache", "pages", "*.json"))
     pages += glob.glob(os.path.join(budget.store_dir(), "*.json"))
     for p in sorted(pages):
@@ -503,6 +546,7 @@ def run_checks(book: Book, codes: list[str] | None = None, web_pages: bool = Tru
     if book.lang is not None:
         return check_lang(book, codes, web_pages)
     _style(book, book.diags)
+    _registry_dashes(book, book.diags)
     book.collect()
     cited: set[str] = set()
     all_codes = [v.code for v in book.volumes]

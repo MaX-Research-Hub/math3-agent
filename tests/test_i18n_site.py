@@ -356,6 +356,19 @@ def test_the_vietnamese_pages(vi_site):
         assert not (vi_site / "vi" / "read" / "z0" / "figs").exists()
 
 
+def test_each_volume_is_handed_over_when_its_pages_are_written(copy, tmp_path):
+    """The build on a Mac compresses the folder of each volume as soon as it is written (site/squeeze.py), so that the
+    plain pages of one volume at most are on the disk. Z0 has no figure files, so it comes only with its pages."""
+    if not shutil.which("pandoc"):
+        pytest.skip("needs pandoc")
+    seen = []
+    out = str(tmp_path / "read")
+    webs, _ = reader.run(Book(copy), out, downloads="no", after=lambda d: seen.append(
+        (os.path.relpath(d, out), os.path.exists(os.path.join(d, "index.html")))))
+    names = [w.url[len("/read/"):].strip("/") for w in webs]
+    assert names and seen == [(name, True) for name in names]
+
+
 def test_a_translated_reader_links_the_english_styles(vi_site):
     """The style sheets and the scripts of the reader are the same in each language: one copy, in /read/."""
     from mhb import codestyle
@@ -610,4 +623,25 @@ def test_the_epub_and_the_site_take_the_alt_of_the_figure():
     assert re.search(r'<img src="b.svg" [^>]*alt="Plain caption."', epub)
     site = run("site.lua")
     assert '<img src="a.svg" data-fig="a" alt="Dots &amp; &quot;pairs&quot; &lt;3">' in site
-    assert '<img src="b.svg" data-fig="b" alt="Plain caption.">' in site
+    assert '<img src="b.svg" data-fig="b" alt="">' in site          # with no alt, reader.describe() gives the caption
+    from mhb.reader import describe
+    assert '<img src="b.svg" data-fig="b" alt="Plain caption.">' in describe(site)
+    assert '<img src="a.svg" data-fig="a" alt="Dots &amp; &quot;pairs&quot; &lt;3">' in describe(site)
+
+
+@pytest.mark.skipif(not shutil.which("pandoc"), reason="needs pandoc")
+def test_the_epub_says_the_formulas_of_a_caption_as_plain_text():
+    from mhb.epub import figure_math
+    from mhb.paths import asset
+    md = ('::: {#fig-a .mhbfig num="1.1" word="Figure" pdf="a.pdf" svg="a.svg" name="a" width="0.8"}\n'
+          'The map $z \\mapsto z^3$ on $|z|=1$, with $\\frac{2\\pi}{3}$, $a \\ne b$ and "$x$" & co.\n:::\n\n'
+          '::: {#fig-b .mhbfig num="1.2" word="Figure" pdf="b.pdf" svg="b.svg" name="b" width="0.8" alt="Dots"}\n'
+          'The caption $x$.\n:::\n')
+    src = figure_math(md)
+    assert 'alt-math="z &#92;mapsto z^3\ue000z ↦ z³\ue001' in src
+    assert 'alt="Dots"}' in src and src.count("alt-math") == 1
+    html = subprocess.run(["pandoc", "-f", "markdown", "-t", "html5", "--mathml", "--lua-filter",
+                           asset("filters", "mhb.lua")], input=src, capture_output=True, text=True, check=True).stdout
+    assert re.search(r'<img src="a.svg" [^>]*alt="The map z ↦ z³ on \|z\|=1, with 2π/3, a ≠ b and “x” &amp; co."', html)
+    assert "<math" in html and "alt-math" not in html
+    assert re.search(r'<img src="b.svg" [^>]*alt="Dots"', html)
