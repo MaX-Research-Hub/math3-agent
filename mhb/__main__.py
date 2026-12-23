@@ -1,6 +1,6 @@
 """mhb: check the source of the handbook and build its volumes.
 
-    mhb check  [--volume A1,A2|all] [--lang vi] [--format text|json|github] [--allowed]
+    mhb check  [--volume A1,A2|all] [--lang vi] [--format text|json|github] [--allowed] [--no-web] [--jobs N]
     mhb build  [--volume A1|all] [--lang vi] [--formats tex,pdf,epub] [--out build] [--date YYYY-MM-DD]
                [--no-cache] [--jobs N]
     mhb figs   [--volume A1|all] [--only NAME] [--force] [--index] [--where NAME|fig:LABEL] [--lang vi]
@@ -34,7 +34,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import yaml
 
-from . import __version__, figlint, publish, release, rules, website
+from . import __version__, figlint, publish, release, rules, website, yamlio
 from .paths import ASSETS, HERE
 
 
@@ -68,7 +68,7 @@ def edition_warning(root: str) -> str:
     decides which release the handbook expects, and a different version may report other faults."""
     p = os.path.join(root, "EDITION")
     try:
-        pin = str((yaml.safe_load(open(p, encoding="utf-8")) or {}).get("agent_version") or "")
+        pin = str((yamlio.load(open(p, encoding="utf-8")) or {}).get("agent_version") or "")
     except (OSError, yaml.YAMLError, AttributeError):
         return ""
     want = pin.removeprefix("v")
@@ -112,6 +112,8 @@ def print_diags(diags, fmt: str):
 
 def cmd_check(args) -> int:
     from .check import check, counts
+    if args.jobs:
+        os.environ["MHB_CHECK_JOBS"] = str(args.jobs)      # pool.py; also for the checks that the check starts
     book = load(args)
     diags = check(book, None if args.volume == "all" else [v.code for v in pick(book, args.volume)],
                   web_pages=not args.no_web)
@@ -478,6 +480,8 @@ def main(argv=None) -> int:
     c.add_argument("--lang", default="en", help="check the translation into this language (as vi) instead of English")
     c.add_argument("--no-web", action="store_true", help="skip the dry run of the web reader (P001), which takes "
                    "pandoc and about 5 seconds a volume")
+    c.add_argument("--jobs", type=int, default=0, help="the volumes checked at once, a process each (default "
+                   "$MHB_CHECK_JOBS, else the cores less two); 1 checks them one after another")
     b = sub.add_parser("build", parents=[common], help="write the PDF and the EPUB of each volume")
     b.add_argument("--volume", default="all")
     b.add_argument("--formats", default="pdf,epub", help="a list of tex, pdf and epub")

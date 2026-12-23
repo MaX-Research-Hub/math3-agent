@@ -123,6 +123,32 @@ def test_i006_a_picture_of_the_language_that_is_missing(copy):
     assert i006(copy) == ["figure z0-pairs: the picture figs/Z0/z0-pairs.vi.svg beside the program is missing"]
 
 
+def test_i006_a_figure_program_that_fails(copy, monkeypatch):
+    """A figure whose program fails gives an I006 warning (its labels were not looked at), the other figures of the
+    volume keep their result, and the store keeps no result, so the next check runs the programs again."""
+    monkeypatch.setenv("MHB_NO_CHECK_CACHE", "1")
+    prog = os.path.join(copy, "figs", "Z0", "z0-pairs.py")
+    text = open(prog, encoding="utf-8").read()
+    assert text.count("    out = []\n") == 1
+    write(copy, "figs/Z0/z0-pairs.py", text.replace("    out = []\n", '    raise ValueError("no data here")\n'))
+    failed: list = []
+    report = figs.label_report(copy, "vi", "Z0", failed)
+    assert [p.name for p, _, _, _ in report] == ["z0-gnomons"]
+    assert [(p.name, rel, why) for p, rel, why in failed] == [
+        ("z0-pairs", SIDE, "its program does not run here (ValueError: no data here)")]
+    assert figs.label_report(copy, "vi", "Z0") == report            # with no list, as before
+    want = ["figure z0-pairs: its program does not run here (ValueError: no data here), so its labels were not "
+            "looked at"]
+    d = [x for x in check(Book(copy, "vi")) if x.code == "I006"]
+    assert [x.msg for x in d] == want and d[0].level == "warning" and d[0].path == SIDE
+    runs = []
+    real = figs.label_report
+    monkeypatch.setattr(figs, "label_report", lambda *a, **k: runs.append(a[2]) or real(*a, **k))
+    assert i006(copy) == want and runs == ["Z0"]                   # no stored result: the programs ran again
+    write(copy, "figs/Z0/z0-pairs.py", text)
+    assert i006(copy) == [] and runs == ["Z0", "Z0"]
+
+
 def test_i006_runs_the_programs_of_a_volume_only_when_its_figures_or_sidecars_changed(copy, monkeypatch):
     """The labels of the figures of a translated volume come from check_store()/figlabels/ while nothing of
     figs/<code>/, of its sidecars or of mhb changed: an edit of a chapter runs no figure program."""
@@ -184,6 +210,39 @@ def test_figs_draws_the_vietnamese_pictures(copy, capsys):
     os.remove(os.path.join(copy, SIDE))
     assert figs.run(copy, "Z0", lang="vi") == (0, [])
     assert not os.path.exists(vi) and not os.path.exists(shown)               # its sidecar went away
+
+
+@pytest.mark.skipif(not TOOLS, reason="needs pandoc and tectonic")
+def test_a_new_stamp_takes_the_drawings_of_an_older_mhb_from_the_store(copy, monkeypatch):
+    """The stamp of a figure that uses figlib has the version of the drawings (FIGLIB_DRAWING), and no more the sha256
+    of the source of figlib, which changed with each new feature (0.2.46 drew 9558 figures of the handbook again).
+    The store entries under the stamps of an older mhb with the same drawings (OLD_LIBRARIES) serve the new stamps,
+    so the new formula draws no figure again, in English or in Vietnamese. A raise of FIGLIB_DRAWING draws them."""
+    prog = os.path.join(copy, "figs", "Z0", "z0-pairs.py")
+    text = open(prog, encoding="utf-8").read()
+    open(prog, "w", encoding="utf-8").write("from mhb import figlib  # noqa: F401\n" + text)
+    assert figs.run(copy, "Z0")[1] == [] and figs.run(copy, "Z0", lang="vi")[1] == []
+    p = next(p for p in figs.programs(copy, "Z0") if p.name == "z0-pairs")
+    side = os.path.join(copy, SIDE)
+    assert figs.uses_figlib(p)
+
+    def entry(k):
+        return os.path.join(figs.store_dir(), k[:2], k)
+
+    monkeypatch.setattr(figs, "OLD_LIBRARIES", {"old figlib": figs.FIGLIB_DRAWING})
+    news = [figs.stamp(p), figs.lang_stamp(p, side)]
+    olds = [figs.stamp(p, "old figlib"), figs.lang_stamp(p, side, "old figlib")]
+    assert figs._old_stamps(p) == olds[:1] and figs._old_stamps(p, side) == olds[1:]
+    for new, old in zip(news, olds, strict=True):       # the store of an older mhb: entries under the old stamps
+        os.makedirs(os.path.dirname(entry(old)), exist_ok=True)
+        os.rename(entry(new), entry(old))
+    shutil.rmtree(os.path.join(copy, ".cache"))
+    assert figs.run(copy, "Z0", only="z0-pairs") == (0, [])
+    assert figs.run(copy, "Z0", only="z0-pairs", lang="vi") == (0, [])
+    assert all(os.path.isdir(entry(k)) for k in news)
+    monkeypatch.setattr(figs, "FIGLIB_DRAWING", 2)                            # a change of the drawings
+    assert figs.run(copy, "Z0", only="z0-pairs") == (1, [])
+    assert figs.run(copy, "Z0", only="z0-pairs", lang="vi") == (1, [])
 
 
 # ---------------------------------------------------------------------------------------------- works cited
