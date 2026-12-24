@@ -1,6 +1,6 @@
 """eti.py VOL < rapporto di mhb check: adatta le chiavi di lab.py ai nomi esatti delle etichette
 
-Toglie le voci che non sono etichette e dà a «(a)~testo» e «$formula$» la traduzione già scritta per «testo» e «formula».
+Toglie le voci che non sono etichette e dà a «(a)~testo» e «$formula$» la traduzione già scritta per «testo».
 Stampa le etichette ancora da tradurre.
 """
 
