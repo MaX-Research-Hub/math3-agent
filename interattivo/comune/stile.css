@@ -46,4 +46,4 @@ footer{background:var(--band);padding:32px max(16px,5vw);font-size:15px}footer>*
 .pag{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:56px;font:600 16px/1.4 Figtree,system-ui,sans-serif}.pag a{padding:12px 0}
 .indice{list-style:none;padding:0;max-width:700px}.indice li{margin:0;border-top:1px solid var(--ln)}.indice a{display:flex;gap:16px;padding:14px 4px;color:var(--ink);text-decoration:none;font:600 18px/1.35 Figtree,system-ui,sans-serif}.indice a:hover{color:var(--se)}.indice span{color:var(--se);min-width:1.6em}.indice small{display:block;font-weight:400;font-size:14.5px;color:var(--mu)}
 .libro{font:600 15px Figtree,system-ui,sans-serif;margin:0 auto 14px}.libro a{color:inherit}
-.cap>figure.st{max-width:760px}
+.cap>figure.fissa{max-width:760px}

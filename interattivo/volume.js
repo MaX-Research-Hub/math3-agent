@@ -73,7 +73,7 @@ function box(k,l,title,attr,body){
     if(FIG.has(w))return`<figure id="${id(l)}">${wid(w)}${cp}</figure>`;
     const a=attr.match(/fig=([\w-]+)/)[1],W0=+(attr.match(/width=([\d.]+)/)||[0,.6])[1];let f=`figs/${V}/${a}.it.svg`;if(!esiste(path.join(HB,f)))f=`figs/${V}/${a}.svg`;fogli.add(f);
     const s=leggi(path.join(HB,f)),wp=+s.match(/width="([\d.]+)pt"/)[1],ay=path.join(HB,`i18n/it/figs/${V}/${a}.yaml`);let alt='';if(esiste(ay)){const m=leggi(ay).match(/^alt: *(.*)$/m);if(m)alt=m[1].replace(/^(["'])(.*)\1$/,'$2')}
-    return`<figure class="st" id="${id(l)}"><div class="fig"><img src="figs/${path.basename(f)}" width="${Math.round(wp*1.75)}" loading="lazy" alt="${esc(alt||body.join(' ').replace(/\$/g,''))}"></div>${cp}</figure>`}
+    return`<figure class="fissa" id="${id(l)}"><div class="fig"><img src="figs/${path.basename(f)}" width="${Math.round(wp*1.75)}" loading="lazy" alt="${esc(alt||body.join(' ').replace(/\$/g,''))}"></div>${cp}</figure>`}
   if(k=='note'){const m=(attr.match(/for=(\w+)/)||[])[1];return`<details class="doc"><summary>${NOTA[m]||'Nota'}</summary>${blocks(body)}</details>`}
   if(k=='proof')return`<div class="proof"><p class="ph">Dimostrazione</p>${blocks(body)}</div>`;
   if(k=='answer'||k=='solution'||k=='hint')return'';
@@ -120,7 +120,7 @@ dirs.forEach((d,n)=>{nuovaPagina();usati=new Set();opere=new Set();widgets=[];so
   const P=dirs[n-1],S=dirs[n+1],lk=x=>pag(VOLDIR+'/'+x),nm=x=>esc(/^(00|99)/.test(x)?titolo(x):`${+x.slice(0,2)}. ${titolo(x)}`).replace(/'/g,'’');
   corpo+=`<div class="pag">${P?`<a href="${lk(P)}">Indietro: ${nm(P)}</a>`:'<span></span>'}${S?`<a href="${lk(S)}">Avanti: ${nm(S)}</a>`:''}</div>`;
   let ric='';const fatti=new Set();while([...usati].some(l=>!fatti.has(l)))for(const l of[...usati])if(!fatti.has(l)){fatti.add(l);const e=enunciato(l),r=num[l];ric+=`<template id="r-${id(l)}"><b>${nomeRef(l)}${r.v!=V?' di '+r.v:''}.</b>${e.t?` <span class="tt">${inline(e.t)}</span>`:''} ${blocks(e.b)}${r.v==V?`<a class="vai" href="${pag(r.f)}#${id(l)}">Vai alla pagina</a>`:''}</template>`}
-  const t=titolo(d);fs.writeFileSync(path.join(OUT,qui),guscio(`${speciale?'':N+'. '}${t}`,`<p class="libro"><a href="index.html">${esc(vol)}</a></p><h1>${inline(t)}</h1>`,nav,corpo,ric));
+  const t=titolo(d);fs.writeFileSync(path.join(OUT,qui),guscio(`${speciale?'':N+'. '}${t}`,`<p class="libro"><a href="index.html">${esc(vol)}</a>${speciale?"":`, Capitolo ${N}`}</p><h1>${inline(t)}</h1>`,nav,corpo,ric));
   stat.push(`${qui} ${widgets.length} interattive`);tuttiW.push(...widgets)});
 nuovaPagina();widgets=[];
 fs.writeFileSync(OUT+'/index.html',guscio(vol,`<h1>${inline(vol)}</h1><p class="by">${conf.sottotitolo||''} Edizione italiana interattiva di Math 3.0, volume ${V}.</p>`,'',`<ol class="indice">${dirs.map(d=>{const s=/^(00|99)/.test(d);return`<li><a href="${pag(VOLDIR+'/'+d)}"><span>${s?'':+d.slice(0,2)}</span><div>${inline(titolo(d))}</div></a></li>`}).join('')}</ol>`,'',conf.descrizione?`\n<meta name="claude:search" content="${esc(conf.descrizione)}">`:''));
