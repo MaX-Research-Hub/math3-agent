@@ -15,7 +15,7 @@ Per ogni capitolo, una cartella con `figure.js` (le figure), `template.html`, `r
 
 ## Un volume intero
 
-`volume.js` trasforma un volume tradotto in un sito: una pagina per capitolo, le figure originali e, al loro posto, quelle interattive quando ci sono. Le figure interattive stanno in `<VOLUME>/figure.js` e prendono il nome della figura del libro (`piano('ppl-turn', …)` sostituisce `fig:ppl-turn`). `comune/` contiene lo stile, il disegno in SVG e il piano cartesiano con i punti da trascinare. I capitoli non ancora tradotti sono saltati.
+`volume.js` trasforma un volume tradotto in un sito: una pagina per capitolo, le figure originali e, al loro posto, quelle interattive quando ci sono. Le figure interattive stanno in `<VOLUME>/figure.js` e prendono il nome della figura del libro (`piano('ppl-turn', ...)` sostituisce `fig:ppl-turn`). `comune/` contiene lo stile, il disegno in SVG e il piano cartesiano con i punti da trascinare. I capitoli non ancora tradotti sono saltati.
 
 ```sh
 uv run mhb number --root ../math3-handbook --volume S14 > interattivo/out/num-S14.txt
