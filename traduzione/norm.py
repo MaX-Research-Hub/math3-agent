@@ -18,6 +18,15 @@ def art(m):
 N=r'(?=[A-Z]\d{1,2}\b)'
 R2=[(r'\b(?:[Nn]el|[Nn]ella|[Nn]ello) '+N,lambda m:('In ' if m[0][0]=='N' else 'in ')),(r'\b(?:il|la|lo) '+N,''),(r'\b(?:Il|La) '+N,''),(r'\b([Dd])(?:al|alla) '+N,lambda m:m[1]+'a '),(r'\b(?:del|della) '+N,'di '),
 (r'(?<= )coterminal(?=[ ,.;])','coterminale'),(r'\b([Ss])implific',lambda m:m[1]+'emplific'),(r'\bterzo secolo a\.C\.','III secolo a.C.'),(r'\bsecondo secolo d\.C\.','II secolo d.C.'),(r'\bun angolo centrale\b','un angolo al centro'),(r'\bUn angolo centrale\b','Un angolo al centro'),(r'\b([Ii]dentità|[Ee]quazion[ei]|[Ee]spression[ei]|[Ff]unzion[ei]|[Dd]isequazion[ei]|[Dd]isuguaglianz[ae])( \S+)? trigonometric',lambda m:m[1]+(m[2] or '')+' goniometric'),(r'\bsono definite;','sono definite;'),(r'\bsi cancellano\b','si annullano'),(r'\b([Mm]embro) sinistro\b',lambda m:m[1]+' di sinistra'),(r'\b([Mm]embro) destro\b',lambda m:m[1]+' di destra'),(r"([Ll])'insieme immagine\b",lambda m:m[1]+"'immagine"),(r'\bdi due tali numeri','di due numeri di questo tipo'),(r'\bdall.antichità\b',"dall'antichità"),(r'\bmovimento rigido','isometria'),(r'\bsommano a (?=\$)','hanno somma '),(r'\binsiemi immagine\b','immagini'),(r'(?<=[\w,] )insieme immagine\b','immagine'),(r'\bLe limitanti\b','I limiti'),(r'^(Così|Dunque) (?=[\$a-z])',lambda m:'Quindi '),(r'(?<=\. )(Così|Dunque) (?=[\$a-z])',lambda m:'Quindi '),(r'\bcirconferenza unitaria\b','circonferenza goniometrica'),(r'\bper (\$[a-z] = -?\d+\$) a (?=\$?-?\d)',r'da \1 a '),(r'\b([Pp])on (?=\$)',r'\1oni '),(r'\bdell (?=\w)','del '),(r'\bimmagin([ei]) specular[ei]\b',lambda m:'immagin'+m[1]+' simmetric'+('a' if m[1]=='e' else 'he')),(r'\bequivalente seconda elementare\b','seconda media'),(r'\bIn questa Sezione\b','In questa sezione'),(r'\bnella Sezione (precedente|successiva)',r'nella sezione \1'),(r'\bdella Sezione (precedente|successiva)',r'della sezione \1'),(r'\b[Rr]ipidezza\b',lambda m:m[0][0]+'ipidità'),(r'\b([Dd]ue|[Tt]re) rette si intersecano','\\1 rette si intersecano'),(r'\bkilogramm','chilogramm'),(r'\besattamente quando ','esattamente quando ')]
+def mil(x,T):
+    for t in sorted(T,key=len,reverse=True):
+        for v in (t.replace('{,}','.'),t.replace('{,}','')): x=re.sub(r'(?<![\d.,}])'+re.escape(v)+r'(?![\d{])',lambda m:t,x)
+    return x
+def testo(x,T):
+    for t in sorted(T,key=len,reverse=True):
+        w=t.replace(',','') if len(t)==5 else t.replace(',','\u00a0')
+        x=re.sub(r'(?<![\d.,])('+re.escape(t)+'|'+re.escape(t.replace(',','.'))+r')(?!\d)',w,x)
+    return x
 def norm(p):
     rel=p.relative_to(H/'i18n/it');en=(H/'content'/rel).read_text();s=p.read_text();fm,body=re.match(r'(---\n.*?\n---\n)(.*)',s,re.S).groups()
     te=re.search(r'^title: *"?(.*?)"?$',en,re.M)[1]
@@ -26,9 +35,12 @@ def norm(p):
     def h(m):
         e=next(i,None);return f'{m[1]} {TI[e[1]]}' if e and e[1] in TI else m[0]
     body=re.sub(r'^(#+) (.*)',h,body,flags=re.M)
+    # migliaia: nelle formule 4{,}000 come in inglese, nel testo 4000 e 24 000 (il punto resta decimale)
+    TM=set(re.findall(r'\d{1,3}(?:\{,\}\d{3})+',en));TP=set(re.findall(r'(?<![\d.,])\d{1,3}(?:,\d{3})+(?!\d)',en))
     out=[]
     for j,x in enumerate(MATH.split(body)):
-        if j%2: x=re.sub(r'(\d)\{,\}(\d)',r'\1.\2',x); x=re.sub(r'\\text\{( *)([a-z ]*?)( *)\}',lambda m:'\\text{'+m[1]+TX.get(m[2],m[2])+m[3]+'}',x)
+        if j%2: x=mil(x,TM); x=re.sub(r'\\text\{( *)([a-z ]*?)( *)\}',lambda m:'\\text{'+m[1]+TX.get(m[2],m[2])+m[3]+'}',x)
+        else: x=testo(x,TP|{t.replace('{,}',',') for t in TM})
         out.append(x)
     body=''.join(out)
     # fuori dalle formule: segnaposto

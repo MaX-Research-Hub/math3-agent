@@ -12,3 +12,15 @@ node S19-07-waves/prova.js playwright out/onde.html
 ```
 
 Per ogni capitolo, una cartella con `figure.js` (le figure), `template.html`, `richiami.json` (gli enunciati citati da altri capitoli, riassunti) e `prova.js` (i controlli). Per ora `build.js` conosce solo il capitolo 7 di S19: i nomi dei file e delle figure sono scritti nel programma.
+
+## Un volume intero
+
+`volume.js` trasforma un volume tradotto in un sito: una pagina per capitolo, le figure originali e, al loro posto, quelle interattive quando ci sono. Le figure interattive stanno in `<VOLUME>/figure.js` e prendono il nome della figura del libro (`piano('ppl-turn', …)` sostituisce `fig:ppl-turn`). `comune/` contiene lo stile, il disegno in SVG e il piano cartesiano con i punti da trascinare. I capitoli non ancora tradotti sono saltati.
+
+```sh
+uv run mhb number --root ../math3-handbook --volume S14 > interattivo/out/num-S14.txt
+node volume.js ../../math3-handbook S14-linear-functions out /tmp/sito14
+node prova-volume.js /tmp/sito14 /tmp/immagini
+```
+
+`prova-volume.js` apre ogni pagina a 1280 e 375 pixel, muove cursori, punti e pulsanti, e segnala errori, ancore rotte e pagine troppo larghe.
