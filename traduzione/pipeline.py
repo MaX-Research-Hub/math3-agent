@@ -1,54 +1,152 @@
-GLO='Trigonometria: ratio = rapporto; opposite side = cateto opposto; adjacent side = cateto adiacente; hypotenuse = ipotenusa; leg = cateto; corner = vertice; foot of the height = piede dell\'altezza; solve a triangle = risolvere un triangolo; ladder = scala; angle of elevation/depression = angolo di elevazione/depressione; bearing = azimut; bearing back = azimut inverso; law of sines = teorema dei seni; law of cosines = teorema del coseno; ambiguous case = caso ambiguo; circumradius = raggio della circonferenza circoscritta; circumcircle = circonferenza circoscritta; angle in standard position = angolo in posizione normale; initial/terminal side = lato iniziale/lato finale; reference angle = angolo di riferimento; angle of inclination = angolo di inclinazione; complementary/supplementary = complementari/supplementari; flip in a line = simmetria rispetto a una retta; half turn = mezzo giro; turn through = rotazione di; mirror image = immagine simmetrica; clockwise/counterclockwise = in senso orario/antiorario; arc = arco; sector = settore circolare; angular speed = velocità angolare; small angle approximation = approssimazione per angoli piccoli; Pythagorean identity = identità fondamentale; identity = identità; addition formulas = formule di addizione e sottrazione; double angle formulas = formule di duplicazione; half angle formulas = formule di bisezione; triple angle formulas = formule di triplicazione; power reduction = riduzione di grado; harmonic form = forma armonica; golden triangle = triangolo aureo; exact value = valore esatto; arcsine/arccosine/arctangent = arcoseno/arcocoseno/arcotangente; principal value = valore principale; one-to-one = iniettiva; domain = dominio; range = insieme immagine; horizontal line test = criterio della retta orizzontale; restricted to = ristretta a; cancel rules = regole di cancellazione; general solution = soluzione generale; test AA = criterio AA; calculator = calcolatrice; degree mode = modalità gradi; quadrant = quadrante; origin = origine; slope = pendenza; corollary = corollario; hint = suggerimento; milestone check = verifica di tappa.\nAttenzione: scrivi solo in italiano, mai parole inglesi o cinesi. Il lettore riceve sempre il tu (Trova, Calcola, Supponi). Non usare «esso/essa». Usa «dimostra» per prove/show that. Dopo un punto si scrive maiuscolo. "Chapter 5" = "Capitolo 5", "Section 2" = "Sezione 2".'
-SYS='Sei un traduttore di libri di matematica per il liceo. Traduci dall\'inglese all\'italiano il file Markdown che ricevi. Rispondi SOLO con il file tradotto, completo, senza commenti.\nRegole:\n- Tutto ciò che sta tra $...$ o $$...$$ resta identico, carattere per carattere e nello stesso ordine. Anche il punto decimale resta.\n- Restano identici: le righe ::: con tipo ed etichetta (traduci solo il titolo tra parentesi tonde), gli attributi {...}, i rimandi @thm:x, @prop:x, @fig:x, le citazioni [@x]. In [[id|testo]] traduci solo testo.\n- Un capoverso è una riga sola. Non aggiungere e non togliere capoversi, elenchi, blocchi o righe di tabella.\n- Italiano scorrevole e corretto, non letterale. Al lettore dai del tu, l\'autore è «noi». Virgolette « ». Niente trattini lunghi.\n- I rimandi vogliono l\'articolo e la preposizione articolata: «per il @thm:x», «la @prop:x», «della @def:x», «la @fig:x», «nell\'@ex:x». Thm è Teorema, prop Proposizione, def Definizione, cor Corollario, fig Figura, ex Esempio.\nGlossario: unit circle = circonferenza goniometrica; amplitude = ampiezza; period = periodo; midline = linea media; phase shift = sfasamento; sinusoid = sinusoide; coterminal = coterminali; stretched by the factor = dilatato del fattore; largest/smallest value = valore massimo/minimo; increases/decreases = cresce/decresce; whole number = numero intero; big wheel = ruota panoramica; seat = sedile; slope = pendenza; statement = enunciato; "exactly when" = "esattamente quando".'
-SYS2='Sei un traduttore di libri di matematica per il liceo. Traduci dall\'inglese all\'italiano il file Markdown che ricevi. Rispondi SOLO con il file tradotto, completo, senza commenti.\nRegole:\n- Tutto ciò che sta tra $...$ o $$...$$ resta identico, carattere per carattere e nello stesso ordine. Anche il punto decimale resta.\n- Restano identici: le righe ::: con tipo ed etichetta (traduci solo il titolo tra parentesi tonde), gli attributi {...}, i rimandi @thm:x, @prop:x, @fig:x, le citazioni [@x]. In [[id|testo]] traduci solo testo.\n- Un capoverso è una riga sola. Non aggiungere e non togliere capoversi, elenchi, blocchi o righe di tabella.\n- Italiano scorrevole e corretto, non letterale. Al lettore dai del tu, l\'autore è «noi». Virgolette « ». Niente trattini lunghi.\n- I rimandi vogliono l\'articolo e la preposizione articolata: «per il @thm:x», «la @prop:x», «della @def:x», «la @fig:x», «nell\'@ex:x». Thm è Teorema, prop Proposizione, def Definizione, cor Corollario, fig Figura, ex Esempio.\nGlossario: unit circle = circonferenza goniometrica; amplitude = ampiezza; period = periodo; midline = linea media; phase shift = sfasamento; sinusoid = sinusoide; coterminal = coterminali; stretched by the factor = dilatato del fattore; largest/smallest value = valore massimo/minimo; increases/decreases = cresce/decresce; whole number = numero intero; big wheel = ruota panoramica; seat = sedile; slope = pendenza; statement = enunciato; "exactly when" = "esattamente quando".\nTrigonometria: ratio = rapporto; opposite side = cateto opposto; adjacent side = cateto adiacente; hypotenuse = ipotenusa; leg = cateto; corner = vertice; foot of the height = piede dell\'altezza; solve a triangle = risolvere un triangolo; ladder = scala; angle of elevation/depression = angolo di elevazione/depressione; bearing = azimut; bearing back = azimut inverso; law of sines = teorema dei seni; law of cosines = teorema del coseno; ambiguous case = caso ambiguo; circumradius = raggio della circonferenza circoscritta; circumcircle = circonferenza circoscritta; angle in standard position = angolo in posizione normale; initial/terminal side = lato iniziale/lato finale; reference angle = angolo di riferimento; angle of inclination = angolo di inclinazione; complementary/supplementary = complementari/supplementari; flip in a line = simmetria rispetto a una retta; half turn = mezzo giro; turn through = rotazione di; mirror image = immagine simmetrica; clockwise/counterclockwise = in senso orario/antiorario; arc = arco; sector = settore circolare; angular speed = velocità angolare; small angle approximation = approssimazione per angoli piccoli; Pythagorean identity = identità fondamentale; identity = identità; addition formulas = formule di addizione e sottrazione; double angle formulas = formule di duplicazione; half angle formulas = formule di bisezione; triple angle formulas = formule di triplicazione; power reduction = riduzione di grado; harmonic form = forma armonica; golden triangle = triangolo aureo; exact value = valore esatto; arcsine/arccosine/arctangent = arcoseno/arcocoseno/arcotangente; principal value = valore principale; one-to-one = iniettiva; domain = dominio; range = insieme immagine; horizontal line test = criterio della retta orizzontale; restricted to = ristretta a; cancel rules = regole di cancellazione; general solution = soluzione generale; test AA = criterio AA; calculator = calcolatrice; degree mode = modalità gradi; quadrant = quadrante; origin = origine; slope = pendenza; corollary = corollario; hint = suggerimento; milestone check = verifica di tappa.\nAttenzione: scrivi solo in italiano, mai parole inglesi o cinesi. Il lettore riceve sempre il tu (Trova, Calcola, Supponi). Non usare «esso/essa». Usa «dimostra» per prove/show that. Dopo un punto si scrive maiuscolo. "Chapter 5" = "Capitolo 5", "Section 2" = "Sezione 2".'
+"""Prima stesura italiana con Qwen: traduce i volumi di liceo.json un file alla volta e ritraduce i capoversi in cui
+formule, rimandi o numeri non coincidono con l'inglese.
+
+Uso, in una cartella di lavoro con Ollama in ascolto: python pipeline.py S20-sequences-and-series S21-...
+Le bozze vanno in math3-it/, le descrizioni delle figure in alt-<volume>.json.
+"""
+
+import json
+import re
+import sys
+import time
+import urllib.request
+from collections import Counter
+from pathlib import Path
+
+QUI = Path(__file__).parent
+OLLAMA = "http://127.0.0.1:11500/api/chat"
+MODELLO = "qwen4:35b-a3b"
+INGLESE = "https://raw.githubusercontent.com/MaX-Research-Hub/math3-handbook/main/content/"
+BOZZE = Path("math3-it")
+
+FORMULA = re.compile(r"\$\$.*?\$\$|\$[^$]+\$", re.S)
+RIMANDO = re.compile(r"@[a-z]+:[\w-]+|\[@[^\]]+\]|^:::+ \w+ [\w:-]+", re.M)
+INGLESI = re.compile(r"\b(the|and|of|with|which|angle|is|are|from)\b")
+STRANIERI = re.compile(r"[\u0400-\u04ff\u3000-\u9fff\uac00-\ud7af]")
+ATTRIBUTI = re.compile(r"\{[^}]*=[^}]*\}|\{#[^}]*\}|\[\[[^\]|]*")
+GRAVI = {"mancante", "formule", "rimandi", "righe", "caratteri", "numeri"}
 
 
-def ask2(txt,temp=.2,extra=''):
-    b={'model':'qwen4:35b-a3b','stream':False,'think':False,'options':{'num_ctx':16384,'num_predict':10000,'temperature':temp},'messages':[{'role':'system','content':SYS2+extra},{'role':'user','content':txt}]}
-    r=urllib.request.Request('http://127.0.0.1:11500/api/chat',json.dumps(b).encode(),{'Content-Type':'application/json'})
-    return pulisci(json.load(urllib.request.build_opener(urllib.request.ProxyHandler({})).open(r,timeout=900))['message']['content'])
+def istruzioni(glossario: str) -> str:
+    """Il messaggio di sistema: regole comuni, glossario del volume, avvertenze sulla lingua."""
+    parti = json.loads((QUI / "istruzioni.json").read_text())
+    return "\n".join([parti["regole"], glossario or parti["trigonometria"], parti["attenzione"]])
 
 
-def difetti(a,b):
-    c=chk(a,b);d=[]
-    if not c['formule'][2]: d.append('formule' if c['mancano'] or c['in_piu'] else 'ordine formule')
-    if c['rif'] is not True: d.append('rimandi' if (c['rif'][0] or c['rif'][1]) else 'ordine rimandi')
-    if c['righe'][0]!=c['righe'][1]: d.append('righe')
-    if re.search(r'[\u0400-\u04ff\u3000-\u9fff\uac00-\ud7af]',b): d.append('caratteri')
-    n=lambda s:Counter(x.replace(',','.').rstrip('.') for x in re.findall(r'\d[\d.,]*',pat.sub(' ',s)))
-    if n(a)!=n(b): d.append('numeri')
-    g=lambda s:re.findall(r'\{[^}]*=[^}]*\}|\{#[^}]*\}|\[\[[^\]|]*',pat.sub(' ',s))
-    if g(a)!=g(b): d.append('attributi')
-    if len(re.findall(r'\b(the|and|of|with|which|angle|is|are|from)\b',pat.sub(' ',b)))>=2: d.append('inglese')
-    return d
+def chiedi(testo: str, sistema: str, temperatura: float = 0.2) -> str:
+    corpo = {
+        "model": MODELLO,
+        "stream": False,
+        "think": False,
+        "options": {"num_ctx": 16384, "num_predict": 10000, "temperature": temperatura},
+        "messages": [{"role": "system", "content": sistema}, {"role": "user", "content": testo}],
+    }
+    richiesta = urllib.request.Request(OLLAMA, json.dumps(corpo).encode(), {"Content-Type": "application/json"})
+    senza_proxy = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    risposta = json.load(senza_proxy.open(richiesta, timeout=900))["message"]["content"]
+    # il modello a volte chiude tutto il file in un blocco di codice
+    return re.sub(r"\A```\w*\n(.*?)\n?```\s*\Z", r"\1", risposta.strip(), flags=re.S)
 
 
-def traduci(en):
-    A=en.strip().split('\n\n'); it=ask2(en.strip()); B=it.split('\n\n')
-    if len(B)!=len(A): B=[None]*len(A)
-    rep=[]
-    for i,a in enumerate(A):
-        d=difetti(a,B[i]) if B[i] is not None else ['mancante']
-        if not d: continue
-        best=(B[i],d) if B[i] is not None else None
-        for temp in (.2,.5,.8,1.0):
-            r=ask2('Traduci solo questo frammento del file, senza aggiungere nulla:\n\n'+a,temp,'\nIl tentativo precedente aveva questi errori: '+', '.join(d)+'. Evitali.')
-            e=difetti(a,r)
-            if best is None or (len(grave(e)),len(e))<(len(grave(best[1])),len(best[1])): best=(r,e)
-            if not e: break
-        B[i]=best[0]
-        if best[1]: rep.append((i,best[1]))
-    return '\n\n'.join(B)+'\n',rep
+def prepara(inglese: str) -> str:
+    """Toglie gli attributi delle righe :::, che rimette norm.py, e dà alle intercette il nome senza la lettera."""
+    testo = re.sub(r"^(:::+ .*?) \{.*\}$", r"\1", inglese, flags=re.M)
+    testo = re.sub(r"\$[yw]\$-intercept", "vertical intercept", testo)
+    return re.sub(r"\$[xtd]\$-intercept", "horizontal intercept", testo)
 
 
-def volume(v,files):
-    D=pathlib.Path('math3-it')/v; D.mkdir(parents=True,exist_ok=True); R={}
-    for k,f in enumerate(files):
-        o=pathlib.Path('math3-it')/f
-        if o.exists(): continue
-        en=urllib.request.urlopen(RAW+f,timeout=60).read().decode(); t=time.time()
-        try: it,rep=traduci(en)
-        except Exception as e: print('ERRORE',f,e,flush=True); continue
-        o.parent.mkdir(parents=True,exist_ok=True); o.write_text(it); R[f]=rep
-        print(k+1,f,round(time.time()-t),'s',rep or 'ok',flush=True)
-    json.dump(R,open(D/'segnalati.json','w'))
+def numeri(testo: str) -> Counter[str]:
+    trovati = re.findall(r"\d[\d.,]*", FORMULA.sub(" ", testo))
+    return Counter(x.replace(",", ".").rstrip(".") for x in trovati)
+
+
+def difetti(inglese: str, italiano: str) -> list[str]:
+    """Che cosa non coincide tra il frammento inglese e la sua traduzione."""
+    trovati = []
+    for nome, modello in (("formule", FORMULA), ("rimandi", RIMANDO)):
+        a, b = modello.findall(inglese), modello.findall(italiano)
+        if a != b:
+            trovati.append(nome if Counter(a) != Counter(b) else f"ordine {nome}")
+    if inglese.strip().count("\n") != italiano.strip().count("\n"):
+        trovati.append("righe")
+    if STRANIERI.search(italiano):
+        trovati.append("caratteri")
+    if numeri(inglese) != numeri(italiano):
+        trovati.append("numeri")
+    if ATTRIBUTI.findall(FORMULA.sub(" ", inglese)) != ATTRIBUTI.findall(FORMULA.sub(" ", italiano)):
+        trovati.append("attributi")
+    if len(INGLESI.findall(FORMULA.sub(" ", italiano))) >= 2:
+        trovati.append("inglese")
+    return trovati
+
+
+def peso(errori: list[str]) -> tuple[int, int]:
+    return sum(e in GRAVI for e in errori), len(errori)
+
+
+def traduci(inglese: str, sistema: str) -> tuple[str, list[tuple[int, list[str]]]]:
+    """Traduce un file intero, poi ritenta i capoversi difettosi. Restituisce anche i difetti rimasti."""
+    originali = inglese.strip().split("\n\n")
+    tradotti: list[str | None] = list(chiedi(inglese.strip(), sistema).split("\n\n"))
+    if len(tradotti) != len(originali):
+        tradotti = [None] * len(originali)
+    segnalati = []
+    finali = []
+    for i, (a, b) in enumerate(zip(originali, tradotti, strict=True)):
+        errori = ["mancante"] if b is None else difetti(a, b)
+        migliore, restano = b or "", errori
+        for temperatura in (0.2, 0.5, 0.8, 1.0):
+            if not restano:
+                break
+            avviso = f"\nIl tentativo precedente aveva questi errori: {', '.join(errori)}. Evitali."
+            domanda = "Traduci solo questo frammento del file, senza aggiungere nulla:\n\n" + a
+            prova = chiedi(domanda, sistema + avviso, temperatura)
+            nuovi = difetti(a, prova)
+            if restano == ["mancante"] or peso(nuovi) < peso(restano):
+                migliore, restano = prova, nuovi
+        finali.append(migliore)
+        if restano:
+            segnalati.append((i, restano))
+    return "\n\n".join(finali) + "\n", segnalati
+
+
+def volume(nome: str, file: list[str], sistema: str) -> None:
+    """Traduce i file che mancano. Un file già presente resta com'è, così il lavoro si può riprendere."""
+    segnalati = {}
+    for k, f in enumerate(file, 1):
+        uscita = BOZZE / f
+        if uscita.exists():
+            continue
+        inizio = time.time()
+        try:
+            inglese = urllib.request.urlopen(INGLESE + f, timeout=60).read().decode()
+            italiano, segnalati[f] = traduci(prepara(inglese), sistema)
+        except (OSError, KeyError, ValueError) as errore:
+            print("ERRORE", f, errore, flush=True)
+            continue
+        uscita.parent.mkdir(parents=True, exist_ok=True)
+        uscita.write_text(italiano)
+        print(k, f, round(time.time() - inizio), "s", segnalati[f] or "ok", flush=True)
+    (BOZZE / nome).mkdir(parents=True, exist_ok=True)
+    (BOZZE / nome / "segnalati.json").write_text(json.dumps(segnalati))
+
+
+def descrizioni(nome: str, figure: dict[str, dict[str, str]], sistema: str) -> None:
+    domanda = (
+        "Traduci solo questa descrizione di una figura, per chi non la vede. "
+        "Rispondi solo con la traduzione, senza virgolette e senza formule in LaTeX:\n\n"
+    )
+    tradotte = {k: {**v, "it": chiedi(domanda + v["en"], sistema)} for k, v in figure.items()}
+    Path(f"alt-{nome.split('-')[0]}.json").write_text(json.dumps(tradotte, ensure_ascii=False))
+
+
+def main() -> None:
+    volumi = json.loads((QUI / "liceo.json").read_text())
+    for nome in sys.argv[1:]:
+        sistema = istruzioni(volumi[nome]["glossario"])
+        volume(nome, volumi[nome]["file"], sistema)
+        descrizioni(nome, volumi[nome]["alt"], sistema)
+
+
+if __name__ == "__main__":
+    main()
