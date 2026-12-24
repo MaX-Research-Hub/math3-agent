@@ -79,9 +79,9 @@ function piano(id,titolo,o){
     if(!o.libero&&u*sy>H){u=H/sy;const c=(w-u*sx)/2;l=c;r=w-c}
     const g=new Dis(w,H+(o.libero?42:30)).vista(...o.x,...o.y,l,14,r,14+H);F.g=g;
     const tac=(a,p)=>{const R=[];for(let x=Math.ceil(a[0]/p)*p;x<=a[1]+1e-9;x+=p)if(Math.abs(x)>1e-9)R.push(+x.toFixed(6));return R};
-    if(!o.libero&&!o.nudo)g.griglia(1);const fit=(a,px)=>{const s=a[1]-a[0];return[1,2,5,10,20,50,100,200,500].find(p=>px/s*p>=30)};
+    if(!o.libero&&!o.nudo)g.griglia(o.gr||1);const fit=(a,px)=>{const s=a[1]-a[0];return[1,2,5,10,20,50,100,200,500].find(p=>px/s*p>=30)};
     const fuori=g.s.length;const testo=o.disegna(g,v,F);const dis=g.s.splice(fuori);
-    if(!o.nudo)g.assi(o.tx||tac(o.x,fit(o.x,r-l)),o.ty||tac(o.y,fit(o.y,H)),tacca,tacca,o.nx||'x',o.ny||'y');g.s.push(...dis);
+    if(!o.nudo)g.assi(o.tx||tac(o.x,fit(o.x,r-l)),o.ty||tac(o.y,fit(o.y,H)),o.fx||tacca,o.fy||tacca,o.nx||'x',o.ny||'y');g.s.push(...dis);
     for(const k of nomi){g.punto(...F.p[k],'man',8);if(k.length<3)g.nome(...F.p[k],k)}
     return[g.html(titolo),testo]},{bottoni:o.bottoni,
     presa:nomi.length?(F,x,y)=>{let m=34,s=null;for(const k of nomi){const d=Math.hypot(F.g.X(F.p[k][0])-x,F.g.Y(F.p[k][1])-y);if(d<m){m=d;s=k}}if(s)F.sel=s;return!!s}:()=>false,
