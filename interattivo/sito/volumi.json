@@ -6,7 +6,7 @@
   {"v":"S17","titolo":"Funzioni e grafici","dir":"S17-functions-and-graphs","pagina":"funzioni-e-grafici","per":"Triennio","testo":"Trasformazioni dei grafici, funzioni composte e inverse, polinomi e disequazioni.","curva":"cubica","pronto":true},
   {"v":"S18","titolo":"Esponenziali e logaritmi","dir":"S18-exponentials-and-logarithms","pagina":"esponenziali-e-logaritmi","per":"Triennio","testo":"Raddoppi, interesse composto, il numero e, logaritmi, equazioni esponenziali, decibel e pH.","curva":"esponenziale","pronto":true},
   {"v":"S19","titolo":"Trigonometria","dir":"S19-trigonometry","pagina":"trigonometria","per":"Triennio","testo":"Triangoli, circonferenza goniometrica, onde, identità, formule di addizione ed equazioni goniometriche.","curva":"onda","pronto":true},
-  {"v":"S20","titolo":"Successioni e serie"},
+  {"v":"S20","titolo":"Successioni e serie","dir":"S20-sequences-and-series","pagina":"successioni-e-serie","per":"Triennio","testo":"Progressioni, somma di Gauss, prestiti e rate, numeri di Fibonacci, induzione e somme infinite.","pronto":true},
   {"v":"S21","titolo":"Calcolo combinatorio e probabilità"},
   {"v":"S22","titolo":"Statistica"},
   {"v":"S23","titolo":"Vettori e numeri complessi"},
