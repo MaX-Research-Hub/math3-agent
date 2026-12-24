@@ -117,6 +117,19 @@ def art(m):
 
 N = r"(?=[A-Z]\d{1,2}\b)"
 R2 = [
+    (r"\b([Aa])l-Khwarizmi\b", r"\1l-Khwārizmī"),
+    (r"\bPropositione\b", "Proposizione"),
+    (r"\bPropositioni\b", "Proposizioni"),
+    (r"\bPon (?=\$)", "Poni "),
+    (r"\bquadratini (?:unitari|unità)\b", "quadratini"),
+    (r"\bquadratino unitario\b", "quadratino"),
+    (r"\bpiastrelle\b", "tessere"),
+    (r"^## Cosa ti serve$", "## Che cosa ti serve"),
+    (r"\b([Rr])accogli i termini simili", r"\1iduci i termini simili"),
+    (
+        r"\b(Ciascun|Ogni) numero è la somma dei due numeri sopra di esso",
+        "Ogni numero interno è la somma dei due numeri sopra di lui",
+    ),
     (r"\b([Ll])egge (?=del (?:prodotto|quoziente)\b)", lambda m: ("P" if m[1] == "L" else "p") + "roprietà "),
     (r"\bdi annullamento del prodotto", "di annullamento del prodotto"),
     (r"\blegge del rapporto", "proprietà del quoziente"),
@@ -248,6 +261,7 @@ def norm(p):
     te = re.search(r'^title: *"?(.*?)"?$', en, re.M)[1]
     if te in TI:
         fm = re.sub(r"^title:.*", f"title: {TI[te]}", fm, flags=re.M)
+    fm = re.sub(r"(?m)^(title:.*)oefficiente (?:principale|direttivo)", r"\1oefficiente direttore", fm)
     he = re.findall(r"^(#+) (.*)", en, re.M)
     i = iter(he)
 
