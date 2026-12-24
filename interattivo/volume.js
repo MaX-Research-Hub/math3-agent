@@ -1,0 +1,130 @@
+// Trasforma un volume tradotto in un sito: una pagina per capitolo, con le figure interattive dove ci sono.
+// uso: node volume.js HANDBOOK S14-linear-functions NUMERI OUT
+const fs=require('fs'),path=require('path');
+const {mathjax}=require('mathjax-full/js/mathjax.js'),{TeX}=require('mathjax-full/js/input/tex.js'),{SVG}=require('mathjax-full/js/output/svg.js'),{liteAdaptor}=require('mathjax-full/js/adaptors/liteAdaptor.js'),{RegisterHTMLHandler}=require('mathjax-full/js/handlers/html.js'),{AllPackages}=require('mathjax-full/js/input/tex/AllPackages.js');
+const [,,HB,VOLDIR,NUM,OUT]=process.argv,V=VOLDIR.split('-')[0],SRC=path.join(HB,'i18n/it',VOLDIR),DATI=path.join(__dirname,V),COM=path.join(__dirname,'comune');
+const leggi=f=>fs.readFileSync(f,'utf8'),esiste=fs.existsSync;
+const ad=liteAdaptor();RegisterHTMLHandler(ad);let svgOut,doc,cache;
+const nuovaPagina=()=>{svgOut=new SVG({fontCache:'global'});doc=mathjax.document('',{InputJax:new TeX({packages:AllPackages}),OutputJax:svgOut});cache={}};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const errs=[],avvisi=new Set();
+// convenzioni italiane solo in stampa: virgola decimale, 4000 e 24 000, punto e virgola tra coordinate decimali
+function stampa(t){t=t.trim();
+  if(/\d\.\d/.test(t)&&/^\([^()]*, [^()]*\)$/.test(t))t=t.replace(', ',';\\ ');
+  t=t.replace(/\d{1,3}(?:\{,\}\d{3})+/g,n=>{const c=n.split('{,}');return c.length==2&&c[0].length==1?c.join(''):c.join('\\,')});
+  return t.replace(/(\d)\.(\d)/g,'$1{,}$2').replace('\\text{and}','\\text{e}')}
+function tex(t,display){t=stampa(t);const k=display+t;
+  if(!cache[k]){const h=ad.innerHTML(doc.convert(t,{display}));if(/data-mml-node="merror"|data-mjx-error/.test(h))errs.push(t);
+    cache[k]=h.replace(/^<svg /,`<svg role="img" aria-label="${esc(t)}" `).replace(/ xmlns(:xlink)?="[^"]*"/g,'').replace(/xlink:href/g,'href').replace(/ focusable="false"/,'').replace(/ data-mml-node="[^"]*"/g,'').replace(/ data-c="[^"]*"/g,'').replace(/ role="img" focusable="false"/,'')}
+  return cache[k]}
+const W={definition:'Definizione',theorem:'Teorema',proposition:'Proposizione',lemma:'Lemma',corollary:'Corollario',example:'Esempio',exercise:'Esercizio',figure:'Figura',pitfall:'Attenzione',check:'Verifica se hai capito',proof:'Dimostrazione',solution:'Soluzione',answer:'Risposte',hint:'Suggerimento',equation:'Equazione',section:'Sezione'};
+const NOTA={teachers:'Per i docenti e i genitori',parents:'Per i genitori',history:'Lo sapevi?'};
+const id=l=>l.replace(/:/g,'-');
+// numeri ufficiali calcolati da mhb, di questo volume e degli altri presenti nella cartella
+const num={};for(const f of fs.readdirSync(NUM).filter(f=>/^num-.*\.txt$/.test(f)))for(const l of leggi(path.join(NUM,f)).split('\n')){const a=l.split('\t');if(a.length>4&&a[1])num[a[1]]={v:a[0],k:a[2],n:a[3],f:a[4].replace(/:\d+$/,'').replace(/^content\//,'')}}
+const pag=f=>{const c=f.split('/')[1].slice(0,2);return c=='00'?'inizio.html':c=='99'?'fine.html':`cap${c}.html`};
+function file(f){const s=leggi(f),m=s.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);return{t:m[1].match(/^title: *(.*)$/m)[1].replace(/^(["'])(.*)\1$/,'$2').replace(/''/g,"'"),l:m[2].split('\n')}}
+// un blocco ::: con il suo contenuto (i blocchi possono stare uno dentro l'altro)
+const APRE=/^::: ?(\w+) ?([\w:-]*)\s*(?:\((.*)\))?\s*(\{.*\})?$/;
+function fineBlocco(L,i){let d=1,j=i+1;for(;j<L.length;j++){if(L[j]===':::'){if(!--d)return j}else if(/^::: ?\w/.test(L[j]))d++}throw Error('blocco aperto '+L[i])}
+function enunciato(l){const r=num[l],f=path.join(HB,'i18n/it',r.f);if(!esiste(f))return null;const L=file(f).l;for(let i=0;i<L.length;i++){const o=L[i].match(APRE);if(o&&o[2]==l){return{t:o[3],b:L.slice(i+1,fineBlocco(L,i))}}}return null}
+let qui='',usati,cap,FIG,DOPO;
+function nomeRef(l){const r=num[l];if(!r)return null;if(r.k=='section'){const f=path.join(HB,'i18n/it',r.f),m=r.f.match(/\/(\d\d)-[^/]*\/(\d\d)-/);const n=m&&m[1]!='00'&&m[1]!='99'?`${+m[1]}.${+m[2]}`:'';return n?`Sezione ${n}`:`«${esiste(f)?file(f).t:l}»`}return`${W[r.k]}${r.n?' '+r.n:''}`}
+function ref(l){const r=num[l],n=nomeRef(l);if(!n)throw Error('rimando '+l);
+  if(r.v!=V){const e=['definition','theorem','proposition','lemma','corollary','example'].includes(r.k)&&enunciato(l);if(e){usati.add(l);return`<button type="button" class="rc" data-r="${id(l)}">${n} di ${r.v}</button>`}return`${n} di ${r.v}`}
+  if(pag(r.f)==qui||r.k=='section'||r.k=='figure'||!enunciato(l))return`<a href="${pag(r.f)==qui?'':pag(r.f)}#${id(l)}">${n}</a>`;
+  usati.add(l);return`<button type="button" class="rc" data-r="${id(l)}">${n}</button>`}
+const bib={};function cita(c){if(!bib[c]){const s=leggi(path.join(HB,'refs',c+'.yaml')),g=k=>{const m=s.match(new RegExp(`^${k}: *(.*)$`,'m'));return m?m[1].replace(/^(["'])(.*)\1$/,'$2'):''};
+    const a=g('authors').replace(/^\[|\]$/g,'').split(/, (?=[^,]+)/).filter(Boolean),co=a.map(x=>x.replace(/["']$/,'').split(' ').pop());
+    bib[c]={breve:(co.length>2?co[0]+' e altri':co.join(' e ')||g('publisher'))+' '+g('year'),a,t:g('title'),e:g('journal')||g('publisher'),y:g('year'),u:g('url')}}
+  opere.add(c);return bib[c].breve}
+let opere;
+function spezza(t){if(t.length<48)return[t];const r=[];let d=0,k=0;for(let i=0;i<t.length;i++){if(t.startsWith('\\left',i)&&!t.startsWith('\\left',i-1))d++;if(t.startsWith('\\right',i))d--;if(t[i]=='{'||t[i]=='('&&!/\\left$|\\big$/.test(t.slice(0,i)))d++;if(t[i]=='}'||t[i]==')'&&!/\\right$|\\big$/.test(t.slice(0,i)))d--;if(d==0&&t.startsWith(' = ',i)&&i-k>14){r.push(t.slice(k,i));k=i+1}}r.push(t.slice(k));return r.map((x,i)=>i?'{}'+x:x)}
+function inline(s){const m=[],keep=h=>{m.push(h);return`\u0001${m.length-1}\u0002`};
+  s=s.replace(/\$([^$]+)\$/g,(_,t)=>spezza(t).map(x=>keep(`<span class="m">${tex(x,false)}</span>`)).join(' '));
+  s=s.replace(/`([^`]+)`/g,(_,t)=>keep(`<code>${esc(t)}</code>`));
+  s=s.replace(/(\d)\.(\d)/g,'$1,$2');s=esc(s);
+  s=s.replace(/\[(@[\w-]+(?:; *@[\w-]+)*)\]/g,(_,c)=>'('+c.split(/; */).map(x=>{x=x.slice(1);const b=cita(x);return keep(`<a href="#cit-${x}">${esc(b).replace(/'/g,'’')}</a>`)}).join('; ')+')');
+  s=s.replace(/@((?:def|thm|prop|cor|lem|ex|fig|exr|chk|pit|eq|sec):[\w-]*\w)/g,(_,l)=>keep(ref(l)));
+  s=s.replace(/\[\[([\w-]+)\|([^\]]+)\]\]/g,'$2').replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g,(_,a,u)=>`${keep(`<a href="${u}">`)}${a}${keep('</a>')}`);
+  s=s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*\s][^*]*)\*/g,'<em>$1</em>').replace(/'/g,'’');
+  s=s.replace(/((?:[(«]|&quot;)?\u0001\d+\u0002[)\].,;:?»]+|[(«]\u0001\d+\u0002)/g,'<span class="nb">$1</span>');
+  return s.replace(/\u0001(\d+)\u0002/g,(_,i)=>m[+i])}
+function blocks(L){let h='',i=0;
+  while(i<L.length){const l=L[i];
+    if(!l.trim()){i++;continue}
+    if(l.startsWith(':::')){const o=l.match(APRE);if(!o)throw Error(l);const j=fineBlocco(L,i);h+=box(o[1],o[2],o[3],o[4]||'',L.slice(i+1,j));i=j+1;continue}
+    const t=l.match(/^(#+) (.*)/);if(t){h+=`<h3>${inline(t[2].replace(/ \{#.*\}$/,''))}</h3>`;i++;continue}
+    if(l.startsWith('$$')){let s=l;while(!/\$\$(?: *\{#([\w:-]+)\})?$/.test(s.slice(2))){s+='\n'+L[++i]}i++;const m=s.match(/^\$\$([\s\S]*)\$\$(?: *\{#([\w:-]+)\})?$/),e=m[2];h+=`<div class="dm"${e?` id="${id(e)}"`:''}>${tex(m[1]+(e&&num[e]&&num[e].n?`\\qquad(${num[e].n})`:''),true)}</div>`;continue}
+    if(l.startsWith('|')){let r=[];while(i<L.length&&L[i].startsWith('|'))r.push(L[i++]);
+      const F=[],q=x=>x.replace(/\$[^$]+\$/g,z=>{F.push(z);return`\u0003${F.length-1}\u0004`}).replace(/^\||\|\s*$/g,'').split('|').map(c=>inline(c.trim().replace(/\u0003(\d+)\u0004/g,(_,n)=>F[+n])));
+      const T=r.slice(2).map(q),H=q(r[0]);h+=`<div class="scroll"><table><thead><tr>${H.map((c,n)=>`<th${n?'':' class="name"'}>${c}</th>`).join('')}</tr></thead><tbody>${T.map(x=>`<tr>${x.map((c,n)=>n?`<td>${c}</td>`:`<th class="name">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;continue}
+    const lista=(re,tag)=>{const r=[];while(i<L.length&&(re.test(L[i])||(/^ {2,}\S/.test(L[i])&&r.length))){if(re.test(L[i]))r.push([L[i].replace(re,'')]);else r[r.length-1].push(L[i].trim());i++}return`<${tag}>${r.map(x=>{const k=x.findIndex((y,j)=>j&&/^\d+\. /.test(y)),t=k<0?x:x.slice(0,k);return`<li>${t[0]?inline(t.join(' ')):''}${k<0?'':`<ol>${x.slice(k).map(y=>`<li>${inline(y.replace(/^\d+\. /,''))}</li>`).join('')}</ol>`}</li>`}).join('')}</${tag}>`};
+    if(/^\d+\. /.test(l)){const s=+l.match(/^\d+/)[0];h+=lista(/^\d+\. /,'ol').replace('<ol>',s>1?`<ol start="${s}">`:'<ol>');continue}
+    if(/^- /.test(l)){h+=lista(/^- /,'ul');continue}
+    h+=`<p>${inline(l)}</p>`;i++}
+  return h}
+let sol={},widgets=[];
+const wid=w=>{widgets.push(w);return`<div class="w" id="w-${w}" data-w="${w}"></div>`};
+const fogli=new Set();
+function box(k,l,title,attr,body){
+  const t=title?` <span class="tt">${inline(title)}</span>`:'',r=num[l]||{};
+  if(k=='figure'){const w=l.replace('fig:',''),cp=`<figcaption><b>Figura ${r.n}.</b> ${inline(body.join(' '))}</figcaption>`;
+    if(FIG.has(w))return`<figure id="${id(l)}">${wid(w)}${cp}</figure>`;
+    const a=attr.match(/fig=([\w-]+)/)[1],W0=+(attr.match(/width=([\d.]+)/)||[0,.6])[1];let f=`figs/${V}/${a}.it.svg`;if(!esiste(path.join(HB,f)))f=`figs/${V}/${a}.svg`;fogli.add(f);
+    const s=leggi(path.join(HB,f)),wp=+s.match(/width="([\d.]+)pt"/)[1],ay=path.join(HB,`i18n/it/figs/${V}/${a}.yaml`);let alt='';if(esiste(ay)){const m=leggi(ay).match(/^alt: *(.*)$/m);if(m)alt=m[1].replace(/^(["'])(.*)\1$/,'$2')}
+    return`<figure class="fissa" id="${id(l)}"><div class="fig"><img src="figs/${path.basename(f)}" width="${Math.round(wp*1.75)}" loading="lazy" alt="${esc(alt||body.join(' ').replace(/\$/g,''))}"></div>${cp}</figure>`}
+  if(k=='note'){const m=(attr.match(/for=(\w+)/)||[])[1];return`<details class="doc"><summary>${NOTA[m]||'Nota'}</summary>${blocks(body)}</details>`}
+  if(k=='proof')return`<div class="proof"><p class="ph">Dimostrazione</p>${blocks(body)}</div>`;
+  if(k=='answer'||k=='solution'||k=='hint')return'';
+  const s=(sol[l]||[]).map(([kk,b])=>`<details><summary>${W[kk]}</summary>${blocks(b)}</details>`).join('');
+  if(k=='exercise'){if(!s)avvisi.add('senza soluzione '+l);const lv=+(attr.match(/level=(\d)/)||[0,1])[1];return`<section class="exr" id="${id(l)}"><h4>Esercizio ${r.n} <span class="st" role="img" aria-label="Livello ${lv} su 4">${'★'.repeat(lv)}</span>${t}</h4>${blocks(body)}${s}</section>`}
+  if(k=='check')return`<section class="chk" id="${id(l)}"><h4>Verifica se hai capito</h4>${blocks(body)}${s}</section>`;
+  if(k=='pitfall')return`<section class="pit" id="${id(l)}"><h4>Attenzione.${t}</h4>${blocks(body)}</section>`;
+  if(!W[k])throw Error(k+' '+l);
+  return`<section class="st-${k}" id="${id(l)}"><h4>${W[k]} ${r.n||''}.${t}</h4>${blocks(body)}</section>`+(DOPO[l]||[]).map(w=>`<figure class="agg">${wid(w)}<figcaption>Figura aggiunta all’edizione italiana.</figcaption></figure>`).join('')}
+// ---- pagine ----
+const conf=esiste(DATI+'/libro.json')?JSON.parse(leggi(DATI+'/libro.json')):{},figjs=esiste(DATI+'/figure.js')?leggi(DATI+'/figure.js'):'';
+FIG=new Set([...figjs.matchAll(/^(?:figura|piano|foglio|geo|dividi|forma|macchina|ragna|molt|graf|largo|due|reg|semi|pari|tempo|strati|[IFR])\('([\w-]+)'/gm)].map(m=>m[1]));DOPO=conf.dopo||{};
+const vol=leggi(SRC+'/volume.yaml').match(/^title: *(.*)$/m)[1].replace(/^(["'])(.*)\1$/,'$2');
+const capt=d=>{const m=leggi(path.join(SRC,d,'chapter.yaml')).match(/^title: *(.*)$/m)[1];return m.replace(/^(["'])(.*)\1$/,'$2').replace(/''/g,"'")};
+const dirs=fs.readdirSync(path.join(HB,'content',VOLDIR)).filter(d=>/^\d\d-/.test(d)&&esiste(path.join(SRC,d))&&(!/^(?!00|99)/.test(d)||esiste(path.join(SRC,d,'solutions.md'))));
+const titolo=d=>d.startsWith('00')?'Prima di iniziare':d.startsWith('99')?'Per finire':capt(d);
+fs.mkdirSync(OUT+'/figs',{recursive:true});
+const guscio=(tit,testa,nav,corpo,ric,opz='')=>`<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>${esc(tit)}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">${opz}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stile.css"></head><body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">${ad.outerHTML(svgOut.fontCache.getCache()).replace(/ data-c="[^"]*"/g,'')}</svg>
+<header class="band">${testa}</header>
+${nav?`<nav aria-label="Sezioni">${nav}</nav>`:''}
+<main>${corpo}</main>
+<footer><h2>Fonte e licenza</h2>
+<p>Traduzione e adattamento di <a href="https://github.com/tamnd/math3-handbook">Math 3.0</a> di Duc-Tam Nguyen (<a href="https://math3.tamnd.com">math3.tamnd.com</a>). Distribuito, come l’originale, con licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">CC BY-NC-SA 4.0</a>: puoi copiarlo e modificarlo citando l’autore, senza scopo commerciale e con la stessa licenza.</p>
+<p>Modifiche rispetto all’originale: il testo è tradotto in italiano con l’aiuto dell’IA, alcune figure sono ridisegnate e rese interattive, altre sono aggiunte, le soluzioni si aprono sotto ogni esercizio, i numeri usano la virgola decimale. L’autore dell’originale non ha partecipato a questa edizione.</p></footer>
+<div id="pop" role="dialog" aria-label="Richiamo" hidden><div></div><button type="button">Chiudi</button></div>
+${ric}
+${widgets.length||ric?`<script src="base.js"></script>${widgets.length?'<script src="figure.js"></script>':''}<script src="richiami.js"></script>`:''}</body></html>`;
+const ORD=['index.md','exercises.md','notes.md','summary.md','solutions.md'],stat=[],tuttiW=[];
+dirs.forEach((d,n)=>{nuovaPagina();usati=new Set();opere=new Set();widgets=[];sol={};qui=pag(VOLDIR+'/'+d);const D=path.join(SRC,d);
+  const speciale=/^(00|99)/.test(d),ff=fs.readdirSync(D).filter(f=>/\.md$/.test(f)),sez=ff.filter(f=>/^\d\d-/.test(f)).sort();
+  const sf=speciale?sez.map(f=>path.join(D,f)):[D+'/solutions.md'];
+  for(const f of sf){const L=file(f).l;for(let i=0;i<L.length;i++){const o=L[i].match(APRE);if(o&&['answer','solution','hint'].includes(o[1])){const j=fineBlocco(L,i);(sol[o[2]]=sol[o[2]]||[]).push([o[1],L.slice(i+1,j)]);i=j}}}
+  let nav='',corpo='';const N=+d.slice(0,2),sec=f=>(Object.entries(num).find(([k,r])=>r.k=='section'&&r.f==`${VOLDIR}/${d}/${f}`)||[f.replace('.md','')])[0];
+  const metti=(f,pre)=>{const x=file(path.join(D,f)),b=blocks(x.l);if(!b.trim())return;const i=id(sec(f));nav+=`<a href="#${i}">${inline(x.t)}</a>`;corpo+=`<section class="cap" id="${i}"><h2>${pre?`<span class="n">${pre}</span> `:''}${inline(x.t)}</h2>${b}</section>`};
+  if(!speciale)corpo+=`<div class="cap">${blocks(file(D+'/index.md').l)}</div>`;
+  sez.forEach(f=>metti(f,speciale?'':`${N}.${+f.slice(0,2)}`));if(!speciale)for(const f of['summary.md','exercises.md','notes.md'])metti(f,'');
+  if(opere.size)corpo+=`<section class="cap" id="opere"><h2>Opere citate</h2><ul>${[...opere].sort().map(c=>{const b=bib[c],q=s=>esc(s).replace(/'/g,'’');return`<li id="cit-${c}">${q(b.a.join(', '))}${b.a.length?', ':''}${b.u?`<a href="${esc(b.u)}"><i>${q(b.t)}</i></a>`:`<i>${q(b.t)}</i>`}${b.e?', '+q(b.e):''}${b.y?', '+b.y:''}.</li>`}).join('')}</ul></section>`;
+  const P=dirs[n-1],S=dirs[n+1],lk=x=>pag(VOLDIR+'/'+x),nm=x=>esc(/^(00|99)/.test(x)?titolo(x):`${+x.slice(0,2)}. ${titolo(x)}`).replace(/'/g,'’');
+  corpo+=`<div class="pag">${P?`<a href="${lk(P)}">Indietro: ${nm(P)}</a>`:'<span></span>'}${S?`<a href="${lk(S)}">Avanti: ${nm(S)}</a>`:''}</div>`;
+  let ric='';const fatti=new Set();while([...usati].some(l=>!fatti.has(l)))for(const l of[...usati])if(!fatti.has(l)){fatti.add(l);const e=enunciato(l),r=num[l];ric+=`<template id="r-${id(l)}"><b>${nomeRef(l)}${r.v!=V?' di '+r.v:''}.</b>${e.t?` <span class="tt">${inline(e.t)}</span>`:''} ${blocks(e.b)}${r.v==V?`<a class="vai" href="${pag(r.f)}#${id(l)}">Vai alla pagina</a>`:''}</template>`}
+  const t=titolo(d);fs.writeFileSync(path.join(OUT,qui),guscio(`${speciale?'':N+'. '}${t}`,`<p class="libro"><a href="index.html">${esc(vol)}</a>${speciale?"":`, Capitolo ${N}`}</p><h1>${inline(t)}</h1>`,nav,corpo,ric));
+  stat.push(`${qui} ${widgets.length} interattive`);tuttiW.push(...widgets)});
+nuovaPagina();widgets=[];
+fs.writeFileSync(OUT+'/index.html',guscio(vol,`<h1>${inline(vol)}</h1><p class="by">${conf.sottotitolo||''} Edizione italiana interattiva di Math 3.0, volume ${V}.</p>`,'',`<ol class="indice">${dirs.map(d=>{const s=/^(00|99)/.test(d);return`<li><a href="${pag(VOLDIR+'/'+d)}"><span>${s?'':+d.slice(0,2)}</span><div>${inline(titolo(d))}</div></a></li>`}).join('')}</ol>`,'',conf.descrizione?`\n<meta name="claude:search" content="${esc(conf.descrizione)}">`:''));
+for(const f of fogli)fs.copyFileSync(path.join(HB,f),path.join(OUT,'figs',path.basename(f)));
+for(const f of['stile.css','base.js','richiami.js'])fs.copyFileSync(path.join(COM,f),path.join(OUT,f));fs.writeFileSync(OUT+'/figure.js',figjs);
+if(errs.length)throw Error('TeX: '+errs.join(' | '));
+console.log(stat.join('\n'));for(const a of avvisi)console.log(a);const mai=[...FIG].filter(w=>!tuttiW.includes(w));if(mai.length)console.log('figure non ancora usate:',mai.join(' '));

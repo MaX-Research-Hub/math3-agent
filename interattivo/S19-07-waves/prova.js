@@ -1,0 +1,21 @@
+const {chromium}=require(process.argv[2]);const ok=(n,c,x='')=>console.log(c?'ok ':'NO ',n,x);
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:900}});const er=[];p.on('pageerror',e=>er.push(e.message));await p.goto('file://'+require('path').resolve(process.argv[3]),{waitUntil:'domcontentloaded'});await p.waitForTimeout(300);
+const set=(i,v)=>p.evaluate(([i,v])=>{const e=document.getElementById(i);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))},[i,v]);const L=w=>p.locator(`#w-${w} .let`).innerText();const P=Math.PI;
+await set('ruota-t',2);ok('ruota t=2 → 22',/22,0 m/.test(await L('ruota')));
+await set('soglia-s',17);ok('soglia 17 → 8/3',/2,67 minuti/.test(await L('soglia')));
+await set('soglia-s',22);ok('soglia 22 → 0',/0,00 minuti/.test(await L('soglia')));
+for(const[x,y]of[[P,/non è un periodo/],[2*P,/2π è un periodo, il più piccolo/],[4*P,/ma non il più piccolo/]]){await set('periodo-p',x);ok('periodo '+x,y.test(await L('periodo')))}
+for(const[x,y]of[[-P/2,/coincide/],[P/2,/2,00/],[3*P/2,/coincide/]]){await set('coseno-h',x);ok('coseno '+x,y.test(await L('coseno')))}
+await set('dilata-A',0);ok('A mai 0',/ampiezza 0,1,/.test(await L('dilata')));
+await set('tangente-x',1.5);ok('tan 1,5',/14,10/.test(await L('tangente')));await set('tangente-x',1.6);ok('tan 1,6',/−34,23/.test(await L('tangente')));await set('tangente-x',P/2);console.log('   a π/2:',await L('tangente'));
+let bad=0;for(const M of[.5,1,3,10,40])for(const d of[-1,-.5,-.02,.02,.5,1]){await set('asintoto-M',M);await set('asintoto-d',d);const t=(await L('asintoto')).match(/\|tan x\| = ([\d,]+) > ([\d,]+)/);if(!t||parseFloat(t[1].replace(',','.'))<=parseFloat(t[2].replace(',','.')))bad++}ok('|tan|>M ovunque',!bad,bad);
+await set('marea-t',12);ok('marea 12',/2,41 m/.test(await L('marea')));await set('marea-p',4.8);ok('mai',/non basta mai/.test(await L('marea')));await set('marea-p',.5);ok('sempre',/tutto il giorno/.test(await L('marea')));
+await p.getByRole('button',{name:'Nuova sfida'}).click();const z0=await L('sinusoide');ok('sfida',/Sfida/.test(z0));
+let vinta=false;const pts=await p.evaluate(()=>1);for(let A=1;A<=3.5&&!vinta;A+=.5)for(let B=.5;B<=2&&!vinta;B+=.5)for(let D=-2;D<=2&&!vinta;D+=.5){const r=await p.evaluate(([A,B,D])=>{const s=(k,v)=>{const e=document.getElementById('sinusoide-'+k);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))};s('A',A);s('B',B);s('D',D);for(let i=-12;i<=12;i++){s('h',i*Math.PI/12);if(/Trovata/.test(document.querySelector('#w-sinusoide .let').textContent))return true}return false},[A,B,D]);vinta=r}ok('sfida risolvibile con i cursori',vinta);
+const t=p.locator('#w-srotola .tela');await t.scrollIntoViewIfNeeded();const q=await t.boundingBox(),c=await t.locator('.cir').boundingBox();const cx=c.x+c.width/2,cy=c.y+c.height/2,R=c.width/2;await p.mouse.move(cx+R*Math.cos(2.09),cy-R*Math.sin(2.09));await p.mouse.down();for(let a=2.09;a<P+.001;a+=.1)await p.mouse.move(cx+R*Math.cos(a),cy-R*Math.sin(a));await p.mouse.move(cx-R,cy);await p.mouse.up();ok('trascina P a π',/^P\(t\).*\(−1,00; 0,00\)/.test(await L('srotola')),await L('srotola'));
+const a0=await L('ruota');await p.locator('#w-ruota button').click();await p.waitForTimeout(500);ok('animazione',a0!=await L('ruota'));await p.locator('#w-ruota button').click();
+await p.locator('.rc').first().click();ok('richiamo aperto',await p.locator('#pop').isVisible());await p.keyboard.press('Escape');ok('chiuso',!await p.locator('#pop').isVisible());
+await p.locator('#w-suono button').first().click();ok('audio',/Silenzio/.test(await p.locator('#w-suono button').first().innerText()));await p.locator('#w-suono button').first().click();
+await p.evaluate(()=>document.querySelectorAll('details').forEach(d=>d.open=true));await p.locator('#exr-wav-parts').scrollIntoViewIfNeeded();await p.setViewportSize({width:375,height:800});await p.waitForTimeout(200);
+console.log('375 soluzioni aperte: largo',await p.evaluate(()=>[document.documentElement.scrollWidth,[...document.querySelectorAll('.m')].filter(m=>m.getBoundingClientRect().right>innerWidth-8&&!m.closest('.scroll')).map(m=>m.querySelector('svg').getAttribute('aria-label'))]));
+console.log('errori',er);await b.close()})();
