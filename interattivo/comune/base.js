@@ -111,7 +111,7 @@ Object.assign(Dis.prototype,{
 });
 // o: {x:[a,b], y:[c,d] (anche funzioni di v), alto, ml, campi, bottoni, disegna(g,v,w)}: stessa scala nelle due direzioni
 function foglio(id,titolo,o){return figura(id,titolo,o.campi||[],(v,w)=>{const f=a=>typeof a=='function'?a(v):a,X=f(o.x),Y=f(o.y),ml=o.ml??56,mr=o.mr??18,sx=X[1]-X[0],sy=Y[1]-Y[0],u=Math.min((w-ml-mr)/sx,(o.alto||300)/sy),H=o.fisso?(o.alto||300):u*sy,l=ml+(w-ml-mr-u*sx)/2;
-  const g=new Dis(w,H+58).vista(...X,...Y,l,30+(H-u*sy),l+u*sx,30+H);const t=o.disegna(g,v,w);return[g.html(titolo),t]},{bottoni:o.bottoni})}
+  const g=new Dis(w,H+58);o.stira?g.vista(...X,...Y,ml,30,w-mr,30+H):g.vista(...X,...Y,l,30+(H-u*sy),l+u*sx,30+H);const t=o.disegna(g,v,w);return[g.html(titolo),t]},{bottoni:o.bottoni})}
 
 // ---- Geometria: figure con vertici da trascinare ----
 const dist=(P,Q)=>Math.hypot(P[0]-Q[0],P[1]-Q[1]),medio=(P,Q)=>[(P[0]+Q[0])/2,(P[1]+Q[1])/2],lerp=(P,Q,t)=>[P[0]+t*(Q[0]-P[0]),P[1]+t*(Q[1]-P[1])];
