@@ -24,3 +24,18 @@ node prova-volume.js /tmp/sito14 /tmp/immagini
 ```
 
 `prova-volume.js` apre ogni pagina a 1280 e 375 pixel, muove cursori, punti e pulsanti, e segnala errori, ancore rotte e pagine troppo larghe.
+
+## Il sito con tutti i volumi
+
+`sito/` contiene la pagina iniziale, la veste grafica e il programma che chiama `volume.js` per ogni volume pronto.
+
+```sh
+npm ci --prefix interattivo
+interattivo/sito/costruisci.sh ../math3-handbook /tmp/sito
+```
+
+Per aggiungere un volume finito si mette `"pronto":true` alla sua voce in `sito/volumi.json`: compare nella pagina iniziale, nella ricerca e, se ha una `curva`, tra le curve da provare.
+
+Il terzo argomento, facoltativo, è un file JSON con `immagine`, `alt` e `curatore`: aggiunge una testata e la riga di chi cura l'edizione. Quel file e l'immagine restano fuori dal repository.
+
+Il workflow `sito.yml` pubblica il sito su GitHub Pages a ogni modifica di `interattivo/` su `main`, senza testata.
