@@ -28,7 +28,7 @@ R = [
     (r"\bnella S(\d+)", r"in S\1"),
     (r"\bdalla S(\d+)", r"da S\1"),
     (r"\bdella S(\d+)", r"di S\1"),
-    (r"\bampiezza\b", "misura"),
+    (r"\bampiezza (?=dell?[ao\x27’]\s?angol|di un angol|degli angol)", "misura "),
     (r"\bampiezze\b", "misure"),
     (r"\bpassaggio (\d)", r"passo \1"),
     (r"\bpassaggi\b", "passi"),
@@ -374,7 +374,7 @@ R += [
     (r"\boutput diversi\b", "uscite diverse"),
     (r"\boutput uguali\b", "uscite uguali"),
     (r"\boutput\b", "uscite"),
-    (r"\bal massimo un\b", "al più un"),
+    (r"\bal più un\b", "al più un"),
     (r"\b([Tt])ue motivazioni\b", r"\1uoi motivi"),
     (r"\b([Ss])ue motivazioni\b", r"\1uoi motivi"),
     (r"\b([Ll])e (tuoi|suoi) motivi", lambda m: ("I" if m[1] == "L" else "i") + " " + m[2] + " motivi"),
@@ -406,7 +406,7 @@ R += [
     (r"\b[Pp]unt([oi]) apert[oi]\b", r"punt\1 vuot\1"),
     (r"\bin stile di gara\b", "del tipo delle gare"),
     (r"\bregole di cancellazione\b", "regole di annullamento"),
-    (r"\bal massimo una volta\b", "al più una volta"),
+    (r"\bal più una volta\b", "al più una volta"),
     (r"\bstesso segno opposto\b", "segno opposto"),
 ]
 for p in sorted(D.rglob("*.md")):

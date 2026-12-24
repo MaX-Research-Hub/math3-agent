@@ -151,7 +151,7 @@ R2 = [
     (r"\briduere", "ridurre"),
     (r"\b([Rr])idundo", "\\1iducendo"),
     (r"\b([Cc])oefficient([ei]) (?:principal[ei]|direttiv[oi]|direttor[ei])\b", r"\1oefficient\2 direttor\2"),
-    (r"\bal più\b", "al massimo"),
+    (r"\bal più\b(?! (?:grande|piccol|alt|bass|lung|cort|vicin|presto|tardi))", "al massimo"),
     (r"\b(gli|dei|ai|due) contrari dei\b", r"\1 opposti dei"),
     (r"\bti dico\b", "ti dico"),
     (r"in forma ridotta del radicale", "in forma semplificata"),
