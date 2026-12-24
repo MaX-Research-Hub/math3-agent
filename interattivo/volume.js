@@ -59,7 +59,7 @@ function blocks(L){let h='',i=0;
     if(l.startsWith('|')){let r=[];while(i<L.length&&L[i].startsWith('|'))r.push(L[i++]);
       const F=[],q=x=>x.replace(/\$[^$]+\$/g,z=>{F.push(z);return`\u0003${F.length-1}\u0004`}).replace(/^\||\|\s*$/g,'').split('|').map(c=>inline(c.trim().replace(/\u0003(\d+)\u0004/g,(_,n)=>F[+n])));
       const T=r.slice(2).map(q),H=q(r[0]);h+=`<div class="scroll"><table><thead><tr>${H.map((c,n)=>`<th${n?'':' class="name"'}>${c}</th>`).join('')}</tr></thead><tbody>${T.map(x=>`<tr>${x.map((c,n)=>n?`<td>${c}</td>`:`<th class="name">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;continue}
-    const lista=(re,tag)=>{const r=[];while(i<L.length&&(re.test(L[i])||(/^ {2,}\S/.test(L[i])&&r.length))){if(re.test(L[i]))r.push([L[i].replace(re,'')]);else r[r.length-1].push(L[i].trim());i++}return`<${tag}>${r.map(x=>`<li>${x[0]?inline(x.join(' ')):''}</li>`).join('')}</${tag}>`};
+    const lista=(re,tag)=>{const r=[];while(i<L.length&&(re.test(L[i])||(/^ {2,}\S/.test(L[i])&&r.length))){if(re.test(L[i]))r.push([L[i].replace(re,'')]);else r[r.length-1].push(L[i].trim());i++}return`<${tag}>${r.map(x=>{const k=x.findIndex((y,j)=>j&&/^\d+\. /.test(y)),t=k<0?x:x.slice(0,k);return`<li>${t[0]?inline(t.join(' ')):''}${k<0?'':`<ol>${x.slice(k).map(y=>`<li>${inline(y.replace(/^\d+\. /,''))}</li>`).join('')}</ol>`}</li>`}).join('')}</${tag}>`};
     if(/^\d+\. /.test(l)){const s=+l.match(/^\d+/)[0];h+=lista(/^\d+\. /,'ol').replace('<ol>',s>1?`<ol start="${s}">`:'<ol>');continue}
     if(/^- /.test(l)){h+=lista(/^- /,'ul');continue}
     h+=`<p>${inline(l)}</p>`;i++}
