@@ -15,7 +15,7 @@ Per ogni capitolo, una cartella con `figure.js` (le figure), `template.html`, `r
 
 ## Un volume intero
 
-`volume.js` trasforma un volume tradotto in un sito: una pagina per capitolo, le figure originali e, al loro posto, quelle interattive quando ci sono. Le figure interattive stanno in `<VOLUME>/figure.js` e prendono il nome della figura del libro (`piano('ppl-turn', …)` sostituisce `fig:ppl-turn`). `comune/` contiene lo stile, il disegno in SVG e il piano cartesiano con i punti da trascinare. I capitoli non ancora tradotti sono saltati.
+`volume.js` trasforma un volume tradotto in un sito: una pagina per capitolo, le figure originali e, al loro posto, quelle interattive quando ci sono. Le figure interattive stanno in `<VOLUME>/figure.js` e prendono il nome della figura del libro (`piano('ppl-turn', ...)` sostituisce `fig:ppl-turn`). `comune/` contiene lo stile, il disegno in SVG e il piano cartesiano con i punti da trascinare. I capitoli non ancora tradotti sono saltati.
 
 ```sh
 uv run mhb number --root ../math3-handbook --volume S14 > interattivo/out/num-S14.txt
@@ -24,3 +24,18 @@ node prova-volume.js /tmp/sito14 /tmp/immagini
 ```
 
 `prova-volume.js` apre ogni pagina a 1280 e 375 pixel, muove cursori, punti e pulsanti, e segnala errori, ancore rotte e pagine troppo larghe.
+
+## Il sito con tutti i volumi
+
+`sito/` contiene la pagina iniziale, la veste grafica e il programma che chiama `volume.js` per ogni volume pronto.
+
+```sh
+npm ci --prefix interattivo
+interattivo/sito/costruisci.sh ../math3-handbook /tmp/sito
+```
+
+Per aggiungere un volume finito si mette `"pronto":true` alla sua voce in `sito/volumi.json`: compare nella pagina iniziale, nella ricerca e, se ha una `curva`, tra le curve da provare.
+
+Il terzo argomento, facoltativo, è un file JSON con `immagine`, `alt`, `curatore` e `diritti`: aggiunge la testata e la riga di chi cura l'edizione. `sito/testata/testata.json` contiene quella del Liceo Scientifico «Leonardo da Vinci» di Trento. Il logo appartiene al liceo e non è compreso nella licenza dei testi: chi riusa il sito toglie quella cartella.
+
+Il sito esce da un repository a parte, MaX-Research-Hub/matematica: il suo workflow prende `main` di questo repository e il ramo `it/S19-onde` di math3-handbook, costruisce le pagine e le pubblica su GitHub Pages.

@@ -1,0 +1,13 @@
+#!/bin/sh
+# Costruisce il sito completo. uso: interattivo/sito/costruisci.sh HANDBOOK OUT [TESTATA.json]
+# Calcola prima i numeri di teoremi e figure dei volumi pubblicati e di quelli che citano.
+set -eu
+RADICE=$(cd "$(dirname "$0")/../.." && pwd)
+HB=$(cd "$1" && pwd)
+NUM=$(mktemp -d)
+cd "$RADICE"
+uv sync -q
+export HB NUM
+printf '%s\n' $(seq -f 'S%g' 1 24) T1 | xargs -P4 -I{} sh -c 'uv run -q mhb number --root "$HB" --volume {} > "$NUM/num-{}.txt"'
+if [ $# -gt 2 ]; then node interattivo/sito/sito.js "$HB" "$NUM" "$2" "$3"; else node interattivo/sito/sito.js "$HB" "$NUM" "$2"; fi
+rm -r "$NUM"
