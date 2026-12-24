@@ -93,3 +93,22 @@ function piano(id,titolo,o){
     F.tela.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(d){F.vai(F.sel,F.p[F.sel][0]+d[0]*pas,F.p[F.sel][1]+d[1]*pas);F.agg();e.preventDefault()}else if(/^n$/i.test(e.key)){F.sel=nomi[(nomi.indexOf(F.sel)+1)%nomi.length]}})}
   else F.tela.classList.remove('tr');
   return F}
+
+// ---- Fogli senza assi: tessere, rettangoli, rette dei numeri ----
+// esponente intero in cifre alte
+const esp=n=>String(n).replace(/[-−]/,'⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+// ax² + bx + c
+const trin=(a,b,c)=>{let s=a?co(a,'x²'):'';if(b)s+=s?(b<0?' − ':' + ')+co(Math.abs(b),'x'):co(b,'x');return s?s+seg(c):fr(c)};
+// (x − r)
+const fat=r=>r?`(x${seg(-r)})`:'x';
+const par=x=>x<0?`(${fr(x)})`:fr(x);
+Object.assign(Dis.prototype,{
+  rett(x,y,w,h,k,s=''){if(w<=1e-9||h<=1e-9)return this;const l=this.X(x),r=this.X(x+w),t=this.Y(y+h),b=this.Y(y);this.add(`<rect x="${l.toFixed(1)}" y="${t.toFixed(1)}" width="${(r-l).toFixed(1)}" height="${(b-t).toFixed(1)}" class="${k}"/>`);if(s!==''&&String(s).length*8+4<r-l&&b-t>17)this.testo((l+r)/2,(t+b)/2+5,s,'lab');return this},
+  // misura di un lato, scritta fuori dalla figura: quo orizzontale (sotto, oppure sopra se su), quv verticale (a sinistra)
+  quo(a,b,y,s,k='',su=0){const p=this.Y(y)+(su?-7:7);return this.linea(this.X(a),p,this.X(b),p,'ax').testo((this.X(a)+this.X(b))/2,p+(su?-6:16),s,'lab '+k)},
+  quv(a,b,x,s,k=''){return this.linea(this.X(x)-7,this.Y(a),this.X(x)-7,this.Y(b),'ax').testo(this.X(x)-12,(this.Y(a)+this.Y(b))/2+5,s,'lab '+k,'end')},
+  par2(a,b,c,k,x0=this.d[0],x1=this.d[1]){return this.curva(x=>(a*x+b)*x+c,x0,x1,k)}
+});
+// o: {x:[a,b], y:[c,d] (anche funzioni di v), alto, ml, campi, bottoni, disegna(g,v,w)}: stessa scala nelle due direzioni
+function foglio(id,titolo,o){return figura(id,titolo,o.campi||[],(v,w)=>{const f=a=>typeof a=='function'?a(v):a,X=f(o.x),Y=f(o.y),ml=o.ml??56,mr=o.mr??18,sx=X[1]-X[0],sy=Y[1]-Y[0],u=Math.min((w-ml-mr)/sx,(o.alto||300)/sy),H=o.fisso?(o.alto||300):u*sy,l=ml+(w-ml-mr-u*sx)/2;
+  const g=new Dis(w,H+58).vista(...X,...Y,l,30+(H-u*sy),l+u*sx,30+H);const t=o.disegna(g,v,w);return[g.html(titolo),t]},{bottoni:o.bottoni})}
