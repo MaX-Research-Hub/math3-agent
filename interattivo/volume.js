@@ -85,7 +85,7 @@ function box(k,l,title,attr,body){
   return`<section class="st-${k}" id="${id(l)}"><h4>${W[k]} ${r.n||''}.${t}</h4>${blocks(body)}</section>`+(DOPO[l]||[]).map(w=>`<figure class="agg">${wid(w)}<figcaption>Figura aggiunta all’edizione italiana.</figcaption></figure>`).join('')}
 // ---- pagine ----
 const conf=esiste(DATI+'/libro.json')?JSON.parse(leggi(DATI+'/libro.json')):{},figjs=esiste(DATI+'/figure.js')?leggi(DATI+'/figure.js'):'';
-FIG=new Set([...figjs.matchAll(/^(?:figura|piano|foglio|geo|dividi|forma|macchina|ragna|molt|graf|largo|due|reg|semi|pari|tempo|strati|dadi|[IFR])\('([\w-]+)'/gm)].map(m=>m[1]));DOPO=conf.dopo||{};
+FIG=new Set([...figjs.matchAll(/^(?:figura|piano|foglio|geo|dividi|forma|macchina|ragna|molt|graf|largo|due|reg|semi|pari|tempo|strati|dadi|pia|cpia|tab2|spazio|proie|[IFR])\('([\w-]+)'/gm)].map(m=>m[1]));DOPO=conf.dopo||{};
 const vol=leggi(SRC+'/volume.yaml').match(/^title: *(.*)$/m)[1].replace(/^(["'])(.*)\1$/,'$2');
 const capt=d=>{const m=leggi(path.join(SRC,d,'chapter.yaml')).match(/^title: *(.*)$/m)[1];return m.replace(/^(["'])(.*)\1$/,'$2').replace(/''/g,"'")};
 const dirs=fs.readdirSync(path.join(HB,'content',VOLDIR)).filter(d=>/^\d\d-/.test(d)&&esiste(path.join(SRC,d))&&(!/^(?!00|99)/.test(d)||esiste(path.join(SRC,d,'solutions.md'))));
