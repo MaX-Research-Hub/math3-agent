@@ -38,4 +38,4 @@ Per aggiungere un volume finito si mette `"pronto":true` alla sua voce in `sito/
 
 Il terzo argomento, facoltativo, è un file JSON con `immagine`, `alt`, `curatore` e `diritti`: aggiunge la testata e la riga di chi cura l'edizione. `sito/testata/testata.json` contiene quella del Liceo Scientifico «Leonardo da Vinci» di Trento. Il logo appartiene al liceo e non è compreso nella licenza dei testi: chi riusa il sito toglie quella cartella.
 
-Il workflow `sito.yml` pubblica il sito su GitHub Pages a ogni modifica di `interattivo/` su `main`, con la testata del liceo.
+Il sito esce da un repository a parte, MaX-Research-Hub/matematica: il suo workflow prende `main` di questo repository e il ramo `it/S19-onde` di math3-handbook, costruisce le pagine e le pubblica su GitHub Pages.
