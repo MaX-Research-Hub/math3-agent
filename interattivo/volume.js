@@ -27,7 +27,9 @@ function file(f){const s=leggi(f),m=s.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/)
 // un blocco ::: con il suo contenuto (i blocchi possono stare uno dentro l'altro)
 const APRE=/^::: ?(\w+) ?([\w:-]*)\s*(?:\((.*)\))?\s*(\{.*\})?$/;
 function fineBlocco(L,i){let d=1,j=i+1;for(;j<L.length;j++){if(L[j]===':::'){if(!--d)return j}else if(/^::: ?\w/.test(L[j]))d++}throw Error('blocco aperto '+L[i])}
-function enunciato(l){const r=num[l],f=path.join(HB,'i18n/it',r.f);if(!esiste(f))return null;const L=file(f).l;for(let i=0;i<L.length;i++){const o=L[i].match(APRE);if(o&&o[2]==l){return{t:o[3],b:L.slice(i+1,fineBlocco(L,i))}}}return null}
+// VOLUMI_PRONTI (facoltativo, per il sito): gli enunciati degli altri volumi, forse ancora in bozza, non si mostrano
+const PRONTI=process.env.VOLUMI_PRONTI?.split(' ');
+function enunciato(l){const r=num[l];if(PRONTI&&r.v!=V&&!PRONTI.includes(r.v))return null;const f=path.join(HB,'i18n/it',r.f);if(!esiste(f))return null;const L=file(f).l;for(let i=0;i<L.length;i++){const o=L[i].match(APRE);if(o&&o[2]==l){return{t:o[3],b:L.slice(i+1,fineBlocco(L,i))}}}return null}
 let qui='',usati,cap,FIG,DOPO;
 function nomeRef(l){const r=num[l];if(!r)return null;if(r.k=='section'){const f=path.join(HB,'i18n/it',r.f),m=r.f.match(/\/(\d\d)-[^/]*\/(\d\d)-/);const n=m&&m[1]!='00'&&m[1]!='99'?`${+m[1]}.${+m[2]}`:'';return n?`Sezione ${n}`:`«${esiste(f)?file(f).t:l}»`}if(r.k=='pitfall')return'riquadro «Attenzione»';return`${W[r.k]}${r.n?' '+r.n:''}`}
 function ref(l){const r=num[l],n=nomeRef(l);if(!n)throw Error('rimando '+l);

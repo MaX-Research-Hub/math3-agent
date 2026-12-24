@@ -17,7 +17,7 @@ const formula=t=>t.replace(/\\(?:d?frac)\{([^{}]*)\}\{([^{}]*)\}/g,'$1/$2').repl
 const testo=h=>h.replace(/<svg[^>]*aria-label="([^"]*)"[\s\S]*?<\/svg>/g,(_,t)=>formula(t)).replace(/\$([^$]+)\$/g,(_,t)=>formula(t)).replace(/<[^>]*>/g,'').replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/'/g,'’').replace(/\s+/g,' ').trim();
 const tutti=conf.gradi.flatMap(g=>g.volumi),pronti=tutti.filter(v=>v.pronto),indice=[];
 for(const v of pronti){const D=path.join(OUT,v.pagina);
-  execFileSync('node',[QUI+'/../volume.js',HB,v.dir,NUM,D],{stdio:['ignore','ignore','inherit']});
+  execFileSync('node',[QUI+'/../volume.js',HB,v.dir,NUM,D],{stdio:['ignore','ignore','inherit'],env:{...process.env,VOLUMI_PRONTI:pronti.map(v=>v.v).join(' ')}});
   v.capitoli=[];
   for(const f of fs.readdirSync(D).filter(f=>/\.html$/.test(f)).sort()){let h=leggi(path.join(D,f));const tit=testo(h.match(/<title>(.*?)<\/title>/)[1]);
     const cambia=(a,b)=>{if(!h.includes(a))throw Error(`${v.pagina}/${f}: manca ${a}`);h=h.replace(a,()=>b)};
