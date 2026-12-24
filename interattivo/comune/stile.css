@@ -14,7 +14,7 @@ h2{font-size:clamp(27px,4vw,38px);line-height:1.12;font-weight:800;margin:72px a
 h3{font-size:21px;line-height:1.25;font-weight:800;margin:38px auto 10px}
 h4{font-size:16px;line-height:1.4;margin:0 0 6px;font-weight:800}.tt{font-weight:600}.st{color:var(--man);letter-spacing:1px}
 p{margin:0 0 14px}a,.rc{color:var(--se);text-underline-offset:3px}ol{padding-left:26px}li{margin-bottom:8px}
-.m svg,.dm svg{color:inherit}.m{white-space:nowrap}.nb{white-space:nowrap}
+.m svg,.dm svg{color:inherit}.m svg{max-width:100%}.m{white-space:nowrap}.nb{white-space:nowrap}
 .dm{overflow-x:auto;overflow-y:hidden;text-align:center;padding:4px 0;margin:4px auto 16px}
 .rc{font:inherit;background:none;border:0;padding:0;text-decoration:underline dotted;cursor:pointer;text-align:start;display:inline}
 .st-definition,.st-theorem,.st-proposition{background:var(--pan);padding:18px 20px 6px;margin-block:22px 14px;border-radius:6px}

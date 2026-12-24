@@ -1,7 +1,7 @@
 {"gradi":[
  {"nome":"Liceo","volumi":[
   {"v":"S14","titolo":"Funzioni lineari","dir":"S14-linear-functions","pagina":"funzioni-lineari","per":"Terza media e biennio","testo":"Regole e tabelle, pendenza, retta per due punti, sistemi di equazioni, rette di tendenza e disequazioni.","curva":"retta","pronto":true},
-  {"v":"S15","titolo":"Polinomi ed equazioni di secondo grado","dir":"S15-polynomials-and-quadratic-equations","pagina":"secondo-grado","per":"Biennio","testo":"Potenze, radicali, prodotti notevoli, scomposizione, formula risolutiva e parabole.","curva":"parabola"},
+  {"v":"S15","titolo":"Polinomi ed equazioni di secondo grado","dir":"S15-polynomials-and-quadratic-equations","pagina":"secondo-grado","per":"Biennio","testo":"Potenze, radicali, prodotti notevoli, scomposizione, formula risolutiva e parabole.","curva":"parabola","pronto":true},
   {"v":"S16","titolo":"Geometria euclidea","dir":"S16-euclidean-geometry","pagina":"geometria-euclidea","per":"Biennio","testo":"Dimostrazioni, triangoli, similitudine, circonferenza e costruzioni."},
   {"v":"S17","titolo":"Funzioni e grafici","dir":"S17-functions-and-graphs","pagina":"funzioni-e-grafici","per":"Triennio","testo":"Trasformazioni dei grafici, funzioni composte e inverse, polinomi e disequazioni.","curva":"cubica"},
   {"v":"S18","titolo":"Esponenziali e logaritmi","dir":"S18-exponentials-and-logarithms","pagina":"esponenziali-e-logaritmi","per":"Triennio","curva":"esponenziale"},

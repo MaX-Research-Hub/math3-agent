@@ -10,14 +10,14 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').r
 const errs=[],avvisi=new Set();
 // convenzioni italiane solo in stampa: virgola decimale, 4000 e 24 000, punto e virgola tra coordinate decimali
 function stampa(t){t=t.trim();
-  if(/\d\.\d/.test(t)&&/^\([^()]*, [^()]*\)$/.test(t))t=t.replace(', ',';\\ ');
+  if(/\d\.\d/.test(t)&&/^\([^()]*, [^()]*\)$/.test(t))t=t.replace(', ',';');
   t=t.replace(/\d{1,3}(?:\{,\}\d{3})+/g,n=>{const c=n.split('{,}');return c.length==2&&c[0].length==1?c.join(''):c.join('\\,')});
   return t.replace(/(\d)\.(\d)/g,'$1{,}$2').replace('\\text{and}','\\text{e}')}
 function tex(t,display){t=stampa(t);const k=display+t;
   if(!cache[k]){const h=ad.innerHTML(doc.convert(t,{display}));if(/data-mml-node="merror"|data-mjx-error/.test(h))errs.push(t);
     cache[k]=h.replace(/^<svg /,`<svg role="img" aria-label="${esc(t)}" `).replace(/ xmlns(:xlink)?="[^"]*"/g,'').replace(/xlink:href/g,'href').replace(/ focusable="false"/,'').replace(/ data-mml-node="[^"]*"/g,'').replace(/ data-c="[^"]*"/g,'').replace(/ role="img" focusable="false"/,'')}
   return cache[k]}
-const W={definition:'Definizione',theorem:'Teorema',proposition:'Proposizione',lemma:'Lemma',corollary:'Corollario',example:'Esempio',exercise:'Esercizio',figure:'Figura',pitfall:'Attenzione',check:'Verifica se hai capito',proof:'Dimostrazione',solution:'Soluzione',answer:'Risposte',hint:'Suggerimento',equation:'Equazione',section:'Sezione'};
+const W={definition:'Definizione',theorem:'Teorema',proposition:'Proposizione',lemma:'Lemma',corollary:'Corollario',remark:'Osservazione',example:'Esempio',exercise:'Esercizio',figure:'Figura',pitfall:'Attenzione',check:'Verifica se hai capito',proof:'Dimostrazione',solution:'Soluzione',answer:'Risposte',hint:'Suggerimento',equation:'Equazione',section:'Sezione'};
 const NOTA={teachers:'Per i docenti e i genitori',parents:'Per i genitori',history:'Lo sapevi?'};
 const id=l=>l.replace(/:/g,'-');
 // numeri ufficiali calcolati da mhb, di questo volume e degli altri presenti nella cartella
@@ -39,7 +39,15 @@ const bib={};function cita(c){if(!bib[c]){const s=leggi(path.join(HB,'refs',c+'.
     bib[c]={breve:(co.length>2?co[0]+' e altri':co.join(' e ')||g('publisher'))+' '+g('year'),a,t:g('title'),e:g('journal')||g('publisher'),y:g('year'),u:g('url')}}
   opere.add(c);return bib[c].breve}
 let opere;
-function spezza(t){if(t.length<48)return[t];const r=[];let d=0,k=0;for(let i=0;i<t.length;i++){if(t.startsWith('\\left',i)&&!t.startsWith('\\left',i-1))d++;if(t.startsWith('\\right',i))d--;if(t[i]=='{'||t[i]=='('&&!/\\left$|\\big$/.test(t.slice(0,i)))d++;if(t[i]=='}'||t[i]==')'&&!/\\right$|\\big$/.test(t.slice(0,i)))d--;if(d==0&&t.startsWith(' = ',i)&&i-k>14){r.push(t.slice(k,i));k=i+1}}r.push(t.slice(k));return r.map((x,i)=>i?'{}'+x:x)}
+function spezza(t){
+  if(t.length<30)return[t];
+  const r=[];let d=0,k=0;
+  for(const m of t.matchAll(/\\left(?![a-z])|\\right(?![a-z])|\\[a-zA-Z]+|\\.|[{}]| = /g)){
+    if(m[0]=='\\left'||m[0]=='{')d++;else if(m[0]=='\\right'||m[0]=='}')d--;
+    else if(m[0]==' = '&&!d&&m.index-k>14&&!aperte(t.slice(0,m.index))){r.push(t.slice(k,m.index));k=m.index+1}}
+  r.push(t.slice(k));return r.map((x,i)=>i?'{}'+x:x)}
+// Parentesi tonde semplici ancora aperte.
+function aperte(t){return t.split('(').length!=t.split(')').length}
 function inline(s){const m=[],keep=h=>{m.push(h);return`\u0001${m.length-1}\u0002`};
   s=s.replace(/\$([^$]+)\$/g,(_,t)=>spezza(t).map(x=>keep(`<span class="m">${tex(x,false)}</span>`)).join(' '));
   s=s.replace(/`([^`]+)`/g,(_,t)=>keep(`<code>${esc(t)}</code>`));
@@ -117,7 +125,7 @@ dirs.forEach((d,n)=>{nuovaPagina();usati=new Set();opere=new Set();widgets=[];so
   if(!speciale)corpo+=`<div class="cap">${blocks(file(D+'/index.md').l)}</div>`;
   sez.forEach(f=>metti(f,speciale?'':`${N}.${+f.slice(0,2)}`));if(!speciale)for(const f of['summary.md','exercises.md','notes.md'])metti(f,'');
   if(opere.size)corpo+=`<section class="cap" id="opere"><h2>Opere citate</h2><ul>${[...opere].sort().map(c=>{const b=bib[c],q=s=>esc(s).replace(/'/g,'’');return`<li id="cit-${c}">${q(b.a.join(', '))}${b.a.length?', ':''}${b.u?`<a href="${esc(b.u)}"><i>${q(b.t)}</i></a>`:`<i>${q(b.t)}</i>`}${b.e?', '+q(b.e):''}${b.y?', '+b.y:''}.</li>`}).join('')}</ul></section>`;
-  const P=dirs[n-1],S=dirs[n+1],lk=x=>pag(VOLDIR+'/'+x),nm=x=>esc(/^(00|99)/.test(x)?titolo(x):`${+x.slice(0,2)}. ${titolo(x)}`).replace(/'/g,'’');
+  const P=dirs[n-1],S=dirs[n+1],lk=x=>pag(VOLDIR+'/'+x),nm=x=>/^(00|99)/.test(x)?titolo(x):`${+x.slice(0,2)}. ${inline(titolo(x))}`;
   corpo+=`<div class="pag">${P?`<a href="${lk(P)}">Indietro: ${nm(P)}</a>`:'<span></span>'}${S?`<a href="${lk(S)}">Avanti: ${nm(S)}</a>`:''}</div>`;
   let ric='';const fatti=new Set();while([...usati].some(l=>!fatti.has(l)))for(const l of[...usati])if(!fatti.has(l)){fatti.add(l);const e=enunciato(l),r=num[l];ric+=`<template id="r-${id(l)}"><b>${nomeRef(l)}${r.v!=V?' di '+r.v:''}.</b>${e.t?` <span class="tt">${inline(e.t)}</span>`:''} ${blocks(e.b)}${r.v==V?`<a class="vai" href="${pag(r.f)}#${id(l)}">Vai alla pagina</a>`:''}</template>`}
   const t=titolo(d);fs.writeFileSync(path.join(OUT,qui),guscio(`${speciale?'':N+'. '}${t}`,`<p class="libro"><a href="index.html">${esc(vol)}</a>${speciale?"":`, Capitolo ${N}`}</p><h1>${inline(t)}</h1>`,nav,corpo,ric));
