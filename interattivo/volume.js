@@ -23,13 +23,17 @@ const id=l=>l.replace(/:/g,'-');
 // numeri ufficiali calcolati da mhb, di questo volume e degli altri presenti nella cartella
 const num={};for(const f of fs.readdirSync(NUM).filter(f=>/^num-.*\.txt$/.test(f)))for(const l of leggi(path.join(NUM,f)).split('\n')){const a=l.split('\t');if(a.length>4&&a[1])num[a[1]]={v:a[0],k:a[2],n:a[3],f:a[4].replace(/:\d+$/,'').replace(/^content\//,'')}}
 const pag=f=>{const c=f.split('/')[1].slice(0,2);return c=='00'?'inizio.html':c=='99'?'fine.html':`cap${c}.html`};
-function file(f){const s=leggi(f),m=s.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);return{t:m[1].match(/^title: *(.*)$/m)[1].replace(/^(["'])(.*)\1$/,'$2').replace(/''/g,"'"),l:m[2].split('\n')}}
+// Una stringa di YAML: tra virgolette doppie le barre rovesciate sono raddoppiate, tra apici lo sono gli apici.
+const yaml=s=>/^"/.test(s)?JSON.parse(s.trim()):/^'/.test(s)?s.trim().slice(1,-1).replace(/''/g,"'"):s;
+function file(f){const s=leggi(f),m=s.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);return{t:yaml(m[1].match(/^title: *(.*)$/m)[1]),l:m[2].split('\n')}}
 // un blocco ::: con il suo contenuto (i blocchi possono stare uno dentro l'altro)
 const APRE=/^::: ?(\w+) ?([\w:-]*)\s*(?:\((.*)\))?\s*(\{.*\})?$/;
 function fineBlocco(L,i){let d=1,j=i+1;for(;j<L.length;j++){if(L[j]===':::'){if(!--d)return j}else if(/^::: ?\w/.test(L[j]))d++}throw Error('blocco aperto '+L[i])}
-function enunciato(l){const r=num[l],f=path.join(HB,'i18n/it',r.f);if(!esiste(f))return null;const L=file(f).l;for(let i=0;i<L.length;i++){const o=L[i].match(APRE);if(o&&o[2]==l){return{t:o[3],b:L.slice(i+1,fineBlocco(L,i))}}}return null}
+// VOLUMI_PRONTI (facoltativo, per il sito): gli enunciati degli altri volumi, forse ancora in bozza, non si mostrano
+const PRONTI=process.env.VOLUMI_PRONTI?.split(' ');
+function enunciato(l){const r=num[l];if(PRONTI&&r.v!=V&&!PRONTI.includes(r.v))return null;const f=path.join(HB,'i18n/it',r.f);if(!esiste(f))return null;const L=file(f).l;for(let i=0;i<L.length;i++){const o=L[i].match(APRE);if(o&&o[2]==l){return{t:o[3],b:L.slice(i+1,fineBlocco(L,i))}}}return null}
 let qui='',usati,cap,FIG,DOPO;
-function nomeRef(l){const r=num[l];if(!r)return null;if(r.k=='section'){const f=path.join(HB,'i18n/it',r.f),m=r.f.match(/\/(\d\d)-[^/]*\/(\d\d)-/);const n=m&&m[1]!='00'&&m[1]!='99'?`${+m[1]}.${+m[2]}`:'';return n?`Sezione ${n}`:`«${esiste(f)?file(f).t:l}»`}return`${W[r.k]}${r.n?' '+r.n:''}`}
+function nomeRef(l){const r=num[l];if(!r)return null;if(r.k=='section'){const f=path.join(HB,'i18n/it',r.f),m=r.f.match(/\/(\d\d)-[^/]*\/(\d\d)-/);const n=m&&m[1]!='00'&&m[1]!='99'?`${+m[1]}.${+m[2]}`:'';return n?`Sezione ${n}`:`«${esiste(f)?file(f).t:l}»`}if(r.k=='pitfall')return'riquadro «Attenzione»';return`${W[r.k]}${r.n?' '+r.n:''}`}
 function ref(l){const r=num[l],n=nomeRef(l);if(!n)throw Error('rimando '+l);
   if(r.v!=V){const e=['definition','theorem','proposition','lemma','corollary','example'].includes(r.k)&&enunciato(l);if(e){usati.add(l);return`<button type="button" class="rc" data-r="${id(l)}">${n} di ${r.v}</button>`}return`${n} di ${r.v}`}
   if(pag(r.f)==qui||r.k=='section'||r.k=='figure'||!enunciato(l))return`<a href="${pag(r.f)==qui?'':pag(r.f)}#${id(l)}">${n}</a>`;
@@ -52,7 +56,7 @@ function inline(s){const m=[],keep=h=>{m.push(h);return`\u0001${m.length-1}\u000
   s=s.replace(/\$([^$]+)\$/g,(_,t)=>spezza(t).map(x=>keep(`<span class="m">${tex(x,false)}</span>`)).join(' '));
   s=s.replace(/`([^`]+)`/g,(_,t)=>keep(`<code>${esc(t)}</code>`));
   s=s.replace(/(\d)\.(\d)/g,'$1,$2');s=esc(s);
-  s=s.replace(/\[(@[\w-]+(?:; *@[\w-]+)*)\]/g,(_,c)=>'('+c.split(/; */).map(x=>{x=x.slice(1);const b=cita(x);return keep(`<a href="#cit-${x}">${esc(b).replace(/'/g,'’')}</a>`)}).join('; ')+')');
+  s=s.replace(/\[(@[\w-]+(?:, [^;\]]+)?(?:; *@[\w-]+(?:, [^;\]]+)?)*)\]/g,(_,c)=>'('+c.split(/; */).map(x=>{const [,k,dove]=x.match(/^@([\w-]+)(.*)$/s);const b=cita(k);return keep(`<a href="#cit-${k}">${esc(b).replace(/'/g,'’')}</a>`)+dove}).join('; ')+')');
   s=s.replace(/@((?:def|thm|prop|cor|lem|ex|fig|exr|chk|pit|eq|sec):[\w-]*\w)/g,(_,l)=>keep(ref(l)));
   s=s.replace(/\[\[([\w-]+)\|([^\]]+)\]\]/g,'$2').replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g,(_,a,u)=>`${keep(`<a href="${u}">`)}${a}${keep('</a>')}`);
   s=s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*\s][^*]*)\*/g,'<em>$1</em>').replace(/'/g,'’');
@@ -95,7 +99,7 @@ function box(k,l,title,attr,body){
 const conf=esiste(DATI+'/libro.json')?JSON.parse(leggi(DATI+'/libro.json')):{},figjs=esiste(DATI+'/figure.js')?leggi(DATI+'/figure.js'):'';
 FIG=new Set([...figjs.matchAll(/^(?:figura|piano|foglio|geo|dividi|forma|macchina|ragna|molt|graf|largo|due|reg|semi|pari|tempo|strati|dadi|pia|cpia|tab2|quad|dis|onda|spazio|proie|[IFR])\('([\w-]+)'/gm)].map(m=>m[1]));DOPO=conf.dopo||{};
 const vol=leggi(SRC+'/volume.yaml').match(/^title: *(.*)$/m)[1].replace(/^(["'])(.*)\1$/,'$2');
-const capt=d=>{const m=leggi(path.join(SRC,d,'chapter.yaml')).match(/^title: *(.*)$/m)[1];return m.replace(/^(["'])(.*)\1$/,'$2').replace(/''/g,"'")};
+const capt=d=>{const m=leggi(path.join(SRC,d,'chapter.yaml')).match(/^title: *(.*)$/m)[1];return yaml(m)};
 const dirs=fs.readdirSync(path.join(HB,'content',VOLDIR)).filter(d=>/^\d\d-/.test(d)&&esiste(path.join(SRC,d))&&(!/^(?!00|99)/.test(d)||esiste(path.join(SRC,d,'solutions.md'))));
 const titolo=d=>d.startsWith('00')?'Prima di iniziare':d.startsWith('99')?'Per finire':capt(d);
 fs.mkdirSync(OUT+'/figs',{recursive:true});
