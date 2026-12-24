@@ -1,4 +1,4 @@
-"""Prima stesura italiana con Qwen: traduce i volumi di liceo.json un file alla volta e ritraduce i capoversi in cui
+"""Prima stesura italiana con Qwen: traduce i volumi di liceo.json e medie.json un file alla volta e ritraduce i capoversi in cui
 formule, rimandi o numeri non coincidono con l'inglese.
 
 Uso, in una cartella di lavoro con Ollama in ascolto: python pipeline.py S20-sequences-and-series S21-...
@@ -141,7 +141,9 @@ def descrizioni(nome: str, figure: dict[str, dict[str, str]], sistema: str) -> N
 
 
 def main() -> None:
-    volumi = json.loads((QUI / "liceo.json").read_text())
+    volumi = {}
+    for elenco in ("liceo.json", "medie.json"):
+        volumi |= json.loads((QUI / elenco).read_text())
     for nome in sys.argv[1:]:
         sistema = istruzioni(volumi[nome]["glossario"])
         volume(nome, volumi[nome]["file"], sistema)
