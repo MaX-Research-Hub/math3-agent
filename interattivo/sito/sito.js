@@ -1,16 +1,17 @@
 // Costruisce il sito con tutti i volumi pronti: una cartella per volume e una pagina iniziale.
 // uso: node sito/sito.js HANDBOOK NUMERI OUT [TESTATA.json]
-// TESTATA.json (facoltativo, fuori dal repository): {"immagine":"/percorso/logo.png","alt":"…","curatore":"…"}
+// TESTATA.json (facoltativo): immagine (percorso rispetto al file), alt, curatore, diritti
 const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
 const [,,HB,NUM,OUT,TES]=process.argv,QUI=__dirname,leggi=f=>fs.readFileSync(f,'utf8');
 const conf=JSON.parse(leggi(QUI+'/volumi.json')),tes=TES?JSON.parse(leggi(TES)):null;
+if(tes)tes.immagine=path.resolve(path.dirname(TES),tes.immagine);
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const FONT='<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">';
 const ICONA=`<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ac0013'/%3E%3C/svg%3E">`;
 fs.rmSync(OUT,{recursive:true,force:true});fs.mkdirSync(OUT,{recursive:true});
 const img=tes&&'testata'+path.extname(tes.immagine);if(tes)fs.copyFileSync(tes.immagine,path.join(OUT,img));
 const testa=su=>tes?`<div class="testa"><img src="${su}${img}" width="1200" height="135" alt="${esc(tes.alt)}"></div>`:'';
-const cura=tes&&tes.curatore?`<p>${esc(tes.curatore)}</p>`:'';
+const cura=tes?[tes.curatore,tes.diritti].filter(Boolean).map(t=>`<p>${esc(t)}</p>`).join(''):'';
 // testo semplice di un titolo; le formule diventano la loro scrittura letta
 const formula=t=>t.replace(/\\(?:d?frac)\{([^{}]*)\}\{([^{}]*)\}/g,'$1/$2').replace(/\\pi/g,'π').replace(/\\theta/g,'θ').replace(/\\alpha/g,'α').replace(/\\cdot/g,'·').replace(/\\sqrt\{([^{}]*)\}/g,'√$1').replace(/\^2/g,'²').replace(/\^\\circ|\^\{\\circ\}/g,'°').replace(/\\([a-z]+)/gi,'$1').replace(/[{}]/g,'');
 const testo=h=>h.replace(/<svg[^>]*aria-label="([^"]*)"[\s\S]*?<\/svg>/g,(_,t)=>formula(t)).replace(/\$([^$]+)\$/g,(_,t)=>formula(t)).replace(/<[^>]*>/g,'').replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/'/g,'’').replace(/\s+/g,' ').trim();
@@ -37,16 +38,16 @@ for(const v of pronti){const D=path.join(OUT,v.pagina);
 const riga=v=>`<article class="vol"><div><h3><a href="${v.pagina}/index.html">${v.titolo}</a></h3><p class="per">${v.per}. Volume ${v.v} di Math 3.0.</p><p>${v.testo}</p><a class="apri" href="${v.pagina}/index.html">Apri il volume</a></div><ol>${v.capitoli.map(([n,t,h])=>`<li><a href="${h}"><span>${n}</span>${esc(testo(t))}</a></li>`).join('')}</ol></article>`;
 const attesa=conf.gradi.map(g=>[g.nome,g.volumi.filter(v=>!v.pronto)]).filter(g=>g[1].length);
 fs.writeFileSync(OUT+'/index.html',`<!DOCTYPE html>
-<html lang="it"><head><meta charset="utf-8"><title>Matematica con le figure da muovere</title>
-<meta name="claude:search" content="Sito di libri di matematica interattivi in italiano, edizione italiana di Math 3.0: ${pronti.map(v=>v.titolo.toLowerCase()).join(', ')}. Si sfogliano i volumi per capitoli, si cercano gli argomenti, si trascinano punti e cursori nelle figure, si aprono le soluzioni degli esercizi. Bianco, grigio e rosso scuro, con un punto rosso da trascinare su una curva.">
-<meta name="description" content="Libri di matematica in italiano con figure da muovere, dimostrazioni ed esercizi con soluzioni.">
+<html lang="it"><head><meta charset="utf-8"><title>Libro di matematica con figure interattive</title>
+<meta name="claude:search" content="Libro di matematica con figure interattive, in italiano, edizione italiana di Math 3.0: ${pronti.map(v=>v.titolo.toLowerCase()).join(', ')}. Si sfogliano i volumi per capitoli, si cercano gli argomenti, si trascinano punti e cursori nelle figure, si aprono le soluzioni degli esercizi. Bianco, grigio e rosso scuro, con un punto rosso da trascinare su una curva.">
+<meta name="description" content="Libro di matematica in italiano con figure interattive, dimostrazioni ed esercizi con soluzioni.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 ${FONT}
 <link rel="stylesheet" href="stile.css"><link rel="stylesheet" href="veste.css"><link rel="stylesheet" href="casa.css">${ICONA}</head><body>
 ${testa('')}
 <main>
-<section class="apre"><div class="dentro"><div class="due"><div><h1>Libri di matematica con le figure da muovere</h1>
+<section class="apre"><div class="dentro"><div class="due"><div><h1>Libro di matematica con figure interattive</h1>
 <p>Spiegazioni, dimostrazioni ed esercizi con le soluzioni, in italiano. Trascina il punto rosso: è così che funzionano le figure.</p></div>
 <div><div class="cerca"><label for="cerca">Cerca un argomento</label><input id="cerca" type="search" autocomplete="off" placeholder="pendenza, seno, sistemi"><ul id="trovati" hidden></ul></div>
 <p id="riprendi" hidden></p></div></div></div>
