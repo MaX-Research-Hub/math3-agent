@@ -571,20 +571,32 @@ def test_a_picture_in_the_page_has_ids_of_its_own():
     assert 'aria-label="n&lt;1&gt;"' in reader.inline_svg("<svg viewBox=\"0 0 1 1\"></svg>", "p--", "", "n<1>", None)
 
 
-@pytest.fixture(scope="module")
-def split_site(tmp_path_factory):
-    """A site folder with the reader of Z0 in site/read/, a page for each section."""
+def _split_site(tmp_path_factory, name: str, join_kb: str):
     if not shutil.which("pandoc"):
         pytest.skip("needs pandoc")
-    tmp = tmp_path_factory.mktemp("split")
+    tmp = tmp_path_factory.mktemp(name)
     root = str(tmp / "handbook")
     shutil.copytree(ROOT, root, ignore=shutil.ignore_patterns("build", ".cache"))
     s = tmp / "site"
     (s / "shell" / "layout").mkdir(parents=True)
     (s / "shell" / "layout" / "page.html").write_text(LAYOUT)
     argv = ["site", "pages", "--site", str(s), "--root", root, "--downloads", "no", "--split", "section"]
-    assert main(argv) in (0, 1)
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setenv("MHB_JOIN_KB", join_kb)
+        assert main(argv) in (0, 1)
     return s / "site"
+
+
+@pytest.fixture(scope="module")
+def split_site(tmp_path_factory):
+    """A site folder with the reader of Z0 in site/read/, a page for each section (MHB_JOIN_KB=0)."""
+    return _split_site(tmp_path_factory, "split", "0")
+
+
+@pytest.fixture(scope="module")
+def joined_site(tmp_path_factory):
+    """The same with the sections of a chapter on shared pages (MHB_JOIN_KB=600)."""
+    return _split_site(tmp_path_factory, "joined", "600")
 
 
 def test_the_notes_and_the_summary_are_on_the_chapter_page(split_site):
@@ -621,6 +633,198 @@ def test_the_redirects_of_the_old_pages(split_site):
     assert len(rules) == 3 * (1 + (split_site / "vi" / "read").is_dir())
     assert reader.redirects(["/read/", "/vi/read/"]).count("\n/vi/read/:code/:chapter/") == 2
 
+
+
+def test_with_join_0_the_site_has_no_map_of_moved_sections(split_site):
+    assert not (split_site / "read" / "moved.json").exists()
+
+
+def test_the_sitemap_lists_each_page_once(split_site, joined_site):
+    """The sitemap of a reader has the canonical URL of each page that it wrote, and no old URL of a section."""
+    for site in (split_site, joined_site):
+        for read, prefix in ((site / "read", "/read/"), (site / "vi" / "read", "/vi/read/")):
+            if not read.is_dir():
+                continue
+            text = (read / "sitemap.xml").read_text()
+            assert text.startswith('<?xml version="1.0" encoding="UTF-8"?>') and "lastmod" not in text
+            urls = re.findall(r"<loc>https://math3\.tamnd\.com([^<]*)</loc>", text)
+            assert len(urls) == len(set(urls)) and prefix in urls
+            pages = {prefix + str(f.parent.relative_to(read)) + "/" for f in read.rglob("index.html")} - {prefix + "./"}
+            assert set(urls) == pages | {prefix}
+    assert "/read/z0/parity/sums/" not in (joined_site / "read" / "sitemap.xml").read_text()
+
+
+def test_the_sections_of_a_chapter_share_a_page(joined_site):
+    """With MHB_JOIN_KB the short sections of Z0 and the exercises go on the page of the first section, each at its
+    anchor, with a list "On this page"; the opening keeps its page, with the notes and the summary."""
+    read = joined_site / "read"
+    names = sorted(str(p.relative_to(read)) for p in read.rglob("index.html"))
+    assert "z0/parity/index.html" in names and "z0/parity/even-and-odd/index.html" in names
+    assert "z0/parity/exercises/index.html" not in names and "z0/parity/sums/index.html" not in names
+    moved = json.loads((read / "moved.json").read_text())
+    assert moved["z0/parity/"] == {"sums": "even-and-odd/#sec-sums", "exercises": "even-and-odd/#exercises-1"}
+    p = page(read, "z0/parity/even-and-odd")
+    for ident in ("sec-even-and-odd", "sec-sums", "exercises-1"):
+        assert f'id="{ident}"' in p and f'<li><a href="#{ident}">' in p
+    assert p.index('id="sec-even-and-odd"') < p.index('class="in-chapter on-page"') < p.index('id="sec-sums"')
+    assert "On this page" in p
+    assert p.count("<h1") >= 3                  # each section and the exercises keep their title
+    ids = re.findall(r'\sid="([^"]+)"', p)
+    assert len(ids) == len(set(ids))
+    # the contents at the side: each section at its anchor, the first one is the current page
+    toc = p[p.index('<nav class="toc"'):p.index("</nav>", p.index('<nav class="toc"'))]
+    assert '<a href="/read/z0/parity/even-and-odd/" aria-current="page">' in toc
+    assert '<a href="/read/z0/parity/even-and-odd/#sec-sums">' in toc
+    assert toc.index('href="/read/z0/parity/#summary"') < toc.index(
+        'href="/read/z0/parity/even-and-odd/#exercises-1"')
+    # the list of the chapter on its opening page; the canonical link is the page itself
+    head = page(read, "z0/parity")
+    assert 'href="/read/z0/parity/even-and-odd/#sec-sums"' in head and "on-page" not in head
+    exercises = 'href="/read/z0/parity/even-and-odd/#exercises-1"'
+    assert head.index('href="/read/z0/parity/#summary"') < head.index(exercises)
+    assert '<link rel="canonical" href="https://math3.tamnd.com/read/z0/parity/even-and-odd/">' in p
+    # _redirects has a rule for each old URL of a section, as the site has only a few
+    rules = (joined_site / "_redirects").read_text().splitlines()
+    assert "/read/z0/parity/sums/ /read/z0/parity/even-and-odd/#sec-sums 301" in rules
+    assert "/read/z0/parity/exercises/ /read/z0/parity/even-and-odd/#exercises-1 301" in rules
+    first_dynamic = next(i for i, r in enumerate(rules) if ":code" in r)
+    assert rules.index("/read/z0/parity/sums/ /read/z0/parity/even-and-odd/#sec-sums 301") < first_dynamic
+
+
+def test_the_rules_of_the_sections_fit_under_the_limit():
+    """English first, then the other languages, while the static rules stay SPARE_RULES under STATIC_RULES."""
+    from mhb import reader
+    moved = [(f"/read/v{i}/how-to-use/", f"/read/v{i}/guide/#how-to-use") for i in range(620)]
+    english = [(f"/read/a{i}/ch/s/", f"/read/a{i}/ch/f/#sec-s") for i in range(1000)]
+    vi = [("/vi" + a, "/vi" + b) for a, b in english]
+    taken = reader.section_rules(moved, english + vi)
+    assert len(taken) == reader.STATIC_RULES - reader.SPARE_RULES - 620 == 1080
+    assert taken[:1000] == english and taken[1000:] == vi[:80]
+    text = reader.redirects(["/read/", "/vi/read/"], moved, english + vi)
+    lines = [ln for ln in text.splitlines() if not ln.startswith("#")]
+    assert len([ln for ln in lines if ":code" not in ln]) == 1700
+    assert all(":code" in ln for ln in lines[1700:])            # the dynamic rules come last
+    assert reader.section_rules(moved * 3, english) == []
+
+
+def test_each_link_of_a_joined_reader_goes_to_its_page(joined_site):
+    test_links_go_to_their_pages(joined_site / "read")
+    for f in (joined_site / "read").rglob("index.html"):
+        assert not re.search(r'href="/read/z0/[^/"]+/(sums|exercises)/', f.read_text()), f
+
+
+def test_a_translated_reader_joins_the_sections_as_english(joined_site):
+    vi = joined_site / "vi" / "read"
+    if not vi.is_dir():
+        pytest.skip("no Vietnamese reader")
+    names = sorted(str(p.relative_to(vi)) for p in vi.rglob("index.html"))
+    assert "z0/parity/even-and-odd/index.html" in names and "z0/parity/exercises/index.html" not in names
+    assert "Trên trang này" in page(vi, "z0/parity/even-and-odd")
+
+
+def test_the_pieces_of_a_chapter():
+    from mhb import reader
+
+    def pg(slug, n):
+        part = reader.Part(f"sec-{slug}", "section", slug, html="x" * n)
+        return reader.Page(f"/read/a1/ch/{slug}/", "section", [part])
+    pages = [pg("a", 300), pg("b", 300), pg("c", 100), pg("d", 700), pg("exercises", 50)]
+    assert reader.pieces_of(pages, 600) == [["a"], ["b", "c"], ["d"], ["exercises"]]     # 4 pages, the most even
+    assert reader.pieces_of(pages, 0) == [["a"], ["b"], ["c"], ["d"], ["exercises"]]
+    assert reader.pieces_of(pages, 10_000) == [["a", "b", "c", "d", "exercises"]]
+    relocated = []
+    out = reader.join_pages(pages, [["a", "b"], ["c", "d", "exercises"]], relocated)
+    assert [x.url for x in out] == ["/read/a1/ch/a/", "/read/a1/ch/c/"] and out[0].joined and out[1].joined
+    assert relocated == [("/read/a1/ch/b/", "/read/a1/ch/a/#sec-b"), ("/read/a1/ch/d/", "/read/a1/ch/c/#sec-d"),
+                         ("/read/a1/ch/exercises/", "/read/a1/ch/c/#sec-exercises")]
+    assert reader.moved_map(relocated) == {"a1/ch/": {"b": "a/#sec-b", "d": "c/#sec-d",
+                                                      "exercises": "c/#sec-exercises"}}
+
+
+def test_the_pages_of_a_chapter_are_cut_evenly():
+    """The fewest pages, and of those the most even cut: not a full page and a last page with little on it."""
+    from mhb import reader
+
+    def pg(slug, n):
+        return reader.Page(f"/read/a1/ch/{slug}/", "section", [reader.Part(f"sec-{slug}", "section", slug,
+                                                                          html="x" * n)])
+    pages = [pg("a", 150), pg("b", 140), pg("c", 20)]
+    assert reader.pieces_of(pages, 300) == [["a"], ["b", "c"]]
+    pages = [pg(x, 100) for x in "abcd"]
+    assert reader.pieces_of(pages, 300) == [["a", "b"], ["c", "d"]]
+    assert reader.pieces_of([pg("a", 500), pg("b", 50)], 300) == [["a"], ["b"]]      # a large section alone
+
+
+def test_the_weight_of_a_page_counts_its_figures_in_the_page(tmp_path, monkeypatch):
+    """A figure that goes in the page counts as the page has it, with the prefix of its ids; a larger one is a file
+    and counts as its <img>."""
+    import types
+
+    from mhb import reader
+    small, large = tmp_path / "small.svg", tmp_path / "large.svg"
+    small.write_text('<svg><g id="a"/>' + "x" * 995 + "</svg>")
+    large.write_text("<svg>" + "x" * 5000 + "</svg>")
+    monkeypatch.setenv("MHB_INLINE_FIG_MAX", "2000")
+    monkeypatch.setattr(reader, "figure_file", lambda book, v, name, variant="": str(tmp_path / f"{name}.svg"))
+    html = '<p>x</p><img src="a" data-fig="small" alt=""><img src="b" data-fig="large" alt="">'
+    page = reader.Page("/read/a1/ch/a/", "section", [reader.Part("sec-a", "section", "a", html=html)])
+    inline = ('<svg class="fig-img" role="img" aria-label="small" data-fig="small"><g id="small--a"/>' + "x" * 995
+              + "</svg>")
+    assert reader.page_weight(None, types.SimpleNamespace(code="A1"))(page) == len(html) + len(inline)
+
+
+def test_the_weight_of_a_page_counts_its_math_as_katex_writes_it():
+    """A formula counts about 141 bytes for each sign inline and 137 on a line of its own, as KaTeX makes it."""
+    from mhb import reader
+    assert reader.rendered("<p>x</p>") == 8
+    inline = '<span class="tex">x^{2} + \\alpha &lt; 1</span>'          # x ^ 2 + \alpha < 1: 7 signs
+    assert reader.rendered(f"<p>{inline}</p>") == 7 + 311 + 141 * 7
+    display = '<div class="tex-d">\\frac{a}{b}</div>'                     # \frac a b: 3 signs
+    assert reader.rendered(display) == 633 + 137 * 3
+
+
+def test_the_weight_of_a_page_counts_the_solutions_that_go_in_it():
+    """The hint, the solution and the answer after an exercise count with their math, as details() puts them."""
+    import types
+
+    from mhb import reader
+    html = '<p>Find x.</p><!-- mhb-after ex-1 -->'
+    page = reader.Page("/read/a1/ch/exercises/", "section", [reader.Part("exercises", "section", "exercises",
+                                                                         html=html)])
+    blocks = {"sol-ex-1": '<p><span class="tex">x</span></p>', "hint-ex-1": "<p>Look.</p>", "ans-ex-2": "<p>2</p>"}
+    weight = reader.page_weight(None, types.SimpleNamespace(code="A1"), blocks)
+    assert weight(page) == len(html) + 100 + 7 + 311 + 141 + 100 + len("<p>Look.</p>")
+
+
+def test_the_list_of_a_page_is_not_in_its_description():
+    from mhb import reader
+    nav = '<nav class="in-chapter on-page" aria-label="On this page"><p class="label">On this page</p></nav>'
+    assert reader.meta(f"<h1>Sums</h1>\n{nav}\n<p>Add 3 and 5.</p>") == "Sums Add 3 and 5."
+
+
+def test_join_kb_reads_the_environment(monkeypatch):
+    from mhb import reader
+    monkeypatch.delenv("MHB_JOIN_KB", raising=False)
+    assert reader.join_most() == 700_000
+    monkeypatch.setenv("MHB_JOIN_KB", "0")
+    assert reader.join_most() == 0
+    monkeypatch.setenv("MHB_JOIN_KB", "big")
+    with pytest.raises(reader.Fault):
+        reader.join_most()
+
+
+def test_a_message_of_the_site_alone_is_not_in_the_key_of_a_book():
+    """book_builder_hash leaves out the lines of WEB_ONLY (and of IN_MARKDOWN), so that site.on_page builds no book
+    again."""
+    from mhb import __main__ as cli
+    for lang in ("en", "vi"):
+        path = os.path.join(os.path.dirname(cli.__file__), "i18n", lang, "strings.yaml")
+        text = open(path, encoding="utf-8").read()
+        assert "\nsite.on_page: " in text
+        kept = cli._builder_bytes(path).decode()
+        left_out = cli.WEB_ONLY + cli.IN_MARKDOWN
+        out = sum(len(m[0]) for m in re.finditer(r"(?m)^([\w.]+): .*\n", text) if m[1] in left_out)
+        assert "site.on_page" not in kept and len(kept) == len(text) - out
 
 
 def test_a_title_with_a_plain_star_keeps_its_heading(tmp_path, web, monkeypatch):

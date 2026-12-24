@@ -103,6 +103,16 @@ def lean_shown(statement) -> tuple[list[str], bool]:
     return lines[:LEAN_LINES], len(lines) > LEAN_LINES
 
 
+_PARTIAL = re.compile(r"(?<![\w-])Partial:\s*(.*?)\s*(?:\n\s*\n|$)", re.S)
+
+
+def lean_partial(d: dict | None) -> str | None:
+    """The text after "Partial:" in the docstring of a tie, up to the end of its paragraph, on one line: what the
+    Lean statement leaves out of the text. None when the docstring has no "Partial:"."""
+    m = _PARTIAL.search(str((d or {}).get("docstring") or ""))
+    return " ".join(m.group(1).split()) if m and m.group(1).strip() else None
+
+
 _FENCE = re.compile(r"^(`{3,}|~{3,})")
 _OPEN = re.compile(r"^(:{3,})\s*(\S.*?)\s*$")
 _CLOSE = re.compile(r"^:{3,}\s*$")
@@ -322,6 +332,57 @@ def table_bars(ln: str) -> list[tuple[int, str]]:
     masked = _CODE.sub(lambda m: " " * len(m.group(0)), ln)
     return [(m.start(), m.group(0)[1:-1]) for m in _MATH.finditer(masked)
             if not m.group(0).startswith("$$") and _BAR.search(m.group(0))]
+
+
+# TeX that a row of a table prints as it is outside $...$ and code: a command (\alpha), a group after ^ or _ (x^{2},
+# a_{ij}), a power (x^2) and a subscript of one letter (F_p)
+_RAW_TEX = re.compile(r"\\[a-zA-Z]{2,}|[A-Za-z0-9)\]][_^]\{|[A-Za-z0-9)\]]\^[A-Za-z0-9]"
+                      r"|(?<![A-Za-z0-9])[A-Za-z]_[A-Za-z0-9](?![A-Za-z0-9])")
+
+
+def table_tex(ln: str) -> tuple[int, str] | None:
+    """(index, text) of the first TeX of a row of a pipe table outside inline math and code, or None. The search
+    reads the line with its math and its code taken out."""
+    if not ln.lstrip().startswith("|"):
+        return None
+    keep = []           # the indices of ln that are not in code or in math
+    last = 0
+    masked = _CODE.sub(lambda m: "\0" * len(m.group(0)), ln)
+    for m in _MATH.finditer(masked):
+        keep += [k for k in range(last, m.start()) if masked[k] != "\0"]
+        last = m.end()
+    keep += [k for k in range(last, len(ln)) if masked[k] != "\0"]
+    m = _RAW_TEX.search("".join(ln[k] for k in keep))
+    return (keep[m.start()], m.group(0)) if m else None
+
+
+# A formula in words in a row of a summary: the name of a Greek letter, or a sign = < > -> outside $...$ and code
+_GREEK = re.compile(r"(?<![\w-])(?:alpha|beta|gamma|delta|epsilon|zeta|theta|lambda|sigma|omega|rho|tau|phi|psi"
+                    r"|kappa|eta|xi|mu|nu|pi|chi)(?![\w-])")
+# names of the subject that are words and no formula: "gamma function", "beta density", "Dirac delta", "beta numbers"
+_GREEK_NAME = re.compile(
+    r"\b(?:gamma|beta|zeta|theta|phi|xi|delta|psi|omega|lambda|chi|eta|sigma|tau|pi) (?:functions?|densit\w+"
+    r"|distributions?|laws?|graphs?|complex\w*|calculus|terms?|rule|method|squared|series|value|system|constants?"
+    r"|integrals?|variables?|algebras?|field|product)\b"
+    r"|\b(?:Dirac|Kronecker|machine|the|hàm|đồ thị|phân phối|mật độ|phép tính) (?:delta|epsilon|gamma|beta|zeta"
+    r"|theta|phi|lambda|eta)\b"
+    r"|\bbeta numbers?\b|\bsố beta\b|\bepsilon máy|\bdelta (?:của )?(?:Dirac|Kronecker)", re.I)
+_SIGN = re.compile(r"(?<![<>=-])(?:[<>]=?|=|!=|\|->|->)(?![<>])")
+_REF_OR_TAG = re.compile(r"\[?@[a-z]+:[\w:-]+\]?|<[^<>]*>")
+_WORDS_VI = {"phi", "chi", "xi", "nu", "pi", "eta", "tau"}     # Vietnamese words too
+
+
+def summary_formula(ln: str, lang: str = "en") -> str | None:
+    """The first name of a Greek letter or sign = < > -> of a row of a pipe table outside math, code, references and
+    names of the subject, or None. A row with TeX (S013) gives None. In a language other than English, the names
+    that are words of the language too (phi, pi, ...) do not count."""
+    if not ln.lstrip().startswith("|") or table_tex(ln):
+        return None
+    u = _REF_OR_TAG.sub("", _GREEK_NAME.sub("", _MATH.sub("", _CODE.sub("", ln))))
+    m = _GREEK.search(u) or _SIGN.search(u)
+    if lang != "en" and m and m.group(0) in _WORDS_VI:
+        m = _SIGN.search(u)
+    return m.group(0) if m else None
 
 
 def unbar(tex: str) -> str:
@@ -1020,6 +1081,25 @@ class Converter:
             self.fault(i, "S004", "images are not allowed: draw a figure with a figure program")
         self._dollars(ln, i)
         self._table_bars(ln, i)
+        self._table_tex(ln, i)
+
+    def _table_tex(self, ln: str, i: int):
+        """S013: TeX in a row of a pipe table outside $...$ and code. The reader, the EPUB and the PDF print it as it
+        is, with its backslash, caret or underscore. S014: in a summary, a row with the name of a Greek letter or a
+        sign = < > in words, which is often a formula outside $...$."""
+        if self.collect:
+            return
+        got = table_tex(ln)
+        if got:
+            k, tex = got
+            self.warn(i, "S013", f"the table row shows the TeX {tex} as it is, outside $...$",
+                       "put the mathematics of the cell in $...$, or write it in words", col=k + 1)
+        if self._path.endswith("summary.md"):
+            word = summary_formula(ln, self.text_lang)
+            if word:
+                self.warn(i, "S014", f"the row of the summary has {word} outside $...$; is it a formula?",
+                          "put a formula in $...$; a name of the subject in words (gamma function) is right",
+                          col=max(ln.find(word), 0) + 1)
 
     def _table_bars(self, ln: str, i: int):
         """S011: a bare bar | in the inline math of a row of a pipe table. Pandoc and mhb read the math as one piece,
@@ -1269,15 +1349,21 @@ class Converter:
     def _open_lean(self, o: _Open, name: str | None, k: Kind, i: int):
         if o.label and o.label.split(":")[0] not in TIED:
             self.fault(i, "R001", f"a lean box names a statement, not {o.label}")
-        self._box(o, "lean", self.s("kind.lean"))
+        d = self.state.lean.get(o.label)
+        why = lean_partial(d)
+        self._box(o, "lean", self.s("kind.lean" if why is None else "kind.lean_partial"))
         if o.label and not self.collect:
             self.boxes.append((o.label, self._path, self._line0 + i))
         if o.label and not self.collect and o.label not in self.labels:
             self.fault(i, "R002", f"the lean box names {o.label}, which is no label")
-        d = self.state.lean.get(o.label)
         if d is None:
             self._emit(self.s("lean.missing", label=o.label))
             return
+        if why is not None:     # the docstring is English: another language gives the place of the docstring
+            path, line, url = self._lean_source(d)
+            self._emit(self.s("lean.partial", why=why) if self.s.lang == "en" else
+                       self.s("lean.partial_link", path=path, line=line, url=url))
+            self._emit("")
         self._emit(self.s("lean.name", name=f"`{d.get('name', '')}`"))
         self._emit("")
         full = str(d.get("statement", "")).split("\n")
@@ -1305,12 +1391,16 @@ class Converter:
 
     def _lean_more(self, d: dict) -> str:
         """The line under a cut statement: the file and the line of the full statement in math3-lean."""
+        path, line, url = self._lean_source(d)
+        return self.s("lean.more", path=path, line=line, url=url)
+
+    def _lean_source(self, d: dict) -> tuple[str, int, str]:
+        """The file, the line and the URL of a statement in math3-lean."""
         path = str(d.get("file") or (str(d.get("module", "")).replace(".", "/") + ".lean"))
         lines = d.get("lines") or [1]
         line = int(lines[0]) if isinstance(lines, list) and lines else 1
         repo, commit = self.state.lean_at
-        url = f"https://github.com/{repo}/blob/{commit}/{path}#L{line}"
-        return self.s("lean.more", path=path, line=line, url=url)
+        return path, line, f"https://github.com/{repo}/blob/{commit}/{path}#L{line}"
 
     def _open_answer(self, o: _Open, name, k, i):
         self._out_of_text(o, i)

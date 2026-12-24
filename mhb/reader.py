@@ -16,7 +16,9 @@ The pages, under <out>/ (default <site>/site/read/):
     <code>/index.html                a volume: its contents and the links to its PDF and EPUB
     <code>/<chapter>/index.html      a chapter: its opening text and its sections (or the whole chapter)
     <code>/<chapter>/<section>/      a section; exercises/ for the exercises of the chapter (the notes and the
-                                     summary are at the end of the chapter page, #notes and #summary)
+                                     summary are at the end of the chapter page, #notes and #summary); the
+                                     sections that come after it on its page when they fit (MHB_JOIN_KB), each
+                                     at its anchor (the old URL of each goes there: redirects(), moved_map())
     <code>/<front or back file>/     the front and back matter; the files of GUIDE (how to use the book, the test
                                      "Are you ready?", its answers, where next) are on the page of the first of them
     <code>/notation/                 the appendices Notation and Index (#index); <code>/index/ when the two
@@ -30,9 +32,13 @@ The pages, under <out>/ (default <site>/site/read/):
     build.js                         puts the commit and the date of the build (from /version.json) in the footer
     volumes.json                     for the home page: each volume, its URL, cover and written chapters, and the
                                      volumes of the series not started yet ("next")
+    sitemap.xml                      each page of the reader, for search engines (build.sh names it in robots.txt)
+    moved.json                       (English only, by mhb site pages) the map of the 404 page of the site for the
+                                     old URLs of the sections on the page of another section (moved_map())
 
-A chapter goes on one page when its sections are short (--split auto, under 600 words on average), else each section
-has its own page.
+A chapter goes on one page when its sections are short (--split auto, under 600 words on average), else its
+sections and its exercises go on pages of up to MHB_JOIN_KB kilobytes each after KaTeX (join_most()), in the order
+of reading, and its opening has a page of its own.
 """
 
 from __future__ import annotations
@@ -323,6 +329,7 @@ class Page:
     html: str = ""
     source: str = ""
     split: bool = False           # the opening page of a chapter that has a page for each section
+    joined: bool = False          # a page of the sections (and the exercises) of a chapter with more than one of them
 
 
 @dataclasses.dataclass
@@ -340,6 +347,11 @@ class Web:
     rows: list = dataclasses.field(default_factory=list)
     moved: list[tuple[str, str]] = dataclasses.field(default_factory=list)   # (old URL, new URL) of each such part
     joined: dict[str, bool] = dataclasses.field(default_factory=dict)   # the choice for each group of joint()
+    # the sections of a chapter on each of its pages, by the number of the chapter: the slugs of each page, as in
+    # [["even-and-odd", "sums"], ["exercises"]]
+    pieces: dict[int, list[list[str]]] = dataclasses.field(default_factory=dict)
+    relocated: list[tuple[str, str]] = dataclasses.field(default_factory=list)   # (old URL, new URL) of each section
+                                                                                # after the first on its page
 
 
 @dataclasses.dataclass
@@ -733,12 +745,13 @@ def convert_all(book, volumes: list[Volume]) -> dict[str, tuple[str, list[Part]]
 
 def build_volume(book, v: Volume, prefix: str, split_mode: str, out: str, faults: list[str],
                  splits: dict[int, bool] | None = None, ready: dict | None = None,
-                 shared: tuple[str, str] | None = None, joins: dict[str, bool] | None = None) -> Web:
-    """The pages of a volume. `splits` gives for some chapters whether each is on one page, and `joins` for each
-    group of joint() whether its files share one page (the choices of the English reader, so that a translated reader
-    has the same pages and the same URLs). `ready` has the HTML of the volume from convert_all. `shared` is the
-    folder and the URL path of the English reader: a figure with the same bytes as the English one links that file
-    and is not written again."""
+                 shared: tuple[str, str] | None = None, joins: dict[str, bool] | None = None,
+                 pieces: dict[int, list[list[str]]] | None = None) -> Web:
+    """The pages of a volume. `splits` gives for some chapters whether each is on one page, `joins` for each group of
+    joint() whether its files share one page, and `pieces` for some chapters the sections on each of their pages
+    (the choices of the English reader, so that a translated reader has the same pages and the same URLs). `ready`
+    has the HTML of the volume from convert_all. `shared` is the folder and the URL path of the English reader: a
+    figure with the same bytes as the English one links that file and is not written again."""
     from .book import Book
     assert isinstance(book, Book)
     if ready and v.code in ready:
@@ -761,6 +774,10 @@ def build_volume(book, v: Volume, prefix: str, split_mode: str, out: str, faults
     chosen: dict[int, bool] = {}
     rows: list = []
     moved: list[tuple[str, str]] = []
+    relocated: list[tuple[str, str]] = []
+    cut: dict[int, list[list[str]]] = {}
+    most = join_most()
+    weight = page_weight(book, v, blocks)
     joined = dict(joins or {})
     lead: dict[str, list[Part]] = {}            # the first part of a joined group: the group
     later: dict[str, list[Part]] = {}           # each other part of a joined group: the group
@@ -814,6 +831,11 @@ def build_volume(book, v: Volume, prefix: str, split_mode: str, out: str, faults
             else:
                 chapter_pages.append(Page(f"{curl}{x.slug}/", x.kind, [x], ch, source=x.source))
         chapter_pages[0].split = True
+        groups = (pieces or {}).get(ch.num)
+        if groups is None:
+            groups = pieces_of(chapter_pages[1:], most, weight)
+        chapter_pages[1:] = join_pages(chapter_pages[1:], groups, relocated)
+        cut[ch.num] = [[x.slug for x in headed(pg)] for pg in chapter_pages[1:]]
         pages += chapter_pages
         rows.append(chapter_pages[0])
 
@@ -833,6 +855,9 @@ def build_volume(book, v: Volume, prefix: str, split_mode: str, out: str, faults
         top = re.search(r"<h([12])", body)
         if top and top.group(1) == "2":
             body = shift(body, 1)
+        if pg.joined:                   # the sections of the page, each at its anchor, under the first title
+            nav, at = on_page(pg, s), body.find("</h1>")
+            body = body[:at + 5] + "\n" + nav + body[at + 5:] if at >= 0 else nav + "\n" + body
         if pg.split:                    # the opening, the pages of the chapter, then the notes and the summary
             body += "\n" + in_chapter(pg, pages, s)
             body += "".join("\n" + part_html(x, s.lang) for x in pg.parts if folded(x))
@@ -898,7 +923,7 @@ def build_volume(book, v: Volume, prefix: str, split_mode: str, out: str, faults
                                     f'{m.group(4)}'), pg.html, flags=re.S)
         seen: dict[str, int] = {}       # a figure twice on a page gets a second prefix
         pg.html = re.sub(r'<img src="([^"]*)" data-fig="([^"]+)" alt="([^"]*)">', fig, pg.html)
-    return Web(v, vurl, pages, figs, titles, chosen, figs_shared, figs_inline, rows, moved, joined)
+    return Web(v, vurl, pages, figs, titles, chosen, figs_shared, figs_inline, rows, moved, joined, cut, relocated)
 
 
 # The parts of a chapter that go on its opening page, at its end, when the chapter has a page for each section: they
@@ -939,16 +964,192 @@ def joint(code: str, parts: list[Part]) -> dict[str, list[Part]]:
             "appendix": [x for x in parts if x.kind in ("notation", "index")]}
 
 
+# The sections of a chapter that has a page for each section share pages: the sections in the order of reading, and
+# the exercises as the last of them, go on pages of MHB_JOIN_KB kilobytes or less: the page as the reader gets it
+# after KaTeX, with the solutions and the figures that go in the page, less the template (page_weight()). KaTeX
+# makes a formula some 140 bytes for each of its signs (rendered()), and a page with much math is many times its
+# size as written. A chapter gets the fewest pages, cut as evenly as it can be (pieces_of()). The English reader
+# chooses, and a translated reader has the same pages. The opening of the chapter keeps its own page. Each section
+# keeps its heading and its anchor, the page lists its sections at its top ("On this page"), and the contents of the
+# volume and the list of the chapter link each section at its anchor. The old URL of each section after the first
+# on its page goes to its anchor: _redirects has a 301 rule for as many as fit (redirects()), and the 404 page of the
+# site sends the others (site/moved.js, with the map /read/moved.json of moved_map()), with no Worker. A page each
+# cost a static file each (the host takes at most 20,000). MHB_JOIN_KB=0 gives each section its own page.
+JOIN_KB = 700         # the phone of a learner first: the math of a joined page is in view, not in closed solutions
+
+
+def join_most() -> int:
+    """The most bytes of the sections on one page after KaTeX (MHB_JOIN_KB, in kilobytes of 1,000 bytes); 0 for a
+    page for each section."""
+    raw = os.environ.get("MHB_JOIN_KB", "").strip()
+    try:
+        return max(0, int(raw)) * 1000 if raw else JOIN_KB * 1000
+    except ValueError:
+        raise Fault(f"MHB_JOIN_KB={raw!r} is not a whole number of kilobytes") from None
+
+
+def headed(pg: Page) -> list[Part]:
+    """The parts of a page of a chapter that have a heading of their own: not the works cited."""
+    return [x for x in pg.parts if x.kind != "works"]
+
+
+_FIG_REF = re.compile(r'<img [^>]*data-fig="([^"]+)"')
+_TEX_INLINE = re.compile(r'<span class="tex">(.*?)</span>', re.S)       # as in site/tex.mjs
+_TEX_DISPLAY = re.compile(r'<div class="tex-d">(.*?)</div>', re.S)
+_TEX_SIGN = re.compile(r"\\[a-zA-Z]+|\\.|[^\s{}]")
+_AFTER = re.compile(r"<!-- mhb-after (\S+) -->")
+
+
+def rendered(text: str) -> int:
+    """The bytes of HTML as written with its math as KaTeX writes it, estimated: a formula is about 311 bytes and 141
+    for each sign inline, 633 and 137 for each sign on a line of its own (a sign is a command, or a character that is
+    not a space or a brace). Measured on 939 pages of the reader with 148,000 formulas: the estimate of a page is
+    within 10% for most pages, and within 21% for each page over 500 kB."""
+    def signs(tex: str) -> int:
+        return len(_TEX_SIGN.findall(re.sub(r"&[a-z]+;|&#\d+;", "x", tex)))
+
+    n = len(text.encode())
+    if 'class="tex' in text:
+        n += sum(633 + 137 * signs(m.group(1)) - len(m.group(0).encode()) for m in _TEX_DISPLAY.finditer(text))
+        n += sum(311 + 141 * signs(m.group(1)) - len(m.group(0).encode()) for m in _TEX_INLINE.finditer(text))
+    return n
+
+
+def page_weight(book, v: Volume, blocks: dict[str, str] | None = None) -> Callable[[Page], int]:
+    """The bytes of a page after KaTeX, less the template: the HTML of its parts with their math as rendered()
+    estimates it, the hint, the solution and the answer that go after each exercise and check (`blocks`, by anchor,
+    as details() puts them), and each figure that goes in the page as inline_svg() writes it, with the prefix of its
+    ids (an SVG of inline_max() bytes or less; a larger one or a PNG is a file, and the page has its <img>)."""
+    limit = inline_max()
+    hue = shelf_hue(v.code)
+    blocks = blocks or {}
+    sizes: dict[str, int] = {}
+
+    def fig(name: str) -> int:
+        if name not in sizes:
+            path = figure_file(book, v, name)
+            sizes[name] = 0
+            if path and path.endswith(".svg"):
+                svg = recolour(open(path, encoding="utf-8").read(), hue)
+                if len(svg.encode()) <= limit:
+                    sizes[name] = len(inline_svg(svg, f"{name}--", "", name, svg_size(svg)).encode())
+        return sizes[name]
+
+    def text(t: str) -> int:
+        return rendered(t) + sum(fig(n) for n in _FIG_REF.findall(t))
+
+    def after(ident: str) -> int:           # the <details> of details(), with a summary of some 100 bytes
+        return sum(100 + text(blocks[a]) for a in (f"hint-{ident}", f"sol-{ident}", f"ans-{ident}") if a in blocks)
+
+    return lambda pg: sum(text(x.html) + sum(after(i) for i in _AFTER.findall(x.html)) for x in pg.parts)
+
+
+def pieces_of(pages: list[Page], most: int, weight: Callable[[Page], int] | None = None) -> list[list[str]]:
+    """The slugs of the sections on each page, in the order of reading: the fewest pages of `most` bytes or less
+    each (a section larger than that alone), cut as evenly as they can be (the least sum of the squares of their
+    sizes), and each section alone when `most` is 0. `weight` gives the bytes of a page (page_weight()); without it,
+    the HTML of its parts."""
+    slugs = [pg.parts[0].slug for pg in pages]
+    if not most or not pages:
+        return [[x] for x in slugs]
+    w = [weight(pg) if weight else sum(len(x.html) for x in pg.parts) for pg in pages]
+    k, size = 0, None           # the fewest pages: each page takes the next section while it fits
+    for n in w:
+        if size is not None and size + n <= most:
+            size += n
+        else:
+            k, size = k + 1, n
+    at = [0]
+    for n in w:
+        at.append(at[-1] + n)
+    cnt = len(w)
+    # cost[j][i]: the least sum of squares of the first i sections on j pages; back[j][i]: where the last page starts
+    inf = float("inf")
+    cost = [[inf] * (cnt + 1) for _ in range(k + 1)]
+    back = [[0] * (cnt + 1) for _ in range(k + 1)]
+    cost[0][0] = 0
+    for j in range(1, k + 1):
+        for i in range(j, cnt + 1):
+            for b in range(j - 1, i):
+                size = at[i] - at[b]
+                if (size > most and i - b > 1) or cost[j - 1][b] == inf:
+                    continue
+                c = cost[j - 1][b] + size * size
+                if c < cost[j][i]:
+                    cost[j][i], back[j][i] = c, b
+    out: list[list[str]] = []
+    i = cnt
+    for j in range(k, 0, -1):
+        b = back[j][i]
+        out.append(slugs[b:i])
+        i = b
+    return out[::-1]
+
+
+def join_pages(pages: list[Page], groups: list[list[str]], relocated: list[tuple[str, str]]) -> list[Page]:
+    """The pages of the sections of a chapter after the join of the sections of each group (pieces_of()) on the page
+    of the first of them. A section that no group names keeps its page. `relocated` gets the old URL and the anchor
+    on the new page of each section after the first of a page."""
+    of = {slug: i for i, g in enumerate(groups) for slug in g}
+    out: list[Page] = []
+    lead: dict[int, Page] = {}
+    for pg in pages:
+        i = of.get(pg.parts[0].slug)
+        if i is None:
+            out.append(pg)
+        elif i not in lead:
+            lead[i] = pg
+            out.append(pg)
+        else:
+            first = lead[i]
+            relocated.append((pg.url, f"{first.url}#{pg.parts[0].ident}"))
+            first.parts += pg.parts
+            first.joined = True
+            srcs = [x.source for x in headed(first) if x.source]
+            first.source = os.path.commonpath(srcs) + "/" if srcs else ""
+    return out
+
+
+def on_page(pg: Page, s) -> str:
+    """The list of the sections of a joined page, at its top, each a link to its anchor."""
+    items = "\n".join(f'<li><a href="#{x.ident}">{heading(x)[0]}</a></li>' for x in headed(pg))
+    return f'<nav class="in-chapter on-page" aria-label="{s("site.on_page")}">\n<p class="label">' \
+           f'{s("site.on_page")}</p>\n<ol>\n{items}\n</ol>\n</nav>'
+
+
+def entries(pg: Page) -> list[tuple[str, Part]]:
+    """The links of a page in a list of pages: the page, and on a joined page each section after the first at its
+    anchor."""
+    return [(pg.url if i == 0 else f"{pg.url}#{x.ident}", x) for i, x in enumerate(headed(pg))]
+
+
+def exercises_at(rows: list, part_at: int = 1) -> int:
+    """The place of the exercises in a list of links of a chapter (rows of (url, part, ...)), else its end: the notes
+    and the summary go before it."""
+    return next((i for i, r in enumerate(rows) if r[part_at].kind == "part" and r[part_at].slug == "exercises"),
+                len(rows))
+
+
 def part_html(x: Part, lang: str) -> str:
     """The HTML of a part in its page; a folded part is in a <section> with the id of its name."""
     text = in_english(x.html, lang) if x.english else x.html
     return f'<section class="chapter-part" id="{x.slug}">\n{text}\n</section>' if folded(x) else text
 
 
-def redirects(prefixes: list[str], moved: list[tuple[str, str]] = ()) -> str:
+def section_rules(moved: list[tuple[str, str]], relocated: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    """The sections on the page of another section (`relocated`: the old URL and the new one with its anchor, English
+    first, in the order of the volumes) that get a static rule of _redirects: as many as fit after the rules of the
+    parts on a joined page (`moved`), with SPARE_RULES free for more volumes. The 404 page of the site sends the
+    others (site/moved.js)."""
+    return list(relocated)[:max(0, STATIC_RULES - SPARE_RULES - len(moved))]
+
+
+def redirects(prefixes: list[str], moved: list[tuple[str, str]] = (),
+              relocated: list[tuple[str, str]] = ()) -> str:
     """The rules of _redirects that send the old pages of the folded parts to their place on the chapter page, for
-    the reader of each language (its URL path, as /read/ and /vi/read/), and the old page of each file of the guide
-    (`moved`: the old URL and the new one) to its anchor on the page of the guide.
+    the reader of each language (its URL path, as /read/ and /vi/read/), the old page of each file of the guide
+    (`moved`: the old URL and the new one) to its anchor on the page of the guide, and the old page of each section
+    that section_rules() takes from `relocated` to its anchor on its new page.
 
     The parts on a joined page (joint()) have a static rule each: a rule with a placeholder in a part of a name, as
     /read/:code/:v-answers/, would also take a page such as a1-milestone-answers, since the host reads _redirects
@@ -956,7 +1157,7 @@ def redirects(prefixes: list[str], moved: list[tuple[str, str]] = ()) -> str:
     STATIC_RULES), and a static rule after the first dynamic one counts as dynamic, so the static rules come first."""
     lines = ["# made by mhb/reader.py of tamnd/math3-agent: some parts of a volume share a page, and "
              "the notes and the summary of a chapter are on its page"]
-    lines += [f"{old} {new} 301" for old, new in moved]
+    lines += [f"{old} {new} 301" for old, new in list(moved) + section_rules(list(moved), relocated)]
     dynamic = [f"{p}:code/:chapter/{name}/ {p}:code/:chapter/#{name} 301" for p in prefixes for name in FOLDED]
     if len(moved) > STATIC_RULES or len(dynamic) > DYNAMIC_RULES:
         raise Fault(f"_redirects would have {len(moved)} static rules and {len(dynamic)} dynamic ones; the build takes "
@@ -965,6 +1166,23 @@ def redirects(prefixes: list[str], moved: list[tuple[str, str]] = ()) -> str:
 
 
 STATIC_RULES, DYNAMIC_RULES = 1900, 100      # Cloudflare takes 2,000 static rules: a margin of 100
+SPARE_RULES = 200       # static rules kept free for the parts of more volumes (the sections take the rest)
+
+
+def moved_map(relocated: list[tuple[str, str]], prefix: str = "/read/") -> dict[str, dict[str, str]]:
+    """The map of the 404 page of the site (site/moved.js) for the old URL of each section on the page of another
+    one (`relocated`, of the reader at `prefix`): {"<code>/<chapter>/": {"<old section>": "<section>/#<anchor>"}}.
+    The URLs are the same in each language, so the script reads the map for the path after /read/ or
+    /<lang>/read/."""
+    out: dict[str, dict[str, str]] = {}
+    for old, new in relocated:
+        if not (old.startswith(prefix) and new.startswith(prefix)):
+            continue
+        code, chapter, section = old[len(prefix):].strip("/").split("/")
+        at = f"{code}/{chapter}/"
+        assert new[len(prefix):].startswith(at), (old, new)
+        out.setdefault(at, {})[section] = new[len(prefix) + len(at):]
+    return out
 
 
 def in_english(text: str, lang: str) -> str:
@@ -975,12 +1193,12 @@ def in_english(text: str, lang: str) -> str:
 
 def in_chapter(pg: Page, pages: list[Page], s) -> str:
     """The list of the pages of a chapter, at the end of its opening page."""
-    rows = [(x.url, heading(x.parts[0])[0]) for x in pages if x.chapter is pg.chapter and x is not pg]
-    at = next((i for i, (u, _) in enumerate(rows) if u.endswith("/exercises/")), len(rows))
-    rows[at:at] = [(f"{pg.url}#{x.slug}", heading(x)[0]) for x in pg.parts if folded(x)]
+    rows = [r for x in pages if x.chapter is pg.chapter and x is not pg for r in entries(x)]
+    at = exercises_at(rows)
+    rows[at:at] = [(f"{pg.url}#{x.slug}", x) for x in pg.parts if folded(x)]
     if not rows:
         return ""
-    items = "\n".join(f'<li><a href="{u}">{t}</a></li>' for u, t in rows)
+    items = "\n".join(f'<li><a href="{u}">{heading(x)[0]}</a></li>' for u, x in rows)
     return f'<nav class="in-chapter" aria-label="{s("site.in_chapter")}">\n<p class="label">' \
            f'{s("site.in_chapter")}</p>\n<ol>\n{items}\n</ol>\n</nav>'
 
@@ -1057,14 +1275,16 @@ def toc(w: Web, current: Page | None, s, with_head: bool = True) -> str:
         cmark = ' aria-current="page"' if head is current else ""
         sub = ""
         if current is not None and current.chapter is pg.chapter:
-            items = [(x.url, x.title_html, x is current) for x in w.pages if x.chapter is pg.chapter and x is not head]
+            # a joined page: each section, the first with the mark of the current page
+            items = [(u, part, x is current and u == x.url) for x in w.pages
+                     if x.chapter is pg.chapter and x is not head for u, part in entries(x)]
             if head.split:              # the notes and the summary, on the opening page, before the exercises
-                at = next((i for i, x in enumerate(items) if x[0].endswith("/exercises/")), len(items))
-                items[at:at] = [(f"{head.url}#{x.slug}", heading(x)[0], False) for x in head.parts if folded(x)]
+                at = exercises_at(items)
+                items[at:at] = [(f"{head.url}#{x.slug}", x, False) for x in head.parts if folded(x)]
             if items:
                 sub = "<ol>" + "".join(
-                    f'<li><a href="{u}"{" aria-current=\"page\"" if cur else ""}>{t}</a></li>'
-                    for u, t, cur in items) + "</ol>"
+                    f'<li><a href="{u}"{" aria-current=\"page\"" if cur else ""}>{heading(part)[0]}</a></li>'
+                    for u, part, cur in items) + "</ol>"
         rows.append(f'<li class="toc-chapter"><a href="{head.url}"{cmark}>{head.title_html}</a>{sub}</li>')
     top = f'<p class="toc-head"><a href="{w.url}">{html.escape(w.volume.code)} {html.escape(w.volume.title)}</a></p>'
     return (top if with_head else "") + f'<ol class="toc-list">{"".join(rows)}</ol>'
@@ -1095,6 +1315,7 @@ def inline_tex(text: str) -> str:
 
 def meta(text: str, n: int = 160) -> str:
     text = re.sub(r"<svg\b.*?</svg>", " ", text, flags=re.S)       # the pictures in the page have no text to give
+    text = re.sub(r'<nav class="in-chapter on-page".*?</nav>', " ", text, flags=re.S)    # nor the list of a page
     t = re.sub(r"\s+", " ", plain(text)).strip()
     if len(t) > n:
         t = t[:n].rsplit(" ", 1)[0] + " ..."
@@ -1278,15 +1499,17 @@ def run(book, out: str, layout: str = "", volumes: str = "all", prefix: str = "/
         downloads: str = "auto", base: str = SITE_URL, home: str = "/", alts: list[Alt] | None = None,
         splits: dict[str, dict[int, bool]] | None = None, shared: tuple[str, str] | None = None,
         after: Callable[[str], object] | None = None,
-        joins: dict[str, dict[str, bool]] | None = None) -> tuple[list[Web], list[str]]:
+        joins: dict[str, dict[str, bool]] | None = None,
+        pieces: dict[str, dict[int, list[list[str]]]] | None = None) -> tuple[list[Web], list[str]]:
     """Write the reader of a book into `out`, for the URL path `prefix`. In a site of several languages, `alts` are
     the languages (each page links the same page in the others), `home` is the home page of this language, and
     `splits` the choice of the English reader for each chapter of each volume (one page or a page for each
-    section), and `joins` its choice for each group of parts that may share a page (joint()), so that a translated
-    reader has the URLs of English. `shared` is the folder and the URL path of the English reader, written before: a
-    figure, a style sheet or a script with the same bytes, or a cover with the same picture, links the English file
-    (one copy in the site). `after` gets the folder of each volume when its figures are written (if it has figure
-    files) and again when its pages are written."""
+    section), `joins` its choice for each group of parts that may share a page (joint()), and `pieces` the sections
+    on each page of each chapter (pieces_of()), so that a translated reader has the URLs of English. `shared` is the
+    folder and the URL path of the English reader, written before: a figure, a style sheet or a script with the same
+    bytes, or a cover with the same picture, links the English file (one copy in the site). `after` gets the folder
+    of each volume when its figures are written (if it has figure files) and again when its pages are written.
+    The reader also gets sitemap.xml with each of its pages (sitemap())."""
     s = book.s
     faults: list[str] = []
     want = None if volumes == "all" else {c.strip() for c in volumes.split(",")}
@@ -1340,7 +1563,7 @@ def run(book, out: str, layout: str = "", volumes: str = "all", prefix: str = "/
 
     for v in chosen:
         webs.append(build_volume(book, v, prefix, split_mode, out, faults, (splits or {}).get(v.code), ready, shared,
-                                 (joins or {}).get(v.code)))
+                                 (joins or {}).get(v.code), (pieces or {}).get(v.code)))
         hand_over(webs[-1])
     link_all(webs, faults)
     tpl = open(layout, encoding="utf-8").read() if layout and os.path.exists(layout) else FALLBACK
@@ -1487,4 +1710,14 @@ def run(book, out: str, layout: str = "", volumes: str = "all", prefix: str = "/
     with open(os.path.join(out, "volumes.json"), "w", encoding="utf-8") as f:
         json.dump({"commit": sha, "date": date, "lang": lang, "css": shelf_url, "volumes": summary,
                    "next": upcoming}, f, indent=1, ensure_ascii=False)
+    with open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write(sitemap([base + prefix] + [base + u for w in webs for u in [w.url] + [pg.url for pg in w.pages]]))
     return webs, faults
+
+
+def sitemap(urls: list[str]) -> str:
+    """The sitemap of a reader: each of its pages once, at its canonical URL (no old URL of a section). It has no
+    dates: the build does not know when the text of a page changed."""
+    rows = "\n".join(f"  <url><loc>{html.escape(u)}</loc></url>" for u in dict.fromkeys(urls))
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' \
+           f"{rows}\n</urlset>\n"

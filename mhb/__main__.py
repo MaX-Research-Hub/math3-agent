@@ -147,7 +147,7 @@ def behind_note(book, codes: list[str] | None) -> str:
 
 
 def cmd_figs(args) -> int:
-    from . import figs
+    from . import figs, pool
     root = find_root(args.root)
     if args.where:
         lines = figs.where(root, args.where)
@@ -161,11 +161,11 @@ def cmd_figs(args) -> int:
         for path in figs.write_index(root, args.volume):
             print(f"index: {os.path.relpath(path, root)}", file=sys.stderr)
         return 0
-    drawn, failed = figs.run(root, args.volume, only=args.only, force=args.force)
+    drawn, failed = figs.run(root, args.volume, only=args.only, jobs=pool.fig_jobs(), force=args.force)
     print(f"{drawn} figures drawn, {len(failed)} failed", file=sys.stderr)
     for tag in figs.picture_langs(root) if args.lang == "" else [] if args.lang == "en" else [args.lang]:
         try:
-            n, bad = figs.run(root, args.volume, only=args.only, force=args.force, lang=tag)
+            n, bad = figs.run(root, args.volume, only=args.only, jobs=pool.fig_jobs(), force=args.force, lang=tag)
         except ValueError as e:
             raise SystemExit(f"mhb: {e}") from None
         print(f"{n} figures drawn with the labels of {tag} (the sidecars of i18n/), {len(bad)} failed",
@@ -256,12 +256,26 @@ _NICE_AS_HASHED = ('def nice() -> list[str]:\n'
                    '    return ["nice", "-n", "10"] if shutil.which("nice") else []\n\n\n')
 
 
+# The messages of mhb/i18n/*/strings.yaml that no book reads: those of the web reader that came after mhb 0.2.48.
+# book_builder_hash leaves out their lines (each one line, "key: text"), so that a new message of the site builds no
+# book again. A message that the PDF or the EPUB shows may not be here.
+WEB_ONLY = ("site.on_page",)
+
+# The messages that md.py writes into the Markdown of a volume, and that came after mhb 0.2.48: the input key of a
+# volume holds its Markdown, so a new message of this kind builds again only the books that print it.
+IN_MARKDOWN = ("kind.lean_partial", "lean.partial", "lean.partial_link")
+
+
 def _builder_bytes(path: str) -> bytes:
-    """The bytes of a file of book_builder_hash: latex.py with _NICE_AS_HASHED for its nice()."""
+    """The bytes of a file of book_builder_hash: latex.py with _NICE_AS_HASHED for its nice(), and strings.yaml
+    without the lines of WEB_ONLY and IN_MARKDOWN."""
     data = open(path, "rb").read()
     if os.path.basename(path) == "latex.py":
         text = data.decode("utf-8")
         data = _NICE.sub(lambda _: _NICE_AS_HASHED, text, count=1).encode("utf-8")
+    elif os.path.basename(path) == "strings.yaml":
+        lines = data.decode("utf-8").splitlines(keepends=True)
+        data = "".join(x for x in lines if x.split(":", 1)[0] not in WEB_ONLY + IN_MARKDOWN).encode("utf-8")
     return data
 
 
@@ -270,7 +284,8 @@ def book_builder_hash() -> str:
     """A hash of what shapes a book besides its Markdown: the modules of BOOK_MODULES, the templates and the fonts of
     tex/, the filters, the strings of mhb/i18n/, and the versions of pandoc and tectonic. The version of mhb is not in
     it: a release of mhb that does not change these builds no book again. Nor is the priority of the tools
-    (latex.nice, _NICE_AS_HASHED)."""
+    (latex.nice, _NICE_AS_HASHED), nor a message of the site alone (WEB_ONLY), nor a message that the Markdown of a
+    volume holds (IN_MARKDOWN)."""
     h = hashlib.sha256()
     files = [os.path.join(HERE, m) for m in BOOK_MODULES]
     files += sorted(glob.glob(os.path.join(HERE, "i18n", "*", "strings.yaml")))    # not the style rules of the check
@@ -353,7 +368,7 @@ def cmd_build(args) -> int:
     import threading
     import traceback
 
-    from . import bookstore, epub, figs, latex
+    from . import bookstore, epub, figs, latex, pool
     from .book import out_name
     from .fonts import ensure_fonts
     book = load(args)
@@ -383,9 +398,9 @@ def cmd_build(args) -> int:
             print(f"{v.code} {v.title}: no chapters yet, not built", file=sys.stderr)
     # the figures of all the volumes at once, a process for each volume, as many as the cores (figs.run_volumes)
     codes = ",".join(v.code for v in vols)
-    failed = figs.run(book.root, codes)[1] if vols else []
+    failed = figs.run(book.root, codes, jobs=pool.fig_jobs())[1] if vols else []
     if book.lang is not None and vols:        # the pictures with translated labels, where a sidecar gives them
-        failed += figs.run(book.root, codes, lang=book.lang.tag)[1]
+        failed += figs.run(book.root, codes, jobs=pool.fig_jobs(), lang=book.lang.tag)[1]
     for v in vols:
         bad = [f for f in failed if f.startswith(f"{v.code}/")]
         if bad:

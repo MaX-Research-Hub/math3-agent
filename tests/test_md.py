@@ -290,6 +290,58 @@ def test_the_lean_box(handbook):
     assert "The proof in Lean is not complete yet." in book.markdown(book.volume("Y1"))[0]
 
 
+@pytest.mark.parametrize("doc, why", [
+    ("The check.\n\nIn Lean: `c T`. Partial: the step to `C` is left out.", "the step to `C` is left out."),
+    ("Partial: part 2\n  is left out.\n\nMore text.", "part 2 is left out."),
+    ("The whole statement.", None),
+    ("Non-Partial: no.", None),
+    ("Partial:   ", None),
+])
+def test_the_part_that_a_lean_statement_leaves_out(doc, why):
+    from mhb.md import lean_partial
+    assert lean_partial({"docstring": doc}) == why
+    assert lean_partial(None) is None and lean_partial({}) is None
+
+
+def test_a_partial_lean_box(handbook):
+    """A tie whose docstring has "Partial:" gives the box the title "In Lean (partial)" and, in English, the line
+    with the part that Lean leaves out; another language gives a fixed line and the place of the statement."""
+    langs = ("languages:\n"
+             "  - tag: en\n    full_tag: en-US\n    folder: content\n    url: /\n    name: English\n"
+             "    script: Latn\n    order: 1\n    state: source\n"
+             "  - tag: vi\n    full_tag: vi-VN\n    folder: i18n/vi\n    url: /vi/\n    name: Tiếng Việt\n"
+             "    script: Latn\n    order: 2\n    state: planned\n    terminology: i18n/vi/terms.yaml\n")
+    root = handbook({PAIRS: page("Pairs", "::: lean thm:three\n:::\n\n::: lean thm:two\n:::"),
+                     "i18n/languages.yaml": langs})
+    os.makedirs(os.path.join(root, "lean"))
+    decls = [{"label": "thm:three", "name": "Math3.Y1.three", "statement": "theorem three : 1 + 1 + 1 = 3",
+              "axioms": [], "file": "Math3/Y1/Ch01Small.lean", "lines": [41, 44],
+              "docstring": "Three ones.\n\nIn Lean: `three`. Partial: the order of the sum is left out."},
+             {"label": "thm:two", "name": "Math3.Y1.two", "statement": "theorem two : 1 + 1 = 2", "axioms": [],
+              "docstring": "Two ones."}]
+    with open(os.path.join(root, "lean", "book.json"), "w") as f:
+        json.dump({"repository": "o/lean", "commit": "abc123", "decls": decls}, f)
+    book = Book(root)
+    md = book.markdown(book.volume("Y1"))[0]
+    assert md.count('title="In Lean (partial)"') == 1 and md.count('title="In Lean"') == 1
+    assert "The Lean statement covers only part of the text: the order of the sum is left out." in md
+    assert md.index("covers only part") < md.index("Lean name: `Math3.Y1.three`") < md.index("Math3.Y1.two")
+    book = Book(root, "vi")
+    md = book.markdown(book.volume("Y1"))[0]
+    assert md.count('title="Trong Lean (một phần)"') == 1 and "the order of the sum" not in md
+    assert ("Phát biểu trong Lean chỉ bao quát một phần của văn bản. Chú thích của phát biểu trong math3-lean, "
+            "[Math3/Y1/Ch01Small.lean, dòng 41](https://github.com/o/lean/blob/abc123/Math3/Y1/Ch01Small.lean#L41), "
+            "cho biết phần nào.") in md
+
+
+def test_the_messages_of_a_partial_box_keep_the_key_of_the_books():
+    """book_builder_hash leaves out the lines of IN_MARKDOWN: the Markdown of a volume, in its key, holds them."""
+    from mhb import __main__ as m
+    path = os.path.join(os.path.dirname(m.__file__), "i18n", "en", "strings.yaml")
+    data = m._builder_bytes(path).decode("utf-8")
+    assert "lean.partial" not in data and "kind.lean_partial" not in data and "kind.lean: " in data
+
+
 def test_a_long_lean_statement_is_cut_in_print(handbook):
     """The PDF and the EPUB show the first LEAN_LINES lines of a long statement and where the rest is; the site
     shows all of it (.lean-full), and a short statement stays whole."""
@@ -516,6 +568,59 @@ def test_a_bar_in_the_math_of_a_table_row_is_a_fault(handbook):
     got = [d for d in check(Book(root)) if d.code == "S011"]
     assert [(d.level, d.line, d.col) for d in got] == [("fault", 7, 25)]
     assert "write $A\\lvert z\\rvert^2 = B$" in got[0].hint
+
+
+# ------------------------------------------------------------------ TeX in a table row outside $...$ (S013)
+@pytest.mark.parametrize("row, got", [
+    ("| $x$ | the angle \\alpha of the lines |", (18, "\\alpha")),
+    ("| $F$ | the field F_p of p elements |", (18, "F_p")),
+    ("| $E$ | the curve y^2 = x^3 - x |", (18, "y^2")),
+    ("| $N$ | the count N_{n} of points |", (18, "N_{")),
+    ("| $\\alpha$ | the angle $x_1$, `a_b` and `\\alpha` in code, the snake_case word |", None),
+    ("| $a$ | b |", None),
+    ("The field F_p in a paragraph is not a row.", None),
+])
+def test_tex_in_a_table_row(row, got):
+    from mhb.md import table_tex
+    assert table_tex(row) == got
+
+
+def test_tex_in_a_table_row_is_a_warning(handbook):
+    """S013 is a warning in a row of a table; display math and a paragraph are right."""
+    body = ("| Symbol | Meaning |\n| :--- | :--- |\n| $E$ | the curve y^2 = x^3 - x |\n| $F$ | the field $F_p$ |\n\n"
+            "$$\n| x |^2\n$$\n\nIn a paragraph F_p is not checked.")
+    root = handbook({PAIRS: page("Pairs", body)})
+    got = [d for d in check(Book(root)) if d.code == "S013"]
+    assert [(d.level, d.line, d.col) for d in got] == [("warning", 7, 19)]
+    assert "y^2" in got[0].msg
+
+
+# ------------------------------------------------------------------ a formula in words in a summary (S014)
+@pytest.mark.parametrize("row, lang, got", [
+    ("| $x$ | the angle alpha of the lines |", "en", "alpha"),
+    ("| $f$ | f(x) = 0 at the roots |", "en", "="),
+    ("| $a$ | a -> b, the map |", "en", "->"),
+    ("| $B$ | the beta numbers, the gamma function and the Dirac delta |", "en", None),
+    ("| $B$ | các số beta và hàm gamma |", "vi", None),
+    ("| $p$ | số pi của đường tròn |", "vi", None),
+    ("| $p$ | the number pi |", "en", "pi"),
+    ("| $a$ | $a = b$, `x = 1`, [@thm:pairs] and <br> |", "en", None),
+    ("| $a$ | the angle \\alpha |", "en", None),     # S013, not S014
+    ("The angle alpha in a paragraph is not a row.", "en", None),
+])
+def test_a_formula_in_words_in_a_row(row, lang, got):
+    from mhb.md import summary_formula
+    assert summary_formula(row, lang) == got
+
+
+def test_a_formula_in_words_is_a_warning_only_in_a_summary(handbook):
+    """S014 warns in a row of summary.md; the same row in a section is right."""
+    row = "| Symbol | Meaning |\n| :--- | :--- |\n| $f$ | f(x) = 0 at the roots |\n"
+    root = handbook({PAIRS: page("Pairs", row),
+                     "content/Y1-counting/01-small-numbers/summary.md": page("Summary", row)})
+    got = [d for d in check(Book(root)) if d.code == "S014"]
+    assert [(d.level, d.path.endswith("summary.md")) for d in got] == [("warning", True)]
+    assert "=" in got[0].msg
 
 
 # ------------------------------------------------------------------ curly quotes in pandoc attributes (S007)

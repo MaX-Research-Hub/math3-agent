@@ -32,6 +32,7 @@ covers from site/<folder>/read/volumes.json, and the row of volumes to come from
 
 from __future__ import annotations
 
+import json
 import os
 import subprocess
 import sys
@@ -198,11 +199,11 @@ def write_pages(root: str, site: str, volume: str = "all", split: str = "auto", 
         raise SystemExit(f"mhb: {root} has no content/ folder; give the handbook with --root")
     langs = site_languages(root, lang)
     if draw:
-        from . import figs
-        drawn, failed = figs.run(root, "all")
+        from . import figs, pool
+        drawn, failed = figs.run(root, "all", jobs=pool.fig_jobs())
         print(f"{drawn} figures drawn, {len(failed)} failed", file=sys.stderr)
         for x in langs:
-            drawn, failed = figs.run(root, "all", lang=x.tag)
+            drawn, failed = figs.run(root, "all", jobs=pool.fig_jobs(), lang=x.tag)
             print(f"{drawn} figures drawn with the labels of {x.tag}, {len(failed)} failed", file=sys.stderr)
     out = os.path.abspath(out) if out else os.path.join(site, "site", "read")
     layout = layout or os.path.join(site, "shell", "layout", "page.html")
@@ -227,21 +228,37 @@ def write_pages(root: str, site: str, volume: str = "all", split: str = "auto", 
         moved = [m for w in webs for m in w.moved]
         splits = {w.volume.code: w.splits for w in webs}
         joins = {w.volume.code: w.joined for w in webs}
+        pieces = {w.volume.code: w.pieces for w in webs}
+        relocated = [m for w in webs for m in w.relocated]
+        relocated_all = list(relocated)          # English first, then each language, each in the order of the volumes
         outs = {english.tag: out}
         for x, tb, codes in others:
             lout = os.path.join(os.path.dirname(out), x.url.strip("/"), "read")
             webs, faults = reader.run(tb, lout, layout, volumes=",".join(sorted(codes)), prefix=f"{x.url}read/",
-                                      home=x.url, splits=splits, shared=(out, "/read/"), joins=joins, **kw)
+                                      home=x.url, splits=splits, shared=(out, "/read/"), joins=joins,
+                                      pieces=pieces, **kw)
             bad = report(webs, faults, x.tag) or bad
             moved += [m for w in webs for m in w.moved]
+            relocated_all += [m for w in webs for m in w.relocated]
             outs[x.tag] = lout
-        # the old pages of the notes and the summary of a chapter go to their place on the chapter page, and those of
-        # the parts on a joined page (reader.joint()) to theirs on it; build.sh copies <site>/site/_redirects into
-        # public/
+        # the old pages of the notes and the summary of a chapter go to their place on the chapter page, those of
+        # the parts on a joined page (reader.joint()) to theirs on it, and those of as many sections on the page of
+        # another section as fit to their anchors; build.sh copies <site>/site/_redirects into public/
         with open(os.path.join(os.path.dirname(out), "_redirects"), "w", encoding="utf-8") as f:
-            f.write(reader.redirects(["/read/"] + [f"{x.url}read/" for x, _, _ in others], moved))
-        print(f"_redirects: {len(moved)} static rules for the parts on a joined page (at most {reader.STATIC_RULES})",
+            f.write(reader.redirects(["/read/"] + [f"{x.url}read/" for x, _, _ in others], moved, relocated_all))
+        ruled = len(reader.section_rules(moved, relocated_all))
+        print(f"_redirects: {len(moved)} static rules for the parts on a joined page and {ruled} for the sections on "
+              f"the page of another section (at most {reader.STATIC_RULES}, {reader.SPARE_RULES} kept free)",
               file=sys.stderr)
+        # the map of the 404 page of the site (site/moved.js) for each old URL of a section on the page of another
+        # section, at /read/moved.json (the URLs of each language are those of English)
+        if relocated:
+            with open(os.path.join(out, "moved.json"), "w", encoding="utf-8") as f:
+                json.dump(reader.moved_map(relocated), f, sort_keys=True, separators=(",", ":"))
+                f.write("\n")
+        print(f"moved.json: {len(relocated)} sections on the page of another section (MHB_JOIN_KB); "
+              f"{len(relocated_all) - ruled} old URLs of all languages have no rule in _redirects and go through the "
+              "404 page", file=sys.stderr)
         if others:
             n = reader.fix_alternates(alts, outs)
             if n:
