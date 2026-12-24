@@ -5,7 +5,7 @@
 ```sh
 H=../../math3-handbook
 npm install && mkdir -p out
-for v in S17 S19; do uv run mhb number --root $H --volume $v > out/num-$v.txt; done
+for v in S17 S19 F1 N1; do uv run mhb number --root $H --volume $v > out/num-$v.txt; done
 node build.js $H/i18n/it/S19-trigonometry/07-waves S19-07-waves out out/onde.html
 npx playwright install chromium
 node S19-07-waves/prova.js playwright out/onde.html

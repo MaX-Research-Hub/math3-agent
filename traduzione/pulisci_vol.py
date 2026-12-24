@@ -395,7 +395,6 @@ R += [
     ),
     (r"\bguardarTi dal cadere ci\b", "evitarlo"),
     (r"\bfattorizzazion[ei]\b", "scomposizione"),
-    (r"\bschizz[oi]\b|\babbozz[oi]\b", lambda m: "grafic" + m[0][-1]),
     (r"\bde' ", "dei "),
     (r"\bdegli insiemi\b", "degli insiemi"),
     (r"\bfunzione inversa\b", "funzione inversa"),
