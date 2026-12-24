@@ -1,0 +1,4 @@
+#!/bin/sh
+# Sostituto locale di tectonic: compila con xelatex (TeX Live)
+[ "$1" = "--version" ] && { echo "xelatex (TeX Live 2023)"; exit 0; }
+exec xelatex -interaction=nonstopmode -halt-on-error "$3"
