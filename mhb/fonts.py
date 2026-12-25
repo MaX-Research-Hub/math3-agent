@@ -11,6 +11,7 @@ import functools
 import glob
 import os
 import re
+import shutil
 import subprocess
 import tempfile
 
@@ -52,13 +53,21 @@ def _find(name: str) -> str | None:
         p = os.path.join(d, name)
         if os.path.exists(p):
             return p
-    return None
+    return _kpsewhich(name) if not shutil.which("tectonic") else None
+
+
+@functools.cache
+def _kpsewhich(name: str) -> str | None:
+    """The font in TeX Live, on a computer that has XeLaTeX and no tectonic."""
+    if not shutil.which("kpsewhich"):
+        return None
+    return subprocess.run(["kpsewhich", name], capture_output=True, text=True).stdout.strip() or None
 
 
 def ensure_fonts():
     """Make tectonic fetch every font of the chain into its cache, so that fontTools can read them."""
     names = sorted(set(TEXT_FONTS) | {f for _, f in CHAIN})
-    if all(_find(n) for n in names):
+    if all(_find(n) for n in names) or not shutil.which("tectonic"):
         return
     body = "".join(rf"\newfontfamily\f{'abcdefghijklmnop'[i]}{{{n}}}" for i, n in enumerate(names))
     doc = r"\documentclass{article}\usepackage{fontspec}" + body + r"\begin{document}x\end{document}"
@@ -77,10 +86,11 @@ def cmap(name: str) -> frozenset:
 
 
 class Fallback:
-    def __init__(self, keep: str = ""):
-        """`keep`: letters that stay in the text font, though not every font of TEXT_FONTS has them."""
+    def __init__(self, keep: str = "", fonts: tuple[str, ...] = ()):
+        """`keep`: letters that stay in the text font, though not every font of TEXT_FONTS has them. `fonts`: more
+        text fonts, those of an edition."""
         ensure_fonts()
-        self.common = set.intersection(*(set(cmap(f)) for f in TEXT_FONTS))
+        self.common = set.intersection(*(set(cmap(f)) for f in [*TEXT_FONTS, *fonts]))
         self.common |= {ord(c) for c in keep if ord(c) in cmap(TEXT_FONTS[0])}
         self.memo: dict[str, str | None] = {}
         self.missing: dict[str, int] = {}

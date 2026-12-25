@@ -51,3 +51,22 @@ Il terzo argomento, facoltativo, è un file JSON con `immagine`, `alt`, `curator
 Con la variabile `LIBRI`, un file JSON con nome, peso e indirizzo dei file da scaricare, la pagina di ogni volume mostra i pulsanti PDF ed ePub: solo per i file `<pagina>.pdf` e `<pagina>.epub` che ci sono. `sito/da-rifare.js` elenca i volumi pronti i cui file mancano o sono vecchi, confrontando una firma del testo e degli strumenti. I file stanno nella release `libri` di MaX-Research-Hub/matematica, e il workflow `libri.yml` di quel repository li rifà ogni notte quando serve.
 
 Il sito esce da un repository a parte, MaX-Research-Hub/matematica: il suo workflow prende `main` di questo repository e il ramo `it/S19-onde` di math3-handbook, costruisce le pagine e le pubblica su GitHub Pages.
+
+## Il PDF da stampare e l'ePub
+
+```sh
+interattivo/stampa/stampa.sh ../math3-handbook /tmp/stampa S14
+```
+
+Il terzo argomento è il codice di un volume pronto in `sito/volumi.json`, anche una raccolta di capitoli (`ANALISI1`). Nella cartella di uscita restano `<pagina>.pdf` e `<pagina>.epub`; se qualcosa non riesce il comando esce con un errore.
+
+`stampa/` contiene la copertina (`copertina.js`, con il disegno dello scaffale) e i testi dell'edizione (`edizione.yaml`). Il resto lo fa `mhb build --edition`: PDF in A4 con la virgola decimale e un codice QR accanto alle figure che sul sito sono interattive, ePub con le formule come testo o immagini, perché molte app di lettura non leggono MathML. Una figura aggiunta con `dopo` in `libro.json` diventa una riga con il suo collegamento. Il codice sta in `mhb/edition.py`, `mhb/collection.py` (le raccolte, anche da più volumi), `mhb/epubmath.py` e `tex/edition.sty`.
+
+Che cosa serve su Ubuntu 24.04:
+
+- da apt: `texlive-xetex texlive-latex-extra texlive-pictures texlive-fonts-extra texlive-lang-italian poppler-utils fonts-cabin`;
+- pandoc, l'archivio per Linux da github.com/jgm/pandoc come in `.github/workflows/ci.yml` (provato con pandoc 3.14): quello di apt è troppo vecchio;
+- `uv` (Python e pacchetti vengono da `uv.lock`) e Node 22, con `npm ci` in `interattivo/`;
+- Chromium per la copertina: `npx playwright install --with-deps chromium` in `interattivo/`, oppure `CHROMIUM=/percorso/di/chrome` per usarne uno già installato, per esempio `/usr/bin/google-chrome`.
+
+Non serve Tectonic: se non c'è, `mhb` usa XeLaTeX. Un volume richiede da uno a tre minuti.

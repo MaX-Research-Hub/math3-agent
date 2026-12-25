@@ -16,7 +16,7 @@ import json
 import os
 import re
 
-from . import concepts, content, index, notation, solutions
+from . import collection, concepts, content, index, notation, solutions
 from .content import Chapter, File, Volume
 from .diag import Diags
 from .md import Converter, State
@@ -32,6 +32,7 @@ class Book:
         self.series = self.content.series
         self.volumes = self.content.volumes
         self.s = Strings(lang, root=self.root)
+        self.edition = None           # edition.Edition of a book with its own look (mhb build --edition)
         self.lang = None              # languages.Language of a translated book, None for English
         if lang != "en":
             from . import languages, translation
@@ -78,6 +79,12 @@ class Book:
                          drafts={x.code for x in self.volumes if x.planned})
         if self.lang is not None:
             conv.fig_variant = "." + self.lang.folder
+        if v.sources:
+            conv.volume, conv.figdir, conv.given = v.sources[0], self.figdir(v.sources[0]), v.given
+            if len({x.code for x in v.sources}) == 1:       # the text speaks of one volume: no need to name it
+                conv.bare = {v.sources[0].code}
+        if self.edition is not None:
+            conv.live = {n: lambda chap, n=n: self.edition.url(v.code, chap, n) for n in self.edition.live(v.code)}
         return conv
 
     def collect(self):
@@ -85,7 +92,15 @@ class Book:
         if self._collected:
             return
         for v in self.volumes:
-            self._volume(v, self.converter(v, collect=True))
+            if not v.sources:
+                self._volume(v, self.converter(v, collect=True))
+        for v in self.volumes:
+            if v.sources:
+                collection.numbers(self.state.labels, v)
+                conv = self.converter(v, collect=True)
+                conv.labels = {}
+                self._volume(v, conv)
+                self.state.labels.update(conv.labels)
         self._collected = True
 
     def markdown(self, v: Volume) -> tuple[str, dict, Converter]:
@@ -109,7 +124,9 @@ class Book:
             out.append(self._untranslated(f) + conv.file(f, "front"))
             if not conv.collect:
                 out.append(self._works_list(self._works(conv.cited, conv, f.rel), f"works-{f.slug}"))
-        for ch in v.chapters:
+        for i, ch in enumerate(v.chapters):
+            if v.sources:
+                conv.volume, conv.figdir = v.sources[i], self.figdir(v.sources[i])
             out.append(self._chapter(v, ch, conv))
         for i, f in enumerate(v.back):
             letter = chr(ord("A") + i)
@@ -129,18 +146,19 @@ class Book:
     def _chapter(self, v: Volume, ch: Chapter, conv: Converter) -> str:
         n = str(ch.num)
         conv.start_chapter(n)
-        vi = self.volumes.index(v)
+        src = conv.volume               # v, or the volume of the chapter in a collection
+        vi = self.volumes.index(src)
         head = File(os.path.join(ch.dir, "chapter.yaml"), ch.yaml_rel, {"title": ch.title}, "", 1, "")
         out = [conv.heading(1, head, n, ch.label)]
         if ch.index:
-            conv.at(concepts.file_key(v.code, ch.folder, "index.md"), (vi, ch.num, concepts.INDEX))
+            conv.at(concepts.file_key(src.code, ch.folder, "index.md"), (vi, ch.num, concepts.INDEX))
             out.append(self._untranslated(ch.index) + conv.file(ch.index, "index"))
         for k, f in enumerate(ch.sections, 1):
-            conv.at(concepts.file_key(v.code, ch.folder, os.path.basename(f.path)), (vi, ch.num, k))
+            conv.at(concepts.file_key(src.code, ch.folder, os.path.basename(f.path)), (vi, ch.num, k))
             out.append(conv.heading(2, f, f"{n}.{k}", f"sec:{f.slug}"))
             out.append(self._untranslated(f) + conv.file(f, "section"))
         conv.sec = n
-        conv.at(f"{v.code}/{ch.folder}/parts", (vi, ch.num, concepts.PARTS))
+        conv.at(f"{src.code}/{ch.folder}/parts", (vi, ch.num, concepts.PARTS))
         for f, part in ((ch.notes, "notes"), (ch.summary, "summary"), (ch.exercises, "exercises")):
             if f is None:
                 continue
@@ -174,7 +192,7 @@ class Book:
             if r is None:
                 conv.diags.fault(rel, 1, 1, "R005", f"the source {k} is not in refs/")
                 continue
-            out.append(f"[]{{#{conv.cite_anchor(k)}}}{r.cite(self.s)}")
+            out.append(f"[]{{#{conv.cite_anchor(k)}}}{r.cite(self.s, notes=self.edition is None)}")
         return out
 
     def _works_list(self, works: list[str], ident: str) -> str:

@@ -458,9 +458,13 @@ class Converter:
                  collect: bool = False, diags: Diags | None = None, concepts=None, allowed: set[str] | None = None,
                  codes: set[str] | None = None, drafts: set[str] | None = None):
         self.volume = volume            # content.Volume
+        self.code = volume.code         # the book that a label belongs to: its volume, or a collection (collection.py)
+        self.given: dict[str, str] = {}   # in a collection: the numbers of the statements that its first pages repeat
+        self.bare: set[str] = set()     # the volumes that a reference does not name
         self.s = strings
         self.text_lang = strings.lang    # the language of the file being converted
         self._loc: tuple | None = None   # the words of a citation locator in the language (_locator)
+        self.live = {}                   # in an edition: the figures that are interactive on the site, and their URL
         self.fig_variant = ""            # in a translated book: ".vi", the translated pictures <name>.vi.pdf
         self.state = state
         self.labels = state.labels
@@ -544,7 +548,7 @@ class Converter:
             self.diags.fault(self._path, self._line0 + i, 1, "R001", f"the label {key} is defined twice",
                              f"the first is at {old.path}:{old.line}")
             return
-        self.labels[key] = Label(self.volume.code, kind, number, anchor, self._path, self._line0 + i, self.sec,
+        self.labels[key] = Label(self.code, kind, number, anchor, self._path, self._line0 + i, self.sec,
                                  title)
 
     def heading(self, level: int, f, number: str, key: str = "", ident: str = "") -> str:
@@ -676,7 +680,7 @@ class Converter:
         if plain or self.collect:
             return text
         lab = self.labels.get(h.label)
-        local = lab is not None and lab.volume == self.volume.code
+        local = lab is not None and lab.volume == self.code
         out = f"[{text}](#{lab.anchor})" if local else text
         if lab is not None and cid not in self.used and (h.volume, str(h.chapter)) != (self.volume.code, self.chap):
             where = self.s("concept.home", volume=h.volume, section=lab.number or lab.title)
@@ -705,7 +709,7 @@ class Converter:
             text = lab.title + part
         else:
             text = self.s("ref.unnumbered", word=self.s(f"kind.{lab.kind}"), section=lab.section) + part
-        if lab.volume != self.volume.code and not bare:
+        if lab.volume != self.code and lab.volume not in self.bare and not bare:
             return self.s("ref.other_volume", volume=lab.volume, ref=text), lab
         return text, lab
 
@@ -804,7 +808,7 @@ class Converter:
                 self.open_ref(i, key)
                 return text
             return m.group(0)          # not a reference, as an address
-        if lab.volume != self.volume.code:
+        if lab.volume != self.code:
             if re.search(r"(?<![\w.-])" + re.escape(lab.volume) + r",?[ \t]+$", m.string[:m.start()]):
                 return self.ref_text(key, part, bare=True)[0]       # "A1, @thm:x": the code prints once
             return text
@@ -820,7 +824,7 @@ class Converter:
         self.case.update("^" + w for w in caps)
         line = self._line0 + i
         refs = [lab.number for lab in (self.labels.get(k) for k, _ in _XREF.findall(ln))
-                if lab and lab.volume == self.volume.code and lab.number]
+                if lab and lab.volume == self.code and lab.number]
         self.prose.append(index.Prose(self.sec, len(self.index), self._path, line, ws, refs))
         if "**" not in ln and "idx" not in ln:
             return ln
@@ -1150,10 +1154,11 @@ class Converter:
         key = m.group(2)
         start = self._display if self._display is not None else len(self._out)
         if self.collect:
-            num = self.number("eq")
+            num = self.given.get(key) or self.number("eq")
             self.register(key, "equation", num, label_id(key), i)
         else:
-            self.number("eq")
+            if key not in self.given:
+                self.number("eq")
             lab = self.labels.get(key)
             num = lab.number if lab else "?"
         self._emit(f"{m.group(1)}\\tag{{{num}}}$$")
@@ -1224,7 +1229,7 @@ class Converter:
         return o.anchor
 
     def _numbered(self, o: _Open, k: Kind, i: int) -> str:
-        num = self.number(k.counter)
+        num = self.given.get(o.label) or self.number(k.counter)
         if o.label:
             if self.collect:
                 self.register(o.label, o.kind, num, o.anchor, i)
@@ -1313,8 +1318,10 @@ class Converter:
             folder = self.fig_variant[1:] if self.fig_variant and self.text_lang != "en" else ""
             alt = figure_alt(self.root, self.volume.code, prog, folder)
             alt = alt.replace("&", "&amp;").replace('"', "&quot;").replace("$", "&#36;")   # $: no math for notation
+        url = self.live.get((o.label or "").removeprefix("fig:"))
+        live = f" live=\"{url(self.chap)}\"" if url else ""
         self._emit(f"{o.close} {{#{o.anchor} .mhbfig num=\"{num}\" word=\"{word}\" pdf=\"{pdf}\" svg=\"{svg}\" "
-                   f"name=\"{prog}\" width=\"{w:g}\"" + (f" alt=\"{alt}\"" if alt else "") + "}")
+                   f"name=\"{prog}\" width=\"{w:g}\"" + live + (f" alt=\"{alt}\"" if alt else "") + "}")
 
     def _box(self, o: _Open, kind: str, title: str):
         k = KINDS[kind]
