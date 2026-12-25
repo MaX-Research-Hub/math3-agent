@@ -84,7 +84,7 @@ foglio('fac-pairs','Cerca due numeri con prodotto c e somma b.',{x:[0,13],y:[0,6
   disegna(g,{c,b,p}){const q=c/p,ok=inter(q);if(ok&&q<=13)for(let i=0;i<q;i++)for(let j=0;j<p;j++)g.rett(i,j,1,1,p+q==b?'q4':'q1');const T=[];for(let k=1;k*k<=c;k++)if(c%k==0)T.push([k,c/k]);const S=T.find(t=>t[0]+t[1]==b);
     return`Per x² + ${b}x + ${c}: coppie con prodotto ${c}: ${T.map(t=>`${t[0]} e ${t[1]} (somma ${t[0]+t[1]})`).join(', ')}. ${!ok?`${p} non divide ${c}.`:p+q==b?si(`Trovata: x² + ${b}x + ${c} = (x + ${p})(x + ${q}).`):S?`${p} + ${q} = ${p+q}, non ${b}: prova un altro p.`:no(`Nessuna coppia ha somma ${b}: con i numeri interi non si scompone.`)}`}});
 piano('fac-signs','Cambia p e q: che segni hanno b e c?',{x:[-6,6],y:[-6,6],punti:{P:[3,2]},bottoni:[['Scambia p e q',F=>F.metti({P:[F.p.P[1],F.p.P[0]]})]],
-  disegna(g,v,F){const[p,q]=F.p.P,b=p+q,c=p*q;g.gen(1,1,0,'med').nome(4,4,'c > 0, b > 0',0,0).nome(-4,-4,'c > 0, b < 0'.replace('<','&lt;'),0,0).nome(4,-4,'c &lt; 0',0,0).nome(-4,4,'c &lt; 0',0,0);
+  disegna(g,v,F){const[p,q]=F.p.P,b=p+q,c=p*q;g.gen(1,1,0,'med').nome(3.5,4,'c > 0, b > 0',0,0).nome(-3.5,-4,'c > 0, b < 0'.replace('<','&lt;'),0,0).nome(4,-4,'c &lt; 0',0,0).nome(-4,4,'c &lt; 0',0,0);
     return`p = ${fr(p)}, q = ${fr(q)}: (x${seg(p)})(x${seg(q)}) = <b>${trin(1,b,c)}</b>. ${c>0?`c &gt; 0: p e q hanno lo stesso segno, quello di b (${b>0?'positivo':'negativo'}).`:c<0?`c &lt; 0: p e q hanno segni opposti${b?`, e quello più grande in valore assoluto ha il segno di b (${b>0?'positivo':'negativo'})`:'; qui b = 0'}.`:'Uno dei due è 0: basta raccogliere x.'}`}});
 
 // ---- Capitolo 6 ----

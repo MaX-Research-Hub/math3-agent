@@ -8,6 +8,12 @@ function mcd(a,b){return b?mcd(b,a%b):a}
 function pi(x){for(const q of[1,2,3,4,6,12]){const p=Math.round(x/PI*q);if(Math.abs(x-p*PI/q)<1e-6){if(!p)return'0';const g=mcd(Math.abs(p),q),n=Math.abs(p)/g,d=q/g;return(p<0?'−':'')+(n==1?'':n)+'π'+(d==1?'':'/'+d)}}return it(x)}
 const ore=t=>{let m=Math.round(t*60);return Math.floor(m/60)+':'+String(m%60).padStart(2,'0')};
 
+// Certi telefoni ingrandiscono ogni testo, anche quello dentro l'SVG: --z è il fattore, misurato confrontando con canvas, che non lo subisce
+function zoomTesto(){const s=document.createElementNS(NS,'svg'),t=document.createElementNS(NS,'text'),c=document.createElement('canvas').getContext('2d');
+  s.style.cssText='position:absolute;visibility:hidden;width:0;height:0';t.style.cssText='font:100px sans-serif';t.textContent='mmmm';s.append(t);document.body.append(s);c.font='100px sans-serif';
+  const z=t.getComputedTextLength()/c.measureText('mmmm').width;s.remove();if(z>1.02)document.documentElement.style.setProperty('--z',z.toFixed(3))}
+zoomTesto();
+
 // Disegno: raccoglie elementi SVG come testo
 class Dis{
   constructor(w,h){this.w=w;this.h=h;this.s=[]}
@@ -19,10 +25,12 @@ class Dis{
   punto(x,y,c,r=6){return this.add(`<circle cx="${this.X(x).toFixed(1)}" cy="${this.Y(y).toFixed(1)}" r="${r}" class="${c}"/>`)}
   testo(px,py,s,c='',a='middle'){return this.add(`<text x="${px.toFixed(1)}" y="${py.toFixed(1)}" text-anchor="${a}" class="${c}">${s}</text>`)}
   assi(xt,yt,fx=pi,fy=y=>it(y,0),nx='x',ny='y'){const[x0,x1,y0,y1,l,t,r,b]=this.d;const Y0=this.Y(clamp(0,y0,y1)),X0=this.X(clamp(0,x0,x1));
+    // le etichette ai bordi restano dentro il disegno
+    const largh=s=>String(s).length*7.6+5,dentro=(p,s)=>p<0||p>this.w?p:clamp(p,largh(s)/2,this.w-largh(s)/2);
     this.linea(l,Y0,r,Y0,'ax').linea(X0,t,X0,b,'ax');
-    for(const x of xt){const p=this.X(x);this.linea(p,Y0-4,p,Y0+4,'ax');if(Math.abs(p-X0)>3)this.testo(p,Math.min(Y0+19,this.h-3),fx(x),'tk')}
-    for(const y of yt)if(Math.abs(this.Y(y)-Y0)>3)this.linea(X0-4,this.Y(y),X0+4,this.Y(y),'ax').testo(X0-8,this.Y(y)+5,fy(y),'tk','end');
-    return this.testo(r,Y0-8,nx,'tk i','end').testo(X0+9,t+11,ny,'tk i','start')}
+    for(const x of xt){const p=this.X(x);this.linea(p,Y0-4,p,Y0+4,'ax');if(Math.abs(p-X0)>3)this.testo(dentro(p,fx(x)),Math.min(Y0+19,this.h-3),fx(x),'tk')}
+    for(const y of yt)if(Math.abs(this.Y(y)-Y0)>3)this.linea(X0-4,this.Y(y),X0+4,this.Y(y),'ax').testo(Math.max(X0-8,largh(fy(y))-4),this.Y(y)+5,fy(y),'tk','end');
+    return this.testo(r,Y0-8,nx,'tk i','end').testo(Math.min(X0+9,this.w-largh(ny)),t+11,ny,'tk i','start')}
   html(al){return`<svg viewBox="0 0 ${this.w} ${this.h}" width="${this.w}" height="${this.h}" role="img" aria-label="${al}">${this.s.join('')}</svg>`}
 }
 let clipN=0;

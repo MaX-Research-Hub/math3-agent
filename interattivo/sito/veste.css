@@ -13,5 +13,8 @@ body.pagina .testa img{max-width:none;height:62px;width:auto;margin-left:max(-16
 .sopra>div{max-width:1080px;margin-inline:auto;display:flex;flex-wrap:wrap;gap:0 24px}
 .sopra a{color:inherit;text-decoration:none;padding:12px 0;min-height:44px}.sopra a:hover{text-decoration:underline;text-underline-offset:4px}
 .sopra :focus-visible,.band :focus-visible,footer :focus-visible{outline-color:currentColor}
+.sopra>div{align-items:center}.home svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sopra .home{display:inline-flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:0 18px 0 14px;margin-block:8px;background:var(--bg);color:var(--ink);border-radius:22px;font-size:17px}
+nav .home{position:sticky;left:calc(-1*max(6px,calc(5vw - 10px),calc(50vw - 550px)));z-index:1;background:var(--bg);display:flex;align-items:center;padding-inline:12px;color:var(--man)}
 @media(max-width:700px){.testa img,body.pagina .testa img{height:auto;aspect-ratio:460/135;width:300px;margin-left:-10px;object-fit:cover}}
 nav{padding-inline:max(6px,calc(5vw - 10px),calc(50vw - 550px))}
