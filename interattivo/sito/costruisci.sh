@@ -8,6 +8,6 @@ NUM=$(mktemp -d)
 cd "$RADICE"
 uv sync -q
 export HB NUM
-printf '%s\n' $(seq -f 'S%g' 1 24) T1 F1 N1 | xargs -P4 -I{} sh -c 'uv run -q mhb number --root "$HB" --volume {} > "$NUM/num-{}.txt"'
+printf '%s\n' $(seq -f 'S%g' 1 24) T1 F1 N1 N2 N4 A1 A2 G2 | xargs -P4 -I{} sh -c 'uv run -q mhb number --root "$HB" --volume {} > "$NUM/num-{}.txt"'
 if [ $# -gt 2 ]; then node interattivo/sito/sito.js "$HB" "$NUM" "$2" "$3"; else node interattivo/sito/sito.js "$HB" "$NUM" "$2"; fi
 rm -r "$NUM"

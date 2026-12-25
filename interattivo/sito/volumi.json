@@ -15,7 +15,7 @@
   {"v":"ANALISI2","titolo":"Derivate","dir":"ANALISI2-derivate","pagina":"derivate","per":"Quinto anno","testo":"Derivata e retta tangente, regole di derivazione, teoremi di Fermat, Rolle, Lagrange e Cauchy, regola di L’Hôpital, massimi e minimi, convessità e studio di funzione, con le dimostrazioni.","pronto":true},
   {"v":"ANALISI3","titolo":"Integrali","dir":"ANALISI3-integrali","pagina":"integrali","per":"Quinto anno","testo":"Integrale di Riemann, teorema fondamentale del calcolo, integrazione per parti e per sostituzione, fratti semplici, integrali impropri, integrale di Gauss e formula di Stirling, con le dimostrazioni.","pronto":true},
   {"v":"ANALISI4","titolo":"Equazioni differenziali"},
-  {"v":"MATRICI","titolo":"Sistemi, matrici e determinanti"},
+  {"v":"MATRICI","titolo":"Sistemi, matrici e determinanti","dir":"MATRICI-sistemi","pagina":"sistemi-matrici-e-determinanti","per":"Triennio","testo":"Sistemi lineari per righe e per colonne, eliminazione di Gauss, prodotto di matrici, matrice inversa, determinanti come aree e volumi, regola di Cramer, con le dimostrazioni.","pronto":true},
   {"v":"ANALITICA1","titolo":"Rette e circonferenze"},
   {"v":"ANALITICA2","titolo":"Coniche"},
   {"v":"ANALITICA3","titolo":"Lo spazio"}]},

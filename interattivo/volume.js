@@ -99,7 +99,7 @@ function blocks(L){let h='',i=0;
     if(!l.trim()){i++;continue}
     if(l.startsWith(':::')){const o=l.match(APRE);if(!o)throw Error(l);const j=fineBlocco(L,i);h+=box(o[1],o[2],o[3],o[4]||'',L.slice(i+1,j));i=j+1;continue}
     const t=l.match(/^(#+) (.*)/);if(t){h+=`<h3>${inline(t[2].replace(/ \{#.*\}$/,''))}</h3>`;i++;continue}
-    if(l.startsWith('$$')){let s=l;while(!/\$\$(?: *\{#([\w:-]+)\})?$/.test(s.slice(2))){s+='\n'+L[++i]}i++;const m=s.match(/^\$\$([\s\S]*)\$\$(?: *\{#([\w:-]+)\})?$/),e=m[2];h+=`<div class="dm"${e?` id="${id(e)}"`:''}>${tex(m[1]+(e&&num[e]&&num[e].n?`\\qquad(${numero(num[e])})`:''),true)}</div>`;continue}
+    if(l.startsWith('$$')){let s=l;while(!/\$\$(?: *\{#([\w:-]+)\})?$/.test(s.slice(2))){s+='\n'+L[++i]}i++;const m=s.match(/^\$\$([\s\S]*)\$\$(?: *\{#([\w:-]+)\})?$/),e=m[2];h+=`<div class="dm"${e?` id="${id(e)}"`:''}>${tex(m[1]+(e&&num[e]&&num[e].n?`\\qquad(${numero(num[e]).replace(".","{.}")})`:''),true)}</div>`;continue}
     // programmi: i commenti tradotti stanno in libro.json, perché il testo tradotto conserva il codice dell'originale
     if(l.startsWith('```')){const r=[];while(L[++i]!='```'){if(i>=L.length)throw Error('codice aperto '+l);r.push(L[i])}i++;h+=`<pre class="codice"><code>${esc(r.join('\n').replace(/\/\/ (.*)/g,(m,c)=>conf.commenti&&conf.commenti[c]?'// '+conf.commenti[c]:m))}</code></pre>`;continue}
     if(l.startsWith('|')){let r=[];while(i<L.length&&L[i].startsWith('|'))r.push(L[i++]);
