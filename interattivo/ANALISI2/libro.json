@@ -1,0 +1,15 @@
+{
+ "da": "N1-calculus",
+ "titolo": "Derivate",
+ "capitoli": [
+  "07",
+  "08"
+ ],
+ "sottotitolo": "Quanto cambia una funzione, punto per punto.",
+ "descrizione": "Derivata e retta tangente, regole di derivazione, teoremi di Fermat, Rolle, Lagrange e Cauchy, regola di L’Hôpital, massimi e minimi, convessità e studio di funzione, con dimostrazioni e figure interattive.",
+ "dopo": {
+  "ex:mvt-box": [
+   "mvt-scatola"
+  ]
+ }
+}
