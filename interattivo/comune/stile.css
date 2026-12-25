@@ -53,4 +53,4 @@ footer{background:var(--band);padding:32px max(16px,5vw);font-size:15px}footer>*
 .cap>figure.fissa{max-width:760px}
 .q1,.q2,.q3,.q4,.q0{stroke:var(--ink);stroke-width:1.3;stroke-linejoin:round}.q1{fill:color-mix(in srgb,var(--se) 30%,var(--pan))}.q2{fill:color-mix(in srgb,var(--co) 24%,var(--pan))}.q3{fill:color-mix(in srgb,var(--ta) 26%,var(--pan))}.q4{fill:color-mix(in srgb,var(--ok) 28%,var(--pan))}.q0{fill:none;stroke-dasharray:5 5;stroke:var(--mu)}
 .fil{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round}.ar-se,.ar-co,.ar-ta,.ar-ok{stroke-width:1.6}.ar-se{fill:color-mix(in srgb,var(--se) 28%,transparent);stroke:var(--se)}.ar-co{fill:color-mix(in srgb,var(--co) 28%,transparent);stroke:var(--co)}.ar-ta{fill:color-mix(in srgb,var(--ta) 28%,transparent);stroke:var(--ta)}.ar-ok{fill:color-mix(in srgb,var(--ok) 28%,transparent);stroke:var(--ok)}
-code{overflow-wrap:anywhere}
+code{overflow-wrap:anywhere}.nb code{white-space:normal}
