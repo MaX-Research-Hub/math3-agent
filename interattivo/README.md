@@ -50,4 +50,6 @@ La pagina iniziale è uno scaffale: i volumi pronti si vedono di copertina, gli 
 
 Il terzo argomento, facoltativo, è un file JSON con `immagine`, `alt`, `curatore` e `diritti`: aggiunge la testata e la riga di chi cura l'edizione. `sito/testata/testata.json` contiene quella del Liceo Scientifico «Leonardo da Vinci» di Trento. Il logo appartiene al liceo e non è compreso nella licenza dei testi: chi riusa il sito toglie quella cartella.
 
+Con la variabile `LIBRI`, un file JSON con nome, peso e indirizzo dei file da scaricare, la pagina di ogni volume mostra i pulsanti PDF ed ePub: solo per i file `<pagina>.pdf` e `<pagina>.epub` che ci sono. `sito/da-rifare.js` elenca i volumi pronti i cui file mancano o sono vecchi, confrontando una firma del testo e degli strumenti. I file stanno nella release `libri` di MaX-Research-Hub/matematica, e il workflow `libri.yml` di quel repository li rifà ogni notte quando serve.
+
 Il sito esce da un repository a parte, MaX-Research-Hub/matematica: il suo workflow prende `main` di questo repository e il ramo `it/S19-onde` di math3-handbook, costruisce le pagine e le pubblica su GitHub Pages.

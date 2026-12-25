@@ -29,5 +29,11 @@ const DISEGNI={
   S21:['dati',[0,1,2,3,4].flatMap(r=>Array.from({length:r+1},(_,k)=>`<circle class="${k==[0,0,1,1,2][r]?'pt':'pi'}" cx="${50+(k-r/2)*18}" cy="${7+r*13}" r="5"/>`)).join('')],
   S22:['dati',Array.from({length:9},(_,i)=>{const x=6+i*10,h=f1(campana(x+4));return`<path class="pi" d="M${x} 62V${f1(62-h)}h8V62z"/>`}).join('')+linea(x=>[x,60-campana(x)],2,98)],
   S23:['geometria','<path class="fi" d="M46 8L94 20M56 47L94 20"/>'+freccia(8,35,56,47).replace('M8 35','M8 35')+freccia(8,35,46,8)+freccia(8,35,92,21)],
-  S24:['funzioni',[0,1,2,3,4,5].map(i=>{const x=22+i*10,y=f1(52-34*Math.sin((x+5)/38));return`<path class="pi" d="M${x} 60V${y}h9V60z"/>`}).join('')+linea(x=>[x,52-34*Math.sin(x/38)],4,98)]};
+  S24:['funzioni',[0,1,2,3,4,5].map(i=>{const x=22+i*10,y=f1(52-34*Math.sin((x+5)/38));return`<path class="pi" d="M${x} 60V${y}h9V60z"/>`}).join('')+linea(x=>[x,52-34*Math.sin(x/38)],4,98)],
+  // il limite: vicino al punto mancante la curva resta nella striscia
+  ANALISI1:['funzioni','<path class="pi" d="M0 21H100V37H0z"/><path class="fi" d="M0 29H100M52 0V66"/>'+linea(x=>[x,29-24*Math.tanh((x-52)/26)-(x-52)/12],3,47)+linea(x=>[x,29-24*Math.tanh((x-52)/26)-(x-52)/12],57,97)+'<circle cx="52" cy="29" r="5"/>'],
+  // la derivata: una curva e la sua tangente
+  ANALISI2:['funzioni','<path class="fi" d="M0 60H100M10 0V66"/>'+linea(x=>[x,14+(x-60)**2/45],15,96)+'<path d="M6 58.8L58 3.3"/>'+punto(36,26.8)],
+  // l'integrale: il segno e l'area sotto una curva
+  ANALISI3:['funzioni','<path d="M26 8C22 0 15 3 14.500 14L11.500 52C10.500 63 4 66 0 58"/><path class="fi" d="M32 60H100"/><path class="pi" '+linea(x=>[x,30-14*Math.sin((x-34)/11)],42,90).slice(6,-3).replace('M','M42 60L')+'L90 60z"/>'+linea(x=>[x,30-14*Math.sin((x-34)/11)],34,98)+'<path d="M42 60V22M90 60V43"/>']};
 module.exports=v=>{const[ramo,d]=DISEGNI[v]||['algebra',assi(50,33)+'<path d="M8 52L92 14"/>'+punto(50,33)];return{ramo,disegno:`<svg viewBox="-3 -2 ${W+6} ${H+4}" aria-hidden="true">${d}</svg>`}};
