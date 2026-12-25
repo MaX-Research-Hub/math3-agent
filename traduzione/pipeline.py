@@ -1,5 +1,5 @@
-"""Prima stesura italiana con Qwen: traduce i volumi di liceo.json e medie.json un file alla volta e ritraduce i capoversi in cui
-formule, rimandi o numeri non coincidono con l'inglese.
+"""Prima stesura italiana con Qwen: traduce i volumi di liceo.json e medie.json un file alla volta e ritraduce i
+capoversi in cui formule, rimandi o numeri non coincidono con l'inglese.
 
 Uso, in una cartella di lavoro con Ollama in ascolto: python pipeline.py S20-sequences-and-series S21-...
 Le bozze vanno in math3-it/, le descrizioni delle figure in alt-<volume>.json.
