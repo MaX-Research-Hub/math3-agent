@@ -47,5 +47,7 @@ const DISEGNI={
   // un piano che taglia i tre assi dello spazio
   ANALITICA3:['geometria','<path class="fi" d="M46 40V0M46 40L4 64M46 40L98 58"/><path class="pi" d="M46 8L16 57L88 54.5Z"/><path d="M46 8L16 57L88 54.5Z"/>'+punto(46,8)+punto(16,57)+punto(88,54.5)],
   // la tabella del dieci con sette gettoni
-  S1:['algebra','<path class="pi" d="M5 14H95V50H5z"/><path class="fi" d="M5 32H95M23 14V50M41 14V50M59 14V50M77 14V50"/><path d="M5 14H95V50H5z"/>'+[14,32,50,68,86].map(x=>punto(x,23)).join('')+punto(14,41)+punto(32,41)]};
+  S1:['algebra','<path class="pi" d="M5 14H95V50H5z"/><path class="fi" d="M5 32H95M23 14V50M41 14V50M59 14V50M77 14V50"/><path d="M5 14H95V50H5z"/>'+[14,32,50,68,86].map(x=>punto(x,23)).join('')+punto(14,41)+punto(32,41)],
+  // i salti sulla linea dei numeri: due da dieci e tre da uno
+  S2:['algebra','<path d="M0 48H100"/><path class="fi" d="M8 42v12M38 42v12M68 42v12M77 42v12M86 42v12M95 42v12"/><path d="M8 46C14 14 32 14 38 46M38 46C44 14 62 14 68 46"/><path class="fi" d="M68 46C70 34 75 34 77 46M77 46C79 34 84 34 86 46M86 46C88 34 93 34 95 46"/>'+punto(8,48)+punto(95,48)]};
 module.exports=v=>{const[ramo,d]=DISEGNI[v]||['algebra',assi(50,33)+'<path d="M8 52L92 14"/>'+punto(50,33)];return{ramo,disegno:`<svg viewBox="-3 -2 ${W+6} ${H+4}" aria-hidden="true">${d}</svg>`}};
