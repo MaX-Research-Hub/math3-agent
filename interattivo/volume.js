@@ -80,6 +80,11 @@ function blocks(L){let h='',i=0;
 let sol={},widgets=[];
 const wid=w=>{widgets.push(w);return`<div class="w" id="w-${w}" data-w="${w}"></div>`};
 const fogli=new Set();
+// riquadro «In Lean»: nome ed enunciato presi da lean/book.json, con il collegamento alla dimostrazione
+let LEAN;
+function inLean(l){LEAN=LEAN||JSON.parse(leggi(path.join(HB,'lean/book.json'))).decls.filter(d=>d.volume==V);
+  const D=LEAN.filter(d=>d.label==l);if(!D.length){avvisi.add('senza Lean '+l);return''}
+  return`<details class="lean"><summary>In Lean</summary>${D.map(d=>`<p><a href="https://github.com/tamnd/math3-lean/blob/main/${d.file}#L${d.lines[0]}"><code>${esc(d.name.split('.').slice(2).join('.'))}</code></a></p><pre>${esc(d.statement)}</pre>`).join('')}</details>`}
 function box(k,l,title,attr,body){
   const t=title?` <span class="tt">${inline(title)}</span>`:'',r=num[l]||{};
   if(k=='figure'){const w=l.replace('fig:',''),cp=`<figcaption><b>Figura ${r.n}.</b> ${inline(body.join(' '))}</figcaption>`;
@@ -88,6 +93,7 @@ function box(k,l,title,attr,body){
     const s=leggi(path.join(HB,f)),wp=+s.match(/width="([\d.]+)pt"/)[1],ay=path.join(HB,`i18n/it/figs/${V}/${a}.yaml`);let alt='';if(esiste(ay)){const m=leggi(ay).match(/^alt: *(.*)$/m);if(m)alt=m[1].replace(/^(["'])(.*)\1$/,'$2')}
     return`<figure class="fissa" id="${id(l)}"><div class="fig"><img src="figs/${path.basename(f)}" width="${Math.round(wp*1.75)}" loading="lazy" alt="${esc(alt||body.join(' ').replace(/\$/g,''))}"></div>${cp}</figure>`}
   if(k=='note'){const m=(attr.match(/for=(\w+)/)||[])[1];return`<details class="doc"><summary>${NOTA[m]||'Nota'}</summary>${blocks(body)}</details>`}
+  if(k=='lean')return inLean(l);
   if(k=='proof')return`<div class="proof"><p class="ph">Dimostrazione</p>${blocks(body)}</div>`;
   if(k=='answer'||k=='solution'||k=='hint')return'';
   const s=(sol[l]||[]).map(([kk,b])=>`<details><summary>${W[kk]}</summary>${blocks(b)}</details>`).join('');
