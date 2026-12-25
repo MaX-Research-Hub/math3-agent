@@ -33,9 +33,10 @@ function fineBlocco(L,i){let d=1,j=i+1;for(;j<L.length;j++){if(L[j]===':::'){if(
 const PRONTI=process.env.VOLUMI_PRONTI?.split(' ');
 function enunciato(l){const r=num[l];if(PRONTI&&r.v!=V&&!PRONTI.includes(r.v))return null;const f=path.join(HB,'i18n/it',r.f);if(!esiste(f))return null;const L=file(f).l;for(let i=0;i<L.length;i++){const o=L[i].match(APRE);if(o&&o[2]==l){return{t:o[3],b:L.slice(i+1,fineBlocco(L,i))}}}return null}
 let qui='',usati,cap,FIG,DOPO;
-function nomeRef(l){const r=num[l];if(!r)return null;if(r.k=='section'){const f=path.join(HB,'i18n/it',r.f),m=r.f.match(/\/(\d\d)-[^/]*\/(\d\d)-/);const n=m&&m[1]!='00'&&m[1]!='99'?`${+m[1]}.${+m[2]}`:'';return n?`Sezione ${n}`:`«${esiste(f)?file(f).t:l}»`}if(r.k=='pitfall')return'riquadro «Attenzione»';return`${W[r.k]}${r.n?' '+r.n:''}`}
+function nomeRef(l){const r=num[l];if(!r)return null;if(r.k=='section'&&/chapter\.yaml$/.test(r.f))return`Capitolo ${+r.f.match(/\/(\d\d)-[^/]*\/chapter/)[1]}`;if(r.k=='section'){const f=path.join(HB,'i18n/it',r.f),m=r.f.match(/\/(\d\d)-[^/]*\/(\d\d)-/);const n=m&&m[1]!='00'&&m[1]!='99'?`${+m[1]}.${+m[2]}`:'';return n?`Sezione ${n}`:`«${esiste(f)?file(f).t:l}»`}if(r.k=='pitfall')return'riquadro «Attenzione»';return`${W[r.k]}${r.n?' '+r.n:''}`}
 function ref(l){const r=num[l],n=nomeRef(l);if(!n)throw Error('rimando '+l);
   if(r.v!=V){const e=['definition','theorem','proposition','lemma','corollary','example'].includes(r.k)&&enunciato(l);if(e){usati.add(l);return`<button type="button" class="rc" data-r="${id(l)}">${n} di ${r.v}</button>`}return`${n} di ${r.v}`}
+  if(/chapter\.yaml$/.test(r.f))return`<a href="${pag(r.f)}">${n}</a>`;
   if(pag(r.f)==qui||r.k=='section'||r.k=='figure'||!enunciato(l))return`<a href="${pag(r.f)==qui?'':pag(r.f)}#${id(l)}">${n}</a>`;
   usati.add(l);return`<button type="button" class="rc" data-r="${id(l)}">${n}</button>`}
 const bib={};function cita(c){if(!bib[c]){const s=leggi(path.join(HB,'refs',c+'.yaml')),g=k=>{const m=s.match(new RegExp(`^${k}: *(.*)$`,'m'));return m?m[1].replace(/^(["'])(.*)\1$/,'$2'):''};
