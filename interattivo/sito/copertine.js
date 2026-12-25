@@ -59,5 +59,7 @@ const DISEGNI={
   // un quadrato di cento caselle: 40 per cento
   S6:['algebra','<path class="pi" d="M20 39H80V63H20z"/><path class="fi" d="'+[1,2,3,4,5,6,7,8,9].map(k=>`M${20+6*k} 3V63M20 ${3+6*k}H80`).join('')+'"/><path d="M20 3H80V63H20zM20 39H80"/>'],
   // una scatola di cubetti: due per due per tre
-  S7:['geometria','<path class="pi" d="M14 24H62V60H14z"/><path class="fi" d="M30 24V60M46 24V60M14 42H62M22 15H70M30 24L46 6M46 24L62 6M70 15V51M62 42L78 24"/><path d="M14 24H62V60H14zM14 24L30 6H78L62 24M78 6V42L62 60"/>']};
+  S7:['geometria','<path class="pi" d="M14 24H62V60H14z"/><path class="fi" d="M30 24V60M46 24V60M14 42H62M22 15H70M30 24L46 6M46 24L62 6M70 15V51M62 42L78 24"/><path d="M14 24H62V60H14zM14 24L30 6H78L62 24M78 6V42L62 60"/>'],
+  // i numeri triangolari: ogni riga ha un punto in più
+  S8:['algebra','<path class="pi" d="M50 2L92 64H8z"/>'+[0,1,2,3].flatMap(r=>Array.from({length:r+1},(_,k)=>punto(50+(k-r/2)*20,15+r*14))).join('')]};
 module.exports=v=>{const[ramo,d]=DISEGNI[v]||['algebra',assi(50,33)+'<path d="M8 52L92 14"/>'+punto(50,33)];return{ramo,disegno:`<svg viewBox="-3 -2 ${W+6} ${H+4}" aria-hidden="true">${d}</svg>`}};
