@@ -13,6 +13,6 @@ for(const v of JSON.parse(leggi(QUI+'/volumi.json')).gradi.flatMap(g=>g.volumi).
   const da=c.fonti?[...new Set(c.fonti.map(x=>x.da))]:[c.da||v.dir];
   const testi=da.map(d=>{const t=albero(HB,`i18n/it/${d}`),cod=d.split('-')[0];if(!t)throw Error(`${v.v}: manca i18n/it/${d}`);
     return[t,...[`content/${d}`,`i18n/it/figs/${cod}`,`figs/${cod}`].map(p=>albero(HB,p))]});
-  const parti=[strumenti,testi,albero(HB,'i18n/it/strings.yaml'),albero(QUA,`interattivo/${v.v}`),copertina(v.v),v.titolo,v.pagina];
+  const parti=[strumenti,testi,albero(HB,'i18n/it/strings.yaml'),[v.v,...(c.figure||[])].map(d=>albero(QUA,`interattivo/${d}`)),copertina(v.v),v.titolo,v.pagina];
   const firma=createHash('sha256').update(JSON.stringify(parti)).digest('hex').slice(0,16);
   if(stato[v.pagina]!==firma)console.log(v.v,v.pagina,firma)}
