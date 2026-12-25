@@ -61,3 +61,6 @@ code{overflow-wrap:anywhere}.nb code{white-space:normal}
 .cq{fill:none;stroke:var(--mu);stroke-width:.8;opacity:.6}.gri{stroke:var(--ln);stroke-width:1}.cio{fill:light-dark(#8a5a3a,#a06c48);stroke:var(--ink);stroke-width:1.2}
 /* frazioni */
 .fz{display:inline-block;vertical-align:middle;text-align:center;font-size:.82em;line-height:1.15;margin:0 .15em}.fz>span{display:block;padding:0 .2em}.fz>span:first-child{border-bottom:1.5px solid}.trf{fill:none;stroke:var(--man);stroke-width:1.7}
+/* decimali */
+.tela .vir{fill:var(--man);font-weight:800}.cq2{fill:none;stroke:var(--mu);stroke-width:.7}
+.pr{text-decoration:overline;text-decoration-thickness:1.5px}
