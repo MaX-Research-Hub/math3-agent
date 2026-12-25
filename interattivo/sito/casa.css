@@ -26,15 +26,17 @@ main{padding:0}main>*{max-width:none}.dentro{max-width:1080px;margin-inline:auto
 .scaffale{--a:236px;--l:158px;--asse:12px;--aria:22px;list-style:none;margin:0;padding:var(--aria) 14px 0;display:flex;flex-wrap:wrap;gap:0 16px;background:linear-gradient(#ac0013 0 8px,#75000d 8px 12px,#0000 12px) 0 calc(var(--aria) + var(--a))/100% calc(var(--a) + var(--asse) + var(--aria)) repeat-y;background-clip:border-box}
 .scaffale li{margin:0 0 calc(var(--asse) + var(--aria));height:var(--a);display:flex;align-items:flex-end}
 .libro-c{position:relative;display:flex;flex-direction:column;box-sizing:border-box;width:var(--l);height:100%;padding:16px 12px 14px 22px;color:#fff;text-decoration:none;border-radius:3px 6px 6px 3px;font-family:Cabin,"Gill Sans",sans-serif;background:linear-gradient(90deg,#0000003d 0 10px,#ffffff30 10px 11px,#0000 11px) var(--c);transition:transform .18s}
-.libro-c strong{font-size:18px;line-height:1.16;font-weight:700;text-wrap:balance}.libro-c small{font-size:14px;line-height:1.25;margin-top:6px}
-.libro-c svg{width:100%;overflow:visible;margin-top:auto;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.libro-c strong{font-size:calc(18px*var(--s,1));line-height:1.16;font-weight:700;text-wrap:balance}.libro-c small{font-size:14px;line-height:1.25;margin-top:6px}
+.libro-c svg{width:100%;overflow:visible;margin-top:auto;min-height:0;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 .libro-c .fi{stroke-width:1.2;stroke-opacity:.6}.libro-c .pt{fill:#fff;stroke:none}.libro-c .pi{fill:#ffffff4d;stroke:none}
 .libro-c:hover,.libro-c:focus-visible{transform:translateY(-10px)}.libro-c:hover strong{text-decoration:underline;text-underline-offset:3px}
 .funzioni{--c:#17599c}.algebra{--c:#8a5600}.geometria{--c:#1d6b45}.dati{--c:#5e3aa0}
-.costa span{box-sizing:border-box;writing-mode:vertical-rl;text-orientation:sideways;transform:rotate(180deg);height:88%;width:44px;display:flex;align-items:center;justify-content:flex-end;padding:12px 4px;font:600 15px/1.15 Cabin,"Gill Sans",sans-serif;color:var(--mu);background:light-dark(#dddbdb,#383436);border-radius:3px}
+.costa span{box-sizing:border-box;writing-mode:vertical-rl;text-orientation:sideways;transform:rotate(180deg);height:88%;min-width:44px;display:flex;align-items:center;justify-content:flex-end;padding:12px 4px;font:600 15px/1.15 Cabin,"Gill Sans",sans-serif;color:var(--mu);background:light-dark(#dddbdb,#383436);border-radius:3px}
 .costa:nth-child(3n) span{height:96%}.costa:nth-child(3n+1) span{height:82%}.costa{margin-right:-10px!important}
 .prova{padding:clamp(32px,4.5vw,56px) max(16px,5vw) 0}.prova p{margin:0}
 footer>*{max-width:1080px}footer p{max-width:46em;margin-inline:0}footer .dentro>*{margin-inline:0}
 @media(max-width:820px){.due{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:620px){.gradi a{padding:0 14px}.scaffale{--a:186px;--l:calc((100cqw - 8px - 16px)/3 - .1px);--aria:16px;padding-inline:4px;gap:0 8px}.libro-c{padding:11px 5px 10px 14px;background-image:linear-gradient(90deg,#0000003d 0 7px,#ffffff30 7px 8px,#0000 8px)}.libro-c strong{font-size:min(15px,4.1cqw);line-height:1.12}.libro-c small{display:none}.costa span{width:36px;font-size:14px;padding:10px 2px}.costa{margin-right:-3px!important}}
+@media(max-width:620px){.gradi a{padding:0 14px}.scaffale{--a:186px;--l:calc((100cqw - 8px - 16px)/3 - .1px);--aria:16px;padding-inline:4px;gap:0 8px}.libro-c{padding:11px 5px 10px 14px;background-image:linear-gradient(90deg,#0000003d 0 7px,#ffffff30 7px 8px,#0000 8px)}.libro-c strong{font-size:calc(min(15px,4.1cqw)*var(--s,1));line-height:1.12}.libro-c small{display:none}.costa span{min-width:36px;font-size:14px;padding:10px 2px}.costa{margin-right:-3px!important}}
+/* testo ingrandito: casa.js mette «larghi» e i libri diventano due per ripiano */
+.larghi .scaffale{--l:240px}@media(max-width:620px){.larghi .scaffale{--l:calc((100cqw - 8px - 8px)/2 - .1px)}}
 @media(prefers-reduced-motion:reduce){.libro-c{transition:none}}
