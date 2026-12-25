@@ -9,6 +9,8 @@ const campana=x=>54*Math.exp(-((x-50)**2)/600);
 // quadrati e spirale di Fibonacci: angolo, lato, estremi dell'arco
 const FIB=[[0,0,8,0,8,8,0],[8,0,5,8,0,13,5],[10,5,3,13,5,10,8],[8,6,2,10,8,8,6],[8,5,1,8,6,9,5],[9,5,1,9,5,10,6]],q=8;
 const DISEGNI={
+  // tre rettangoli simili con la diagonale in comune
+  S9:['algebra','<path class="pi" d="M8 60h28V41H8z"/><path class="fi" d="M8 60h56V22H8z"/><path d="M8 60H92V4H8z"/><path d="M8 60L92 4"/>'+punto(36,41.3)+punto(64,22.7)],
   S14:['funzioni',assi(18,54)+'<path class="fi" d="M36 47.4H70V25.7"/><path d="M4 67.8L98 7.8" transform="translate(0 -2)"/>'+punto(36,45.4)],
   S15:['algebra',assi(50,54)+linea(x=>[x,60-(x-50)**2/28],10,90)+punto(50,60)],
   S16:['geometria','<circle class="fi" cx="50" cy="35" r="30"/><path d="M20 35H80L65 9Z"/>'+punto(65,9)],
