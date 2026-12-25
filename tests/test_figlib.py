@@ -919,3 +919,19 @@ def test_a_pass_at_the_same_commit_draws_nothing_again(tmp_path, monkeypatch, ca
     assert figs.run(root, "all", force=True) == (3, [])
     write(root, {"figs/T9/t9-alts.py": ALTS + "\n"})                  # a change that is not committed
     assert figs.run(root, "all") == (3, [])
+
+
+def test_a_sidecar_can_ask_for_decimals_with_a_comma(tmp_path):
+    from mhb.figlib import i18n
+
+    side = tmp_path / "x.yaml"
+    side.write_text("decimals: comma\npoints: comma\n'each 1.3': '1.3 ciascuna'\nalt:\n  x: 'Una linea'\n")
+    words = i18n.load(str(side))
+    assert dict(words) == {"each 1.3": "1.3 ciascuna"} and words.comma and words.tails and i18n.draws(str(side))
+    dot = r"\path[draw=ink,line width=0.5pt,fill=ink] (2.9,1.8) circle (0.089);"
+    out = i18n.translate("\\node at (0.5,1.5) {$0.35$};\n\\node at (0,0) {each 1.3};\n" + dot, words)
+    assert r"\node at (0.5,1.5) {$0{,}35$};" in out and "{1{,}3 ciascuna}" in out
+    assert dot in out and "-- cycle;" in out
+    side.write_text("points: comma\nalt:\n  x: 'Una linea'\n")
+    words = i18n.load(str(side))
+    assert not words and i18n.draws(str(side)) and "$0.35$" in i18n.translate("\\node at (0,0) {$0.35$};", words)

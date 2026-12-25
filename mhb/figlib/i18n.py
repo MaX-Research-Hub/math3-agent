@@ -36,6 +36,11 @@ use it. A figure that is not in the map keeps the English alt. A sidecar with no
 picture (the picture of the language would be the English one): the books of the language use the English picture
 and read the alt from the sidecar when they are built (draws, figs.figure_alt). A name in `alt:` that is no figure of
 the program is I007 of `mhb check --lang vi`, a fault.
+
+A language that writes decimals with a comma asks for them with the entry `decimals: comma`: each number 0.35 of a
+label (or of its translation) becomes 0,35. With `points: comma`, each full circle in ink, as the large decimal points
+in the place value charts of S6, gets the tail of a comma. Each entry draws a picture of the language even with no
+label.
 """
 
 from __future__ import annotations
@@ -45,6 +50,11 @@ import os
 import re
 
 META = ("source", "source_hash", "translator", "reviewed_by")
+DECIMALS = "decimals"       # the key of a sidecar that asks for decimals with a comma (its value: comma)
+DECIMAL = re.compile(r"(?<=\d)\.(?=\d)")
+POINTS = "points"           # the key that gives the decimal points drawn as full circles in ink a tail (value: comma)
+BIG_POINT = re.compile(r"^\\path\[[^\]\n]*fill=ink\] \((?P<x>-?[\d.]+),(?P<y>-?[\d.]+)\) "
+                       r"circle \((?P<r>[\d.]+)\);$", re.M)
 NODE = re.compile(r"(?<![A-Za-z@])node\b")
 LEAD = re.compile(r"\s*(?:\\(?:tiny|scriptsize|footnotesize|small|normalsize|large|Large|LARGE|huge|Huge|itshape|"
                   r"bfseries|sffamily|rmfamily|ttfamily|upshape|scshape|slshape|mdseries|em|strut|centering|"
@@ -59,11 +69,22 @@ def sidecar(root: str, folder: str, program: str) -> str:
     return os.path.join(root, "i18n", folder, rel[:-3] + ".yaml")
 
 
+class Words(dict):
+    """The map of a sidecar: English label to its translation. With `comma`, its decimals have a comma, and with
+    `tails`, its points drawn as circles are commas too."""
+
+    comma = False
+    tails = False
+
+
 def load(path: str) -> dict[str, str]:
-    """The map of a sidecar: English label to its translation. An empty translation is no translation."""
+    """The map of a sidecar (Words). An empty translation is no translation."""
     whole = data(path)
-    return {norm(k): v.strip() for k, v in whole.items()
-            if isinstance(v, str) and v.strip() and not is_meta(k, v.strip())}
+    out = Words({norm(k): v.strip() for k, v in whole.items()
+                 if isinstance(v, str) and v.strip() and not is_meta(k, v.strip())})
+    out.comma = whole.get(DECIMALS) == "comma"
+    out.tails = whole.get(POINTS) == "comma"
+    return out
 
 
 def data(path: str) -> dict:
@@ -88,8 +109,11 @@ def alts(path: str) -> dict[str, str]:
 
 
 def draws(path: str) -> bool:
-    """Whether a sidecar makes a picture of the language: it has an entry for a label, and not only `alt:`."""
+    """Whether a sidecar makes a picture of the language: it has an entry for a label, and not only `alt:`, or it
+    asks for decimals with a comma."""
     whole = data(path)
+    if "comma" in (whole.get(DECIMALS), whole.get(POINTS)):
+        return True
     if not isinstance(whole.get("alt"), dict):
         return True
     return any(k != "alt" and isinstance(v, str) and v.strip() and not is_meta(k, v.strip()) for k, v in whole.items())
@@ -103,6 +127,8 @@ def is_meta(key: str, value: str) -> bool:
         return "/" in value or value.endswith((".py", ".md", ".yaml"))
     if key == "source_hash":
         return re.fullmatch(r"[0-9a-f]{6,64}", value) is not None
+    if key in (DECIMALS, POINTS):
+        return value == "comma"
     return key in META
 
 
@@ -230,13 +256,26 @@ def labels(tikz: str, words: dict[str, str] | None = None) -> list[str]:
 
 
 def translate(tikz: str, words: dict[str, str]) -> str:
-    """The TikZ picture with each label of the map in its translation."""
+    """The TikZ picture with each label of the map in its translation, and its decimals with a comma if the map asks."""
+    comma = getattr(words, "comma", False)
     for a, b in reversed(bodies(tikz)):
         pre, label, post = parts(tikz[a:b])
-        new = words.get(norm(label))
-        if new:
+        new = words.get(norm(label)) or label
+        if comma:
+            new = DECIMAL.sub("{,}", new)
+        if new != label:
             tikz = tikz[:a] + pre + new + post + tikz[b:]
-    return tikz
+    return BIG_POINT.sub(_tail, tikz) if getattr(words, "tails", False) else tikz
+
+
+def _tail(m: re.Match) -> str:
+    """A decimal point drawn as a circle, with the tail that makes it a comma."""
+    x, y, r = (float(m.group(k)) for k in "xyr")
+    a, b, c = (x + r, y), (x + 0.6 * r, y - 2.0 * r), (x - 0.7 * r, y - 2.7 * r)
+    d = (x + 0.2 * r, y - 1.6 * r)
+    p = [f"({u:.3f},{v:.3f})" for u, v in (a, (x + 1.1 * r, y - 1.1 * r), b, c, d, (x + 0.2 * r, y - 0.9 * r), (x, y))]
+    return (f"{m.group(0)}\n\\fill[ink] {p[0]} .. controls {p[1]} and {p[2]} .. {p[3]} .. "
+            f"controls {p[4]} and {p[5]} .. {p[6]} -- cycle;")
 
 
 # ------------------------------------------------------------------ matplotlib
@@ -260,6 +299,8 @@ def matplotlib_labels(words: dict[str, str], found: list[str]):
     def savefig(self, *args, **kw):
         for t in _texts(self):
             label = norm(t.get_text())
+            if getattr(words, "comma", False):
+                t.set_text(DECIMAL.sub("{,}" if "$" in label else ",", t.get_text()))
             if not is_text(label) and label not in words:
                 continue
             if label not in found:
