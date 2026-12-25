@@ -1,0 +1,19 @@
+{
+ "titolo": "Lo spazio",
+ "fonti": [
+  {"da": "S23-vectors-and-complex-numbers", "capitoli": ["05"]},
+  {"da": "A1-linear-algebra", "capitoli": ["01"]},
+  {"da": "G2-classical-geometry", "capitoli": ["06"], "solo": {"06": ["05", "index", "exercises"]}}
+ ],
+ "titoli": {"G2-06": "Le quadriche"},
+ "tieni": ["exr:cnq-hyperboloid-lines", "exr:cnq-ruling-meet", "exr:cnq-no-lines"],
+ "figure": ["S23"],
+ "dopo": {
+  "def:cnq-quadric": ["iperboloidi-e-cono"]
+ },
+ "commenti": {
+  "Dot returns the dot product u1*v1 + ... + un*vn.": "Dot restituisce il prodotto scalare u1*v1 + ... + un*vn."
+ },
+ "sottotitolo": "Punti, rette, piani e superfici con tre coordinate.",
+ "descrizione": "Coordinate nello spazio, prodotto scalare e prodotto vettoriale, rette e piani, distanze, volumi con il prodotto misto e quadriche: ellissoidi, iperboloidi e paraboloidi, con figure interattive."
+}

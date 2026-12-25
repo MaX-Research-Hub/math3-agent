@@ -1,0 +1,17 @@
+{
+ "titolo": "Coniche",
+ "fonti": [
+  {"da": "S24-precalculus", "capitoli": ["04", "05", "06", "07"]},
+  {"da": "G2-classical-geometry", "capitoli": ["06"], "senza": {"06": ["05"]}}
+ ],
+ "titoli": {"G2-06": "Coniche, equazioni e matrici"},
+ "togli": ["exr:cnq-hyperboloid-lines", "exr:cnq-ruling-meet", "exr:cnq-no-lines"],
+ "figure": ["S24"],
+ "dopo": {
+  "thm:cnq-affine-classification": ["tipo-di-conica"],
+  "ex:cnq-diameters": ["corde-parallele"],
+  "prop:cnq-tangent": ["polare"]
+ },
+ "sottotitolo": "Ellisse, parabola e iperbole: un cono, due fuochi, un'equazione di secondo grado.",
+ "descrizione": "Sezioni di un cono, fuochi e direttrici, proprietà di riflessione, equazioni parametriche e coordinate polari, e le coniche come equazioni di secondo grado, con figure interattive."
+}

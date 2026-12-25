@@ -27,7 +27,13 @@ node prova-volume.js /tmp/sito14 /tmp/immagini
 
 ### Una raccolta di capitoli scelti
 
-Un libro può contenere solo alcuni capitoli di un volume dell'autore. La sua cartella, per esempio `ANALISI1/`, ha in `libro.json` il volume di partenza (`"da":"N1-calculus"`), il titolo e i capitoli; `commenti` traduce i commenti dei programmi. La cartella `inizio/` contiene le pagine iniziali: gli enunciati presi dai capitoli lasciati fuori conservano lì la loro etichetta, così i rimandi del testo li trovano. I capitoli conservano il numero dell'opera completa. Gli enunciati che stanno in un'altra raccolta dello stesso volume si aprono in un richiamo, che nel sito ha anche il collegamento alla pagina.
+Un libro può contenere solo alcuni capitoli di un volume dell'autore. La sua cartella, per esempio `ANALISI1/`, ha in `libro.json` il volume di partenza (`"da":"N1-calculus"`), il titolo e i capitoli; `commenti` traduce i commenti dei programmi. La cartella `inizio/` contiene le pagine iniziali: gli enunciati presi dai capitoli lasciati fuori conservano lì la loro etichetta, così i rimandi del testo li trovano. I capitoli conservano il numero dell'opera completa. Gli enunciati che stanno in un altro volume pronto si aprono in un richiamo, che nel sito ha anche il collegamento alla pagina.
+
+Se i capitoli vengono da più volumi, per esempio in `ANALISI4/`, `libro.json` ha `"fonti"`, un elenco di `{"da", "capitoli"}`. I capitoli prendono un numero nuovo, 1, 2, 3, e i rimandi ai capitoli lasciati fuori dicono anche il volume: «Teorema 7.12 di N1».
+
+Di un capitolo si può prendere solo una parte. In una voce di `"fonti"`, `"senza": {"06": ["05"]}` lascia fuori la sezione 5 del capitolo 6 e `"solo": {"06": ["05", "exercises"]}` tiene solo le pagine nominate. Le sezioni tenute si numerano di seguito. `"togli"` elenca gli esercizi da lasciare fuori; `"tieni"` elenca i soli esercizi da tenere, nelle pagine in cui stanno. `"titoli": {"G2-06": "Titolo nuovo"}` cambia il titolo del capitolo. Una pagina riscritta per la raccolta, per esempio l'inizio del capitolo o il riepilogo, sta in `testi/G2-06/` con lo stesso nome del file e vale al posto di quella del volume. Un esempio è `ANALITICA2/`.
+
+Se i capitoli hanno già le loro figure interattive in altre cartelle, per esempio in `ANALITICA1/`, `libro.json` le nomina in `"figure"`: `["S14", "S16", "S23"]`. Il file `figure.js` della raccolta, se c'è, aggiunge le figure nuove.
 
 ```sh
 node volume.js ../../math3-handbook ANALISI1-limiti out /tmp/analisi1
