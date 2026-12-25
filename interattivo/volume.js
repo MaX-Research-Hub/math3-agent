@@ -36,17 +36,21 @@ function file(f){const s=leggi(f),m=s.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/)
 // in una raccolta: capitoli presenti, ed enunciati riportati nelle pagine iniziali (etichetta -> file)
 const presente=f=>!conf.da||conf.capitoli.includes(f.split('/')[1].slice(0,2)),RIPRESI={};
 if(conf.da)for(const f of fs.readdirSync(DATI+'/inizio'))for(const m of leggi(DATI+'/inizio/'+f).matchAll(/^::: \w+ (\w+:[\w-]+)|\{#(eq:[\w-]+)\}/gm))RIPRESI[m[1]||m[2]]=DATI+'/inizio/'+f;
+// altre raccolte dello stesso volume dell'autore: i loro enunciati si aprono in un richiamo, e nel sito con il collegamento
+const SORELLE=conf.da?fs.readdirSync(__dirname).filter(d=>path.join(__dirname,d)!=DATI&&esiste(path.join(__dirname,d,'libro.json'))).map(d=>({v:d,...JSON.parse(leggi(path.join(__dirname,d,'libro.json')))})).filter(c=>c.da==conf.da):[];
+const sorella=f=>SORELLE.find(c=>c.capitoli.includes(f.split('/')[1].slice(0,2))&&(!PRONTI||PRONTI.includes(c.v)));
+function altrove(l){const r=num[l],c=sorella(r.f),v=PRONTI&&JSON.parse(leggi(__dirname+'/sito/volumi.json')).gradi.flatMap(g=>g.volumi).find(x=>x.v==c.v);return v?`<a class="vai" href="../${v.pagina}/${pag(r.f)}#${id(l)}">Apri «${c.titolo}»</a>`:`<p>Dal volume «${c.titolo}», Capitolo ${+r.f.split('/')[1].slice(0,2)}.</p>`}
 // un blocco ::: con il suo contenuto (i blocchi possono stare uno dentro l'altro)
 const APRE=/^::: ?(\w+) ?([\w:-]*)\s*(?:\((.*)\))?\s*(\{.*\})?$/;
 function fineBlocco(L,i){let d=1,j=i+1;for(;j<L.length;j++){if(L[j]===':::'){if(!--d)return j}else if(/^::: ?\w/.test(L[j]))d++}throw Error('blocco aperto '+L[i])}
 // VOLUMI_PRONTI (facoltativo, per il sito): gli enunciati degli altri volumi, forse ancora in bozza, non si mostrano
 const PRONTI=process.env.VOLUMI_PRONTI?.split(' ');
-function enunciato(l){const r=num[l];if(PRONTI&&r.v!=V&&!PRONTI.includes(r.v))return null;if(r.v==V&&!presente(r.f)&&!RIPRESI[l])return null;const f=RIPRESI[l]||path.join(HB,'i18n/it',r.f);if(!esiste(f))return null;const L=file(f).l;for(let i=0;i<L.length;i++){const o=L[i].match(APRE);if(o&&o[2]==l){return{t:o[3],b:L.slice(i+1,fineBlocco(L,i))}}}return null}
+function enunciato(l){const r=num[l];if(PRONTI&&r.v!=V&&!PRONTI.includes(r.v))return null;if(r.v==V&&!presente(r.f)&&!RIPRESI[l]&&!sorella(r.f))return null;const f=RIPRESI[l]||path.join(HB,'i18n/it',r.f);if(!esiste(f))return null;const L=file(f).l;for(let i=0;i<L.length;i++){const o=L[i].match(APRE);if(o&&o[2]==l){return{t:o[3],b:L.slice(i+1,fineBlocco(L,i))}}}return null}
 let qui='',usati,cap,FIG,DOPO;
 function nomeRef(l){const r=num[l];if(!r)return null;if(r.k=='section'&&/chapter\.yaml$/.test(r.f))return`Capitolo ${+r.f.match(/\/(\d\d)-[^/]*\/chapter/)[1]}`;if(r.k=='section'){const f=path.join(HB,'i18n/it',r.f),m=r.f.match(/\/(\d\d)-[^/]*\/(\d\d)-/);const n=m&&m[1]!='00'&&m[1]!='99'?`${+m[1]}.${+m[2]}`:'';return n?`Sezione ${n}`:`«${esiste(f)?file(f).t:l}»`}if(r.k=='pitfall'||r.k=='check')return`riquadro «${W[r.k]}»`;return`${W[r.k]}${r.n?' '+r.n:''}`}
 function ref(l){const r=num[l],n=nomeRef(l);if(!n)throw Error('rimando '+l);
   if(r.v!=V){const e=['definition','theorem','proposition','lemma','corollary','example','algorithm'].includes(r.k)&&enunciato(l);if(e){usati.add(l);return`<button type="button" class="rc" data-r="${id(l)}">${n} di ${r.v}</button>`}return`${n} di ${r.v}`}
-  if(!presente(r.f)&&!RIPRESI[l])return n;
+  if(!presente(r.f)&&!RIPRESI[l]){if(r.k=='section'||r.k=='figure'||!enunciato(l))return n;usati.add(l);return`<button type="button" class="rc" data-r="${id(l)}">${n}</button>`}
   if(/chapter\.yaml$/.test(r.f))return`<a href="${pag(r.f)}">${n}</a>`;
   const P=RIPRESI[l]?'inizio.html':pag(r.f);if(P==qui||r.k=='section'||r.k=='figure'||!enunciato(l))return`<a href="${P==qui?'':P}#${id(l)}">${n}</a>`;
   usati.add(l);return`<button type="button" class="rc" data-r="${id(l)}">${n}</button>`}
@@ -151,7 +155,7 @@ dirs.forEach((d,n)=>{nuovaPagina();usati=new Set();opere=new Set();widgets=[];so
   if(!speciale)corpo+=`<div class="cap">${blocks(file(D+'/index.md').l)}</div>`;
   sez.forEach(f=>metti(f,speciale?'':`${N}.${+f.slice(0,2)}`));if(!speciale)for(const f of['summary.md','exercises.md','notes.md'])metti(f,'');
   // prima gli enunciati richiamati: anche le loro citazioni vanno tra le opere citate
-  let ric='';const fatti=new Set();while([...usati].some(l=>!fatti.has(l)))for(const l of[...usati])if(!fatti.has(l)){fatti.add(l);const e=enunciato(l),r=num[l];ric+=`<template id="r-${id(l)}"><b>${nomeRef(l)}${r.v!=V?' di '+r.v:''}.</b>${e.t?` <span class="tt">${inline(e.t)}</span>`:''} ${blocks(e.b)}${r.v==V?`<a class="vai" href="${RIPRESI[l]?'inizio.html':pag(r.f)}#${id(l)}">Vai alla pagina</a>`:''}</template>`}
+  let ric='';const fatti=new Set();while([...usati].some(l=>!fatti.has(l)))for(const l of[...usati])if(!fatti.has(l)){fatti.add(l);const e=enunciato(l),r=num[l];ric+=`<template id="r-${id(l)}"><b>${nomeRef(l)}${r.v!=V?' di '+r.v:''}.</b>${e.t?` <span class="tt">${inline(e.t)}</span>`:''} ${blocks(e.b)}${r.v!=V?'':!presente(r.f)&&!RIPRESI[l]?altrove(l):`<a class="vai" href="${RIPRESI[l]?'inizio.html':pag(r.f)}#${id(l)}">Vai alla pagina</a>`}</template>`}
   if(opere.size)corpo+=`<section class="cap" id="opere"><h2>Opere citate</h2><ul>${[...opere].sort().map(c=>{const b=bib[c],q=s=>esc(s).replace(/'/g,'’');return`<li id="cit-${c}">${q(b.a.join(', '))}${b.a.length?', ':''}${b.u?`<a href="${esc(b.u)}"><i>${q(b.t)}</i></a>`:`<i>${q(b.t)}</i>`}${b.e?', '+q(b.e):''}${b.y?', '+b.y:''}.</li>`}).join('')}</ul></section>`;
   const P=dirs[n-1],S=dirs[n+1],lk=x=>pag(VOLDIR+'/'+x),nm=x=>/^(00|99)/.test(x)?titolo(x):`${+x.slice(0,2)}. ${inline(titolo(x))}`;
   corpo+=`<div class="pag">${P?`<a href="${lk(P)}">Indietro: ${nm(P)}</a>`:'<span></span>'}${S?`<a href="${lk(S)}">Avanti: ${nm(S)}</a>`:''}</div>`;
