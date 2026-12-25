@@ -91,11 +91,16 @@ function aperte(t){return t.split('(').length!=t.split(')').length}
 let voce='';
 function capitoli(s){return!MULTI||!voce?s:s.replace(/(?<![A-Z]\d{1,2}, |@[\w-]+, )\bCapitol([oi]) ((?:da )?\d+(?:(?:, | e | o | a |-)\d+)*)(?![-\d]| di [A-Z]\d)/g,(t,_,n)=>{const f=FONTI.find(x=>x.da.split('-')[0]==voce),q=n.match(/\d+/g).map(x=>x.padStart(2,'0'));
   return f&&q.every(x=>f.capitoli.includes(x))?t.replace(/\d+/g,x=>posto(conf,f.da+'/'+x.padStart(2,'0'))):t+' di '+voce})}
+// codice tra uno o più apici inversi: ``` ``Nat.Prime ``` contiene due apici
+const CODICE=/(?<!`)(`+)(?!`)(.+?)(?<!`)\1(?!`)/g;
+const RIMANDO=/(?<!\p{L})(?:Capitol[oi]|Sezion[ei]|Teorem[ai]|Lemm[ai]|Corollari?o?|Proposizion[ei]|Definizion[ei]|Osservazion[ei]|Esempi?o?|Esercizi?o?|Figur[ae]|Tabell[ae]|Equazion[ei]|Algoritm[oi]) (?:da )?\d+(?:\.\d+)*(?:(?:, | e | o | a |-)(?:da )?\d+(?:\.\d+)*)*/gu;
 function inline(s){s=capitoli(s);const m=[],keep=h=>{m.push(h);return`\u0001${m.length-1}\u0002`};
   s=s.replace(/\$([^$]+)\$/g,(_,t)=>spezza(t).map(x=>keep(`<span class="m">${tex(x,false)}</span>`)).join(' '));
-  s=s.replace(/`([^`]+)`/g,(_,t)=>keep(`<code>${esc(t)}</code>`));
-  s=s.replace(/\d+(?:\.\d+)+/g,n=>/^[1-9]\d{1,2}\.000$|^[1-9]\d{0,2}(\.\d{3}){2,}$/.test(n)?n:n.replace(/\./g,',')); // 25.000 e 3.040.500 restano: punti delle migliaia
+  s=s.replace(CODICE,(_,a,t)=>keep(`<code>${esc(t.replace(/^ (.*\S.*) $/,'$1'))}</code>`));
+  s=s.replace(RIMANDO,x=>x.replace(/\./g,'\u0005')); // «Sezioni 4.7 e 10.6» sono numeri d'ordine, non decimali
+  s=s.replace(/\d+(?:\.\d+)+/g,n=>/^[1-9]\d{1,2}\.000$|\..*\./.test(n)?n:n.replace('.',',')); // restano 25.000 e 3.040.500, con i punti delle migliaia, e le versioni come 4.36.0
   s=s.replace(/[a-zàù]{26,}/g,p=>p.replace(/(mila|mille|cento)(?=[a-z])/g,'$1\u00ad')); // i numeri scritti in lettere vanno a capo
+  s=s.replace(/\u0005/g,'.');
   s=esc(s);
   s=s.replace(/\[(@[\w-]+(?:, [^;\]]+)?(?:; *@[\w-]+(?:, [^;\]]+)?)*)\]/g,(_,c)=>'('+c.split(/; */).map(x=>{const [,k,dove]=x.match(/^@([\w-]+)(.*)$/s);const b=cita(k);return keep(`<a href="#cit-${k}">${esc(b).replace(/'/g,'’')}</a>`)+dove}).join('; ')+')');
   s=s.replace(/@((?:def|thm|prop|cor|lem|ex|fig|exr|chk|pit|eq|sec|rem|alg):[\w-]*\w)/g,(_,l)=>keep(ref(l)));
@@ -111,9 +116,9 @@ function blocks(L){let h='',i=0;
     const t=l.match(/^(#+) (.*)/);if(t){h+=`<h3>${inline(t[2].replace(/ \{#.*\}$/,''))}</h3>`;i++;continue}
     if(l.startsWith('$$')){let s=l;while(!/\$\$(?: *\{#([\w:-]+)\})?$/.test(s.slice(2))){s+='\n'+L[++i]}i++;const m=s.match(/^\$\$([\s\S]*)\$\$(?: *\{#([\w:-]+)\})?$/),e=m[2];h+=`<div class="dm"${e?` id="${id(e)}"`:''}>${tex(m[1]+(e&&num[e]&&num[e].n?`\\qquad(${numero(num[e]).replace(".","{.}")})`:''),true)}</div>`;continue}
     // programmi: i commenti tradotti stanno in libro.json, perché il testo tradotto conserva il codice dell'originale
-    if(l.startsWith('```')){const r=[];while(L[++i]!='```'){if(i>=L.length)throw Error('codice aperto '+l);r.push(L[i])}i++;h+=`<pre class="codice"><code>${esc(r.join('\n').replace(/\/\/ (.*)/g,(m,c)=>conf.commenti&&conf.commenti[c]?'// '+conf.commenti[c]:m))}</code></pre>`;continue}
+    const re=l.match(/^( *)```/);if(re){const r=[],n=re[1].length;while(L[++i]!=re[1]+'```'){if(i>=L.length)throw Error('codice aperto '+l);r.push(L[i].slice(0,n).trim()?L[i]:L[i].slice(n))}i++;h+=`<pre class="codice"><code>${esc(r.join('\n').replace(/\/\/ (.*)/g,(m,c)=>conf.commenti&&conf.commenti[c]?'// '+conf.commenti[c]:m))}</code></pre>`;continue}
     if(l.startsWith('|')){let r=[];while(i<L.length&&L[i].startsWith('|'))r.push(L[i++]);
-      const F=[],q=x=>x.replace(/\$[^$]+\$/g,z=>{F.push(z);return`\u0003${F.length-1}\u0004`}).replace(/^\||\|\s*$/g,'').split('|').map(c=>inline(c.trim().replace(/\u0003(\d+)\u0004/g,(_,n)=>F[+n])));
+      const F=[],q=x=>x.replace(/`[^`]+`|\$[^$]+\$/g,z=>{F.push(z);return`\u0003${F.length-1}\u0004`}).replace(/^\||\|\s*$/g,'').split('|').map(c=>inline(c.trim().replace(/\u0003(\d+)\u0004/g,(_,n)=>F[+n])));
       const T=r.slice(2).map(q),H=q(r[0]);h+=`<div class="scroll"><table><thead><tr>${H.map((c,n)=>`<th${n?'':' class="name"'}>${c}</th>`).join('')}</tr></thead><tbody>${T.map(x=>`<tr>${x.map((c,n)=>n?`<td>${c}</td>`:`<th class="name">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;continue}
     const lista=(re,tag)=>{const r=[];while(i<L.length&&(re.test(L[i])||(/^ {2,}\S/.test(L[i])&&r.length))){if(re.test(L[i]))r.push([L[i].replace(re,'')]);else r[r.length-1].push(L[i].trim());i++}return`<${tag}>${r.map(x=>{const k=x.findIndex((y,j)=>j&&/^\d+\. /.test(y)),t=k<0?x:x.slice(0,k);return`<li>${t[0]?inline(t.join(' ')):''}${k<0?'':`<ol>${x.slice(k).map(y=>`<li>${inline(y.replace(/^\d+\. /,''))}</li>`).join('')}</ol>`}</li>`}).join('')}</${tag}>`};
     if(/^\d+\. /.test(l)){const s=+l.match(/^\d+/)[0];h+=lista(/^\d+\. /,'ol').replace('<ol>',s>1?`<ol start="${s}">`:'<ol>');continue}
@@ -154,7 +159,7 @@ function box(k,l,title,attr,body){
 // ---- pagine ----
 // "figure" in libro.json: cartelle di altri volumi di cui si riusano le figure; ciascuna resta in un blocco a sé, così i nomi non si scontrano
 const kit=conf.kit?leggi(path.join(COM,conf.kit))+'\n':'',figjs=(conf.figure||[]).map(d=>`{\n${leggi(path.join(__dirname,d,'figure.js'))}}\n`).join('')+(esiste(DATI+'/figure.js')?leggi(DATI+'/figure.js'):'');
-FIG=new Set([...figjs.matchAll(/^(?:figura|piano|foglio|geo|dividi|forma|macchina|ragna|molt|graf|largo|doppia|perc|tabella|cento|linea|scala|gett|due|reg|semi|pari|tempo|strati|dadi|pia|cpia|tab2|quad|dis|onda|spazio|proie|lav|bilancia|barre|gioco|conta|domande|ore3|incolonna|strada|correggi|memory|arrotonda|bors|leggi|quiz|catalogo|mondo|[IFR])\('([\w-]+)'/gm)].map(m=>m[1]));DOPO=conf.dopo||{};
+FIG=new Set([...figjs.matchAll(/^(?:figura|piano|foglio|geo|dividi|forma|macchina|ragna|molt|graf|largo|doppia|prova|schede|perc|tabella|cento|linea|scala|gett|due|reg|semi|pari|tempo|strati|dadi|pia|cpia|tab2|quad|dis|onda|spazio|proie|lav|bilancia|barre|gioco|deriva|conta|domande|ore3|incolonna|strada|correggi|memory|arrotonda|bors|leggi|quiz|catalogo|mondo|[IFR])\('([\w-]+)'/gm)].map(m=>m[1]));DOPO=conf.dopo||{};
 const vol=conf.titolo||leggi(SRC+'/volume.yaml').match(/^title: *(.*)$/m)[1].replace(/^(["'])(.*)\1$/,'$2');
 const capt=(vd,d)=>{const mio=conf.titoli?.[vd.split('-')[0]+'-'+d.slice(0,2)];if(mio)return mio;const m=leggi(path.join(HB,'i18n/it',vd,d,'chapter.yaml')).match(/^title: *(.*)$/m)[1];return yaml(m)};
 const dirs=FONTI.flatMap(({da,capitoli},i)=>fs.readdirSync(path.join(HB,'content',da)).filter(d=>/^\d\d-/.test(d)&&(!RAC||d=='00-front'&&!i||capitoli.includes(d.slice(0,2)))).map(d=>[da,d])).filter(([da,d])=>{passa(da);return esiste(cartella(d))&&(/^(00|99)/.test(d)||esiste(path.join(SRC,d,'solutions.md')))});

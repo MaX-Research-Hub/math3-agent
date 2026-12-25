@@ -1,5 +1,6 @@
 /* Veste grafica del sito: si carica dopo stile.css e ne cambia colori, caratteri e testate. */
-:root{--bg:light-dark(#fff,#171516);--ink:light-dark(#232122,#eeebec);--mu:light-dark(#5f5c5d,#b3aeb0);--ln:light-dark(#dcdada,#3d393b);--band:light-dark(#ac0013,#6d000c);--pan:light-dark(#f4f3f3,#211e1f);--se:light-dark(#17599c,#7fb8f2);--co:light-dark(#8a5600,#f0b550);--ta:light-dark(#5e3aa0,#bda2f5);--man:light-dark(#ac0013,#ff6675);--fa:light-dark(#ac00131c,#ff667530);--ok:light-dark(#1d7a3a,#6bd58c);--acq:light-dark(#17599c22,#7fb8f226)}
+/* --co è il viola (o rosa) e --ta l'arancione delle figure, come in comune/stile.css: i testi delle figure li chiamano per nome */
+:root{--bg:light-dark(#fff,#171516);--ink:light-dark(#232122,#eeebec);--mu:light-dark(#5f5c5d,#b3aeb0);--ln:light-dark(#dcdada,#3d393b);--band:light-dark(#ac0013,#6d000c);--pan:light-dark(#f4f3f3,#211e1f);--se:light-dark(#17599c,#7fb8f2);--co:light-dark(#93278f,#eb9ae0);--ta:light-dark(#a85400,#ffab5e);--man:light-dark(#ac0013,#ff6675);--fa:light-dark(#ac00131c,#ff667530);--ok:light-dark(#1d7a3a,#6bd58c);--acq:light-dark(#17599c22,#7fb8f226)}
 h1,h2,h3,h4,nav,.wt,.let,.cmd,.bt,.tk,.lab,figcaption,summary,.by,button,.ph,.libro,.pag,.indice a{font-family:Cabin,"Gill Sans",system-ui,sans-serif}
 h1,h2,h3,h4{font-weight:700}
 .m svg{max-width:100%}

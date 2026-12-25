@@ -71,5 +71,11 @@ const DISEGNI={
   // il pendolo nel piano delle fasi: oscillazioni chiuse, la separatrice e le rotazioni
   N4:['funzioni','<path class="fi" d="M0 33H100"/>'+[22,78].flatMap(c=>[.8,1.7].map(a=>linea(t=>{const x=a*Math.sin(t),v=Math.sign(Math.cos(t))*Math.sqrt(Math.max(0,2*(Math.cos(x)-Math.cos(a))));return[c+x*8.913,33-v*13]},0,2*Math.PI,96))).map(p=>p.replace('<path','<path class="fi"')).join('')+[1,-1].map(s=>linea(x=>[x,33-s*26*Math.cos((x-22)/17.825)],0,100)).join('')+punto(50,33)],
   // una dimostrazione senza parole: 1 + 3 + 5 + 7 = 4 per 4
-  F1:['algebra','<path class="pi" d="M20 48h15v15H20zM20 18h45v45H50V33H20z"/><path class="fi" d="M35 3V63M50 3V63M65 3V63M20 18H80M20 33H80M20 48H80"/><path d="M20 48H35V63M20 33H50V63M20 18H65V63M20 3H80V63H20z"/>']};
+  F1:['algebra','<path class="pi" d="M20 48h15v15H20zM20 18h45v45H50V33H20z"/><path class="fi" d="M35 3V63M50 3V63M65 3V63M20 18H80M20 33H80M20 48H80"/><path d="M20 48H35V63M20 33H50V63M20 18H65V63M20 3H80V63H20z"/>'],
+  // la tavola di verità di «se p, allora q»: falsa in un solo caso
+  F2:['algebra','<path class="pi" d="M63 2H87V64H63z"/><path class="fi" d="M13 17.5H87M13 33H87M13 48.5H87M38 2V64"/><path d="M63 2V64"/>'+[[1,1,1],[1,0,0],[0,1,1],[0,0,1]].flatMap((r,i)=>r.map((v,k)=>v?punto(25.5+25*k,9.75+15.5*i):`<circle class="fi" cx="${25.5+25*k}" cy="${9.75+15.5*i}" r="4.5"/>`)).join('')],
+  // tre insiemi e le loro intersezioni
+  F3:['algebra',[[50,22],[38,43],[62,43]].map(([x,y])=>`<circle class="pi" cx="${x}" cy="${y}" r="20"/>`).join('')+[[50,22],[38,43],[62,43]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="20"/>`).join('')+punto(50,36)],
+  // le ipotesi e, sotto, l'obiettivo da dimostrare, con il suo segno ⊢
+  F4:['algebra','<path class="pi" d="M6 38H94V63H6z"/><path class="fi" d="M26 8H70M26 18H84M26 28H58"/><path d="M6 38H94V63H6zM17 43.5V57.5M17 50.5H31M42 50.5H84"/>'+[8,18,28].map(y=>punto(14,y).replace('r="5"','r="3.4"')).join('')]};
 module.exports=v=>{const[ramo,d]=DISEGNI[v]||['algebra',assi(50,33)+'<path d="M8 52L92 14"/>'+punto(50,33)];return{ramo,disegno:`<svg viewBox="-3 -2 ${W+6} ${H+4}" aria-hidden="true">${d}</svg>`}};
