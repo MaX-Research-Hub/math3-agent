@@ -23,8 +23,8 @@ Object.assign(Dis.prototype,{
   via(d,k,o=''){return this.add(`<path d="${d}" class="${k}" ${o}/>`)},
   // testo di grandezza n centrato in altezza su y; k 'eti' per le parole accanto ai disegni
   scr(x,y,s,n=22,k='lab',a='middle'){return this.add(`<text x="${x.toFixed(1)}" y="${(y+n*.35).toFixed(1)}" text-anchor="${a}" class="${k}" style="font-size:calc(${n}px/var(--z,1))">${s}</text>`)},
-  // zona da toccare, larga e alta almeno 44 pixel
-  tap(x,y,w,h,k,nome=''){const W=Math.max(w,44),H=Math.max(h,44);return this.add(`<rect x="${(x-(W-w)/2).toFixed(1)}" y="${(y-(H-h)/2).toFixed(1)}" width="${W.toFixed(1)}" height="${H.toFixed(1)}" fill="transparent" data-t="${k}" role="button" tabindex="0" aria-label="${nome||k}" style="cursor:pointer"/>`)},
+  // zona da toccare, larga e alta almeno 44 pixel (min: 0 nelle griglie fitte)
+  tap(x,y,w,h,k,nome='',min=44){const W=Math.max(w,min),H=Math.max(h,min);return this.add(`<rect x="${(x-(W-w)/2).toFixed(1)}" y="${(y-(H-h)/2).toFixed(1)}" width="${W.toFixed(1)}" height="${H.toFixed(1)}" fill="transparent" data-t="${k}" role="button" tabindex="0" aria-label="${nome||k}" style="cursor:pointer"/>`)},
   // gettone: 1 scuro, 2 bianco, 3 scuro con la croce, 0 niente
   gett(x,y,r,k=1){if(!k)return this;if(k==2)return this.cer(x,y,r-1,'gb').cer(x,y,r*.18,'pi');this.cer(x,y,r,'p1');if(k==3){const q=r*.8;this.linea(x-q,y-q,x+q,y+q,'cro').linea(x-q,y+q,x+q,y-q,'cro')}return this},
   // tabella del dieci con le caselle di lato u; A: i dieci posti; tocco: nome comune delle zone
@@ -117,7 +117,7 @@ function incolonna(id,titolo,op,a,b,nuovi,i0=0){let P=passiColonna(a,b,op),i=i0<
 const scelte=(g,A)=>{const L=mescola([...new Set([g,...A])]);return{L,ok:L.indexOf(g)}};
 // Memory: carte C, due carte stanno insieme se va(a, b)
 function memory(id,titolo,C0,va,dice,o={}){let C=[...C0],G=o.G||[],T=new Set();const chiudi=()=>{if(G.length==2&&va(C[G[0]],C[G[1]]))G.forEach(i=>T.add(i))};
-  return gioco(id,titolo,{alto:w=>Math.ceil(C.length/4)*Math.min(80,w/4)+6,disegna:g=>{const p=Math.min(84,g.w/4),h=Math.min(80,g.w/4),l=(g.w-4*p)/2;C.forEach((n,i)=>{const x=l+(i%4+.5)*p,y=(Math.floor(i/4)+.5)*h+2,su=G.includes(i)||T.has(i);if(su)g.carta(x,y,p-8,h-8,n,T.has(i)?'tasi':'car',26);else g.ret(x-p/2+4,y-h/2+4,p-8,h-8,'retro',7);g.tap(x-p/2+2,y-h/2+2,p-4,h-4,i,su?'carta '+n:'carta coperta')});return T.size==C.length?`${si('Finito!')} Hai trovato tutte le coppie.`:dice(...G.map(i=>C[i]))},
+  return gioco(id,titolo,{alto:w=>Math.ceil(C.length/4)*Math.min(80,w/4)+6,disegna:g=>{const p=Math.min(84,g.w/4),h=Math.min(80,g.w/4),l=(g.w-4*p)/2;C.forEach((n,i)=>{const x=l+(i%4+.5)*p,y=(Math.floor(i/4)+.5)*h+2,su=G.includes(i)||T.has(i);if(su)g.carta(x,y,p-8,h-8,n,T.has(i)?'tasi':'car',o.n||26);else g.ret(x-p/2+4,y-h/2+4,p-8,h-8,'retro',7);g.tap(x-p/2+2,y-h/2+2,p-4,h-4,i,su?'carta '+n:'carta coperta')});return T.size==C.length?`${si('Finito!')} Hai trovato tutte le coppie.`:dice(...G.map(i=>C[i]))},
     tocco:(F,k)=>{k=+k;if(T.has(k))return;if(G.length==2)G=[];if(!G.includes(k))G.push(k);chiudi()},bottoni:[['Nuova partita',()=>{C=mescola(C0);G=[];T=new Set()}]]})}
 // L'ora a parole
 const ora=(h,m)=>{h=(h+11)%12+1;const d=h%12+1,n=x=>x==1?'l’una':'le '+x;return m==0?n(h)+' in punto':m==15?n(h)+' e un quarto':m==30?n(h)+' e mezza':m==45?n(d)+' meno un quarto':n(h)+' e '+m};
@@ -133,3 +133,44 @@ function conta(id,titolo,o){let C=[...(o.inizio||[])];const r=o.r||24;
       const n=C.length,T=P.length;return o.testo?o.testo(n,T,C):!n?`Tocca ${o.quali||'gli oggetti'} e conta.`:n<T?`Hai contato fino a <b>${parola(n)}</b>.`:`L’ultima parola è <b>«${parola(n)}»</b>: ${o.fine||`sono ${n}`}.`},
     tocco:(F,k)=>{k=+k;if(!C.includes(k))C.push(k);else if(o.togli)C=C.filter(x=>x!=k)},
     bottoni:[['Ricomincia',()=>{C=[]}],...(o.bottoni||[])]})}
+
+// ---- Gruppi uguali, schieramenti, quadretti, grafici a barre, triangoli delle operazioni ----
+// Le cose da mettere nei gruppi: f(g,x,y,s) disegna l'oggetto nel quadrato di lato s con il centro in (x, y)
+const COSE={
+  gettone:(g,x,y,s)=>g.gett(x,y,s*.43),
+  bianco:(g,x,y,s)=>g.gett(x,y,s*.43,2),
+  tortina:(g,x,y,s)=>g.cer(x,y,s*.43,'q3').cer(x,y,s*.13,'mel'),
+  fragola:(g,x,y,s)=>g.via(`M${(x-s*.34).toFixed(1)} ${(y-s*.2).toFixed(1)}Q${x.toFixed(1)} ${(y-s*.46).toFixed(1)} ${(x+s*.34).toFixed(1)} ${(y-s*.2).toFixed(1)}Q${(x+s*.4).toFixed(1)} ${(y+s*.2).toFixed(1)} ${x.toFixed(1)} ${(y+s*.44).toFixed(1)}Q${(x-s*.4).toFixed(1)} ${(y+s*.2).toFixed(1)} ${(x-s*.34).toFixed(1)} ${(y-s*.2).toFixed(1)}Z`,'mel').via(`M${(x-s*.24).toFixed(1)} ${(y-s*.34).toFixed(1)}L${x.toFixed(1)} ${(y-s*.14).toFixed(1)}L${(x+s*.24).toFixed(1)} ${(y-s*.34).toFixed(1)}Z`,'q4'),
+  mela:(g,x,y,s)=>g.mela(x,y+s*.05,s),
+  uovo:(g,x,y,s)=>g.uovo(x,y,s*1.15),
+  calzino:(g,x,y,s)=>g.via(`M${x-s*.2} ${y-s*.42}H${x+s*.1}V${y+s*.05}L${x+s*.36} ${y+s*.2}Q${x+s*.4} ${y+s*.42} ${x+s*.2} ${y+s*.42}Q${x-s*.2} ${y+s*.4} ${x-s*.2} ${y+s*.1}Z`,'q1').linea(x-s*.2,y-s*.27,x+s*.1,y-s*.27,'rg'),
+  scarpa:(g,x,y,s)=>g.via(`M${x} ${y-s*.46}q${s*.22} 0 ${s*.2} ${s*.34}q${-s*.06} ${s*.2} 0 ${s*.42}q0 ${s*.16} ${-s*.2} ${s*.16}t${-s*.2} ${-s*.16}q${s*.06} ${-s*.22} 0 ${-s*.42}q${-s*.02} ${-s*.34} ${s*.2} ${-s*.34}Z`,'q2').linea(x-s*.12,y-s*.1,x+s*.12,y-s*.1,'rg').linea(x-s*.12,y+s*.04,x+s*.12,y+s*.04,'rg')
+};
+// posti di n cose in una griglia compatta di lato s: [[x, y]...] e lato d di un posto; m: quante per riga
+const postiG=(x,y,n,s,m)=>{m=m||(n<3?n||1:n<5?2:Math.ceil(Math.sqrt(n)));const R=Math.ceil(n/m)||1,d=Math.min(s*.62,s/Math.max(m,R));return{d,P:N(0,n-1).map(i=>{const r=Math.floor(i/m),c=Math.min(m,n-r*m);return[x+(i%m-(c-1)/2)*d,y+(r-(R-1)/2)*d]})}};
+// misura dei piatti: per: quanti in una riga; M: il più largo; sotto: spazio per una scritta
+const latoP=(w,o={})=>Math.min(o.M||100,w/(o.per||5)),altoP=(w,n,o={})=>Math.ceil(n/(o.per||5))*(latoP(w,o)+(o.sotto?22:4))+2;
+Object.assign(Dis.prototype,{
+  gruppo(x,y,n,s,f=COSE.gettone,m){const{d,P}=postiG(x,y,n,s,m);P.forEach(([a,b],i)=>f(this,a,b,d*.94,i));return this},
+  // n piatti con m cose ciascuno (m: numero, elenco o funzione). o.f: la cosa; o.sotto(i): scritta; o.tocco: nome delle zone; o.sacco: sacchetti al posto dei piatti
+  piatti(y,n,m,o={}){const p=latoP(this.w,o),per=o.per||5,h=p+(o.sotto?22:4),q=i=>typeof m=='function'?m(i):Array.isArray(m)?m[i]:m;N(0,n-1).forEach(i=>{const r=Math.floor(i/per),c=Math.min(per,n-r*per),x=this.w/2+(i%per-(c-1)/2)*p,b=y+r*h+p/2;
+      if(o.sacco)this.via(`M${x-p*.4} ${b-p*.42}l${p*.08} ${p*.06}l${p*.08} ${-p*.06}l${p*.08} ${p*.06}l${p*.08} ${-p*.06}l${p*.08} ${p*.06}l${p*.08} ${-p*.06}l${p*.08} ${p*.06}l${p*.08} ${-p*.06}l${p*.08} ${p*.06}l${p*.08} ${-p*.06}V${b+p*.46}H${x-p*.4}Z`,'q3f');
+      else this.cer(x,b,p*.47,o.k&&o.k(i)||'pia').cer(x,b,p*.4,'pia');this.gruppo(x,b,q(i),p*.6,o.f||COSE.gettone);if(o.sotto)this.scr(x,y+r*h+p+10,o.sotto(i),17);if(o.tocco)this.tap(x-p/2,b-p/2,p,p,o.tocco+i,(o.sacco?'sacchetto ':'piatto ')+(i+1))});return Math.ceil(n/per)*h},
+  // schieramento di r righe e c colonne di gettoni, un posto largo u; k(i, j): stile del gettone o funzione che disegna
+  schiera(x,y,u,r,c,k=()=>1,f){N(0,r-1).forEach(i=>N(0,c-1).forEach(j=>{const a=x+(j+.5)*u,b=y+(i+.5)*u;f?f(this,a,b,u*.9,i,j):this.gett(a,b,u*.4,k(i,j))}));return this},
+  // blocco di quadretti di lato u
+  quadri(x,y,u,r,c,k=()=>'q1f'){N(0,r-1).forEach(i=>N(0,c-1).forEach(j=>{const s=k(i,j);if(s)this.ret(x+j*u,y+i*u,u,u,s)}));return this},
+  // carta a quadretti vuota
+  carta4(x,y,u,r,c){let d='';N(0,c).forEach(j=>d+=`M${(x+j*u).toFixed(1)} ${y.toFixed(1)}v${(r*u).toFixed(1)}`);N(0,r).forEach(i=>d+=`M${x.toFixed(1)} ${(y+i*u).toFixed(1)}h${(c*u).toFixed(1)}`);return this.via(d,'cq')},
+  // graffa verticale a sinistra di x, da y1 a y2, con la scritta s
+  graffaV(x,y1,y2,s){return this.via(`M${x} ${y1.toFixed(1)}h-8V${y2.toFixed(1)}h8`,'fil').scr(x-20,(y1+y2)/2,s,20)},
+  // tabella di m colonne con i numeri da 1 a n; k(v): stile; torna l'altezza
+  cento(y,n=100,m=10,k=()=>'cas',tocco=''){const u=Math.min(44,(this.w-2)/m),x=(this.w-m*u)/2,h=Math.min(u,38);N(1,n).forEach(v=>{const a=x+(v-1)%m*u,b=y+Math.floor((v-1)/m)*h;this.ret(a,b,u,h,k(v)).scr(a+u/2,b+h/2,v,Math.min(17,u*.46));if(tocco)this.tap(a,b,u,h,tocco+v,String(v),0)});return Math.ceil(n/m)*h},
+  // grafico a barre: L [[nome, valore, stile]], scala da 0 a M a passi di p, alto h; o.letta: barra letta; o.segna: scrive i valori
+  grafico(y,h,L,p,M,o={}){const x=34,w=this.w-x-2,Y=v=>y+h-v/M*h,l=w/L.length,b=Math.min(64,l*.66);for(let v=0;v<=M;v+=p){this.linea(x,Y(v),x+w,Y(v),v?'gri':'rg');if(!(o.salta&&(v/p)%o.salta))this.scr(x-8,Y(v),v,15,'lab','end')}this.linea(x,y,x,y+h,'rg');
+    L.forEach(([n,v,k],i)=>{const c=x+(i+.5)*l;if(v>0)this.ret(c-b/2,Y(v),b,y+h-Y(v),o.letta===i?'q3f':k||'q1f');this.scr(c,y+h+14,n,Math.min(16,l/(Math.max(...L.map(z=>String(z[0]).length))*.56)));if(o.letta===i)this.linea(x,Y(v),c+b/2,Y(v),'tratt');if(o.tocco)this.tap(c-l/2,y,l,h+26,o.tocco+i,n)});return this},
+  // triangolo di una famiglia di operazioni: il prodotto in alto, i fattori in basso; '?' è un angolo coperto
+  triangolo(x,y,s,V){const h=s*.84;this.via(`M${x} ${y}L${x+s/2} ${y+h}H${x-s/2}Z`,'q3f','stroke-linejoin="round"');[[x,y+h*.32],[x-s*.29,y+h*.83],[x+s*.29,y+h*.83]].forEach(([a,b],i)=>V[i]==='?'?this.cer(a,b,s*.13,'retro').scr(a,b,'?',s*.13):this.scr(a,b,V[i],s*.15));return this},
+  // cartellino con il prezzo
+  prezzo(x,y,v){return this.ret(x-19,y-14,38,28,'num',6).scr(x,y,v,18)}
+});
