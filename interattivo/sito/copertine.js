@@ -15,6 +15,8 @@ const DISEGNI={
   S10:['algebra','<path d="M0 46H100"/><path class="fi" d="M14 40v12M26 40v12M38 40v12M62 40v12M74 40v12M86 40v12"/><path d="M50 36v20"/><path class="fi" d="M14 46A18 26 0 0 1 50 46A18 26 0 0 1 86 46"/>'+punto(14,46)+punto(86,46)],
   // la bilancia in equilibrio: i due membri di un'equazione
   S11:['algebra','<path d="M50 12V60M34 60H66M14 18H86"/><path class="fi" d="M14 18L4 42M14 18L24 42M86 18L76 42M86 18L96 42"/><path d="M2 42H26M74 42H98"/><path class="pi" d="M8 31h12v10H8zM80 31h12v10H80z"/>'+punto(50,14)],
+  // un triangolo e la sua immagine nella simmetria rispetto a una retta
+  S12:['geometria','<path class="fi" d="M50 0V66M40 8H60M8 38H92M30 60H70"/><path d="M40 8L8 38L30 60Z"/><path class="pi" d="M60 8L92 38L70 60Z"/><path d="M60 8L92 38L70 60Z"/>'+punto(40,8)+punto(60,8)],
   S14:['funzioni',assi(18,54)+'<path class="fi" d="M36 47.4H70V25.7"/><path d="M4 67.8L98 7.8" transform="translate(0 -2)"/>'+punto(36,45.4)],
   S15:['algebra',assi(50,54)+linea(x=>[x,60-(x-50)**2/28],10,90)+punto(50,60)],
   S16:['geometria','<circle class="fi" cx="50" cy="35" r="30"/><path d="M20 35H80L65 9Z"/>'+punto(65,9)],
