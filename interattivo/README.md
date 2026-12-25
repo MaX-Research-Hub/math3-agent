@@ -27,7 +27,9 @@ node prova-volume.js /tmp/sito14 /tmp/immagini
 
 ### Una raccolta di capitoli scelti
 
-Un libro può contenere solo alcuni capitoli di un volume dell'autore. La sua cartella, per esempio `ANALISI1/`, ha in `libro.json` il volume di partenza (`"da":"N1-calculus"`), il titolo e i capitoli; `commenti` traduce i commenti dei programmi. La cartella `inizio/` contiene le pagine iniziali: gli enunciati presi dai capitoli lasciati fuori conservano lì la loro etichetta, così i rimandi del testo li trovano. I capitoli conservano il numero dell'opera completa. Gli enunciati che stanno in un'altra raccolta dello stesso volume si aprono in un richiamo, che nel sito ha anche il collegamento alla pagina.
+Un libro può contenere solo alcuni capitoli di un volume dell'autore. La sua cartella, per esempio `ANALISI1/`, ha in `libro.json` il volume di partenza (`"da":"N1-calculus"`), il titolo e i capitoli; `commenti` traduce i commenti dei programmi. La cartella `inizio/` contiene le pagine iniziali: gli enunciati presi dai capitoli lasciati fuori conservano lì la loro etichetta, così i rimandi del testo li trovano. I capitoli conservano il numero dell'opera completa. Gli enunciati che stanno in un altro volume pronto si aprono in un richiamo, che nel sito ha anche il collegamento alla pagina.
+
+Se i capitoli vengono da più volumi, per esempio in `ANALISI4/`, `libro.json` ha `"fonti"`, un elenco di `{"da", "capitoli"}`. I capitoli prendono un numero nuovo, 1, 2, 3, e i rimandi ai capitoli lasciati fuori dicono anche il volume: «Teorema 7.12 di N1».
 
 ```sh
 node volume.js ../../math3-handbook ANALISI1-limiti out /tmp/analisi1
