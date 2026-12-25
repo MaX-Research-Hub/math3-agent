@@ -140,10 +140,11 @@ function box(k,l,title,attr,body){
   const s=(sol[l]||[]).map(([kk,b])=>`<details><summary>${W[kk]}</summary>${blocks(b)}</details>`).join('');
   if(k=='exercise'){if(conf.togli?.includes(l)||conf.tieni&&!conf.tieni.includes(l)&&conf.tieni.some(x=>num[x].f==r.f))return'';if(!s)avvisi.add('senza soluzione '+l);const lv=+(attr.match(/level=(\d)/)||[0,1])[1];return`<section class="exr" id="${id(l)}"><h4>Esercizio ${numero(r)} <span class="st" role="img" aria-label="Livello ${lv} su 4">${'★'.repeat(lv)}</span>${t}</h4>${blocks(body)}${s}</section>`}
   if(k=='check')return`<section class="chk" id="${id(l)}"><h4>Verifica se hai capito</h4>${blocks(body)}${s}</section>`;
-  if(k=='pitfall')return`<section class="pit" id="${id(l)}"><h4>Attenzione.${t}</h4>${blocks(body)}</section>`;
+  const agg=(DOPO[l]||[]).map(w=>`<figure class="agg">${wid(w)}<figcaption>Figura aggiunta all’edizione italiana.</figcaption></figure>`).join('');
+  if(k=='pitfall')return`<section class="pit" id="${id(l)}"><h4>Attenzione.${t}</h4>${blocks(body)}</section>`+agg;
   if(!W[k])throw Error(k+' '+l);
   if(k=='algorithm')body=body.map(x=>x.replace(/^(\d+\. )((?:\| )+)/,(_,n,b)=>n+'\u2003'.repeat(b.length/2)));
-  return`<section class="st-${k}" id="${id(l)}"><h4>${W[k]} ${r.n?numero(r)+delVolume(r):''}.${t}</h4>${blocks(body)}</section>`+(DOPO[l]||[]).map(w=>`<figure class="agg">${wid(w)}<figcaption>Figura aggiunta all’edizione italiana.</figcaption></figure>`).join('')}
+  return`<section class="st-${k}" id="${id(l)}"><h4>${W[k]} ${r.n?numero(r)+delVolume(r):''}.${t}</h4>${blocks(body)}</section>`+agg}
 // ---- pagine ----
 // "figure" in libro.json: cartelle di altri volumi di cui si riusano le figure; ciascuna resta in un blocco a sé, così i nomi non si scontrano
 const kit=conf.kit?leggi(path.join(COM,conf.kit))+'\n':'',figjs=(conf.figure||[]).map(d=>`{\n${leggi(path.join(__dirname,d,'figure.js'))}}\n`).join('')+(esiste(DATI+'/figure.js')?leggi(DATI+'/figure.js'):'');
