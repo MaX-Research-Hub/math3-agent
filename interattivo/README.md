@@ -31,6 +31,8 @@ Un libro può contenere solo alcuni capitoli di un volume dell'autore. La sua ca
 
 Se i capitoli vengono da più volumi, per esempio in `ANALISI4/`, `libro.json` ha `"fonti"`, un elenco di `{"da", "capitoli"}`. I capitoli prendono un numero nuovo, 1, 2, 3, e i rimandi ai capitoli lasciati fuori dicono anche il volume: «Teorema 7.12 di N1».
 
+Di un capitolo si può prendere solo una parte. In una voce di `"fonti"`, `"senza": {"06": ["05"]}` lascia fuori la sezione 5 del capitolo 6 e `"solo": {"06": ["05", "exercises"]}` tiene solo le pagine nominate. Le sezioni tenute si numerano di seguito. `"togli"` elenca gli esercizi da lasciare fuori; `"tieni"` elenca i soli esercizi da tenere, nelle pagine in cui stanno. `"titoli": {"G2-06": "Titolo nuovo"}` cambia il titolo del capitolo. Una pagina riscritta per la raccolta, per esempio l'inizio del capitolo o il riepilogo, sta in `testi/G2-06/` con lo stesso nome del file e vale al posto di quella del volume. Un esempio è `ANALITICA2/`.
+
 Se i capitoli hanno già le loro figure interattive in altre cartelle, per esempio in `ANALITICA1/`, `libro.json` le nomina in `"figure"`: `["S14", "S16", "S23"]`. Il file `figure.js` della raccolta, se c'è, aggiunge le figure nuove.
 
 ```sh
