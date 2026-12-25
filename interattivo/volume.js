@@ -92,7 +92,9 @@ function capitoli(s){return!MULTI||!voce?s:s.replace(/(?<![A-Z]\d{1,2}, |@[\w-]+
 function inline(s){s=capitoli(s);const m=[],keep=h=>{m.push(h);return`\u0001${m.length-1}\u0002`};
   s=s.replace(/\$([^$]+)\$/g,(_,t)=>spezza(t).map(x=>keep(`<span class="m">${tex(x,false)}</span>`)).join(' '));
   s=s.replace(/`([^`]+)`/g,(_,t)=>keep(`<code>${esc(t)}</code>`));
-  s=s.replace(/(\d)\.(\d)/g,'$1,$2');s=esc(s);
+  s=s.replace(/\d+(?:\.\d+)+/g,n=>/^[1-9]\d{1,2}\.000$|^[1-9]\d{0,2}(\.\d{3}){2,}$/.test(n)?n:n.replace(/\./g,',')); // 25.000 e 3.040.500 restano: punti delle migliaia
+  s=s.replace(/[a-zàù]{26,}/g,p=>p.replace(/(mila|mille|cento)(?=[a-z])/g,'$1\u00ad')); // i numeri scritti in lettere vanno a capo
+  s=esc(s);
   s=s.replace(/\[(@[\w-]+(?:, [^;\]]+)?(?:; *@[\w-]+(?:, [^;\]]+)?)*)\]/g,(_,c)=>'('+c.split(/; */).map(x=>{const [,k,dove]=x.match(/^@([\w-]+)(.*)$/s);const b=cita(k);return keep(`<a href="#cit-${k}">${esc(b).replace(/'/g,'’')}</a>`)+dove}).join('; ')+')');
   s=s.replace(/@((?:def|thm|prop|cor|lem|ex|fig|exr|chk|pit|eq|sec|rem|alg):[\w-]*\w)/g,(_,l)=>keep(ref(l)));
   // le parole del glossario, [[voce|testo]] o [[voce>|testo]], e quelle dell'indice, [testo]{.idx …}: resta il testo

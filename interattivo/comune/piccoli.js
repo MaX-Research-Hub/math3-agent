@@ -8,7 +8,7 @@ const una=(n,s,p)=>`${n} ${n==1?s:p}`;
 const PAR=['zero','uno','due','tre','quattro','cinque','sei','sette','otto','nove','dieci','undici','dodici','tredici','quattordici','quindici','sedici','diciassette','diciotto','diciannove','venti'];
 const DEC=['','dieci','venti','trenta','quaranta','cinquanta','sessanta','settanta','ottanta','novanta'];
 const CEN=['','cento','duecento','trecento','quattrocento','cinquecento','seicento','settecento','ottocento','novecento'];
-const parola=n=>{if(n<=20)return PAR[n];if(n==1000)return'mille';if(n>99){const r=n%100,c=CEN[Math.floor(n/100)];return!r?c:r==3?c+'tré':(r==8||r>79&&r<90?c.slice(0,-1):c)+parola(r)}const d=DEC[Math.floor(n/10)],u=n%10;return!u?d:(u==1||u==8?d.slice(0,-1):d)+(u==3?'tré':PAR[u])};
+const parola=n=>{if(n<=20)return PAR[n];if(n>999)return parolone(n);if(n>99){const r=n%100,c=CEN[Math.floor(n/100)];return!r?c:r==3?c+'tré':(r==8||r>79&&r<90?c.slice(0,-1):c)+parola(r)}const d=DEC[Math.floor(n/10)],u=n%10;return!u?d:(u==1||u==8?d.slice(0,-1):d)+(u==3?'tré':PAR[u])};
 // Tela in pixel. o.alto: numero o funzione di (larghezza, valori); o.tocco(F, nome): che cosa succede toccando una zona g.tap(...)
 function gioco(id,titolo,o){
   const F=figura(id,titolo,o.campi||[],(v,w,F)=>{const g=new Dis(w,Math.round(typeof o.alto=='function'?o.alto(w,v):o.alto)),t=o.disegna(g,v,F);return[o.tocco?g.html(titolo).replace('role="img"','role="group"'):g.html(titolo),t]},{bottoni:o.bottoni});
@@ -63,12 +63,12 @@ Object.assign(Dis.prototype,{
 // ---- Blocchi in base dieci, calcoli in colonna, schemi a barre, soldi, righello ----
 const B10={1:'b1',2:'b2',3:'b1',4:'b2'};
 // lato del cubetto per disegnare [piastre, barre, cubetti] in larghezza w; due: le piastre stanno in una fila a parte
-const lato10=(w,[c,d,u],M=9)=>{const r=d*1.6+Math.ceil(u/5)*1.35+(d&&u?.8:0),a=Math.min(M,w/((c?c*10.8+.8:0)+r)),b=Math.min(M,w/Math.max(Math.min(c,5)*10.8,r));return c>5||c&&r&&a<5.5&&b>a*1.2?{a:b,due:1}:{a,due:0}};
+const lato10=(w,[c,d,u],M=9,riga)=>{const r=d*1.6+Math.ceil(u/5)*1.35+(d&&u?.8:0),a=Math.min(M,w/((c?c*10.8+.8:0)+r)),b=Math.min(M,w/Math.max(Math.min(c,5)*10.8,r));return!riga&&(c>5||c&&r&&a<5.5&&b>a*1.2)?{a:b,due:1}:{a,due:0}};
 const alto10=(w,[c,d,u],M)=>{const{a,due}=lato10(w,[c,d,u],M);return a*(due?10.8*Math.ceil(c/5)+(d||u?10:-.8):c||d?10:5)+4};
 Object.assign(Dis.prototype,{
   b10(x,y,a,p,q,k=1){let s='';if(a>2.4){for(let i=1;i<p;i++)s+=`M${(x+i*a).toFixed(1)} ${y.toFixed(1)}v${(q*a).toFixed(1)}`;for(let i=1;i<q;i++)s+=`M${x.toFixed(1)} ${(y+i*a).toFixed(1)}h${(p*a).toFixed(1)}`}this.ret(x,y,p*a,q*a,B10[k]);if(s)this.via(s,'b0');if(k>2){const o=p*q>1?2:0;this.linea(x+o,y+o,x+p*a-o,y+q*a-o,'cro2').linea(x+p*a-o,y+o,x+o,y+q*a-o,'cro2')}return this},
   // blocchi [c, d, u] centrati tra x e x + w, dal bordo y in giù. o.K(tipo, i): 1 scuro, 2 bianco, 3 e 4 tolti; o.max: la quantità più grande, che decide la misura
-  blocchi(y,[c,d,u],o={}){const{K=()=>1,max=[c,d,u],M=9,x=0,w=this.w}=o,{a,due}=lato10(w,max,M),n=Math.ceil(u/5),r=d*1.6+n*1.35+(d&&u?.8:0)-.4,m=due?5:9,lc=Math.min(c,m)*10.8-.8,y2=due?y+Math.ceil(c/5)*10.8*a:y,h=max[0]||max[1]?10:5;
+  blocchi(y,[c,d,u],o={}){const{K=()=>1,max=[c,d,u],M=9,x=0,w=this.w}=o,{a,due}=lato10(w,max,M,o.riga),n=Math.ceil(u/5),r=d*1.6+n*1.35+(d&&u?.8:0)-.4,m=due?5:9,lc=Math.min(c,m)*10.8-.8,y2=due?y+Math.ceil(c/5)*10.8*a:y,h=max[0]||max[1]?10:5;
     let q=x+(w-(due?lc:c?lc+(r>0?1.6+r:0):r)*a)/2;N(0,c-1).forEach(i=>this.b10(q+i%m*10.8*a,y+Math.floor(i/m)*10.8*a,a,10,10,K('c',i)));q=due?x+(w-r*a)/2:c?q+(lc+1.6)*a:q;
     N(0,d-1).forEach(i=>this.b10(q+i*1.6*a,y2,a,1,10,K('d',i)));if(d)q+=(d*1.6+.8)*a;N(0,u-1).forEach(i=>this.b10(q+Math.floor(i/5)*1.35*a,y2+(h-1-i%5*1.15)*a,a,1,1,K('u',i)));return y2+h*a},
   // tabella del valore posizionale con i blocchi (o.due: solo decine e unità); torna l'altezza
@@ -174,3 +174,50 @@ Object.assign(Dis.prototype,{
   // cartellino con il prezzo
   prezzo(x,y,v){return this.ret(x-19,y-14,38,28,'num',6).scr(x,y,v,18)}
 });
+
+// ---- Numeri grandi, calcoli in colonna con più righe, macchine ----
+// numero con lo spazio delle migliaia da cinque cifre in su
+const sp=n=>n<10000?String(n):String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0');
+// numeri da mille in su a parole: 3 040 500 è «tre milioni quarantamilacinquecento»
+const parolone=n=>{const M=Math.floor(n/1e6),k=Math.floor(n/1000)%1000,r=n%1000,s=w=>w.replace('tré','tre'),t=(!k?'':k==1?'mille':s(parola(k))+'mila')+(!r?'':r==3&&k?'tré':parola(r));return(!M?'':M==1?'un milione':s(parola(M)).replace(/uno$/,'un')+' milioni')+(M&&t?' ':'')+t};
+const POSTI7=['unità','decine','centinaia','migliaia','decine di migliaia','centinaia di migliaia','milioni','decine di milioni','centinaia di milioni'],CLASSI=['unità','migliaia','milioni'];
+// articolo davanti a un numero in cifre: il 6, l’8, l’11; nel 6, nell’8
+const conArt=(n,p='il ')=>/^8\d{0,1}$|^8\d\d$|^11?$|^8\d{3}$/.test(n)?{'il ':'l’','nel ':'nell’','del ':'dell’','Il ':'L’'}[p]+n:p+n;
+const intorno=(n,u)=>Math.floor(n/u+.5)*u;
+Object.assign(Dis.prototype,{
+  // prisma di cubi: p cubi in larghezza, q in altezza, r in profondità, lato u; (x, y): angolo in alto a sinistra dell'ingombro
+  prisma(x,y,p,q,r,u,o={}){const d=u*.38,D=r*d,W=p*u,H=q*u,k=o.k||'b1',m=o.passo||1,Q=y+D,P=(a,b)=>`${a.toFixed(1)} ${b.toFixed(1)}`;this.via(`M${P(x,Q)}l${P(D,-D)}h${W.toFixed(1)}l${P(-D,D)}Z`,o.k2||'q0f').via(`M${P(x+W,Q)}l${P(D,-D)}v${H.toFixed(1)}l${P(-D,D)}Z`,o.k3||'q3f').ret(x,Q,W,H,k);
+    if(u*m>3){let s='';for(let i=m;i<p;i+=m)s+=`M${P(x+i*u,Q+H)}V${Q.toFixed(1)}l${P(D,-D)}`;for(let i=m;i<q;i+=m)s+=`M${P(x,Q+i*u)}h${W.toFixed(1)}l${P(D,-D)}`;for(let i=m;i<r;i+=m)s+=`M${P(x+i*d,Q-i*d)}h${W.toFixed(1)}v${H.toFixed(1)}`;this.via(s,'b0')}return this},
+  // blocchi in base dieci con i cubi grandi: [migliaia, centinaia, decine, unità] dal bordo y; torna il bordo in basso
+  blocchi4(y,[m,c,d,u],o={}){const s=Math.min(o.S||56,this.w/Math.max(5,m)/1.5),L=s*1.38+6;if(m||o.fermo){N(0,m-1).forEach(i=>this.prisma((this.w-m*L)/2+i*L,y,1,1,1,s).via(N(1,4).map(j=>`M${((this.w-m*L)/2+i*L+j*s/5).toFixed(1)} ${(y+s*.38).toFixed(1)}v${s.toFixed(1)}M${((this.w-m*L)/2+i*L).toFixed(1)} ${(y+s*.38+j*s/5).toFixed(1)}h${s.toFixed(1)}`).join(''),'b0'));y+=s*1.38+12}return c||d||u?this.blocchi(y,[c,d,u],o):y},
+  // tabella del valore posizionale: S ha una cifra (o uno spazio) per posto. o.classi: riga con i nomi; o.k(i), i da destra: stile; o.tocco; torna {X, c, giu}
+  posti(y,S,o={}){const n=S.length,G=Math.ceil(n/3),w=this.w,c=Math.min(o.M||50,(w-(G-1)*7-2)/n),L=n*c+(G-1)*7,x0=(w-L)/2,X=i=>x0+(n-1-i)*c+(G-1-Math.floor(i/3))*7,h=c*1.05,y1=o.classi?y+26:y;
+    if(o.classi)N(0,G-1).forEach(g=>{const m=Math.min(3,n-3*g),a=X(3*g+m-1);this.ret(a,y,m*c,24,['q1f','q3f','q0f'][g]).scr(a+m*c/2,y+12,m==1&&c<44?['unità','migl.','mil.'][g]:CLASSI[g],Math.min(15,m*c/4.4))});
+    N(0,n-1).forEach(i=>{const a=X(i),z=S[n-1-i];this.ret(a,y1,c,22,'cas').scr(a+c/2,y1+11,'UDC'[i%3],13,'eti').ret(a,y1+22,c,h,o.k&&o.k(i)||'cas');if(z!=' ')this.scr(a+c/2,y1+22+h/2,z,Math.min(28,c*.66),o.t&&o.t(i)||'lab');if(o.tocco)this.tap(a,y1,c,h+22,o.tocco+i,POSTI7[i],0)});return{X,c,giu:y1+22+h}},
+  // macchine in fila: L = [entra, '× 10', esce, ...]; i posti dispari sono macchine
+  macchine(y,L,o={}){const n=L.length,w=Math.min(o.W||560,this.w),x0=(this.w-w)/2,P=L.map((s,i)=>i%2?1.15:Math.max(.8,String(s).length*.2)),t=P.reduce((a,b)=>a+b,0);let x=x0;L.forEach((s,i)=>{const l=P[i]/t*w,c=x+l/2;if(i%2)this.ret(x+4,y,l-8,44,o.k||'q1f',7).scr(c,y+22,s,Math.min(20,l/Math.max(4,String(s).length)*1.45));else this.scr(c,y+22,s,Math.min(24,l/String(s).length*1.55),s==='?'?'rip':'lab');x+=l});return this},
+  // calcolo in colonna: R righe {s: cifre, e: posti lasciati liberi a destra, k: stile, op: segno a sinistra, l: linea sotto, su: riporti {posto: cifra}}. torna il bordo in basso
+  calcolo(x,y,R,o={}){const p=o.p||25,q=o.q||32,m=o.n||Math.max(...R.map(r=>String(r.s).length+(r.e||0))),X=i=>x+(m/2-i-.5)*p+8;R.forEach(r=>{if(r.su)y+=18;if(r.f)this.ret(X(m-1)-p/2-2,y+1,m*p+4,q-2,'fascia',5);[...String(r.s)].reverse().forEach((c,i)=>c!=' '&&this.scr(X(i+(r.e||0)),y+q/2,c,24,r.k||(r.z&&i==0?'rip':'lab')));if(r.su)for(const i in r.su)r.su[i]&&this.scr(X(+i),y-8,r.su[i],16,'rip');if(r.op)this.scr(X(m-1)-p*.95,y+q/2,r.op,24);y+=q;if(r.l){this.linea(X(m-1)-p*1.3,y,X(0)+p*.55,y,'rg');y+=3}});return y},
+  // griglia dei prodotti parziali: A in alto, B a sinistra, s(i, j): scritta; k(i, j): stile
+  griglia(x,y,w,h,A,B,s,k=()=>'q1f'){const pesi=L=>{const v=L.map(a=>Math.max(1,Math.sqrt(a))),t=v.reduce((a,b)=>a+b,0),m=.26,q=v.map(z=>Math.max(z/t,m)),u=q.reduce((a,b)=>a+b,0);return q.map(z=>z/u)},a=pesi(A),b=pesi(B);let v=y;B.forEach((n,i)=>{let u=x;this.scr(x-22,v+b[i]*h/2,sp(n),20);A.forEach((m,j)=>{if(!i)this.scr(u+a[j]*w/2,y-14,sp(m),20);this.ret(u,v,a[j]*w,b[i]*h,k(i,j)).scr(u+a[j]*w/2,v+b[i]*h/2,s(i,j),Math.min(22,a[j]*w/3.2));u+=a[j]*w});v+=b[i]*h});return this},
+  // numero n tra due multipli di u sulla linea, con il punto medio tratteggiato; o.nudo: senza distanze
+  tacche(y,n,u,o={}){const a=o.a??Math.floor(n/u)*u,b=a+u,X=this.lin(a,b,y,u/10,x=>x==a||x==b||x==a+u/2&&this.w>430?sp(x):'',b<1e6?34:44);this.linea(X(a+u/2),y-54,X(a+u/2),y+8,'tratt');if(!o.nudo&&n>a&&n<b){const F=(p,q,s)=>{this.linea(p+2,y-20,q-2,y-20,p==X(a)?'c1':'c2');if(q-p>String(s).length*9+4)this.scr((p+q)/2,y-32,s,15)};F(X(a),X(n),sp(n-a));F(X(n),X(b),sp(b-n))}this.cer(X(n),y,7,'man');if(!o.zitto)this.scr(Math.min(this.w-34,Math.max(34,X(n))),y-66,o.nome||sp(n),18);return X}
+});
+// Moltiplicazione in colonna, passo dopo passo: per un fattore di una cifra un passo per colonna, altrimenti un passo per riga
+function passiPer(a,b){const D=n=>[...String(n)].reverse().map(Number),A=D(a),B=D(b),P=[],su=[];const base=l=>[{s:a,su:null},{s:b,op:'×',l:1,...l}];
+  if(b<10){let c=0,R='';P.push({t:`Incolonna: ${conArt(b)} sotto le unità.`,R:base()});A.forEach((x,i)=>{const v=x*b,t=v+c,ul=i==A.length-1,k=c;c=Math.floor(t/10);R=(ul?String(t):t%10)+R;if(!ul&&c)su[i+1]=c;const r=base();r[0].su={...su};r.push({s:R});P.push({t:`${POSTI[i][0].toUpperCase()+POSTI[i].slice(1)}: ${b} × ${x} = ${v}${k?`, più ${k} di riporto fa ${t}`:''}. ${ul||!c?`Scrivi ${ul?t:t%10}.`:`Scrivi ${t%10} e riporta ${c}.`}`,R:r})})}
+  else{const V=B.map((x,i)=>({x,i,v:a*x})).filter(z=>z.x);P.push({t:'Incolonna: unità sotto unità, decine sotto decine.',R:base()});const f=[];V.forEach(({x,i,v},j)=>{f.push({s:String(v)+'0'.repeat(i),z:i>0});P.push({t:i?`Ora ${a} × ${x*10**i}: ${i==1?'scrivi 0 al posto delle unità':`scrivi ${i} zeri`}, poi ${a} × ${x} = ${sp(v)}. La riga è <b>${sp(v*10**i)}</b>.`:`Prima le unità: ${a} × ${x} = <b>${sp(v)}</b>.`,R:[...base(),...f.map((r,z)=>({...r,f:z==j}))]})});P.push({t:`Somma le righe: ${V.map(z=>sp(z.v*10**z.i)).join(' + ')} = ${sp(a*b)}.`,R:[...base(),...f.map((r,z)=>({...r,op:z==f.length-1?'+':'',l:z==f.length-1})),{s:a*b}]})}
+  P.at(-1).t+=` <b>${sp(a)} × ${sp(b)} = ${sp(a*b)}</b>.`;return P}
+function molt(id,titolo,a,b,nuovi,o={}){let P=passiPer(a,b),i=o.i0<0?P.length-1:o.i0||0;return gioco(id,titolo,{alto:()=>{const k=P.at(-1).R;return k.length*32+30},disegna:g=>{const p=P[i];g.calcolo(g.w/2,p.R[0].su?0:18,p.R,{n:String(a*b).length+1});return p.t},bottoni:[['Passo avanti',()=>{i=Math.min(P.length-1,i+1)}],['Passo indietro',()=>{i=Math.max(0,i-1)}],...(o.scambia?[['Scambia i fattori',()=>{[a,b]=[b,a];P=passiPer(a,b);i=Math.min(i,P.length-1)}]]:[]),['Altri numeri',()=>{[a,b]=nuovi();P=passiPer(a,b);i=0}]]})}
+// Divisione in colonna: ogni passo ha testo, cifre del quoziente [[cifra, colonna]] e righe sotto il dividendo [{s, e: colonna dell'ultima cifra, l: linea sotto}]
+function passiDivi(a,b){const D=[...String(a)].map(Number),P=[],Q=[],R=[],m=D.length,ch=i=>POSTI[m-1-i];let c=0,i=-1;const agg=(t,k)=>P.push({t,k,Q:Q.map(z=>[...z]),R:R.map(z=>({...z})),i});
+  do{i++;c=c*10+D[i]}while(c<b&&i<m-1);P.push({t:`${sp(a)} diviso ${b}. ${i?`${conArt(b,'Il ')} ${conArt(D[0],'nel ')} non ci sta: comincia da ${una(c,PUNO[m-1-i],ch(i))}.`:`Comincia da ${una(c,PUNO[m-1],ch(0))}.`}`,k:-1,Q:[],R:[],i});
+  for(;;){const q=Math.floor(c/b),p=q*b,r=c-p;Q.push([q,i]);if(q){agg(`<b>Dividi</b>: ${conArt(b)} ${conArt(c,'nel ')} sta ${una(q,'volta','volte')}. Scrivi ${q} nel quoziente.`,0);R.push({s:p,e:i,l:1});agg(`<b>Moltiplica</b>: ${q} × ${b} = ${p}.`,1);R.push({s:r,e:i});agg(`<b>Sottrai</b>: ${c} − ${p} = ${r}. ${r} è meno di ${b}.`,2)}else agg(`<b>Dividi</b>: ${conArt(b)} ${conArt(c,'nel ')} non ci sta. Scrivi <b>0</b> nel quoziente.`,0);
+    if(i==m-1){c=r;break}i++;c=r*10+D[i];const u=R.at(-1);u.s=String(c);u.e=i;agg(`<b>Abbassa</b> ${conArt(D[i])}: ora hai ${una(c,PUNO[m-1-i],ch(i))}.`,3)}
+  const q=Math.floor(a/b);P.at(-1).t+=` Le cifre sono finite: <b>${sp(a)} ÷ ${b} = ${sp(q)}${c?` r ${c}`:''}</b>.`;return P}
+// scrittura: 0 come nel libro (divisore a sinistra, quoziente sopra), 1 all'italiana (divisore a destra, quoziente sotto)
+Object.assign(Dis.prototype,{divisione(y,a,b,p,v,o={}){const A=String(a),m=A.length,B=String(b),c=o.c||26,h=28,qn=v?Math.max(B.length,String(Math.floor(a/b)).length):0,W=(m+B.length*(v?0:1)+qn)*c+30,x=(o.x??this.w/2)-W/2,x0=v?x:x+B.length*c+16,X=i=>x0+(i+.5)*c,y0=v?y:y+h+6;[...A].forEach((z,i)=>this.scr(X(i),y0+h/2,z,24));
+  if(v){const l=x0+m*c+9;this.linea(l,y0,l,y0+h*2+12,'rg').linea(l,y0+h+4,l+qn*c+16,y0+h+4,'rg');[...B].forEach((z,i)=>this.scr(l+8+(i+.5)*c,y0+h/2,z,24));p.Q.forEach(([z],i)=>this.scr(l+8+(i+.5)*c,y0+h*1.5+7,z,24,'rip'))}
+  else{[...B].forEach((z,i)=>this.scr(x+(i+.5)*c,y0+h/2,z,24));this.via(`M${x0-10} ${y0+h}q9 ${-h/2} 0 ${-h-2}H${x0+m*c+4}`,'fil');p.Q.forEach(([z,i])=>this.scr(X(i),y+h/2,z,24,'rip'))}
+  let q=y0+h+2;p.R.forEach((r,k)=>{const s=String(r.s);[...s].reverse().forEach((z,i)=>this.scr(X(r.e-i),q+h/2-2,z,22));if(r.l){this.scr(X(r.e-s.length)+2,q+h/2-2,'−',20);this.linea(X(r.e-s.length+1)-c/2,q+h-3,X(r.e)+c/2,q+h-3,'rg')}q+=h});return this}});
+function dividi(id,titolo,a,b,nuovi,o={}){let P=passiDivi(a,b),i=o.i0<0?P.length-1:o.i0||0;return gioco(id,titolo,{alto:()=>Math.max(o.tab?214:0,P.at(-1).R.length*28+(o.tab?10:0)+70),campi:[cur('v','come la scrivi',0,1,o.v||0,1,x=>x?'come a scuola in Italia':'come nel libro')],disegna:(g,{v})=>{if(o.tab){const l=Math.min(118,g.w*.36),x=(g.w-l-200)/2>0?(g.w-l-200)/2:0,p=P[i],u=p.Q.filter(z=>p.k>=0&&z[0]).map(z=>z[0]);N(1,9).forEach(k=>{const y=4+(k-1)*23;if(u.includes(k))g.ret(x,y,l,22,'fascia',4);g.scr(x+l/2,y+11,`${k} × ${b} = ${k*b}`,14)});g.divisione(4,a,b,p,v,{x:x+l+(g.w-x-l)/2,c:Math.min(26,(g.w-l-34)/(String(a).length+2.2+(v?1:0)))})}else g.divisione(4,a,b,P[i],v);return P[i].t},bottoni:[['Passo avanti',()=>{i=Math.min(P.length-1,i+1)}],['Passo indietro',()=>{i=Math.max(0,i-1)}],['Altri numeri',()=>{[a,b]=nuovi();P=passiDivi(a,b);i=0}]]})}

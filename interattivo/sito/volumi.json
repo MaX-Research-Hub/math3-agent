@@ -29,7 +29,7 @@
   {"v":"S1","titolo":"Numeri fino a 100","dir":"S1-numbers-to-100","pagina":"numeri-fino-a-100","per":"Prima elementare","testo":"Contare, tabella del dieci, addizioni e sottrazioni, decine e unità, figure, lunghezze e orologio.","pronto":true},
   {"v":"S2","titolo":"Addizioni e sottrazioni","dir":"S2-adding-and-subtracting","pagina":"addizioni-e-sottrazioni","per":"Seconda elementare","testo":"Centinaia, decine e unità, riporto e cambio, stime, schemi a barre, centimetri, monete, ore e grafici a immagini.","pronto":true},
   {"v":"S3","titolo":"Moltiplicazioni e divisioni","dir":"S3-multiplying-and-dividing","pagina":"moltiplicazioni-e-divisioni","per":"Terza elementare","testo":"Gruppi uguali, tabelline da 2 a 10, divisioni con il resto, aree in quadretti, grafici a barre e storie in due passaggi.","pronto":true},
-  {"v":"S4","titolo":"I numeri grandi"},
+  {"v":"S4","titolo":"Numeri grandi","dir":"S4-big-numbers","pagina":"numeri-grandi","per":"Quarta elementare","testo":"Migliaia e milioni, moltiplicazioni e divisioni in colonna, ordine delle operazioni, divisori, numeri primi, misure e stime.","pronto":true},
   {"v":"S5","titolo":"Le frazioni"},
   {"v":"S6","titolo":"Decimali e percentuali"},
   {"v":"S7","titolo":"Figure, aree e volumi"},
