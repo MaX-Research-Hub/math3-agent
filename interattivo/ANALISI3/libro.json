@@ -3,5 +3,9 @@
  "titolo": "Integrali",
  "capitoli": ["10", "11", "12"],
  "sottotitolo": "Dall'area sotto un grafico al teorema fondamentale del calcolo.",
- "descrizione": "Integrale di Riemann, teorema del valor medio per gli integrali, teorema fondamentale del calcolo, integrazione per parti e per sostituzione, fratti semplici, integrali impropri, con dimostrazioni e figure interattive."
+ "descrizione": "Integrale di Riemann, teorema del valor medio per gli integrali, teorema fondamentale del calcolo, integrazione per parti e per sostituzione, fratti semplici, integrali impropri, con dimostrazioni e figure interattive.",
+ "commenti": {
+   "the left end of the current piece": "l'estremo sinistro del pezzo corrente",
+   "the width of each piece": "la larghezza di ogni pezzo"
+ }
 }
