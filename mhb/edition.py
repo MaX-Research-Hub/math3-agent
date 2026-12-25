@@ -179,12 +179,16 @@ def math_numbers(tex: str) -> str:
     return _DECIMAL.sub(r"\1{,}", tex)
 
 
+_NUMBER = re.compile(r"\d+(?:\.\d+)+")
+# 25.000 and 3.040.500 in the text have the points of the thousands (S4, how other countries write them): they stay, as
+# on the site
+_POINTS = re.compile(r"[1-9]\d{1,2}\.000|[1-9]\d{0,2}(?:\.\d{3}){2,}")
 _PAIR = re.compile(r"\((?:[^()\d]{0,2}[\d.]+)(?:, [^()\d]{0,2}[\d.]+)+\)")
 
 
 def _text_numbers(text: str) -> str:
     text = _PAIR.sub(lambda m: m[0].replace(", ", "; ") if _DECIMAL.search(m[0]) else m[0], text)
-    return _DECIMAL.sub(r"\1,", text)
+    return _NUMBER.sub(lambda m: m[0] if _POINTS.fullmatch(m[0]) else m[0].replace(".", ","), text)
 
 
 def print_numbers(text: str) -> str:

@@ -13,6 +13,7 @@ YAML = os.path.join(HERE, "..", "interattivo", "stampa", "edizione.yaml")
 def test_numbers_get_the_comma_in_text_and_in_math():
     assert edition.print_numbers("Costa 2.5 euro, cioè $x = 2.5$.") == "Costa 2,5 euro, cioè $x = 2{,}5$."
     assert edition.print_numbers("$4{,}000$ e $24{,}000$") == "$4000$ e $24\\,000$"
+    assert edition.print_numbers("Come 25.000 e 3.040.500, non 2.375.") == "Come 25.000 e 3.040.500, non 2,375."
 
 
 def test_coordinates_with_a_decimal_get_a_semicolon():
