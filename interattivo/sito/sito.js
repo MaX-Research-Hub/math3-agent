@@ -2,7 +2,7 @@
 // uso: node sito/sito.js HANDBOOK NUMERI OUT [TESTATA.json]
 // TESTATA.json (facoltativo): immagine (percorso rispetto al file), alt, curatore, diritti
 // LIBRI (variabile d'ambiente, facoltativa): file JSON con i PDF e gli ePub da scaricare, [{"name","size","url"}]
-const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
+const fs=require('fs'),os=require('os'),path=require('path'),{execFileSync}=require('child_process');
 const [,,HB,NUM,OUT,TES]=process.argv,QUI=__dirname,leggi=f=>fs.readFileSync(f,'utf8');
 const copertina=require('./copertine.js');
 const CASA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5L12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></svg>';
@@ -24,8 +24,10 @@ const cura=tes?[tes.curatore,tes.diritti].filter(Boolean).map(t=>`<p>${esc(t)}</
 const formula=t=>t.replace(/\\(?:d?frac)\{([^{}]*)\}\{([^{}]*)\}/g,'$1/$2').replace(/\\pi/g,'π').replace(/\\theta/g,'θ').replace(/\\alpha/g,'α').replace(/\\cdot/g,'·').replace(/\\sqrt\{([^{}]*)\}/g,'√$1').replace(/\^2/g,'²').replace(/\^\\circ|\^\{\\circ\}/g,'°').replace(/\\([a-z]+)/gi,'$1').replace(/[{}]/g,'');
 const testo=h=>h.replace(/<svg[^>]*aria-label="([^"]*)"[\s\S]*?<\/svg>/g,(_,t)=>formula(t)).replace(/\$([^$]+)\$/g,(_,t)=>formula(t)).replace(/<[^>]*>/g,'').replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/'/g,'’').replace(/\s+/g,' ').trim();
 const tutti=conf.gradi.flatMap(g=>g.volumi),pronti=tutti.filter(v=>v.pronto),indice=[];
+// i volumi non dipendono l'uno dall'altro: se ne costruiscono più insieme, uno per processore
+execFileSync('xargs',['-0','-n2',`-P${os.availableParallelism()}`,'sh','-c','exec node "$0" "$1" "$3" "$2" "$4"',QUI+'/../volume.js',HB,NUM],
+  {input:pronti.map(v=>v.dir+'\0'+path.join(OUT,v.pagina)+'\0').join(''),stdio:['pipe','ignore','inherit'],env:{...process.env,VOLUMI_PRONTI:pronti.map(v=>v.v).join(' ')}});
 for(const v of pronti){const D=path.join(OUT,v.pagina);
-  execFileSync('node',[QUI+'/../volume.js',HB,v.dir,NUM,D],{stdio:['ignore','ignore','inherit'],env:{...process.env,VOLUMI_PRONTI:pronti.map(v=>v.v).join(' ')}});
   v.capitoli=[];
   for(const f of fs.readdirSync(D).filter(f=>/\.html$/.test(f)).sort()){let h=leggi(path.join(D,f));const tit=testo(h.match(/<title>(.*?)<\/title>/)[1]);
     const cambia=(a,b)=>{if(!h.includes(a))throw Error(`${v.pagina}/${f}: manca ${a}`);h=h.replace(a,()=>b)};
