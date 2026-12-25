@@ -13,6 +13,6 @@ a.uri, a.url { overflow-wrap: anywhere; word-break: break-word; }
 table { font-size: 0.82em; }
 th, td { padding: 0.25em 0.28em; }
 code { overflow-wrap: anywhere; }
-table.some { font-size: 0.68em; }
-table.many { font-size: 0.62em; }
+table.some { font-size: 0.68em; overflow-wrap: anywhere; hyphens: auto; }
+table.many { font-size: 0.62em; overflow-wrap: anywhere; hyphens: auto; }
 table.many th, table.many td { padding: 0.25em 0.12em; }
