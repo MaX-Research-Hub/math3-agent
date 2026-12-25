@@ -1,0 +1,7 @@
+{
+ "da": "N1-calculus",
+ "titolo": "Integrali",
+ "capitoli": ["10", "11", "12"],
+ "sottotitolo": "Dall'area sotto un grafico al teorema fondamentale del calcolo.",
+ "descrizione": "Integrale di Riemann, teorema del valor medio per gli integrali, teorema fondamentale del calcolo, integrazione per parti e per sostituzione, fratti semplici, integrali impropri, con dimostrazioni e figure interattive."
+}
