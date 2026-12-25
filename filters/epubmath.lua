@@ -22,8 +22,8 @@ end
 
 -- a table of many columns is smaller, for the width of a phone (web/edition.css)
 function Table(el)
-  if #el.colspecs >= 8 then
-    el.classes:insert("many")
+  if #el.colspecs >= 5 then
+    el.classes:insert(#el.colspecs >= 8 and "many" or "some")
     return el
   end
 end
