@@ -1,0 +1,37 @@
+# L'edizione da stampare e da leggere fuori linea: PDF in A4 ed ePub. La legge mhb/edition.py (mhb build --edition).
+# I volumi, i titoli e le pagine del sito vengono da ../sito/volumi.json, chi cura e il logo da ../sito/testata/testata.json.
+cura: Massimo Bosetti
+serie: Libro di matematica con figure interattive
+sito: https://max-research-hub.github.io/matematica/
+originale: Dall’opera Math 3.0 di Duc-Tam Nguyen
+data: Edizione del {data}
+qr: Questa figura si muove sul sito
+collegamento: Apri la figura interattiva
+aggiunta: "Una figura in più, sul sito:"
+raccolta: Capitoli scelti dal volume {volumi} di Math 3.0
+raccolte: Capitoli scelti dai volumi {volumi} di Math 3.0
+# le frasi che parlano del sito, e come si leggono sulla carta
+parole:
+  Sotto ogni esercizio trovi la soluzione o un suggerimento.: In fondo al libro trovi le soluzioni degli esercizi o un suggerimento.
+  Sotto gli esercizi trovi la soluzione o un suggerimento;: In fondo al libro trovi le soluzioni o un suggerimento;
+  Qui trovi gli enunciati che i due capitoli usano. Tocca un nome per leggere l'enunciato completo.: >-
+    Qui trovi gli enunciati che i due capitoli usano. Quelli con il solo nome sono nel volume *Limiti e continuità*.
+  Qui trovi gli enunciati che i tre capitoli usano. Tocca un nome per leggere l'enunciato completo.: >-
+    Qui trovi gli enunciati che i tre capitoli usano. Quelli con il solo nome sono nei volumi *Limiti e continuità* e
+    *Derivate*.
+guida: >-
+  Le figure con un codice QR accanto si possono muovere sul sito: inquadra il codice con il telefono, oppure toccalo
+  se leggi il PDF su uno schermo.
+guida_epub: >-
+  Sotto alcune figure c’è il collegamento «Apri la figura interattiva»: porta alla stessa figura sul sito, dove puoi
+  muovere punti e cursori. Serve la rete; per il resto il libro si legge senza connessione.
+licenza:
+  - >-
+    Traduzione e adattamento di Math 3.0 di Duc-Tam Nguyen (https://math3.tamnd.com). Copyright © {anno} Duc-Tam Nguyen
+    per l’originale. Distribuito, come l’originale, con licenza Creative Commons CC BY-NC-SA 4.0
+    (https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it): puoi copiarlo e modificarlo citando l’autore, senza
+    scopo commerciale e con la stessa licenza.
+  - >-
+    Modifiche rispetto all’originale: il testo è tradotto in italiano con l’aiuto dell’IA, molte figure sono rese
+    interattive sul sito, la veste grafica è diversa, i numeri usano la virgola decimale. L’autore dell’originale non
+    ha partecipato a questa edizione.
