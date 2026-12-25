@@ -1,0 +1,20 @@
+{
+ "da": "N1-calculus",
+ "titolo": "Limiti e continuità",
+ "capitoli": [
+  "02",
+  "05",
+  "06"
+ ],
+ "sottotitolo": "Che cosa vuol dire avvicinarsi quanto si vuole.",
+ "descrizione": "Successioni e limiti, limiti di funzioni, continuità, teorema dei valori intermedi e teorema di Weierstrass, con dimostrazioni e figure interattive.",
+ "dopo": {},
+ "commenti": {
+  "Index returns the smallest N <= max such that |a_n - L| < eps for every n with N <= n <= max,": "Index restituisce il più piccolo N <= max tale che |a_n - L| < eps per ogni n con N <= n <= max,",
+  "or max+1 if even a_max fails. It looks only at the terms up to max: a proof must cover the rest.": "oppure max+1 se anche a_max è fuori. Guarda solo i termini fino a max: al resto pensa una dimostrazione.",
+  "a_n is outside the band, so N cannot be n or smaller": "a_n è fuori dalla fascia, quindi N deve essere maggiore di n",
+  "lo and hi are neighbours in float64": "lo e hi sono numeri float64 consecutivi",
+  "f(m) has the sign of f(a): keep the right half": "f(m) ha il segno di f(a): si tiene la metà destra",
+  "f(m) has the sign of f(b): keep the left half": "f(m) ha il segno di f(b): si tiene la metà sinistra"
+ }
+}

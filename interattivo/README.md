@@ -25,6 +25,14 @@ node prova-volume.js /tmp/sito14 /tmp/immagini
 
 `prova-volume.js` apre ogni pagina a 1280 e 375 pixel, muove cursori, punti e pulsanti, e segnala errori, ancore rotte e pagine troppo larghe.
 
+### Una raccolta di capitoli scelti
+
+Un libro può contenere solo alcuni capitoli di un volume dell'autore. La sua cartella, per esempio `ANALISI1/`, ha in `libro.json` il volume di partenza (`"da":"N1-calculus"`), il titolo e i capitoli; `commenti` traduce i commenti dei programmi. La cartella `inizio/` contiene le pagine iniziali: gli enunciati presi dai capitoli lasciati fuori conservano lì la loro etichetta, così i rimandi del testo li trovano. I capitoli conservano il numero dell'opera completa.
+
+```sh
+node volume.js ../../math3-handbook ANALISI1-limiti out /tmp/analisi1
+```
+
 ## Il sito con tutti i volumi
 
 `sito/` contiene la pagina iniziale, la veste grafica e il programma che chiama `volume.js` per ogni volume pronto.
