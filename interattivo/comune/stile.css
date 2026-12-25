@@ -23,6 +23,7 @@ p{margin:0 0 14px}a,.rc{color:var(--se);text-underline-offset:3px}ol{padding-lef
 .chk{background:var(--fa);padding:18px 20px 10px;border-radius:6px;margin-block:28px}
 .ph{font-weight:600;font-size:15px;margin:0;color:var(--mu)}.proof{margin-bottom:22px}.proof>p:last-child::after{content:" ∎";color:var(--mu)}
 details{margin:4px 0 12px}summary{cursor:pointer;font-weight:600;font-size:15px;padding:10px 0;color:var(--se)}.doc{border-block:1px solid var(--ln);margin-block:20px}
+.lean pre{font-size:13px;line-height:1.5;overflow-x:auto;padding:10px 12px;border:1px solid var(--ln);border-radius:8px;margin:4px 0 12px}.lean p{margin:0}
 .parti{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:6px 20px;margin:0 0 12px}.parti li{margin:0}
 .scroll{overflow-x:auto;margin-bottom:16px}table{border-collapse:collapse;margin-inline:auto}th,td{padding:7px 11px;border-bottom:1px solid var(--ln);text-align:center;font-weight:400;white-space:nowrap}.name{border-right:1px solid var(--ln)}
 figure{margin:28px auto}figcaption{font-size:14.5px;line-height:1.5;color:var(--mu);padding:10px 4px 0;max-width:760px;margin-inline:auto}
