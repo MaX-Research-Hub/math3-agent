@@ -33,5 +33,7 @@ const DISEGNI={
   // il limite: vicino al punto mancante la curva resta nella striscia
   ANALISI1:['funzioni','<path class="pi" d="M0 21H100V37H0z"/><path class="fi" d="M0 29H100M52 0V66"/>'+linea(x=>[x,29-24*Math.tanh((x-52)/26)-(x-52)/12],3,47)+linea(x=>[x,29-24*Math.tanh((x-52)/26)-(x-52)/12],57,97)+'<circle cx="52" cy="29" r="5"/>'],
   // la derivata: una curva e la sua tangente
-  ANALISI2:['funzioni','<path class="fi" d="M0 60H100M10 0V66"/>'+linea(x=>[x,14+(x-60)**2/45],15,96)+'<path d="M6 58.8L58 3.3"/>'+punto(36,26.8)]};
+  ANALISI2:['funzioni','<path class="fi" d="M0 60H100M10 0V66"/>'+linea(x=>[x,14+(x-60)**2/45],15,96)+'<path d="M6 58.8L58 3.3"/>'+punto(36,26.8)],
+  // l'integrale: il segno e l'area sotto una curva
+  ANALISI3:['funzioni','<path d="M26 8C22 0 15 3 14.500 14L11.500 52C10.500 63 4 66 0 58"/><path class="fi" d="M32 60H100"/><path class="pi" '+linea(x=>[x,30-14*Math.sin((x-34)/11)],42,90).slice(6,-3).replace('M','M42 60L')+'L90 60z"/>'+linea(x=>[x,30-14*Math.sin((x-34)/11)],34,98)+'<path d="M42 60V22M90 60V43"/>']};
 module.exports=v=>{const[ramo,d]=DISEGNI[v]||['algebra',assi(50,33)+'<path d="M8 52L92 14"/>'+punto(50,33)];return{ramo,disegno:`<svg viewBox="-3 -2 ${W+6} ${H+4}" aria-hidden="true">${d}</svg>`}};
