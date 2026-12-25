@@ -797,12 +797,12 @@ def _produce_in(p: Program, loaded: dict, base: str, alts: dict[str, str], words
     if p.path not in loaded:
         loaded[p.path] = _load(p.path, p.code)
     mod, figs = loaded[p.path]
-    words = words or {}
+    words = {} if words is None else words      # i18n.Words may be empty and still ask for commas
 
     def tikz(t: str) -> str:
         if capture:
             found.extend(x for x in i18n.labels(t, words) if x not in found)
-        return i18n.translate(t, words) if words else t
+        return i18n.translate(t, words) if words is not None else t
 
     def labels():
         return i18n.matplotlib_labels(words, found) if capture else contextlib.nullcontext()
