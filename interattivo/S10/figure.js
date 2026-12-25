@@ -73,7 +73,7 @@ linea('bz-between','Quanti interi ci sono tra a e b?',[-8,8],[cur('a','a',-8,8,-
 scala('bz-changes','La temperatura sale o scende.',[-12,12],2,[cur('a','partenza',-6,6,-4),cur('d','variazione',-6,6,6,1,sg)],
   (g,{a,d})=>{su(g,a,a+d,sg(d));g.punto(AX,a,'p1',6).punto(AX,a+d,'man',7);return d?`Da ${mig(a)} ${d>0?'si sale':'si scende'} di ${Math.abs(d)} e si arriva a <b>${mig(a+d)}</b>. La variazione è ${sg(d)}.`:'Variazione 0: non cambia niente.'});
 scala('bz-reference','Scegli da dove misuri le quote.',[0,90],10,[cur('r','lo 0 è a … metri sul mare',0,90,40,5)],
-  (g,{r})=>{g.seg(AX,r,10,r,'c2');for(const[y,s]of[[90,'cima'],[40,'lago'],[15,'fondo del lago']])segna(g,y,`${s}: ${mig(y-r)} m`,'p1');return`Misurando da ${r} m: cima <b>${mig(90-r)}</b>, lago <b>${mig(40-r)}</b>, fondo <b>${mig(15-r)}</b>. I numeri cambiano, le distanze no: dalla cima al fondo sono sempre 75 m.`},{fs:(x,{r})=>mig(x-r)});
+  (g,{r})=>{g.seg(7.6,r,10,r,'c2');for(const[y,s]of[[90,'cima'],[40,'lago'],[15,'fondo del lago']])segna(g,y,`${s}: ${mig(y-r)} m`,'p1');return`Misurando da ${r} m: cima <b>${mig(90-r)}</b>, lago <b>${mig(40-r)}</b>, fondo <b>${mig(15-r)}</b>. I numeri cambiano, le distanze no: dalla cima al fondo sono sempre 75 m.`},{fs:(x,{r})=>mig(x-r)});
 
 // ---- Capitolo 2: opposti e valore assoluto ----
 linea('opp-opening','Due amici a distanze uguali dalla fermata.',[-6,6],[cur('d','km dalla fermata',0,6,3,.5)],
