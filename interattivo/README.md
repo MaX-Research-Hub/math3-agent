@@ -41,7 +41,7 @@ node volume.js ../../math3-handbook ANALISI1-limiti out /tmp/analisi1
 
 ### I volumi della primaria
 
-`"kit":"piccoli.js"` in `libro.json` mette davanti alle figure del volume i disegni di `comune/piccoli.js`: tabella del dieci, mazzi di bastoncini, torri, linea dei numeri, orologio, dadi e oggetti da contare. Lì ci sono anche tre tipi di figura da toccare: `gioco` (disegno libero con zone da toccare), `conta` (tocca e conta gli oggetti) e `domande` (una domanda con i tasti delle risposte, poi un'altra). Un esempio è `S1/`. Con `"stampa":true` la figura a riquadri del libro resta sotto quella interattiva, in un richiamo chiuso: il testo nomina i riquadri (a) e (b).
+`"kit":"piccoli.js"` in `libro.json` mette davanti alle figure del volume i disegni di `comune/piccoli.js`: tabella del dieci, mazzi di bastoncini, torri, linea dei numeri, orologio, dadi e oggetti da contare. Lì ci sono anche tre tipi di figura da toccare: `gioco` (disegno libero con zone da toccare), `conta` (tocca e conta gli oggetti) e `domande` (una domanda con i tasti delle risposte, poi un'altra). Un esempio è `S1/`. Con `"stampa":true` la figura a riquadri del libro resta sotto quella interattiva, in un richiamo chiuso: il testo nomina i riquadri (a) e (b). Per i calcoli ci sono i blocchi in base dieci (`blocchi`, `tabella`), le operazioni in colonna un passo alla volta (`incolonna`), la linea dei numeri vuota (`vuota`), gli schemi a barre (`barra`, `graffa`), i soldi (`soldi`), il righello e il gioco `memory`.
 
 ## Il sito con tutti i volumi
 

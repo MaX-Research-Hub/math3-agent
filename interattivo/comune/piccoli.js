@@ -7,7 +7,8 @@ const no=s=>`<b class="no">${s}</b>`,si=s=>`<b class="si">${s}</b>`;
 const una=(n,s,p)=>`${n} ${n==1?s:p}`;
 const PAR=['zero','uno','due','tre','quattro','cinque','sei','sette','otto','nove','dieci','undici','dodici','tredici','quattordici','quindici','sedici','diciassette','diciotto','diciannove','venti'];
 const DEC=['','dieci','venti','trenta','quaranta','cinquanta','sessanta','settanta','ottanta','novanta'];
-const parola=n=>{if(n<=20)return PAR[n];if(n==100)return'cento';const d=DEC[Math.floor(n/10)],u=n%10;return!u?d:(u==1||u==8?d.slice(0,-1):d)+(u==3?'tré':PAR[u])};
+const CEN=['','cento','duecento','trecento','quattrocento','cinquecento','seicento','settecento','ottocento','novecento'];
+const parola=n=>{if(n<=20)return PAR[n];if(n==1000)return'mille';if(n>99){const r=n%100,c=CEN[Math.floor(n/100)];return!r?c:r==3?c+'tré':(r==8||r>79&&r<90?c.slice(0,-1):c)+parola(r)}const d=DEC[Math.floor(n/10)],u=n%10;return!u?d:(u==1||u==8?d.slice(0,-1):d)+(u==3?'tré':PAR[u])};
 // Tela in pixel. o.alto: numero o funzione di (larghezza, valori); o.tocco(F, nome): che cosa succede toccando una zona g.tap(...)
 function gioco(id,titolo,o){
   const F=figura(id,titolo,o.campi||[],(v,w,F)=>{const g=new Dis(w,Math.round(typeof o.alto=='function'?o.alto(w,v):o.alto)),t=o.disegna(g,v,F);return[o.tocco?g.html(titolo).replace('role="img"','role="group"'):g.html(titolo),t]},{bottoni:o.bottoni});
@@ -59,6 +60,67 @@ Object.assign(Dis.prototype,{
   // file di tasti con le risposte L, centrate; e: quella scelta, ok: quella giusta. torna l'altezza usata
   tasti(y,L,e,ok,o={}){const{w=52,h=48,s=8,n=20}=o,m=Math.min(L.length,Math.max(1,Math.floor((this.w+s)/(w+s)))),R=Math.ceil(L.length/m);L.forEach((t,i)=>{const r=Math.floor(i/m),c=Math.min(m,L.length-r*m),x=(this.w-c*(w+s)+s)/2+(i%m)*(w+s),q=y+r*(h+s);this.ret(x,q,w,h,e===i?(i===ok?'tasi':'tano'):'tas',8).scr(x+w/2,q+h/2,t,n).tap(x,q,w,h,'r'+i,String(t))});return R*(h+s)}
 });
+// ---- Blocchi in base dieci, calcoli in colonna, schemi a barre, soldi, righello ----
+const B10={1:'b1',2:'b2',3:'b1',4:'b2'};
+// lato del cubetto per disegnare [piastre, barre, cubetti] in larghezza w; due: le piastre stanno in una fila a parte
+const lato10=(w,[c,d,u],M=9)=>{const r=d*1.6+Math.ceil(u/5)*1.35+(d&&u?.8:0),a=Math.min(M,w/((c?c*10.8+.8:0)+r)),b=Math.min(M,w/Math.max(Math.min(c,5)*10.8,r));return c>5||c&&r&&a<5.5&&b>a*1.2?{a:b,due:1}:{a,due:0}};
+const alto10=(w,[c,d,u],M)=>{const{a,due}=lato10(w,[c,d,u],M);return a*(due?10.8*Math.ceil(c/5)+(d||u?10:-.8):c||d?10:5)+4};
+Object.assign(Dis.prototype,{
+  b10(x,y,a,p,q,k=1){let s='';if(a>2.4){for(let i=1;i<p;i++)s+=`M${(x+i*a).toFixed(1)} ${y.toFixed(1)}v${(q*a).toFixed(1)}`;for(let i=1;i<q;i++)s+=`M${x.toFixed(1)} ${(y+i*a).toFixed(1)}h${(p*a).toFixed(1)}`}this.ret(x,y,p*a,q*a,B10[k]);if(s)this.via(s,'b0');if(k>2){const o=p*q>1?2:0;this.linea(x+o,y+o,x+p*a-o,y+q*a-o,'cro2').linea(x+p*a-o,y+o,x+o,y+q*a-o,'cro2')}return this},
+  // blocchi [c, d, u] centrati tra x e x + w, dal bordo y in giù. o.K(tipo, i): 1 scuro, 2 bianco, 3 e 4 tolti; o.max: la quantità più grande, che decide la misura
+  blocchi(y,[c,d,u],o={}){const{K=()=>1,max=[c,d,u],M=9,x=0,w=this.w}=o,{a,due}=lato10(w,max,M),n=Math.ceil(u/5),r=d*1.6+n*1.35+(d&&u?.8:0)-.4,m=due?5:9,lc=Math.min(c,m)*10.8-.8,y2=due?y+Math.ceil(c/5)*10.8*a:y,h=max[0]||max[1]?10:5;
+    let q=x+(w-(due?lc:c?lc+(r>0?1.6+r:0):r)*a)/2;N(0,c-1).forEach(i=>this.b10(q+i%m*10.8*a,y+Math.floor(i/m)*10.8*a,a,10,10,K('c',i)));q=due?x+(w-r*a)/2:c?q+(lc+1.6)*a:q;
+    N(0,d-1).forEach(i=>this.b10(q+i*1.6*a,y2,a,1,10,K('d',i)));if(d)q+=(d*1.6+.8)*a;N(0,u-1).forEach(i=>this.b10(q+Math.floor(i/5)*1.35*a,y2+(h-1-i%5*1.15)*a,a,1,1,K('u',i)));return y2+h*a},
+  // tabella del valore posizionale con i blocchi (o.due: solo decine e unità); torna l'altezza
+  tabella(y,[c,d,u],o={}){const{K=()=>1,cifre=[c,d,u],H=[9,9,9],due}=o,w=this.w,L=due?[0,w*.6,w*.4]:[w*.46,w*.32,w*.22],T=w<360?['centin.','decine','unità']:['centinaia','decine','unità'],a=Math.min(due?10:6,due?99:(L[0]-8)/33,(L[1]-8)/(1.6*Math.max(9,H[1])),(L[2]-8)/(1.35*Math.max(2,Math.ceil(H[2]/5)))),h=(due?10:Math.max(Math.ceil(H[0]/3)*10.8,10))*a+14;let x=0;
+    [c,d,u].forEach((n,i)=>{const l=L[i];if(!l)return;this.ret(x+1,y,l-1,h+28,'cas').ret(x+1,y,l-1,28,['q3f','q1f','q0f'][i]).scr(x+l/2,y+14,T[i],15);
+      if(!i)N(0,n-1).forEach(j=>this.b10(x+(l-Math.min(n,3)*10.8*a)/2+j%3*10.8*a,y+35+Math.floor(j/3)*10.8*a,a,10,10,K('c',j)));
+      if(i==1)N(0,n-1).forEach(j=>this.b10(x+(l-n*1.6*a)/2+j*1.6*a,y+35,a,1,10,K('d',j)));
+      if(i==2){const s=Math.ceil(n/5);N(0,n-1).forEach(j=>this.b10(x+(l-s*1.35*a)/2+Math.floor(j/5)*1.35*a,y+35+j%5*1.2*a,a,1,1,K('u',j)))}
+      this.scr(x+l/2,y+h+50,cifre[i],30);x+=l});return h+72},
+  // calcolo in colonna centrato in x. su: scritte sopra le colonne, dalle unità; can: colonne cancellate; ev: colonna in evidenza
+  colonna(x,y,{A,B,op='+',R='',su=[],can=[],ev=-1,p=36,n=0}){const q=30,m=n||Math.max(String(A).length,String(B).length,String(R).length),X=i=>x+(m/2-i-.5)*p+p*.35,S=(s,r)=>[...String(s)].reverse().forEach((c,i)=>c!=' '&&this.scr(X(i),y+r*q+38,c,25));if(ev>=0)this.ret(X(ev)-p/2+1,y,p-2,3*q+34,'fascia',5);S(A,0);S(B,1);S(R,2.25);
+    su.forEach((s,i)=>s!==undefined&&s!==''&&this.scr(X(i),y+11,s,17,'rip'));can.forEach(i=>this.linea(X(i)-11,y+50,X(i)+11,y+26,'cro'));return this.scr(X(m-1)-p,y+q+36,op,25).linea(X(m-1)-p*1.3,y+q+60,X(0)+p*.5,y+q+60,'rg')},
+  // graffa da a a b all'altezza y, con la scritta s; v: 1 sopra, -1 sotto
+  graffa(a,b,y,s,v=1){const c=(a+b)/2,h=7*v;return this.via(`M${a.toFixed(1)} ${y}q0 ${-h} ${7} ${-h}H${(c-7).toFixed(1)}q7 0 7 ${-h}q0 ${h} 7 ${h}H${(b-7).toFixed(1)}q7 0 7 ${h}`,'fil').scr(c,y-(v>0?27:-28),s,20)},
+  // una barra: pezzi [lunghezza, scritta, stile, scritta sotto], ciascuno largo almeno 34 pixel
+  barra(x,y,w,h,P){const t=P.reduce((s,p)=>s+p[0],0),m=Math.min(P.some(p=>p[3])?64:38,w/P.length),pic=P.filter(p=>p[0]/t*w<m),g=t-pic.reduce((s,p)=>s+p[0],0),lib=w-pic.length*m;let q=x;P.forEach(([v,s,k='q1',e])=>{const l=v/t*w<m?m:v/g*lib;if(v>0||s!==''){this.ret(q,y,l,h,k).scr(q+l/2,y+h/2,s,Math.min(20,h*.5));if(e)this.scr(q+l/2,y+h+14,e,15)}q+=l});return this},
+  moneta(x,y,r,v,k='q3'){return this.cer(x,y,r,k).cer(x,y,r*.8,'mon').scr(x,y,v,r*.85)},
+  nota(x,y,w,v){return this.ret(x-w/2,y-w*.27,w,w*.54,'q4',4).cer(x-w*.3,y,w*.12,'cas').scr(x+w*.13,y,v,w*.3)},
+  // un pezzo: moneta fino a 10, altrimenti banconota, dentro un posto largo p
+  pezzo(x,y,p,v){return v>10?this.nota(x,y,p*.94,v):this.moneta(x,y,p*({1:.3,2:.33,5:.37,10:.41}[v]),v)},
+  // pezzi L in file centrate, posto largo p; sotto(i): scritta; tocco: nome delle zone. torna l'altezza
+  soldi(y,L,p,o={}){const m=Math.max(1,Math.floor(this.w/p)),h=p*.86+(o.sotto?20:0);L.forEach((v,i)=>{const r=Math.floor(i/m),n=Math.min(m,L.length-r*m),x=(this.w-n*p)/2+(i%m+.5)*p,q=y+r*h+p*.42;if(o.scelto&&o.scelto(i))this.ret(x-p/2+1,q-p*.42,p-2,p*.84,'scelto',8);this.pezzo(x,q,p,v);if(o.sotto)this.scr(x,q+p*.42+9,o.sotto(i),15);if(o.tocco)this.tap(x-p/2,q-p*.42,p,p*.84,o.tocco+i,(v>10?'banconota':'moneta')+' da '+v)});return Math.ceil(L.length/m)*h},
+  // righello da 0 a n con le tacche distanti u; torna la funzione centimetri → ascissa
+  righello(x,y,u,n){this.ret(x-10,y,n*u+20,40,'q3f',3);const m=u<17?5:1;N(0,n).forEach(i=>{this.linea(x+i*u,y,x+i*u,y+(i%m?9:14),'rg');if(i%m==0)this.scr(x+i*u,y+27,i,14)});return c=>x+c*u},
+  digitale(x,y,h,m){return this.ret(x-46,y-20,92,40,'q0f',7).scr(x,y,`${h}:${String(m).padStart(2,'0')}`,24)},
+  faccia(x,y,r){return this.cer(x,y,r,'q3').cer(x-r*.35,y-r*.2,r*.1+.6,'pi').cer(x+r*.35,y-r*.2,r*.1+.6,'pi').via(`M${x-r*.45} ${y+r*.25}q${r*.45} ${r*.5} ${r*.9} 0`,'fil','style="stroke-width:1.5"')},
+  mezzo(x,y,s,f){const i='mz'+(clipN++);this.add(`<clipPath id="${i}"><rect x="${x-s}" y="${y-s}" width="${s}" height="${2*s}"/></clipPath><g clip-path="url(#${i})">`);f();return this.add('</g>').linea(x,y-s*.45,x,y+s*.45,'rg')},
+  banana(x,y,s){return this.via(`M${x-.42*s} ${y-.2*s}Q${x} ${y+.2*s} ${x+.42*s} ${y-.2*s}Q${x+.3*s} ${y+.34*s} ${x} ${y+.34*s}Q${x-.3*s} ${y+.34*s} ${x-.42*s} ${y-.2*s}Z`,'ban')},
+  arancia(x,y,s){return this.cer(x,y,s*.38,'ara').cer(x,y-.28*s,s*.05+.5,'pi')},
+  uva(x,y,s){[[-.22,-.18],[0,-.18],[.22,-.18],[-.11,.04],[.11,.04],[0,.26]].forEach(([a,b])=>this.cer(x+a*s,y+b*s,s*.14,'uvs'));return this},
+  libro(x,y,s){return this.ret(x-.28*s,y-.36*s,.56*s,.72*s,'q1',2).linea(x-.17*s,y-.36*s,x-.17*s,y+.36*s,'rg')}
+});
+// Linea dei numeri vuota: parte da a, fa i salti S; torna l'ascissa dei numeri. ? al posto dei numeri in o.ig; o.mai: gli arrivi da non scrivere
+Dis.prototype.vuota=function(y,a,S,o={}){const V=[a];S.forEach(s=>V.push(V.at(-1)+s));const U=[...new Set(V)].sort((p,q)=>p-q),t=U.at(-1)-U[0]||1,l=26,G=U.slice(1).map((v,i)=>Math.max(v-U[i],t*(o.min||.17))),T=G.reduce((s,g)=>s+g,0)||1,P={};let q=0;U.forEach((v,i)=>{P[v]=l+q/T*(this.w-2*l);q+=G[i]||0});const X=v=>P[v];
+  this.linea(4,y,this.w-4,y,'rg');S.forEach((s,i)=>s&&this.salto(X,V[i],V[i+1],y,o.nudi?'':(s>0?'+':'−')+Math.abs(s),o.k?o.k(i):s>0?'c2':'c1'));U.forEach(v=>{this.linea(X(v),y-5,X(v),y+5,'rg').scr(X(v),y+19,(o.ig||[]).includes(v)?'?':v,17)});this.cer(X(a),y,6,'p1').cer(X(V.at(-1)),y,7,'man');return X};
+// Passi di un'addizione o di una sottrazione in colonna: ogni passo ha testo, scritte sopra, colonne cancellate e risultato fin lì
+const POSTI=['unità','decine','centinaia','migliaia'],PUNO=['unità','decina','centinaio','migliaio'],POSTO=['un’unità','una decina','un centinaio','un migliaio'];
+function passiColonna(a,b,op='+'){const D=n=>[...String(n)].reverse().map(Number),A=D(a),B=D(b),P=[{t:`Incolonna le cifre: unità sotto unità, decine sotto decine${a>99?', centinaia sotto centinaia':''}.`,su:[],can:[],R:'',ev:-1}];let su=[],can=[],R='';const n=Math.max(A.length,B.length),agg=(t,ev)=>P.push({t,su:[...su],can:[...can],R,ev});
+  if(op=='+'){let c=0;for(let i=0;i<n;i++){const x=A[i]||0,y=B[i]||0,s=x+y+c,e=[c||'',i<A.length?x:'',i<B.length?y:''].filter(z=>z!=='');R=(s%10)+R;const k=c;c=s>9?1:0;if(c)su[i+1]=1;const conto=e.length>1?`${e.join(' + ')} = ${s}`:`${s}`;agg(`${POSTI[i][0].toUpperCase()+POSTI[i].slice(1)}: ${conto}. ${c?`Scrivi ${s%10} e riporta 1 ${i<2?'alle '+POSTI[i+1]:'alle migliaia'}.`:`Scrivi ${s%10}.`}`,i)}if(c){R='1'+R;agg(`Resta il riporto: scrivi 1 al posto delle ${POSTI[n]}.`,n)}}
+  else{const W=[...A];for(let i=0;i<n;i++){const y=B[i]||0;if(W[i]<y){let j=i+1;while(!W[j])j++;for(let k=j;k>i;k--){W[k]--;W[k-1]+=10;for(const z of[k,k-1]){su[z]=W[z];if(!can.includes(z))can.push(z)}agg(`${W[i]-(k-1==i?10:0)<y&&k==j?`Da ${W[i]-(k-1==i?10:0)} non puoi togliere ${y}. ${j>i+1?`Le ${POSTI[i+1]} sono 0: `:''}`:''}${k==j&&j==i+1?'Scomponi':k==j?'scomponi prima':'Ora scomponi'} ${POSTO[k]}: ${una(W[k],PUNO[k],POSTI[k])} e ${W[k-1]} ${POSTI[k-1]}.`,i)}}const r=W[i]-y;R=r+R;agg(`${POSTI[i][0].toUpperCase()+POSTI[i].slice(1)}: ${i<B.length?`${W[i]} − ${y} = ${r}`:W[i]}.`,i)}R=R.replace(/^0+(?=\d)/,z=>' '.repeat(z.length))}
+  P.at(-1).t+=` <b>${a} ${op=='+'?'+':'−'} ${b} = ${op=='+'?a+b:a-b}</b>.`;return P}
+// Calcolo in colonna un passo alla volta; nuovi(): altri due numeri
+function incolonna(id,titolo,op,a,b,nuovi,i0=0){let P=passiColonna(a,b,op),i=i0<0?P.length-1:i0;const n=()=>Math.max(...[a,b,op=='+'?a+b:a-b].map(x=>String(x).length));
+  return gioco(id,titolo,{alto:166,disegna:g=>{const p=P[i];g.colonna(g.w/2,4,{A:a,B:b,op:op=='+'?'+':'−',R:p.R,su:p.su,can:p.can,ev:p.ev,n:n()});return p.t},bottoni:[['Passo avanti',()=>{i=Math.min(P.length-1,i+1)}],['Passo indietro',()=>{i=Math.max(0,i-1)}],['Altri numeri',()=>{[a,b]=nuovi();P=passiColonna(a,b,op);i=0}]]})}
+// risposte mescolate: la giusta e le altre, senza doppioni
+const scelte=(g,A)=>{const L=mescola([...new Set([g,...A])]);return{L,ok:L.indexOf(g)}};
+// Memory: carte C, due carte stanno insieme se va(a, b)
+function memory(id,titolo,C0,va,dice,o={}){let C=[...C0],G=o.G||[],T=new Set();const chiudi=()=>{if(G.length==2&&va(C[G[0]],C[G[1]]))G.forEach(i=>T.add(i))};
+  return gioco(id,titolo,{alto:w=>Math.ceil(C.length/4)*Math.min(80,w/4)+6,disegna:g=>{const p=Math.min(84,g.w/4),h=Math.min(80,g.w/4),l=(g.w-4*p)/2;C.forEach((n,i)=>{const x=l+(i%4+.5)*p,y=(Math.floor(i/4)+.5)*h+2,su=G.includes(i)||T.has(i);if(su)g.carta(x,y,p-8,h-8,n,T.has(i)?'tasi':'car',26);else g.ret(x-p/2+4,y-h/2+4,p-8,h-8,'retro',7);g.tap(x-p/2+2,y-h/2+2,p-4,h-4,i,su?'carta '+n:'carta coperta')});return T.size==C.length?`${si('Finito!')} Hai trovato tutte le coppie.`:dice(...G.map(i=>C[i]))},
+    tocco:(F,k)=>{k=+k;if(T.has(k))return;if(G.length==2)G=[];if(!G.includes(k))G.push(k);chiudi()},bottoni:[['Nuova partita',()=>{C=mescola(C0);G=[];T=new Set()}]]})}
+// L'ora a parole
+const ora=(h,m)=>{h=(h+11)%12+1;const d=h%12+1,n=x=>x==1?'l’una':'le '+x;return m==0?n(h)+' in punto':m==15?n(h)+' e un quarto':m==30?n(h)+' e mezza':m==45?n(d)+' meno un quarto':n(h)+' e '+m};
 // Domanda dopo domanda. o.prima: la prima domanda; o.nuova(): le altre; ogni domanda q ha L (risposte) e ok (indice della giusta)
 // o.disegna(g,q,e): disegno, torna la domanda scritta; o.y(w): dove cominciano i tasti; o.bene(q): la spiegazione; o.male(q,e): il suggerimento
 function domande(id,titolo,o){let q=o.prima,e=null;const y=w=>typeof o.y=='function'?o.y(w):o.y,k=o.tasti||{};
