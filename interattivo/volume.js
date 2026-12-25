@@ -28,7 +28,7 @@ function tex(t,display){t=stampa(t);const k=display+t;
   if(!cache[k]){const h=ad.innerHTML(doc.convert(t,{display}));if(/data-mml-node="merror"|data-mjx-error/.test(h))errs.push(t);
     cache[k]=h.replace(/^<svg /,`<svg role="img" aria-label="${esc(t)}" `).replace(/ xmlns(:xlink)?="[^"]*"/g,'').replace(/xlink:href/g,'href').replace(/ focusable="false"/,'').replace(/ data-mml-node="[^"]*"/g,'').replace(/ data-c="[^"]*"/g,'').replace(/ role="img" focusable="false"/,'')}
   return cache[k]}
-const W={definition:'Definizione',theorem:'Teorema',proposition:'Proposizione',lemma:'Lemma',corollary:'Corollario',remark:'Osservazione',example:'Esempio',exercise:'Esercizio',figure:'Figura',pitfall:'Attenzione',algorithm:'Procedimento',check:'Verifica se hai capito',proof:'Dimostrazione',solution:'Soluzione',answer:'Risposte',hint:'Suggerimento',equation:'Equazione',section:'Sezione'};
+const W={definition:'Definizione',theorem:'Teorema',proposition:'Proposizione',lemma:'Lemma',corollary:'Corollario',remark:'Osservazione',example:'Esempio',exercise:'Esercizio',figure:'Figura',pitfall:'Attenzione',algorithm:'Algoritmo',check:'Verifica se hai capito',proof:'Dimostrazione',solution:'Soluzione',answer:'Risposte',hint:'Suggerimento',equation:'Equazione',section:'Sezione'};
 const NOTA={teachers:'Per i docenti e i genitori',parents:'Per i genitori',history:'Lo sapevi?'};
 const id=l=>l.replace(/:/g,'-');
 // numeri ufficiali calcolati da mhb, di questo volume e degli altri presenti nella cartella

@@ -35,5 +35,7 @@ const DISEGNI={
   // la derivata: una curva e la sua tangente
   ANALISI2:['funzioni','<path class="fi" d="M0 60H100M10 0V66"/>'+linea(x=>[x,14+(x-60)**2/45],15,96)+'<path d="M6 58.8L58 3.3"/>'+punto(36,26.8)],
   // l'integrale: il segno e l'area sotto una curva
-  ANALISI3:['funzioni','<path d="M26 8C22 0 15 3 14.500 14L11.500 52C10.500 63 4 66 0 58"/><path class="fi" d="M32 60H100"/><path class="pi" '+linea(x=>[x,30-14*Math.sin((x-34)/11)],42,90).slice(6,-3).replace('M','M42 60L')+'L90 60z"/>'+linea(x=>[x,30-14*Math.sin((x-34)/11)],34,98)+'<path d="M42 60V22M90 60V43"/>']};
+  ANALISI3:['funzioni','<path d="M26 8C22 0 15 3 14.500 14L11.500 52C10.500 63 4 66 0 58"/><path class="fi" d="M32 60H100"/><path class="pi" '+linea(x=>[x,30-14*Math.sin((x-34)/11)],42,90).slice(6,-3).replace('M','M42 60L')+'L90 60z"/>'+linea(x=>[x,30-14*Math.sin((x-34)/11)],34,98)+'<path d="M42 60V22M90 60V43"/>'],
+  // una matrice ridotta a gradini: i pivot sulla diagonale, sotto la parte vuota
+  MATRICI:['algebra','<path d="M20 5H8V61H20M80 5H92V61H80"/><path class="pi" d="M23 8H77V58H59V41H41V25H23z"/><path class="fi" d="M23 25H41V41H59V58H77"/>'+punto(32,16.5)+punto(50,33)+punto(68,49.5)]};
 module.exports=v=>{const[ramo,d]=DISEGNI[v]||['algebra',assi(50,33)+'<path d="M8 52L92 14"/>'+punto(50,33)];return{ramo,disegno:`<svg viewBox="-3 -2 ${W+6} ${H+4}" aria-hidden="true">${d}</svg>`}};
