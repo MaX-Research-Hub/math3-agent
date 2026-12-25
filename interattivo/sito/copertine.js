@@ -39,5 +39,7 @@ const DISEGNI={
   // una matrice ridotta a gradini: i pivot sulla diagonale, sotto la parte vuota
   MATRICI:['algebra','<path d="M20 5H8V61H20M80 5H92V61H80"/><path class="pi" d="M23 8H77V58H59V41H41V25H23z"/><path class="fi" d="M23 25H41V41H59V58H77"/>'+punto(32,16.5)+punto(50,33)+punto(68,49.5)],
   // una circonferenza nel piano cartesiano e la sua tangente, perpendicolare al raggio
-  ANALITICA1:['geometria',assi(16,54)+'<circle cx="46" cy="36" r="20"/><path d="M46 36L60.1 21.9M38 0L98 60"/>'+punto(46,36)+punto(60.1,21.9)]};
+  ANALITICA1:['geometria',assi(16,54)+'<circle cx="46" cy="36" r="20"/><path d="M46 36L60.1 21.9M38 0L98 60"/>'+punto(46,36)+punto(60.1,21.9)],
+  // il campo di direzioni di un'equazione differenziale e una sua soluzione
+  ANALISI4:['funzioni','<path class="fi" d="M4.0 12.0L16.0 12.0M5.4 27.8L14.6 20.2M6.0 40.4L14.0 31.6M5.4 51.8L14.6 44.2M4.0 60.0L16.0 60.0M24.0 12.0L36.0 12.0M25.4 27.8L34.6 20.2M26.0 40.4L34.0 31.6M25.4 51.8L34.6 44.2M24.0 60.0L36.0 60.0M44.0 12.0L56.0 12.0M45.4 27.8L54.6 20.2M46.0 40.4L54.0 31.6M45.4 51.8L54.6 44.2M44.0 60.0L56.0 60.0M64.0 12.0L76.0 12.0M65.4 27.8L74.6 20.2M66.0 40.4L74.0 31.6M65.4 51.8L74.6 44.2M64.0 60.0L76.0 60.0M84.0 12.0L96.0 12.0M85.4 27.8L94.6 20.2M86.0 40.4L94.0 31.6M85.4 51.8L94.6 44.2M84.0 60.0L96.0 60.0"/>'+linea(x=>[x,60-48/(1+Math.exp(-(x-46)*.0917))],2,98)+punto(46,36)]};
 module.exports=v=>{const[ramo,d]=DISEGNI[v]||['algebra',assi(50,33)+'<path d="M8 52L92 14"/>'+punto(50,33)];return{ramo,disegno:`<svg viewBox="-3 -2 ${W+6} ${H+4}" aria-hidden="true">${d}</svg>`}};
