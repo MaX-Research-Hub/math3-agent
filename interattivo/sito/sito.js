@@ -40,7 +40,8 @@ for(const v of pronti){const D=path.join(OUT,v.pagina);
 // scaffale: i volumi pronti si vedono di copertina, quelli in preparazione di costa
 const libro=v=>{if(!v.pronto)return`<li class="costa"><span>${v.titolo}</span></li>`;const c=copertina(v.v);
   return`<li><a class="libro-c ${c.ramo}" href="${v.pagina}/index.html" title="${esc(v.testo||'')}"><strong>${v.titolo}</strong><small>${v.per}</small>${c.disegno}</a></li>`};
-const ripiano=g=>`<section class="ripiano"><h2>${g.nome}</h2><ul class="scaffale">${g.volumi.map(libro).join('')}</ul></section>`;
+const ancora=g=>g.nome.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ /g,'-');
+const ripiano=g=>`<section class="ripiano" id="${ancora(g)}"><h2>${g.nome}</h2><ul class="scaffale">${g.volumi.map(libro).join('')}</ul></section>`;
 fs.writeFileSync(OUT+'/index.html',`<!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><title>Libro di matematica con figure interattive</title>
 <meta name="claude:search" content="Libro di matematica con figure interattive, in italiano, edizione italiana di Math 3.0: ${pronti.map(v=>v.titolo.toLowerCase()).join(', ')}. Si sceglie un volume dallo scaffale, si cercano gli argomenti, si trascinano punti e cursori nelle figure, si aprono le soluzioni degli esercizi. Libri colorati su scaffali rosso scuro, con un punto rosso da trascinare su una curva.">
@@ -55,7 +56,7 @@ ${testa('')}
 <p>Spiegazioni, dimostrazioni ed esercizi con le soluzioni, in italiano. Scegli un libro dallo scaffale.</p></div>
 <div><div class="cerca"><label for="cerca">Cerca un argomento</label><input id="cerca" type="search" autocomplete="off" placeholder="pendenza, seno, sistemi"><ul id="trovati" hidden></ul></div>
 <p id="riprendi" hidden></p></div></div></div></section>
-<div class="libreria"><div class="dentro">${conf.gradi.map(ripiano).join('')}<p>I libri grigi sono in preparazione. ${conf.resto}</p></div></div>
+<div class="libreria"><div class="dentro"><div class="gradi">${conf.gradi.map(g=>`<a href="#${ancora(g)}">${g.nome}</a>`).join('')}</div>${conf.gradi.map(ripiano).join('')}<p>I libri grigi sono in preparazione.</p></div></div>
 <section class="prova"><div class="dentro"><h2>Prova una figura</h2><p>Trascina il punto rosso: è così che funzionano le figure nei libri.</p></div>
 <div class="curva"><svg id="quadro" data-curve="${pronti.map(v=>v.curva).filter(Boolean).join(' ')}"></svg></div></section>
 <div class="sotto"><div class="dentro"><p id="dice"></p><div class="scelte" id="scelte" role="group" aria-label="Scegli la curva"></div></div></div>
