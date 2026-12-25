@@ -1,0 +1,18 @@
+{
+ "titolo": "Rette e circonferenze",
+ "fonti": [
+  {"da": "S14-linear-functions", "capitoli": ["02", "03", "04", "05"]},
+  {"da": "S16-euclidean-geometry", "capitoli": ["12"]},
+  {"da": "S23-vectors-and-complex-numbers", "capitoli": ["04"]}
+ ],
+ "figure": ["S14", "S16", "S23"],
+ "dopo": {
+  "thm:yeq-two-var-line": ["retta-implicita"],
+  "thm:tpt-point-slope": ["fascio-proprio"],
+  "ex:cop-circle-square": ["cerchio-generale"],
+  "ex:cop-line-circle": ["retta-e-circonferenza"],
+  "ex:cop-tangent": ["tangenti-da-un-punto"]
+ },
+ "sottotitolo": "La geometria con i numeri: ogni punto due coordinate, ogni retta un'equazione.",
+ "descrizione": "Coefficiente angolare, equazione della retta, rette parallele e perpendicolari, distanza di un punto da una retta, equazione della circonferenza, tangenti, dimostrazioni con le coordinate e rette in forma vettoriale, con figure interattive."
+}

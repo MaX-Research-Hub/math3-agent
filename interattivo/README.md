@@ -31,6 +31,8 @@ Un libro può contenere solo alcuni capitoli di un volume dell'autore. La sua ca
 
 Se i capitoli vengono da più volumi, per esempio in `ANALISI4/`, `libro.json` ha `"fonti"`, un elenco di `{"da", "capitoli"}`. I capitoli prendono un numero nuovo, 1, 2, 3, e i rimandi ai capitoli lasciati fuori dicono anche il volume: «Teorema 7.12 di N1».
 
+Se i capitoli hanno già le loro figure interattive in altre cartelle, per esempio in `ANALITICA1/`, `libro.json` le nomina in `"figure"`: `["S14", "S16", "S23"]`. Il file `figure.js` della raccolta, se c'è, aggiunge le figure nuove.
+
 ```sh
 node volume.js ../../math3-handbook ANALISI1-limiti out /tmp/analisi1
 ```
