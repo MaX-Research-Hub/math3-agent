@@ -129,8 +129,10 @@ function inLean(l){const LEAN=LIB[V]=LIB[V]||JSON.parse(leggi(path.join(HB,'lean
 function box(k,l,title,attr,body){
   const t=title?` <span class="tt">${inline(title)}</span>`:'',r=num[l]||{};
   if(k=='figure'){const w=l.replace('fig:',''),cp=`<figcaption><b>Figura ${numero(r)}.</b> ${inline(body.join(' '))}</figcaption>`;
-    const a=attr.match(/fig=([\w-]+)/)[1],W0=+(attr.match(/width=([\d.]+)/)||[0,.6])[1];let f=`figs/${V}/${a}.it.svg`;if(!esiste(path.join(HB,f)))f=`figs/${V}/${a}.svg`;if(!FIG.has(w)||conf.stampa)fogli.add(f);
-    const s=leggi(path.join(HB,f)),wp=+s.match(/width="([\d.]+)pt"/)[1],ay=path.join(HB,`i18n/it/figs/${V}/${a}.yaml`);let alt='';if(esiste(ay)){const m=leggi(ay).match(/^alt:\s+(?:[\w-]+: )?(.*)$/m);if(m)alt=m[1].replace(/^(["'])(.*)\1$/,'$2')}
+    const a=attr.match(/fig=([\w-]+)/)[1],W0=+(attr.match(/width=([\d.]+)/)||[0,.6])[1];let f=`figs/${V}/${a}.it.svg`;if(!esiste(path.join(HB,f)))f=`figs/${V}/${a}.svg`;
+    // un'immagine a punti, per esempio una fotografia compressa, è in PNG a 300 punti per pollice
+    if(!esiste(path.join(HB,f)))f=`figs/${V}/${a}.png`;if(!FIG.has(w)||conf.stampa)fogli.add(f);
+    const F=path.join(HB,f),wp=f.endsWith('.png')?fs.readFileSync(F).readUInt32BE(16)*.24:+leggi(F).match(/width="([\d.]+)pt"/)[1],ay=path.join(HB,`i18n/it/figs/${V}/${a}.yaml`);let alt='';if(esiste(ay)){const m=leggi(ay).match(/^alt:\s+(?:[\w-]+: )?(.*)$/m);if(m)alt=m[1].replace(/^(["'])(.*)\1$/,'$2')}
     const img=`<img src="figs/${path.basename(f)}" width="${Math.round(wp*1.75)}" loading="lazy" alt="${esc(alt||body.join(' ').replace(/\$/g,''))}">`;
     // con "stampa" in libro.json, la figura a riquadri (a), (b) del libro resta sotto quella interattiva, in un richiamo chiuso
     if(FIG.has(w))return`<figure id="${id(l)}">${wid(w)}${cp}${conf.stampa&&/\(a\)/.test(body.join(' '))?`<details class="doc"><summary>La figura del libro, con (a) e (b)</summary><div class="fig">${img}</div></details>`:''}</figure>`;
