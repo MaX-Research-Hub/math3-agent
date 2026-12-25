@@ -53,7 +53,9 @@ if(RAC)for(const f of fs.readdirSync(DATI+'/inizio'))for(const m of leggi(DATI+'
 // altre raccolte: i loro enunciati si aprono in un richiamo, e nel sito con il collegamento
 const SORELLE=RAC?fs.readdirSync(__dirname).filter(d=>path.join(__dirname,d)!=DATI&&esiste(path.join(__dirname,d,'libro.json'))).map(d=>({v:d,...JSON.parse(leggi(path.join(__dirname,d,'libro.json')))})).filter(fontiDi):[];
 const sorella=f=>SORELLE.find(c=>contiene(c,f)&&(!PRONTI||PRONTI.includes(c.v)));
-function altrove(l){const r=num[l],sito=PRONTI?JSON.parse(leggi(__dirname+'/sito/volumi.json')).gradi.flatMap(g=>g.volumi):[],intero=sito.find(x=>x.v==r.v&&PRONTI.includes(x.v)),c=intero?{}:sorella(r.f),v=intero||c&&sito.find(x=>x.v==c.v);
+// se un enunciato sta sia nel volume intero sia in una raccolta, si apre il libro dello stesso grado di scuola di questo
+function altrove(l){const r=num[l],gradi=PRONTI?JSON.parse(leggi(__dirname+'/sito/volumi.json')).gradi:[],sito=gradi.flatMap(g=>g.volumi),s=sorella(r.f),volS=s&&sito.find(x=>x.v==s.v),grado=v=>v&&gradi.findIndex(g=>g.volumi.includes(v)),
+  volI=sito.find(x=>x.v==r.v&&PRONTI.includes(x.v)),qui=grado(sito.find(x=>x.v==LIBRO.split('-')[0])),intero=volS&&volI&&grado(volS)==qui&&grado(volI)!=qui?null:volI,c=intero?{}:s,v=intero||volS;
   return v?`<a class="vai" href="../${v.pagina}/${pagDi(c,r.f)}#${id(l)}">Apri «${v.titolo}»</a>`:`<p>Dal volume ${c?`«${c.titolo}»`:r.v}, Capitolo ${c&&c.fonti?posto(c,r.f):+r.f.split('/')[1].slice(0,2)}.</p>`}
 // un blocco ::: con il suo contenuto (i blocchi possono stare uno dentro l'altro)
 const APRE=/^::: ?(\w+) ?([\w:-]*)\s*(?:\((.*)\))?\s*(\{.*\})?$/;
