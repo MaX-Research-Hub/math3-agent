@@ -74,7 +74,7 @@ Il terzo argomento è il codice di un volume pronto in `sito/volumi.json`, anche
 
 Che cosa serve su Ubuntu 24.04:
 
-- da apt: `texlive-xetex texlive-latex-extra texlive-pictures texlive-fonts-extra texlive-lang-italian poppler-utils fonts-cabin fonts-freefont-otf`;
+- da apt: `texlive-xetex texlive-latex-extra texlive-pictures texlive-fonts-extra texlive-lang-italian texlive-lang-chinese poppler-utils fonts-cabin fonts-freefont-otf`;
 - pandoc, l'archivio per Linux da github.com/jgm/pandoc come in `.github/workflows/ci.yml` (provato con pandoc 3.14): quello di apt è troppo vecchio;
 - `uv` (Python e pacchetti vengono da `uv.lock`) e Node 22, con `npm ci` in `interattivo/`;
 - Chromium per la copertina: `npx playwright install --with-deps chromium` in `interattivo/`, oppure `CHROMIUM=/percorso/di/chrome` per usarne uno già installato, per esempio `/usr/bin/google-chrome`.
