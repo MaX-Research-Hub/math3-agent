@@ -127,10 +127,12 @@ function inLean(l){const LEAN=LIB[V]=LIB[V]||JSON.parse(leggi(path.join(HB,'lean
 function box(k,l,title,attr,body){
   const t=title?` <span class="tt">${inline(title)}</span>`:'',r=num[l]||{};
   if(k=='figure'){const w=l.replace('fig:',''),cp=`<figcaption><b>Figura ${numero(r)}.</b> ${inline(body.join(' '))}</figcaption>`;
-    if(FIG.has(w))return`<figure id="${id(l)}">${wid(w)}${cp}</figure>`;
-    const a=attr.match(/fig=([\w-]+)/)[1],W0=+(attr.match(/width=([\d.]+)/)||[0,.6])[1];let f=`figs/${V}/${a}.it.svg`;if(!esiste(path.join(HB,f)))f=`figs/${V}/${a}.svg`;fogli.add(f);
-    const s=leggi(path.join(HB,f)),wp=+s.match(/width="([\d.]+)pt"/)[1],ay=path.join(HB,`i18n/it/figs/${V}/${a}.yaml`);let alt='';if(esiste(ay)){const m=leggi(ay).match(/^alt: *(.*)$/m);if(m)alt=m[1].replace(/^(["'])(.*)\1$/,'$2')}
-    return`<figure class="fissa" id="${id(l)}"><div class="fig"><img src="figs/${path.basename(f)}" width="${Math.round(wp*1.75)}" loading="lazy" alt="${esc(alt||body.join(' ').replace(/\$/g,''))}"></div>${cp}</figure>`}
+    const a=attr.match(/fig=([\w-]+)/)[1],W0=+(attr.match(/width=([\d.]+)/)||[0,.6])[1];let f=`figs/${V}/${a}.it.svg`;if(!esiste(path.join(HB,f)))f=`figs/${V}/${a}.svg`;if(!FIG.has(w)||conf.stampa)fogli.add(f);
+    const s=leggi(path.join(HB,f)),wp=+s.match(/width="([\d.]+)pt"/)[1],ay=path.join(HB,`i18n/it/figs/${V}/${a}.yaml`);let alt='';if(esiste(ay)){const m=leggi(ay).match(/^alt:\s+(?:[\w-]+: )?(.*)$/m);if(m)alt=m[1].replace(/^(["'])(.*)\1$/,'$2')}
+    const img=`<img src="figs/${path.basename(f)}" width="${Math.round(wp*1.75)}" loading="lazy" alt="${esc(alt||body.join(' ').replace(/\$/g,''))}">`;
+    // con "stampa" in libro.json, la figura a riquadri (a), (b) del libro resta sotto quella interattiva, in un richiamo chiuso
+    if(FIG.has(w))return`<figure id="${id(l)}">${wid(w)}${cp}${conf.stampa&&/\(a\)/.test(body.join(' '))?`<details class="doc"><summary>La figura del libro, con (a) e (b)</summary><div class="fig">${img}</div></details>`:''}</figure>`;
+    return`<figure class="fissa" id="${id(l)}"><div class="fig">${img}</div>${cp}</figure>`}
   if(k=='note'){const m=(attr.match(/for=(\w+)/)||[])[1];return`<details class="doc"><summary>${NOTA[m]||'Nota'}</summary>${blocks(body)}</details>`}
   if(k=='lean')return inLean(l);
   if(k=='proof')return`<div class="proof"><p class="ph">Dimostrazione</p>${blocks(body)}</div>`;
@@ -144,8 +146,8 @@ function box(k,l,title,attr,body){
   return`<section class="st-${k}" id="${id(l)}"><h4>${W[k]} ${r.n?numero(r)+delVolume(r):''}.${t}</h4>${blocks(body)}</section>`+(DOPO[l]||[]).map(w=>`<figure class="agg">${wid(w)}<figcaption>Figura aggiunta all’edizione italiana.</figcaption></figure>`).join('')}
 // ---- pagine ----
 // "figure" in libro.json: cartelle di altri volumi di cui si riusano le figure; ciascuna resta in un blocco a sé, così i nomi non si scontrano
-const figjs=(conf.figure||[]).map(d=>`{\n${leggi(path.join(__dirname,d,'figure.js'))}}\n`).join('')+(esiste(DATI+'/figure.js')?leggi(DATI+'/figure.js'):'');
-FIG=new Set([...figjs.matchAll(/^(?:figura|piano|foglio|geo|dividi|forma|macchina|ragna|molt|graf|largo|doppia|perc|tabella|cento|linea|scala|gett|due|reg|semi|pari|tempo|strati|dadi|pia|cpia|tab2|quad|dis|onda|spazio|proie|lav|bilancia|barre|[IFR])\('([\w-]+)'/gm)].map(m=>m[1]));DOPO=conf.dopo||{};
+const kit=conf.kit?leggi(path.join(COM,conf.kit))+'\n':'',figjs=(conf.figure||[]).map(d=>`{\n${leggi(path.join(__dirname,d,'figure.js'))}}\n`).join('')+(esiste(DATI+'/figure.js')?leggi(DATI+'/figure.js'):'');
+FIG=new Set([...figjs.matchAll(/^(?:figura|piano|foglio|geo|dividi|forma|macchina|ragna|molt|graf|largo|doppia|perc|tabella|cento|linea|scala|gett|due|reg|semi|pari|tempo|strati|dadi|pia|cpia|tab2|quad|dis|onda|spazio|proie|lav|bilancia|barre|gioco|conta|domande|ore3|[IFR])\('([\w-]+)'/gm)].map(m=>m[1]));DOPO=conf.dopo||{};
 const vol=conf.titolo||leggi(SRC+'/volume.yaml').match(/^title: *(.*)$/m)[1].replace(/^(["'])(.*)\1$/,'$2');
 const capt=(vd,d)=>{const mio=conf.titoli?.[vd.split('-')[0]+'-'+d.slice(0,2)];if(mio)return mio;const m=leggi(path.join(HB,'i18n/it',vd,d,'chapter.yaml')).match(/^title: *(.*)$/m)[1];return yaml(m)};
 const dirs=FONTI.flatMap(({da,capitoli},i)=>fs.readdirSync(path.join(HB,'content',da)).filter(d=>/^\d\d-/.test(d)&&(!RAC||d=='00-front'&&!i||capitoli.includes(d.slice(0,2)))).map(d=>[da,d])).filter(([da,d])=>{passa(da);return esiste(cartella(d))&&(/^(00|99)/.test(d)||esiste(path.join(SRC,d,'solutions.md')))});
@@ -187,6 +189,6 @@ dirs.forEach((x,n)=>{const[da,d]=x;passa(da);voce=d=='00-front'?'':V;nuovaPagina
 nuovaPagina();widgets=[];
 fs.writeFileSync(OUT+'/index.html',guscio(vol,`<h1>${inline(vol)}</h1><p class="by">${conf.sottotitolo||''} Edizione italiana interattiva di Math 3.0, ${MULTI?'capitoli scelti dai volumi '+FONTI.map(x=>x.da.split('-')[0]).join(', ').replace(/, ([^,]*)$/,' e $1'):(RAC?'capitoli scelti dal volume ':'volume ')+V}.</p>`,'',`<ol class="indice">${dirs.map(x=>{const s=/^(00|99)/.test(x[1]);return`<li><a href="${pag(x.join('/'))}"><span>${s?'':ncap(x)}</span><div>${inline(titolo(x))}</div></a></li>`}).join('')}</ol>`,'',conf.descrizione?`\n<meta name="claude:search" content="${esc(conf.descrizione)}">`:''));
 for(const f of fogli)fs.copyFileSync(path.join(HB,f),path.join(OUT,'figs',path.basename(f)));
-for(const f of['stile.css','base.js','richiami.js'])fs.copyFileSync(path.join(COM,f),path.join(OUT,f));fs.writeFileSync(OUT+'/figure.js',figjs);
+for(const f of['stile.css','base.js','richiami.js'])fs.copyFileSync(path.join(COM,f),path.join(OUT,f));fs.writeFileSync(OUT+'/figure.js',kit+figjs);
 if(errs.length)throw Error('TeX: '+errs.join(' | '));
 console.log(stat.join('\n'));for(const a of avvisi)console.log(a);const mai=[...FIG].filter(w=>!tuttiW.includes(w)&&(!conf.figure||esiste(DATI+'/figure.js')&&leggi(DATI+'/figure.js').includes(`('${w}'`)));if(mai.length)console.log('figure non ancora usate:',mai.join(' '));
