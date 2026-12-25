@@ -140,7 +140,10 @@ def html_of(tex: str) -> str | None:
         out = _run(tokens + _Line(tex[i:]).t).strip(" ")
     except _Hard:
         return None
-    short = len(re.sub(r"<[^>]*>|&\w+;", "", out)) <= 14       # y = 3x + 2 stays on one line
+    long = len(re.sub(r"<[^>]*>|&\w+;", "", out))
+    if long > 24:                # a line of a phone: a long sum breaks after its signs
+        out = re.sub(rf"({NB}[+−×÷·±]){NB}", r"\1 ", out)
+    short = long <= 14           # y = 3x + 2 stays on one line
     return re.sub(r" (?![^<>]*>)", NB, out) if short and ", " not in out else out
 
 

@@ -12,3 +12,5 @@ a.live { font-weight: bold; text-decoration: underline; }
 a.uri, a.url { overflow-wrap: anywhere; word-break: break-word; }
 table { font-size: 0.82em; }
 th, td { padding: 0.25em 0.28em; }
+table.many { font-size: 0.62em; }
+table.many th, table.many td { padding: 0.25em 0.12em; }
