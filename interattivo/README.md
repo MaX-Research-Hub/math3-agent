@@ -39,6 +39,10 @@ Se i capitoli hanno già le loro figure interattive in altre cartelle, per esemp
 node volume.js ../../math3-handbook ANALISI1-limiti out /tmp/analisi1
 ```
 
+### I volumi della primaria
+
+`"kit":"piccoli.js"` in `libro.json` mette davanti alle figure del volume i disegni di `comune/piccoli.js`: tabella del dieci, mazzi di bastoncini, torri, linea dei numeri, orologio, dadi e oggetti da contare. Lì ci sono anche tre tipi di figura da toccare: `gioco` (disegno libero con zone da toccare), `conta` (tocca e conta gli oggetti) e `domande` (una domanda con i tasti delle risposte, poi un'altra). Un esempio è `S1/`. Con `"stampa":true` la figura a riquadri del libro resta sotto quella interattiva, in un richiamo chiuso: il testo nomina i riquadri (a) e (b). Per i calcoli ci sono i blocchi in base dieci (`blocchi`, `tabella`), le operazioni in colonna un passo alla volta (`incolonna`), la linea dei numeri vuota (`vuota`), gli schemi a barre (`barra`, `graffa`), i soldi (`soldi`), il righello e il gioco `memory`. Per moltiplicare e dividere ci sono i piatti e i sacchetti (`piatti`), gli schieramenti (`schiera`), i quadretti (`quadri`, `carta4`), la tabella del cento (`cento`), il grafico a barre (`grafico`) e il triangolo di una famiglia di operazioni (`triangolo`): un esempio è `S3/`. Per i numeri grandi ci sono la tabella delle classi, il cubo grande, la linea con il punto medio e i calcoli in colonna passo per passo: `molt` per la moltiplicazione e `dividi` per la divisione, scritta come nel libro o come a scuola in Italia.
+
 ## Il sito con tutti i volumi
 
 `sito/` contiene la pagina iniziale, la veste grafica e il programma che chiama `volume.js` per ogni volume pronto.
@@ -70,7 +74,7 @@ Il terzo argomento è il codice di un volume pronto in `sito/volumi.json`, anche
 
 Che cosa serve su Ubuntu 24.04:
 
-- da apt: `texlive-xetex texlive-latex-extra texlive-pictures texlive-fonts-extra texlive-lang-italian poppler-utils fonts-cabin`;
+- da apt: `texlive-xetex texlive-latex-extra texlive-pictures texlive-fonts-extra texlive-lang-italian poppler-utils fonts-cabin fonts-freefont-otf`;
 - pandoc, l'archivio per Linux da github.com/jgm/pandoc come in `.github/workflows/ci.yml` (provato con pandoc 3.14): quello di apt è troppo vecchio;
 - `uv` (Python e pacchetti vengono da `uv.lock`) e Node 22, con `npm ci` in `interattivo/`;
 - Chromium per la copertina: `npx playwright install --with-deps chromium` in `interattivo/`, oppure `CHROMIUM=/percorso/di/chrome` per usarne uno già installato, per esempio `/usr/bin/google-chrome`.

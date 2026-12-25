@@ -43,7 +43,7 @@ function figura(id,titolo,campi,disegna,opz={}){
   const F={v,el,tela,campi,set(o){for(const k in o){const c=campi.find(c=>c.k==k);let x=o[k];if(c)x=clamp(x,c.a,c.b);v[k]=x}agg()}};
   function agg(){const w=tela.clientWidth;if(!w)return;
     for(const c of campi){const i=document.getElementById(`${id}-${c.k}`);if(document.activeElement!==i||Math.abs(i.value-v[c.k])>1e-9)i.value=v[c.k];const t=c.f(v[c.k],v);document.getElementById(`${id}-${c.k}-o`).textContent=t;i.setAttribute('aria-valuetext',t)}
-    const[svg,txt]=disegna(v,w,F);tela.innerHTML=svg;let_.innerHTML=txt}
+    const[svg,txt]=disegna(v,w,F);tela.innerHTML=svg;let_.innerHTML=String(txt).replace(/(\d) (km|kg|[cm]?m|g|m?L)(?![\wàèéìòù])/g,'$1&nbsp;$2').replace(/[a-zàù]{23,}/g,p=>p.replace(/(mila|mille|cento)(?=[a-z])/g,'$1&shy;'))}
   F.agg=agg;
   campi.forEach(c=>{document.getElementById(`${id}-${c.k}`).addEventListener('input',e=>{let x=+e.target.value;for(const g of c.g||[])if(Math.abs(x-g)<(c.b-c.a)*.012)x=g;if(c.no0&&Math.abs(x)<.1)x=x<0?-.1:.1;v[c.k]=x;F.ferma&&F.ferma();opz.mossa&&opz.mossa(F);agg()})});
   el.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>{opz.bottoni[+b.dataset.b][1](F,b);agg()}));
