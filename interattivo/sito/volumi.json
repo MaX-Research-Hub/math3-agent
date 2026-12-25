@@ -14,7 +14,7 @@
  {"nome":"Scuola media","volumi":[
   {"v":"S9","titolo":"Rapporti e proporzioni","dir":"S9-ratio-and-rate","pagina":"rapporti-e-proporzioni","per":"Prima e seconda media","testo":"Rapporti, prezzi e velocità, percentuali, interesse, disegni in scala, proporzionalità diretta e inversa.","pronto":true},
   {"v":"S10","titolo":"Numeri interi e razionali","dir":"S10-integers-and-rational-numbers","pagina":"numeri-interi-e-razionali","per":"Prima e seconda media","testo":"Numeri sotto zero, le quattro operazioni con i segni, numeri primi, MCD e mcm, frazioni negative, potenze e piano cartesiano.","pronto":true},
-  {"v":"S11","titolo":"Espressioni ed equazioni"},
+  {"v":"S11","titolo":"Espressioni ed equazioni","dir":"S11-expressions-and-equations","pagina":"espressioni-ed-equazioni","per":"Seconda e terza media","testo":"Lettere al posto dei numeri, termini simili, equazioni con la bilancia, frazioni e parentesi, problemi, disequazioni e formule.","pronto":true},
   {"v":"S12","titolo":"Geometria e trasformazioni"},
   {"v":"S13","titolo":"Dati e probabilità"}]},
  {"nome":"Scuola primaria","volumi":[
