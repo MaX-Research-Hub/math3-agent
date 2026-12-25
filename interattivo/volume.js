@@ -33,9 +33,9 @@ function fineBlocco(L,i){let d=1,j=i+1;for(;j<L.length;j++){if(L[j]===':::'){if(
 const PRONTI=process.env.VOLUMI_PRONTI?.split(' ');
 function enunciato(l){const r=num[l];if(PRONTI&&r.v!=V&&!PRONTI.includes(r.v))return null;const f=path.join(HB,'i18n/it',r.f);if(!esiste(f))return null;const L=file(f).l;for(let i=0;i<L.length;i++){const o=L[i].match(APRE);if(o&&o[2]==l){return{t:o[3],b:L.slice(i+1,fineBlocco(L,i))}}}return null}
 let qui='',usati,cap,FIG,DOPO;
-function nomeRef(l){const r=num[l];if(!r)return null;if(r.k=='section'&&/chapter\.yaml$/.test(r.f))return`Capitolo ${+r.f.match(/\/(\d\d)-[^/]*\/chapter/)[1]}`;if(r.k=='section'){const f=path.join(HB,'i18n/it',r.f),m=r.f.match(/\/(\d\d)-[^/]*\/(\d\d)-/);const n=m&&m[1]!='00'&&m[1]!='99'?`${+m[1]}.${+m[2]}`:'';return n?`Sezione ${n}`:`«${esiste(f)?file(f).t:l}»`}if(r.k=='pitfall')return'riquadro «Attenzione»';return`${W[r.k]}${r.n?' '+r.n:''}`}
+function nomeRef(l){const r=num[l];if(!r)return null;if(r.k=='section'&&/chapter\.yaml$/.test(r.f))return`Capitolo ${+r.f.match(/\/(\d\d)-[^/]*\/chapter/)[1]}`;if(r.k=='section'){const f=path.join(HB,'i18n/it',r.f),m=r.f.match(/\/(\d\d)-[^/]*\/(\d\d)-/);const n=m&&m[1]!='00'&&m[1]!='99'?`${+m[1]}.${+m[2]}`:'';return n?`Sezione ${n}`:`«${esiste(f)?file(f).t:l}»`}if(r.k=='pitfall'||r.k=='check')return`riquadro «${W[r.k]}»`;return`${W[r.k]}${r.n?' '+r.n:''}`}
 function ref(l){const r=num[l],n=nomeRef(l);if(!n)throw Error('rimando '+l);
-  if(r.v!=V){const e=['definition','theorem','proposition','lemma','corollary','example'].includes(r.k)&&enunciato(l);if(e){usati.add(l);return`<button type="button" class="rc" data-r="${id(l)}">${n} di ${r.v}</button>`}return`${n} di ${r.v}`}
+  if(r.v!=V){const e=['definition','theorem','proposition','lemma','corollary','example','algorithm'].includes(r.k)&&enunciato(l);if(e){usati.add(l);return`<button type="button" class="rc" data-r="${id(l)}">${n} di ${r.v}</button>`}return`${n} di ${r.v}`}
   if(/chapter\.yaml$/.test(r.f))return`<a href="${pag(r.f)}">${n}</a>`;
   if(pag(r.f)==qui||r.k=='section'||r.k=='figure'||!enunciato(l))return`<a href="${pag(r.f)==qui?'':pag(r.f)}#${id(l)}">${n}</a>`;
   usati.add(l);return`<button type="button" class="rc" data-r="${id(l)}">${n}</button>`}
@@ -58,7 +58,7 @@ function inline(s){const m=[],keep=h=>{m.push(h);return`\u0001${m.length-1}\u000
   s=s.replace(/`([^`]+)`/g,(_,t)=>keep(`<code>${esc(t)}</code>`));
   s=s.replace(/(\d)\.(\d)/g,'$1,$2');s=esc(s);
   s=s.replace(/\[(@[\w-]+(?:, [^;\]]+)?(?:; *@[\w-]+(?:, [^;\]]+)?)*)\]/g,(_,c)=>'('+c.split(/; */).map(x=>{const [,k,dove]=x.match(/^@([\w-]+)(.*)$/s);const b=cita(k);return keep(`<a href="#cit-${k}">${esc(b).replace(/'/g,'’')}</a>`)+dove}).join('; ')+')');
-  s=s.replace(/@((?:def|thm|prop|cor|lem|ex|fig|exr|chk|pit|eq|sec|rem):[\w-]*\w)/g,(_,l)=>keep(ref(l)));
+  s=s.replace(/@((?:def|thm|prop|cor|lem|ex|fig|exr|chk|pit|eq|sec|rem|alg):[\w-]*\w)/g,(_,l)=>keep(ref(l)));
   // le parole del glossario, [[voce|testo]] o [[voce>|testo]], e quelle dell'indice, [testo]{.idx …}: resta il testo
   s=s.replace(/\[\[([\w-]+)(?:&gt;)?\|([^\]]+)\]\]/g,'$2').replace(/\[([^\]]+)\]\{\.idx[^}]*\}/g,'$1').replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g,(_,a,u)=>`${keep(`<a href="${u}">`)}${a}${keep('</a>')}`);
   s=s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*\s][^*]*)\*/g,'<em>$1</em>').replace(/'/g,'’');
