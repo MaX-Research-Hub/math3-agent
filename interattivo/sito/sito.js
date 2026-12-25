@@ -1,13 +1,19 @@
 // Costruisce il sito con tutti i volumi pronti: una cartella per volume e una pagina iniziale.
 // uso: node sito/sito.js HANDBOOK NUMERI OUT [TESTATA.json]
 // TESTATA.json (facoltativo): immagine (percorso rispetto al file), alt, curatore, diritti
+// LIBRI (variabile d'ambiente, facoltativa): file JSON con i PDF e gli ePub da scaricare, [{"name","size","url"}]
 const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
 const [,,HB,NUM,OUT,TES]=process.argv,QUI=__dirname,leggi=f=>fs.readFileSync(f,'utf8');
 const copertina=require('./copertine.js');
 const CASA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5L12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></svg>';
 const conf=JSON.parse(leggi(QUI+'/volumi.json')),tes=TES?JSON.parse(leggi(TES)):null;
 if(tes)tes.immagine=path.resolve(path.dirname(TES),tes.immagine);
+const libri=new Map((process.env.LIBRI?JSON.parse(leggi(process.env.LIBRI)):[]).map(f=>[f.name,f]));
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+// i pulsanti per scaricare il volume: solo i formati che ci sono
+const scarica=v=>{const b=[['pdf','PDF','da stampare'],['epub','ePub','per telefono']].flatMap(([e,n,per])=>{const f=libri.get(`${v.pagina}.${e}`);
+  return f?[`<li><a href="${esc(f.url)}" download><strong>${n}</strong> <small>${per}, ${Math.max(.1,f.size/1e6).toLocaleString('it-IT',{maximumFractionDigits:f.size<1e7?1:0})}\u00a0MB</small></a></li>`]:[]});
+  return b.length?`<ul class="scarica" aria-label="Scarica ${esc(v.titolo)}">${b.join('')}</ul>`:''};
 const FONT='<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">';
 const ICONA=`<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ac0013'/%3E%3C/svg%3E">`;
 fs.rmSync(OUT,{recursive:true,force:true});fs.mkdirSync(OUT,{recursive:true});
@@ -28,6 +34,7 @@ for(const v of pronti){const D=path.join(OUT,v.pagina);
     cambia('</head><body>',`</head><body class="pagina">${testa('../')}<div class="sopra"><div><a class="home" href="../index.html">${CASA}Home</a>${f=='index.html'?'':`<a href="index.html">Indice di ${esc(v.titolo)}</a>`}</div></div>`);
     if(h.includes('<nav aria-label="Sezioni">'))cambia('<nav aria-label="Sezioni">',`<nav aria-label="Sezioni"><a class="home" href="../index.html" aria-label="Home" title="Home">${CASA}</a>`);
     cambia('</footer>',cura+'</footer>');cambia('</body>','<script src="../pagina.js"></script></body>');
+    if(f=='index.html')cambia('</header>',scarica(v)+'</header>');
     if(f!='index.html')h=h.replace(/<title>(.*?)<\/title>/,()=>`<title>${esc(tit)}, ${esc(v.titolo)}</title>`);
     fs.writeFileSync(path.join(D,f),h);
     if(f=='index.html')continue;
