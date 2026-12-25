@@ -55,5 +55,7 @@ const DISEGNI={
   // un abaco: ogni asta vale dieci volte quella alla sua destra
   S4:['algebra','<path d="M2 62H98"/><path class="fi" d="M14 6V60M38 6V60M62 6V60M86 6V60"/>'+[[14,2],[38,4],[62,1],[86,3]].flatMap(([x,n])=>[0,1,2,3].slice(0,n).map(k=>`<rect class="pt" x="${x-9}" y="${49-k*12}" width="18" height="9" rx="4.5"/>`)).join('')],
   // tre quarti di un cerchio
-  S5:['algebra','<path class="pi" d="M50 33V4A29 29 0 1 0 79 33Z"/><circle cx="50" cy="33" r="29"/><path d="M50 4V62M21 33H79"/>']};
+  S5:['algebra','<path class="pi" d="M50 33V4A29 29 0 1 0 79 33Z"/><circle cx="50" cy="33" r="29"/><path d="M50 4V62M21 33H79"/>'],
+  // un quadrato di cento caselle: 40 per cento
+  S6:['algebra','<path class="pi" d="M20 39H80V63H20z"/><path class="fi" d="'+[1,2,3,4,5,6,7,8,9].map(k=>`M${20+6*k} 3V63M20 ${3+6*k}H80`).join('')+'"/><path d="M20 3H80V63H20zM20 39H80"/>']};
 module.exports=v=>{const[ramo,d]=DISEGNI[v]||['algebra',assi(50,33)+'<path d="M8 52L92 14"/>'+punto(50,33)];return{ramo,disegno:`<svg viewBox="-3 -2 ${W+6} ${H+4}" aria-hidden="true">${d}</svg>`}};
