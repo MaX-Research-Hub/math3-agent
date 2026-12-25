@@ -49,3 +49,11 @@ La pagina iniziale è uno scaffale: i volumi pronti si vedono di copertina, gli 
 Il terzo argomento, facoltativo, è un file JSON con `immagine`, `alt`, `curatore` e `diritti`: aggiunge la testata e la riga di chi cura l'edizione. `sito/testata/testata.json` contiene quella del Liceo Scientifico «Leonardo da Vinci» di Trento. Il logo appartiene al liceo e non è compreso nella licenza dei testi: chi riusa il sito toglie quella cartella.
 
 Il sito esce da un repository a parte, MaX-Research-Hub/matematica: il suo workflow prende `main` di questo repository e il ramo `it/S19-onde` di math3-handbook, costruisce le pagine e le pubblica su GitHub Pages.
+
+## Il PDF da stampare e l'ePub
+
+```sh
+interattivo/stampa/stampa.sh ../math3-handbook /tmp/stampa S14
+```
+
+`stampa/` contiene la copertina (`copertina.js`, con il disegno dello scaffale) e i testi dell'edizione (`edizione.yaml`). Il resto lo fa `mhb build --edition`: PDF in A4 con la virgola decimale e un codice QR accanto alle figure che sul sito sono interattive, ePub con le formule come testo o immagini, perché molte app di lettura non leggono MathML. Il codice sta in `mhb/edition.py`, `mhb/epubmath.py` e `tex/edition.sty`. Le figure aggiunte con `dopo` in `libro.json` e le raccolte di capitoli non ci sono ancora.

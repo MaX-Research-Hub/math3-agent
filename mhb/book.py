@@ -32,6 +32,7 @@ class Book:
         self.series = self.content.series
         self.volumes = self.content.volumes
         self.s = Strings(lang, root=self.root)
+        self.edition = None           # edition.Edition of a book with its own look (mhb build --edition)
         self.lang = None              # languages.Language of a translated book, None for English
         if lang != "en":
             from . import languages, translation
@@ -78,6 +79,8 @@ class Book:
                          drafts={x.code for x in self.volumes if x.planned})
         if self.lang is not None:
             conv.fig_variant = "." + self.lang.folder
+        if self.edition is not None:
+            conv.live = {n: lambda chap, n=n: self.edition.url(v.code, chap, n) for n in self.edition.live(v.code)}
         return conv
 
     def collect(self):
@@ -174,7 +177,7 @@ class Book:
             if r is None:
                 conv.diags.fault(rel, 1, 1, "R005", f"the source {k} is not in refs/")
                 continue
-            out.append(f"[]{{#{conv.cite_anchor(k)}}}{r.cite(self.s)}")
+            out.append(f"[]{{#{conv.cite_anchor(k)}}}{r.cite(self.s, notes=self.edition is None)}")
         return out
 
     def _works_list(self, works: list[str], ident: str) -> str:

@@ -1,0 +1,14 @@
+
+/* An edition (mhb/edition.py): the formulas as text or pictures, the link of a figure to its interactive version. */
+span.mi { font-style: italic; }
+span.m sup, span.m sub, span.md sup, span.md sub { font-size: 0.72em; line-height: 0; }
+span.fr { white-space: nowrap; }
+span.md { display: block; text-align: center; text-indent: 0; margin: 0.7em 0; }
+img.f, img.fd { height: auto; max-width: 100%; }
+span.eqno { margin-top: 0; }
+div.figure img { background: #FFFFFF; }
+div.caption p + p { margin-top: 0.5em; }
+a.live { font-weight: bold; text-decoration: underline; }
+a.uri, a.url { overflow-wrap: anywhere; word-break: break-word; }
+table { font-size: 0.82em; }
+th, td { padding: 0.25em 0.28em; }

@@ -101,7 +101,47 @@ VIETNAMESE = "".join(chr(o) for o in [*range(0xC0, 0x1B1), *range(0x1EA0, 0x1EFA
 LANG_LETTERS = {"vi": VIETNAMESE}
 
 
+EDITION_FONTS = ("Cabin-Regular.otf", "Cabin-Bold.otf", "Cabin-Italic.otf")      # the sans of tex/edition.sty
+
+
+def edition_tex(book: Book, vol: Volume, date: str) -> str:
+    """main.tex of an edition with its own look (mhb/edition.py): A4, 11 pt, its title page and its license."""
+    s, se, e = book.s, book.series, book.edition
+    title, volume = tex(vol.title), tex(s("book.volume", code=vol.code))
+    day = date if date.startswith("@") else e.date(date)
+    lic = r"\par ".join(re.sub(r"https://[^\s):]*[^\s):.]", lambda m: rf"\url{{{m[0]}}}", tex(p))
+                       for p in (e.license(date) if not date.startswith("@") else []))
+    meta = (f"pdftitle={{{title}}},pdfauthor={{{tex(se.author)}}},pdfsubject={{{tex(e['serie'])}}},"
+            f"pdflang={{{s.lang}}}")
+    language = {"it": "italian"}.get(vol.lang, vol.lang)
+    return rf"""\documentclass[11pt,twoside,openany]{{book}}
+\RequirePackage{{xcolor}}
+\definecolor{{mhbaccent}}{{HTML}}{{{shelf_hue(vol.code)}}}
+\usepackage{{math3}}
+\usepackage{{edition}}
+\mhblanguage{{{language}}}
+{LANG_TEX.get(vol.lang, "")}\renewcommand\mhbcontentsname{{{tex(s("book.contents"))}}}
+\renewcommand\mhbfigurename{{{tex(s("kind.figure"))}}}
+\renewcommand\mhbfigmissing{{{tex(s("figure.missing"))}}}
+\renewcommand\mhbqrtext{{{tex(e["qr"])}}}
+\renewcommand\mhbvolumeline{{{title}}}
+\hypersetup{{{meta}}}
+\begin{{document}}
+\frontmatter
+\mhbcover{{{"cover.pdf" if e.cover(vol.code, "pdf") else "cover.png"}}}
+\mhbedtitle{{{"logo" + os.path.splitext(e.logo)[1] if e.logo else "none"}}}{{{tex(e["serie"])}}}{{{volume}}}{{{title}}}%
+  {{{tex(e["originale"])}}}{{{tex(e.editor)}}}{{{tex(day)}}}
+\mhbedcopyright{{{tex(e["guida"])}}}{{{lic}}}
+\tableofcontents
+\mainmatter
+\input{{body.tex}}
+\end{{document}}
+"""
+
+
 def main_tex(book: Book, vol: Volume, version: str, date: str) -> str:
+    if book.edition is not None:
+        return edition_tex(book, vol, date)
     s, se = book.s, book.series
     title, series, author = tex(vol.title), tex(se.title), tex(se.author)
     volume = tex(s("book.volume", code=vol.code))
@@ -241,6 +281,13 @@ def _math_hats(m: re.Match) -> str:
     return re.sub(r"([A-Za-z])\u0302", r"\\hat{\1}", s) if "\u0302" in s else s
 
 
+def tex_command(name: str) -> list[str]:
+    """One pass of XeTeX: tectonic, or the XeLaTeX of TeX Live on a computer with no tectonic."""
+    if shutil.which("tectonic") or not shutil.which("xelatex"):
+        return ["tectonic", "-X", "compile", "--keep-logs", "--keep-intermediates", "-r", "0", name]
+    return ["xelatex", "-interaction=nonstopmode", "-halt-on-error", name]
+
+
 _AUX = ("main.aux", "main.toc", "main.out")
 
 
@@ -272,8 +319,8 @@ def run_tex(outdir: str, max_passes: int = 5, seed: str = ""):
     passes = 0
     while True:
         before = _aux_state(outdir)
-        r = subprocess.run([*nice(), "tectonic", "-X", "compile", "--keep-logs", "--keep-intermediates", "-r", "0",
-                            "main.tex"], cwd=outdir, capture_output=True, text=True)
+        r = subprocess.run([*nice(), *tex_command("main.tex")], cwd=outdir, capture_output=True, text=True,
+                           errors="replace")
         passes += 1
         if r.returncode or _aux_state(outdir) == before or passes >= max_passes:
             break
@@ -301,6 +348,11 @@ def cover(book: Book, vol: Volume, outdir: str, version: str) -> bytes:
     changes."""
     import tempfile
     s = book.s
+    if book.edition is not None and (png := book.edition.cover(vol.code, "png")):
+        for f in (png, book.edition.cover(vol.code, "pdf")):
+            if f:
+                shutil.copy(f, os.path.join(outdir, "cover" + os.path.splitext(f)[1]))
+        return open(png, "rb").read()
     args = (vol, book.series.title, book.series.author, s("book.volume", code=vol.code))
     cover_png(*args, s("book.edition", version=version), os.path.join(outdir, "cover.png"), level=level_name(s, vol))
     with tempfile.TemporaryDirectory() as tmp:
@@ -320,7 +372,7 @@ def prepare(book: Book, vol: Volume, md: str, outdir: str, version: str, date: s
     body = pandoc_latex(md, log)
     body = _VERBATIM.sub(_verbatim, body)
     t1 = time.time()
-    fb = Fallback(keep=LANG_LETTERS.get(vol.lang, ""))
+    fb = Fallback(keep=LANG_LETTERS.get(vol.lang, ""), fonts=EDITION_FONTS if book.edition else ())
     body = fb.apply(body)
     body = brace_scripts(body)
     body = break_names(body)
@@ -339,6 +391,10 @@ def prepare(book: Book, vol: Volume, md: str, outdir: str, version: str, date: s
     open(os.path.join(outdir, "body.tex"), "w").write(body)
     open(os.path.join(outdir, "main.tex"), "w").write(main_tex(book, vol, version, date))
     shutil.copy(asset("tex", "math3.sty"), outdir)
+    if book.edition is not None:
+        shutil.copy(asset("tex", "edition.sty"), outdir)
+        if book.edition.logo:
+            shutil.copy(book.edition.logo, os.path.join(outdir, "logo" + os.path.splitext(book.edition.logo)[1]))
     open(os.path.join(outdir, "mhbcode.tex"), "w").write(code)
     for f in LANG_FILES.get(vol.lang, []):
         shutil.copy(asset("tex", f), outdir)

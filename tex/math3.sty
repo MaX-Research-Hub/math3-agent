@@ -28,9 +28,10 @@
 \newfontfamily\mhbfbB{DejaVuSansMono.ttf}[Scale=0.82]
 \newfontfamily\mhbfbC{STIXTwoMath-Regular.otf}
 \newfontfamily\mhbfbD{FreeSerif.otf}
-\newfontfamily\mhbfbE{FandolSong-Regular.otf}
+% the CJK fonts are in the bundle of tectonic, and not in every TeX Live
+\IfFontExistsTF{FandolSong-Regular.otf}{\newfontfamily\mhbfbE{FandolSong-Regular.otf}}{\let\mhbfbE\mhbfbD}
 \newfontfamily\mhbfbF{LibertinusSerif-Regular.otf}
-\newfontfamily\mhbfbG{UnBatang.ttf}[Scale=0.92]
+\IfFontExistsTF{UnBatang.ttf}{\newfontfamily\mhbfbG{UnBatang.ttf}[Scale=0.92]}{\let\mhbfbG\mhbfbD}
 \newfontfamily\mhbfbH{DejaVuSans.ttf}[Scale=0.9]
 \newcommand\mhbfb[2]{\texorpdfstring{{\csname mhbfb#1\endcsname #2}}{#2}}
 \newfontfamily\mhbcondensed{LibertinusSans}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold]

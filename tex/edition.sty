@@ -1,0 +1,51 @@
+% The look of an edition for the printers at home (mhb/edition.py), over math3.sty: A4, the title page with the logo,
+% and a QR code beside the caption of each figure that is interactive on the site.
+\ProvidesPackage{edition}[2026/12/25 Math 3.0, editions]
+\geometry{paperwidth=210mm,paperheight=297mm,inner=27mm,outer=24mm,top=25mm,bottom=25mm,headsep=8mm,footskip=12mm,
+  marginparwidth=15mm}
+% with kerning, the regular Cabin sets the letter after an apostrophe under it (cos’è)
+\setsansfont{Cabin}[Extension=.otf,Kerning=Off,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+\fancyhfoffset{0pt}           % the running heads as wide as the A4 text
+\linespread{1.07}\selectfont  % a little air for the fractions in the lines
+\renewcommand{\arraystretch}{1.55}
+% hyphenation: the patterns of the language, and the apostrophe as a letter of the word (dell'equazione)
+\newcommand\mhblanguage[1]{\AtBeginDocument{\ifcsname l@#1\endcsname\language\csname l@#1\endcsname\fi
+  \lefthyphenmin=2 \righthyphenmin=2 \lccode`\'=`\' \lccode"2019="2019 }}
+% the places of the concepts in other volumes, as "S11 §1.3", are not for the readers of a single volume
+\renewcommand\mhbhomeref[1]{}
+\RequirePackage{qrcode}
+\newcommand\mhbqrtext{}
+\newcommand\mhblive[1]{\gdef\mhb@live{#1}}
+\global\let\mhb@live\relax
+\renewcommand\mhbfig[5][0.8]{\par\needspace{6\baselineskip}\addvspace{8pt plus 2pt}%
+  \phantomsection\label{#5}%
+  {\centering\sbox\mhbfigbox{\includegraphics{#2}}%
+   \ifdim\wd\mhbfigbox>#1\linewidth\resizebox{#1\linewidth}{!}{\usebox\mhbfigbox}\else\usebox\mhbfigbox\fi\par}
+  \nopagebreak\vspace{5pt}%
+  \begingroup\small\sffamily\setlength{\parindent}{0pt}\raggedright
+  \def\mhb@cap{{\bfseries\color{mhbaccentdark}\mhbfigurename~#3.}\enspace #4}%
+  \ifx\mhb@live\relax\mhb@cap\par\else
+    \parbox[t]{\dimexpr\linewidth-26mm\relax}{\mhb@cap\par}\hfill
+    \parbox[t]{21mm}{\vspace*{-1.4ex}\centering\expandafter\mhb@qr\expandafter{\mhb@live}\par\vspace{2pt}%
+      {\fontsize{7}{8}\selectfont\color{black!70}\mhbqrtext\par}}\par
+  \fi\endgroup\global\let\mhb@live\relax
+  \addvspace{10pt plus 2pt}\aftergroup\mhbnoindentnext}
+% xdvipdfmx makes no link of a picture alone: \XeTeXLinkBox of hyperref gives it a size
+\newcommand\mhb@qr[1]{\href{#1}{\XeTeXLinkBox{\color{black}\qrcode[nolink,height=17mm,level=L]{#1}}}}
+% \mhbedtitle{logo}{series}{volume}{title}{original}{editor}{date}
+\newcommand\mhbedtitle[7]{%
+  \begin{titlepage}\thispagestyle{empty}%
+  \IfFileExists{#1}{\noindent\includegraphics[width=\textwidth]{#1}\par}{}\vspace{38mm}%
+  {\noindent\raggedright\sffamily\Large #2\par}\vspace{16mm}%
+  {\noindent\sffamily\color{black!65}\large #3\par}\vspace{3mm}%
+  {\noindent\raggedright\sffamily\bfseries\fontsize{40}{46}\selectfont #4\par}
+  \vfill
+  {\noindent\raggedright\sffamily\bfseries\large #5\par}\vspace{8pt}%
+  {\noindent\raggedright\sffamily #6\par}\vspace{8pt}%
+  {\noindent\sffamily\color{black!65}#7\par}
+  \end{titlepage}}
+% \mhbedcopyright{guide}{license}: the back of the title page
+\newcommand\mhbedcopyright[2]{\clearpage\thispagestyle{empty}%
+  {\noindent\setlength{\fboxsep}{10pt}\fbox{\parbox{\dimexpr\textwidth-20.8pt\relax}{\raggedright\sffamily #1}}\par}
+  \null\vfill{\small\raggedright\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}#2\par}\clearpage}
+\endinput

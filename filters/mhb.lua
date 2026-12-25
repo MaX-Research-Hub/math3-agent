@@ -106,7 +106,9 @@ local function figure(el)
   local num, cap, word = el.attributes["num"], blocks_inlines(el.content), el.attributes["word"] or ""
   local width = el.attributes["width"] or "0.8"
   if is_latex then
-    return pandoc.RawBlock("latex", "\\mhbfig[" .. width .. "]{" .. el.attributes["pdf"] .. "}{" .. num .. "}{" ..
+    local live = el.attributes["live"]    -- the interactive figure on a site (mhb/edition.py)
+    live = live and "\\mhblive{" .. live:gsub("([#%%_])", "\\%1") .. "}" or ""
+    return pandoc.RawBlock("latex", live .. "\\mhbfig[" .. width .. "]{" .. el.attributes["pdf"] .. "}{" .. num .. "}{" ..
       latex_inlines(cap) .. "}{" .. el.identifier .. "}")
   end
   local inl = { pandoc.Strong({ pandoc.Str(word), pandoc.Space(), pandoc.Str(num .. ".") }), pandoc.Space() }
@@ -121,7 +123,12 @@ local function figure(el)
       Math = function(m) return pandoc.Str(said[m.text:match("^%s*(.-)%s*$")] or m.text) end })
   end
   local img = pandoc.Image(desc, el.attributes["svg"], "", { style = "width: " .. pct })
-  return pandoc.Div({ pandoc.Para({ img }), pandoc.Div({ pandoc.Para(inl) }, { class = "caption" }) },
+  local caption = { pandoc.Para(inl) }
+  if el.attributes["live"] then
+    table.insert(caption, pandoc.Para({ pandoc.Link(el.attributes["live-text"] or "", el.attributes["live"], "",
+      { class = "live" }) }))
+  end
+  return pandoc.Div({ pandoc.Para({ img }), pandoc.Div(caption, { class = "caption" }) },
     { id = el.identifier, class = "figure" })
 end
 

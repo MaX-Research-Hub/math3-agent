@@ -461,6 +461,7 @@ class Converter:
         self.s = strings
         self.text_lang = strings.lang    # the language of the file being converted
         self._loc: tuple | None = None   # the words of a citation locator in the language (_locator)
+        self.live = {}                   # in an edition: the figures that are interactive on the site, and their URL
         self.fig_variant = ""            # in a translated book: ".vi", the translated pictures <name>.vi.pdf
         self.state = state
         self.labels = state.labels
@@ -1313,8 +1314,10 @@ class Converter:
             folder = self.fig_variant[1:] if self.fig_variant and self.text_lang != "en" else ""
             alt = figure_alt(self.root, self.volume.code, prog, folder)
             alt = alt.replace("&", "&amp;").replace('"', "&quot;").replace("$", "&#36;")   # $: no math for notation
+        url = self.live.get((o.label or "").removeprefix("fig:"))
+        live = f" live=\"{url(self.chap)}\"" if url else ""
         self._emit(f"{o.close} {{#{o.anchor} .mhbfig num=\"{num}\" word=\"{word}\" pdf=\"{pdf}\" svg=\"{svg}\" "
-                   f"name=\"{prog}\" width=\"{w:g}\"" + (f" alt=\"{alt}\"" if alt else "") + "}")
+                   f"name=\"{prog}\" width=\"{w:g}\"" + live + (f" alt=\"{alt}\"" if alt else "") + "}")
 
     def _box(self, o: _Open, kind: str, title: str):
         k = KINDS[kind]

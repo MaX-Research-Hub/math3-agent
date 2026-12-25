@@ -119,8 +119,9 @@ class Ref:
         y = self.get("year")
         return f"{who} {y}".strip()
 
-    def cite(self, s=None) -> str:
-        """The entry in a list of references, in Markdown, in the words of the strings `s` (English when None)."""
+    def cite(self, s=None, notes: bool = True) -> str:
+        """The entry in a list of references, in Markdown, in the words of the strings `s` (English when None).
+        `notes`: with the note of the record, which is in English."""
         w = _strings(s)
         d = self.get
         a = self.authors
@@ -154,7 +155,7 @@ class Ref:
             parts.append(f"[doi:{d('doi')}](https://doi.org/{d('doi')}).")
         elif d("url"):
             parts.append(f"<{d('url')}>.")
-        if d("note"):
+        if notes and d("note"):
             parts.append(d("note") if d("note").endswith(".") else d("note") + ".")
         return " ".join(p for p in parts if p)
 

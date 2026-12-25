@@ -375,9 +375,16 @@ def cmd_build(args) -> int:
     version = args.version or version_of(book.root)
     date = args.date or datetime.date.today().isoformat()
     fmts = set(args.formats.split(","))
+    if args.edition:
+        from . import edition
+        if book.lang is None:
+            raise SystemExit("mhb: --edition is for a translated book: give --lang")
+        book.edition = edition.load(args.edition, args.covers)
+        for v in pick(book, args.volume):
+            edition.apply(book.edition, v)
     out = os.path.abspath(args.out if os.path.isabs(args.out) else os.path.join(book.root, args.out))
     os.makedirs(out, exist_ok=True)
-    use_store = not args.no_cache and "tex" not in fmts
+    use_store = not args.no_cache and not args.edition and "tex" not in fmts
     exts = [e for e in ("pdf", "epub") if e in fmts]
     lang = None if book.lang is None else book.lang.folder
     report, todo, stored = {}, [], 0
@@ -527,6 +534,10 @@ def main(argv=None) -> int:
                    help="the books built at once (default $MHB_JOBS, else the cores less two)")
     b.add_argument("--lang", default="en", help="build the volume in this language (as vi): the English volume with "
                    "the translated text, and English where a file is not translated yet")
+    b.add_argument("--edition", default="", metavar="FILE", help="the look of an edition (mhb/edition.py): A4, its "
+                   "title page, the decimal comma, links to the interactive figures; with --lang")
+    b.add_argument("--covers", default="", metavar="DIR", help="with --edition: the folder with <code>.pdf and "
+                   "<code>.png, the covers")
     f = sub.add_parser("figs", parents=[common],
                        help="draw the figures of figs/<code>/ beside their programs and into .cache/figs/")
     f.add_argument("--volume", default="all")

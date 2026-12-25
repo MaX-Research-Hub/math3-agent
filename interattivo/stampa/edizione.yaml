@@ -1,0 +1,25 @@
+# L'edizione da stampare e da leggere fuori linea: PDF in A4 ed ePub. La legge mhb/edition.py (mhb build --edition).
+# I volumi, i titoli e le pagine del sito vengono da ../sito/volumi.json, chi cura e il logo da ../sito/testata/testata.json.
+cura: Massimo Bosetti
+serie: Libro di matematica con figure interattive
+sito: https://max-research-hub.github.io/matematica/
+originale: Dall’opera Math 3.0 di Duc-Tam Nguyen
+data: Edizione del {data}
+qr: Questa figura si muove sul sito
+collegamento: Apri la figura interattiva
+guida: >-
+  Le figure con un codice QR accanto si possono muovere sul sito: inquadra il codice con il telefono, oppure toccalo
+  se leggi il PDF su uno schermo.
+guida_epub: >-
+  Sotto alcune figure c’è il collegamento «Apri la figura interattiva»: porta alla stessa figura sul sito, dove puoi
+  muovere punti e cursori. Serve la rete; per il resto il libro si legge senza connessione.
+licenza:
+  - >-
+    Traduzione e adattamento di Math 3.0 di Duc-Tam Nguyen (https://math3.tamnd.com). Copyright © {anno} Duc-Tam Nguyen
+    per l’originale. Distribuito, come l’originale, con licenza Creative Commons CC BY-NC-SA 4.0
+    (https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it): puoi copiarlo e modificarlo citando l’autore, senza
+    scopo commerciale e con la stessa licenza.
+  - >-
+    Modifiche rispetto all’originale: il testo è tradotto in italiano con l’aiuto dell’IA, molte figure sono rese
+    interattive sul sito, la veste grafica è diversa, i numeri usano la virgola decimale. L’autore dell’originale non
+    ha partecipato a questa edizione.

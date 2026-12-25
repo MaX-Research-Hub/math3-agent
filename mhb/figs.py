@@ -409,7 +409,9 @@ def compile_tikz(code: str, items: list[tuple[str, str]], outdir: str, jobs: int
         return []
     with tempfile.TemporaryDirectory() as tmp:
         open(os.path.join(tmp, "f.tex"), "w").write(document(code, [t for _, t in items]))
-        r = subprocess.run(["tectonic", "-X", "compile", "f.tex"], cwd=tmp, capture_output=True, text=True)
+        engine = ["tectonic", "-X", "compile"] if shutil.which("tectonic") or not shutil.which("xelatex") else \
+            ["xelatex", "-interaction=nonstopmode", "-halt-on-error"]
+        r = subprocess.run([*engine, "f.tex"], cwd=tmp, capture_output=True, text=True, errors="replace")
         if r.returncode:
             if len(items) == 1:
                 print(f"figure {items[0][0]} failed:\n{(r.stdout + r.stderr)[-3000:]}", file=sys.stderr)
