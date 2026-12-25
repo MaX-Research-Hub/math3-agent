@@ -53,7 +53,9 @@ if(RAC)for(const f of fs.readdirSync(DATI+'/inizio'))for(const m of leggi(DATI+'
 // altre raccolte: i loro enunciati si aprono in un richiamo, e nel sito con il collegamento
 const SORELLE=RAC?fs.readdirSync(__dirname).filter(d=>path.join(__dirname,d)!=DATI&&esiste(path.join(__dirname,d,'libro.json'))).map(d=>({v:d,...JSON.parse(leggi(path.join(__dirname,d,'libro.json')))})).filter(fontiDi):[];
 const sorella=f=>SORELLE.find(c=>contiene(c,f)&&(!PRONTI||PRONTI.includes(c.v)));
-function altrove(l){const r=num[l],sito=PRONTI?JSON.parse(leggi(__dirname+'/sito/volumi.json')).gradi.flatMap(g=>g.volumi):[],intero=sito.find(x=>x.v==r.v&&PRONTI.includes(x.v)),c=intero?{}:sorella(r.f),v=intero||c&&sito.find(x=>x.v==c.v);
+// se un enunciato sta sia nel volume intero sia in una raccolta, si apre il libro dello stesso grado di scuola di questo
+function altrove(l){const r=num[l],gradi=PRONTI?JSON.parse(leggi(__dirname+'/sito/volumi.json')).gradi:[],sito=gradi.flatMap(g=>g.volumi),s=sorella(r.f),volS=s&&sito.find(x=>x.v==s.v),grado=v=>v&&gradi.findIndex(g=>g.volumi.includes(v)),
+  volI=sito.find(x=>x.v==r.v&&PRONTI.includes(x.v)),qui=grado(sito.find(x=>x.v==LIBRO.split('-')[0])),intero=volS&&volI&&grado(volS)==qui&&grado(volI)!=qui?null:volI,c=intero?{}:s,v=intero||volS;
   return v?`<a class="vai" href="../${v.pagina}/${pagDi(c,r.f)}#${id(l)}">Apri «${v.titolo}»</a>`:`<p>Dal volume ${c?`«${c.titolo}»`:r.v}, Capitolo ${c&&c.fonti?posto(c,r.f):+r.f.split('/')[1].slice(0,2)}.</p>`}
 // un blocco ::: con il suo contenuto (i blocchi possono stare uno dentro l'altro)
 const APRE=/^::: ?(\w+) ?([\w:-]*)\s*(?:\((.*)\))?\s*(\{.*\})?$/;
@@ -129,8 +131,10 @@ function inLean(l){const LEAN=LIB[V]=LIB[V]||JSON.parse(leggi(path.join(HB,'lean
 function box(k,l,title,attr,body){
   const t=title?` <span class="tt">${inline(title)}</span>`:'',r=num[l]||{};
   if(k=='figure'){const w=l.replace('fig:',''),cp=`<figcaption><b>Figura ${numero(r)}.</b> ${inline(body.join(' '))}</figcaption>`;
-    const a=attr.match(/fig=([\w-]+)/)[1],W0=+(attr.match(/width=([\d.]+)/)||[0,.6])[1];let f=`figs/${V}/${a}.it.svg`;if(!esiste(path.join(HB,f)))f=`figs/${V}/${a}.svg`;if(!FIG.has(w)||conf.stampa)fogli.add(f);
-    const s=leggi(path.join(HB,f)),wp=+s.match(/width="([\d.]+)pt"/)[1],ay=path.join(HB,`i18n/it/figs/${V}/${a}.yaml`);let alt='';if(esiste(ay)){const m=leggi(ay).match(/^alt:\s+(?:[\w-]+: )?(.*)$/m);if(m)alt=m[1].replace(/^(["'])(.*)\1$/,'$2')}
+    const a=attr.match(/fig=([\w-]+)/)[1],W0=+(attr.match(/width=([\d.]+)/)||[0,.6])[1];let f=`figs/${V}/${a}.it.svg`;if(!esiste(path.join(HB,f)))f=`figs/${V}/${a}.svg`;
+    // un'immagine a punti, per esempio una fotografia compressa, è in PNG a 300 punti per pollice
+    if(!esiste(path.join(HB,f)))f=`figs/${V}/${a}.png`;if(!FIG.has(w)||conf.stampa)fogli.add(f);
+    const F=path.join(HB,f),wp=f.endsWith('.png')?fs.readFileSync(F).readUInt32BE(16)*.24:+leggi(F).match(/width="([\d.]+)pt"/)[1],ay=path.join(HB,`i18n/it/figs/${V}/${a}.yaml`);let alt='';if(esiste(ay)){const m=leggi(ay).match(/^alt:\s+(?:[\w-]+: )?(.*)$/m);if(m)alt=m[1].replace(/^(["'])(.*)\1$/,'$2')}
     const img=`<img src="figs/${path.basename(f)}" width="${Math.round(wp*1.75)}" loading="lazy" alt="${esc(alt||body.join(' ').replace(/\$/g,''))}">`;
     // con "stampa" in libro.json, la figura a riquadri (a), (b) del libro resta sotto quella interattiva, in un richiamo chiuso
     if(FIG.has(w))return`<figure id="${id(l)}">${wid(w)}${cp}${conf.stampa&&/\(a\)/.test(body.join(' '))?`<details class="doc"><summary>La figura del libro, con (a) e (b)</summary><div class="fig">${img}</div></details>`:''}</figure>`;

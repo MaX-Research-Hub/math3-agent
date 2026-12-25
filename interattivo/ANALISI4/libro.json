@@ -5,5 +5,10 @@
   {"da": "N4-ordinary-differential-equations", "capitoli": ["01"]}
  ],
  "sottotitolo": "Trovare una funzione conoscendo il suo tasso di variazione.",
- "descrizione": "Campi di direzioni, crescita e decadimento, equazioni a variabili separabili, equazione logistica, equazioni lineari del primo ordine, molla, teorema di esistenza e unicità, metodo di Eulero, equazioni esatte, stabilità e biforcazioni, con dimostrazioni e figure interattive."
+ "descrizione": "Campi di direzioni, crescita e decadimento, equazioni a variabili separabili, equazione logistica, equazioni lineari del primo ordine, molla, teorema di esistenza e unicità, metodo di Eulero, equazioni esatte, stabilità e biforcazioni, con dimostrazioni e figure interattive.",
+ "commenti": {
+   "step with the mean slope": "passo con la media delle due pendenze",
+   "the slope at the Euler guess for the right end": "la pendenza nel punto stimato con Eulero per l'estremo destro",
+   "the slope at the left end": "la pendenza nell'estremo sinistro"
+ }
 }

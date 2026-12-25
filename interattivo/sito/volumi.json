@@ -36,6 +36,7 @@
   {"v":"S8","titolo":"Regolarità, regole e dati","dir":"S8-patterns-rules-and-data","pagina":"regolarita-regole-e-dati","per":"Quinta elementare","testo":"Regolarità che si ripetono e che crescono, macchine dei numeri, punti su una griglia, bilance e caselle vuote, la media, grafici, probabilità e rompicapi.","pronto":true}]},
  {"nome":"Università e oltre","volumi":[
   {"titolo":"Algebra"},
-  {"titolo":"Analisi"},
+  {"v":"N1","titolo":"Analisi","dir":"N1-calculus","pagina":"analisi","per":"Primo anno di università","testo":"Numeri reali, successioni e serie, continuità, derivate, polinomi di Taylor, integrali, metodi numerici, serie di potenze, funzioni elementari ed equazioni differenziali, con tutte le dimostrazioni.","pronto":true},
+  {"v":"A1","titolo":"Algebra lineare","dir":"A1-linear-algebra","pagina":"algebra-lineare","per":"Primo anno di università","testo":"Vettori, matrici, eliminazione, spazi vettoriali, basi e dimensione, applicazioni lineari, determinanti, autovalori, ortogonalità, minimi quadrati, matrici simmetriche, decomposizione ai valori singolari e analisi delle componenti principali.","pronto":true},
   {"titolo":"Geometria"},
   {"titolo":"Probabilità"}]}]}
