@@ -1,0 +1,23 @@
+// Copertine dei volumi per lo scaffale della pagina iniziale: un colore per ramo e un disegno per volume.
+// Un volume senza voce qui riceve la copertina generica.
+const W=100,H=66,f1=v=>+v.toFixed(1);
+const linea=(f,a,b,n=60)=>{let p='';for(let i=0;i<=n;i++){const t=a+(b-a)*i/n,[x,y]=f(t);p+=(i?'L':'M')+f1(x)+' '+f1(y)}return`<path d="${p}"/>`};
+const punto=(x,y)=>`<circle class="pt" cx="${f1(x)}" cy="${f1(y)}" r="5"/>`;
+const assi=(x,y)=>`<path class="fi" d="M0 ${y}H${W}M${x} 0V${H}"/>`;
+const freccia=(x,y,a,b)=>{const g=Math.atan2(b-y,a-x),l=9,p=d=>`${f1(a-l*Math.cos(g+d))} ${f1(b-l*Math.sin(g+d))}`;return`<path d="M${x} ${y}L${a} ${b}M${p(.5)}L${a} ${b}L${p(-.5)}"/>`};
+const campana=x=>54*Math.exp(-((x-50)**2)/600);
+// quadrati e spirale di Fibonacci: angolo, lato, estremi dell'arco
+const FIB=[[0,0,8,0,8,8,0],[8,0,5,8,0,13,5],[10,5,3,13,5,10,8],[8,6,2,10,8,8,6],[8,5,1,8,6,9,5],[9,5,1,9,5,10,6]],q=8;
+const DISEGNI={
+  S14:['funzioni',assi(18,54)+'<path class="fi" d="M36 47.4H70V25.7"/><path d="M4 67.8L98 7.8" transform="translate(0 -2)"/>'+punto(36,45.4)],
+  S15:['algebra',assi(50,54)+linea(x=>[x,60-(x-50)**2/28],10,90)+punto(50,60)],
+  S16:['geometria','<circle class="fi" cx="50" cy="35" r="30"/><path d="M20 35H80L65 9Z"/>'+punto(65,9)],
+  S17:['funzioni',assi(50,33)+linea(t=>[50+15*t,33-9*(t**3/1.6-2*t)],-2.45,2.45)+punto(35,33+9*(1/1.6-2))],
+  S18:['funzioni',assi(30,58)+linea(x=>[x,58-5*Math.exp((x-30)/25)],2,91)+punto(30,53)],
+  S19:['geometria',assi(10,33)+linea(x=>[x,33-23*Math.sin((x-10)/14)],0,100)+punto(10+14*Math.PI/2,10)],
+  S20:['algebra',FIB.map(([x,y,l])=>`<path class="fi" d="M${x*q-2} ${y*q+1}h${l*q}v${l*q}h${-l*q}z"/>`).join('')+FIB.map(([,,l,a,b,c,d])=>`<path d="M${a*q-2} ${b*q+1}A${l*q} ${l*q} 0 0 1 ${c*q-2} ${d*q+1}"/>`).join('')],
+  S21:['dati',[0,1,2,3,4].flatMap(r=>Array.from({length:r+1},(_,k)=>`<circle class="${k==[0,0,1,1,2][r]?'pt':'pi'}" cx="${50+(k-r/2)*18}" cy="${7+r*13}" r="5"/>`)).join('')],
+  S22:['dati',Array.from({length:9},(_,i)=>{const x=6+i*10,h=f1(campana(x+4));return`<path class="pi" d="M${x} 62V${f1(62-h)}h8V62z"/>`}).join('')+linea(x=>[x,60-campana(x)],2,98)],
+  S23:['geometria','<path class="fi" d="M46 8L94 20M56 47L94 20"/>'+freccia(8,35,56,47).replace('M8 35','M8 35')+freccia(8,35,46,8)+freccia(8,35,92,21)],
+  S24:['funzioni',[0,1,2,3,4,5].map(i=>{const x=22+i*10,y=f1(52-34*Math.sin((x+5)/38));return`<path class="pi" d="M${x} 60V${y}h9V60z"/>`}).join('')+linea(x=>[x,52-34*Math.sin(x/38)],4,98)]};
+module.exports=v=>{const[ramo,d]=DISEGNI[v]||['algebra',assi(50,33)+'<path d="M8 52L92 14"/>'+punto(50,33)];return{ramo,disegno:`<svg viewBox="-3 -2 ${W+6} ${H+4}" aria-hidden="true">${d}</svg>`}};

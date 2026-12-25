@@ -33,6 +33,16 @@ for(const k of nomi){const b=document.createElement('button');b.type='button';b.
   b.addEventListener('click',()=>{c=CURVE[k];x=c.x0;for(const z of $('scelte').children)z.setAttribute('aria-pressed',z==b);disegna()});$('scelte').append(b)}
 const occhio=new ResizeObserver(disegna);occhio.observe(q.parentElement);disegna();
 
+// scaffale: se il telefono ingrandisce il testo, i titoli devono restare dentro le copertine: prima si allargano i libri, poi si rimpicciolisce il titolo; l'altezza segue il libro più alto
+const lib=document.querySelector('.libreria'),libri=[...lib.querySelectorAll('.libro-c')],alto=e=>e.getBoundingClientRect().height;
+const coste=[...lib.querySelectorAll('.costa span')];
+const fuori=()=>libri.some(b=>{const r=document.createRange();r.selectNodeContents(b.firstElementChild);return r.getBoundingClientRect().right>b.getBoundingClientRect().right-3});
+function scaffale(){const S=lib.querySelectorAll('.scaffale');lib.classList.remove('larghi');lib.style.removeProperty('--s');for(const s of S)s.style.removeProperty('--a');
+  if(fuori())lib.classList.add('larghi');for(let s=.95;s>.5&&fuori();s-=.05)lib.style.setProperty('--s',s);
+  const serve=Math.ceil(Math.max(...coste.map(c=>{const r=document.createRange();r.selectNodeContents(c);return alto(r)+16>alto(c)?(alto(r)+24)/.82:0}),...libri.map(b=>{const c=getComputedStyle(b),d=b.querySelector('svg');return parseFloat(c.paddingTop)+parseFloat(c.paddingBottom)+[...b.children].reduce((t,e)=>t+(e==d?d.getBoundingClientRect().width*.66+10:alto(e)),0)})));
+  const a=parseFloat(getComputedStyle(S[0]).getPropertyValue('--a'));if(serve>a)for(const s of S)s.style.setProperty('--a',serve+'px')}
+let largo=0;const guarda=new ResizeObserver(()=>{if(lib.clientWidth!=largo){largo=lib.clientWidth;scaffale()}});guarda.observe(lib);document.fonts.ready.then(scaffale);
+
 // ricerca: tutte le parole devono comparire, senza badare agli accenti
 const piano=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),IND=INDICE.map(r=>[...r,piano(r[0]+' '+r[1])]),lista=$('trovati'),campo=$('cerca');
 function cerca(){const p=piano(campo.value).split(/\s+/).filter(Boolean);lista.replaceChildren();lista.hidden=!p.length||campo.value.trim().length<2;if(lista.hidden)return;
