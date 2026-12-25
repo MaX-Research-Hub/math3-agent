@@ -7,7 +7,8 @@ Questo libro raccoglie due capitoli dell'opera originale, scritti per i primi an
 Qui i due capitoli hanno i numeri 1 e 2; nell'opera completa sono il Capitolo 17 di N1 e il Capitolo 1 di N4. Quando il testo rimanda a un altro capitolo dice anche il volume, per esempio «Capitolo 7 di N1». Ecco di che cosa parlano:
 
 - in N1: Capitoli 1, 2 e 3, i numeri reali, le successioni e la completezza; Capitoli 5 e 6, i limiti e la continuità; Capitoli 7 e 8, le derivate; Capitolo 9, i polinomi di Taylor; Capitoli 10, 11 e 12, gli integrali; Capitolo 13, i metodi numerici; Capitoli 14 e 15, le successioni di funzioni e le serie di potenze; Capitolo 16, esponenziale, logaritmo, seno e coseno. Molti di questi capitoli sono nei volumi *Limiti e continuità*, *Derivate* e *Integrali*;
-- N2 è il volume sull'analisi in più variabili, A1 quello di algebra lineare, F1 quello dedicato alle dimostrazioni.
+- in N4: Capitolo 2, i sistemi lineari; Capitoli 3 e 4, esistenza delle soluzioni e dipendenza dai dati; Capitoli 5 e 6, le equazioni del secondo ordine e le serie; Capitoli 9, 10, 11 e 12, gli equilibri e la stabilità nel piano;
+- N2 è il volume sull'analisi in più variabili, N3 quello sugli spazi metrici e le funzioni continue, A1 quello di algebra lineare, F1 quello dedicato alle dimostrazioni.
 
 ## Come leggerlo
 
