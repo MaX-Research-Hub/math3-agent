@@ -77,5 +77,7 @@ const DISEGNI={
   // tre insiemi e le loro intersezioni
   F3:['algebra',[[50,22],[38,43],[62,43]].map(([x,y])=>`<circle class="pi" cx="${x}" cy="${y}" r="20"/>`).join('')+[[50,22],[38,43],[62,43]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="20"/>`).join('')+punto(50,36)],
   // le ipotesi e, sotto, l'obiettivo da dimostrare, con il suo segno ⊢
-  F4:['algebra','<path class="pi" d="M6 38H94V63H6z"/><path class="fi" d="M26 8H70M26 18H84M26 28H58"/><path d="M6 38H94V63H6zM17 43.5V57.5M17 50.5H31M42 50.5H84"/>'+[8,18,28].map(y=>punto(14,y).replace('r="5"','r="3.4"')).join('')]};
+  F4:['algebra','<path class="pi" d="M6 38H94V63H6z"/><path class="fi" d="M26 8H70M26 18H84M26 28H58"/><path d="M6 38H94V63H6zM17 43.5V57.5M17 50.5H31M42 50.5H84"/>'+[8,18,28].map(y=>punto(14,y).replace('r="5"','r="3.4"')).join('')],
+  // una macchina di Turing: il nastro e, sotto, la testina con il suo stato
+  F5:['algebra','<path class="pi" d="M42 12H58V30H42z"/><path class="fi" d="M26 12V30M42 12V30M58 12V30M74 12V30"/><path d="M2 12H98M2 30H98M10 12V30M90 12V30M50 33L43 42H57ZM34 42H66V63H34z"/>'+[[18,1],[34,0],[50,1],[66,1],[82,0]].map(([x,v])=>v?`<path d="M${x} 16.5V25.5"/>`:`<ellipse cx="${x}" cy="21" rx="3.4" ry="4.8"/>`).join('')+punto(50,52.5)]};
 module.exports=v=>{const[ramo,d]=DISEGNI[v]||['algebra',assi(50,33)+'<path d="M8 52L92 14"/>'+punto(50,33)];return{ramo,disegno:`<svg viewBox="-3 -2 ${W+6} ${H+4}" aria-hidden="true">${d}</svg>`}};
