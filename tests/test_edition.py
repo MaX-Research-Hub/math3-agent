@@ -16,6 +16,11 @@ def test_numbers_get_the_comma_in_text_and_in_math():
     assert edition.print_numbers("Come 25.000 e 3.040.500, non 2.375.") == "Come 25.000 e 3.040.500, non 2,375."
 
 
+def test_the_numbers_of_sections_and_theorems_keep_the_point():
+    t = "Le Sezioni 4.7, 5.1-5.3 e 10.6, il Teorema 8.4 e la Sezione 4.5.2 costano 2.5 euro."
+    assert edition.print_numbers(t) == t.replace("2.5", "2,5")
+
+
 def test_coordinates_with_a_decimal_get_a_semicolon():
     assert edition.print_numbers("$(2.5, 3)$, (0, 6.4), $(2, 3)$") == "$(2{,}5;\\, 3)$, (0; 6,4), $(2, 3)$"
 

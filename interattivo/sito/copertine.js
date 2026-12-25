@@ -73,5 +73,7 @@ const DISEGNI={
   // una dimostrazione senza parole: 1 + 3 + 5 + 7 = 4 per 4
   F1:['algebra','<path class="pi" d="M20 48h15v15H20zM20 18h45v45H50V33H20z"/><path class="fi" d="M35 3V63M50 3V63M65 3V63M20 18H80M20 33H80M20 48H80"/><path d="M20 48H35V63M20 33H50V63M20 18H65V63M20 3H80V63H20z"/>'],
   // la tavola di verità di «se p, allora q»: falsa in un solo caso
-  F2:['algebra','<path class="pi" d="M63 2H87V64H63z"/><path class="fi" d="M13 17.5H87M13 33H87M13 48.5H87M38 2V64"/><path d="M63 2V64"/>'+[[1,1,1],[1,0,0],[0,1,1],[0,0,1]].flatMap((r,i)=>r.map((v,k)=>v?punto(25.5+25*k,9.75+15.5*i):`<circle class="fi" cx="${25.5+25*k}" cy="${9.75+15.5*i}" r="4.5"/>`)).join('')]};
+  F2:['algebra','<path class="pi" d="M63 2H87V64H63z"/><path class="fi" d="M13 17.5H87M13 33H87M13 48.5H87M38 2V64"/><path d="M63 2V64"/>'+[[1,1,1],[1,0,0],[0,1,1],[0,0,1]].flatMap((r,i)=>r.map((v,k)=>v?punto(25.5+25*k,9.75+15.5*i):`<circle class="fi" cx="${25.5+25*k}" cy="${9.75+15.5*i}" r="4.5"/>`)).join('')],
+  // tre insiemi e le loro intersezioni
+  F3:['algebra',[[50,22],[38,43],[62,43]].map(([x,y])=>`<circle class="pi" cx="${x}" cy="${y}" r="20"/>`).join('')+[[50,22],[38,43],[62,43]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="20"/>`).join('')+punto(50,36)]};
 module.exports=v=>{const[ramo,d]=DISEGNI[v]||['algebra',assi(50,33)+'<path d="M8 52L92 14"/>'+punto(50,33)];return{ramo,disegno:`<svg viewBox="-3 -2 ${W+6} ${H+4}" aria-hidden="true">${d}</svg>`}};

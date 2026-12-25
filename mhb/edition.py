@@ -186,9 +186,18 @@ _POINTS = re.compile(r"[1-9]\d{1,2}\.000|[1-9]\d{0,2}(?:\.\d{3}){2,}")
 _PAIR = re.compile(r"\((?:[^()\d]{0,2}[\d.]+)(?:, [^()\d]{0,2}[\d.]+)+\)")
 
 
+# «Sezioni 4.7 e 10.6» names parts of a book: these are not decimals
+_REFERENCE = re.compile(
+    r"\b(?:Capitol[oi]|Sezion[ei]|Teorem[ai]|Lemm[ai]|Corollari?o?|Proposizion[ei]|Definizion[ei]|Osservazion[ei]"
+    r"|Esempi?o?|Esercizi?o?|Figur[ae]|Tabell[ae]|Equazion[ei]|Algoritm[oi]) \d+(?:\.\d+)*"
+    r"(?:(?:, | e | o | a |-)\d+(?:\.\d+)*)*")
+
+
 def _text_numbers(text: str) -> str:
     text = _PAIR.sub(lambda m: m[0].replace(", ", "; ") if _DECIMAL.search(m[0]) else m[0], text)
-    return _NUMBER.sub(lambda m: m[0] if _POINTS.fullmatch(m[0]) else m[0].replace(".", ","), text)
+    text = _REFERENCE.sub(lambda m: m[0].replace(".", "\0"), text)
+    text = _NUMBER.sub(lambda m: m[0] if _POINTS.fullmatch(m[0]) else m[0].replace(".", ","), text)
+    return text.replace("\0", ".")
 
 
 def print_numbers(text: str) -> str:
