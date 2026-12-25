@@ -65,5 +65,7 @@ const DISEGNI={
   // il seno e i suoi polinomi di Taylor di grado 1, 3 e 5, sempre più vicini
   N1:['funzioni',assi(50,33)+[[14.5],[29.5,1/6],[41,1/6,1/120]].map(([r,a=0,b=0])=>linea(x=>{const t=(x-50)/12;return[x,33-24*(t-a*t**3+b*t**5)]},50-r,50+r).replace('<path','<path class="fi"')).join('')+linea(x=>[x,33-24*Math.sin((x-50)/12)],1,99)+punto(50,33)],
   // una trasformazione lineare: il reticolo inclinato e le immagini dei due vettori della base
-  A1:['algebra','<path class="fi" d="M2 58L95.6 29.2M16.6 31.2L97.2 6.4M22 63L48.4 5.8M44.4 62.8L72 3M68 60L94.4 2.8"/><path class="pi" d="M28 50L54 42L66 16L40 24Z"/>'+freccia(28,50,54,42)+freccia(28,50,40,24)]};
+  A1:['algebra','<path class="fi" d="M2 58L95.6 29.2M16.6 31.2L97.2 6.4M22 63L48.4 5.8M44.4 62.8L72 3M68 60L94.4 2.8"/><path class="pi" d="M28 50L54 42L66 16L40 24Z"/>'+freccia(28,50,54,42)+freccia(28,50,40,24)],
+  // la circonferenza dei nove punti: passa per i punti medi dei lati e per i piedi delle altezze
+  G2:['geometria','<circle class="pi" cx="43.5" cy="39.6" r="23.6"/><path class="fi" d="M36.0 3.0L36.0 62.0M6.0 62.0L50.2 17.0M96.0 62.0L24.5 25.6"/><path d="M36.0 3.0L6.0 62.0L96.0 62.0Z"/><circle cx="43.5" cy="39.6" r="23.6"/>'+[[21.0,32.5],[51.0,62.0],[66.0,32.5],[36.0,62.0],[50.2,17.0],[24.5,25.6]].map(([x,y])=>punto(x,y).replace('r="5"','r="3.6"')).join('')]};
 module.exports=v=>{const[ramo,d]=DISEGNI[v]||['algebra',assi(50,33)+'<path d="M8 52L92 14"/>'+punto(50,33)];return{ramo,disegno:`<svg viewBox="-3 -2 ${W+6} ${H+4}" aria-hidden="true">${d}</svg>`}};
