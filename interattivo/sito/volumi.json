@@ -12,7 +12,7 @@
   {"v":"S23","titolo":"Vettori e numeri complessi","dir":"S23-vectors-and-complex-numbers","pagina":"vettori-e-numeri-complessi","per":"Triennio","testo":"Vettori nel piano e nello spazio, prodotto scalare, rette e piani, numeri complessi, formula di De Moivre, radici dell’unità.","pronto":true},
   {"v":"S24","titolo":"Precalcolo","dir":"S24-precalculus","pagina":"precalcolo","per":"Triennio","testo":"Dodici funzioni da riconoscere, coniche, curve parametriche e polari, limiti, pendenze, aree e modelli: tutto pronto per l’analisi.","pronto":true}]},
  {"nome":"Scuola media","volumi":[
-  {"v":"S9","titolo":"Rapporti e proporzioni"},
+  {"v":"S9","titolo":"Rapporti e proporzioni","dir":"S9-ratio-and-rate","pagina":"rapporti-e-proporzioni","per":"Prima e seconda media","testo":"Rapporti, prezzi e velocità, percentuali, interesse, disegni in scala, proporzionalità diretta e inversa.","pronto":true},
   {"v":"S10","titolo":"Numeri interi e razionali"},
   {"v":"S11","titolo":"Espressioni ed equazioni"},
   {"v":"S12","titolo":"Geometria e trasformazioni"},
