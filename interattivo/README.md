@@ -35,6 +35,7 @@ interattivo/sito/costruisci.sh ../math3-handbook /tmp/sito
 ```
 
 Per aggiungere un volume finito si mette `"pronto":true` alla sua voce in `sito/volumi.json`: compare nella pagina iniziale, nella ricerca e, se ha una `curva`, tra le curve da provare.
+La pagina iniziale è uno scaffale: i volumi pronti si vedono di copertina, gli altri di costa. Colore e disegno della copertina stanno in `sito/copertine.js`; senza una voce lì il volume ha la copertina generica.
 
 Il terzo argomento, facoltativo, è un file JSON con `immagine`, `alt`, `curatore` e `diritti`: aggiunge la testata e la riga di chi cura l'edizione. `sito/testata/testata.json` contiene quella del Liceo Scientifico «Leonardo da Vinci» di Trento. Il logo appartiene al liceo e non è compreso nella licenza dei testi: chi riusa il sito toglie quella cartella.
 

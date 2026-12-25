@@ -3,6 +3,8 @@
 // TESTATA.json (facoltativo): immagine (percorso rispetto al file), alt, curatore, diritti
 const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
 const [,,HB,NUM,OUT,TES]=process.argv,QUI=__dirname,leggi=f=>fs.readFileSync(f,'utf8');
+const copertina=require('./copertine.js');
+const CASA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5L12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></svg>';
 const conf=JSON.parse(leggi(QUI+'/volumi.json')),tes=TES?JSON.parse(leggi(TES)):null;
 if(tes)tes.immagine=path.resolve(path.dirname(TES),tes.immagine);
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -23,7 +25,8 @@ for(const v of pronti){const D=path.join(OUT,v.pagina);
     const cambia=(a,b)=>{if(!h.includes(a))throw Error(`${v.pagina}/${f}: manca ${a}`);h=h.replace(a,()=>b)};
     h=h.replace(/<link href="https:\/\/fonts\.googleapis\.com\/css2[^>]*>/,()=>FONT);
     cambia('<link rel="stylesheet" href="stile.css">',`<link rel="stylesheet" href="stile.css"><link rel="stylesheet" href="../veste.css">${ICONA}`);
-    cambia('</head><body>',`</head><body class="pagina">${testa('../')}<div class="sopra"><div><a href="../index.html">Tutti i volumi</a>${f=='index.html'?'':`<a href="index.html">Indice di ${esc(v.titolo)}</a>`}</div></div>`);
+    cambia('</head><body>',`</head><body class="pagina">${testa('../')}<div class="sopra"><div><a class="home" href="../index.html">${CASA}Home</a>${f=='index.html'?'':`<a href="index.html">Indice di ${esc(v.titolo)}</a>`}</div></div>`);
+    if(h.includes('<nav aria-label="Sezioni">'))cambia('<nav aria-label="Sezioni">',`<nav aria-label="Sezioni"><a class="home" href="../index.html" aria-label="Home" title="Home">${CASA}</a>`);
     cambia('</footer>',cura+'</footer>');cambia('</body>','<script src="../pagina.js"></script></body>');
     if(f!='index.html')h=h.replace(/<title>(.*?)<\/title>/,()=>`<title>${esc(tit)}, ${esc(v.titolo)}</title>`);
     fs.writeFileSync(path.join(D,f),h);
@@ -34,12 +37,13 @@ for(const v of pronti){const D=path.join(OUT,v.pagina);
       for(const m of h.matchAll(/<section class="cap" id="([^"]*)"><h2><span class="n">([\d.]+)<\/span> ([\s\S]*?)<\/h2>/g))indice.push([testo(m[3]),`${dove}, sezione ${m[2]}`,`${href}#${m[1]}`]);
       for(const m of h.matchAll(/<section class="st-(?:definition|theorem|proposition|lemma|corollary|example)" id="([^"]*)"><h4>([^<]*) <span class="tt">([\s\S]*?)<\/span><\/h4>/g)){const t=testo(m[3]);if(!visti.has(t)){visti.add(t);indice.push([t,`${dove}, ${m[2].replace(/\.$/,'')}`,`${href}#${m[1]}`])}}}}
 }
-// i titoli dei capitoli con formule usano SVG con definizioni nella loro pagina: qui diventano testo
-const riga=v=>`<article class="vol"><div><h3><a href="${v.pagina}/index.html">${v.titolo}</a></h3><p class="per">${v.per}. Volume ${v.v} di Math 3.0.</p><p>${v.testo}</p><a class="apri" href="${v.pagina}/index.html">Apri il volume</a></div><ol>${v.capitoli.map(([n,t,h])=>`<li><a href="${h}"><span>${n}</span>${esc(testo(t))}</a></li>`).join('')}</ol></article>`;
-const attesa=conf.gradi.map(g=>[g.nome,g.volumi.filter(v=>!v.pronto)]).filter(g=>g[1].length);
+// scaffale: i volumi pronti si vedono di copertina, quelli in preparazione di costa
+const libro=v=>{if(!v.pronto)return`<li class="costa"><span>${v.titolo}</span></li>`;const c=copertina(v.v);
+  return`<li><a class="libro-c ${c.ramo}" href="${v.pagina}/index.html" title="${esc(v.testo||'')}"><strong>${v.titolo}</strong><small>${v.per}</small>${c.disegno}</a></li>`};
+const ripiano=g=>`<section class="ripiano"><h2>${g.nome}</h2><ul class="scaffale">${g.volumi.map(libro).join('')}</ul></section>`;
 fs.writeFileSync(OUT+'/index.html',`<!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><title>Libro di matematica con figure interattive</title>
-<meta name="claude:search" content="Libro di matematica con figure interattive, in italiano, edizione italiana di Math 3.0: ${pronti.map(v=>v.titolo.toLowerCase()).join(', ')}. Si sfogliano i volumi per capitoli, si cercano gli argomenti, si trascinano punti e cursori nelle figure, si aprono le soluzioni degli esercizi. Bianco, grigio e rosso scuro, con un punto rosso da trascinare su una curva.">
+<meta name="claude:search" content="Libro di matematica con figure interattive, in italiano, edizione italiana di Math 3.0: ${pronti.map(v=>v.titolo.toLowerCase()).join(', ')}. Si sceglie un volume dallo scaffale, si cercano gli argomenti, si trascinano punti e cursori nelle figure, si aprono le soluzioni degli esercizi. Libri colorati su scaffali rosso scuro, con un punto rosso da trascinare su una curva.">
 <meta name="description" content="Libro di matematica in italiano con figure interattive, dimostrazioni ed esercizi con soluzioni.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,13 +52,13 @@ ${FONT}
 ${testa('')}
 <main>
 <section class="apre"><div class="dentro"><div class="due"><div><h1>Libro di matematica con figure interattive</h1>
-<p>Spiegazioni, dimostrazioni ed esercizi con le soluzioni, in italiano. Trascina il punto rosso: è così che funzionano le figure.</p></div>
+<p>Spiegazioni, dimostrazioni ed esercizi con le soluzioni, in italiano. Scegli un libro dallo scaffale.</p></div>
 <div><div class="cerca"><label for="cerca">Cerca un argomento</label><input id="cerca" type="search" autocomplete="off" placeholder="pendenza, seno, sistemi"><ul id="trovati" hidden></ul></div>
-<p id="riprendi" hidden></p></div></div></div>
+<p id="riprendi" hidden></p></div></div></div></section>
+<div class="libreria"><div class="dentro">${conf.gradi.map(ripiano).join('')}<p>I libri grigi sono in preparazione. ${conf.resto}</p></div></div>
+<section class="prova"><div class="dentro"><h2>Prova una figura</h2><p>Trascina il punto rosso: è così che funzionano le figure nei libri.</p></div>
 <div class="curva"><svg id="quadro" data-curve="${pronti.map(v=>v.curva).filter(Boolean).join(' ')}"></svg></div></section>
 <div class="sotto"><div class="dentro"><p id="dice"></p><div class="scelte" id="scelte" role="group" aria-label="Scegli la curva"></div></div></div>
-<section class="pronti"><div class="dentro"><h2>Volumi da leggere</h2>${pronti.map(riga).join('')}</div></section>
-<section class="arrivo"><div class="dentro"><h2>Volumi in preparazione</h2><div class="tre">${attesa.map(([g,V])=>`<div><h3>${g}</h3><ul>${V.map(v=>`<li>${v.titolo}</li>`).join('')}</ul></div>`).join('')}</div><p>${conf.resto}</p></div></section>
 </main>
 <footer><div class="dentro"><h2>Fonte e licenza</h2>${cura}
 <p>Traduzione e adattamento di <a href="https://github.com/tamnd/math3-handbook">Math 3.0</a> di Duc-Tam Nguyen (<a href="https://math3.tamnd.com">math3.tamnd.com</a>). Distribuito, come l’originale, con licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">CC BY-NC-SA 4.0</a>: puoi copiarlo e modificarlo citando l’autore, senza scopo commerciale e con la stessa licenza.</p>
