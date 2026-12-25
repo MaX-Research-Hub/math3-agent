@@ -51,5 +51,7 @@ const DISEGNI={
   // i salti sulla linea dei numeri: due da dieci e tre da uno
   S2:['algebra','<path d="M0 48H100"/><path class="fi" d="M8 42v12M38 42v12M68 42v12M77 42v12M86 42v12M95 42v12"/><path d="M8 46C14 14 32 14 38 46M38 46C44 14 62 14 68 46"/><path class="fi" d="M68 46C70 34 75 34 77 46M77 46C79 34 84 34 86 46M86 46C88 34 93 34 95 46"/>'+punto(8,48)+punto(95,48)],
   // tre gruppi uguali da quattro
-  S3:['algebra',[16,50,84].map(x=>`<circle class="pi" cx="${x}" cy="33" r="13.5"/><circle cx="${x}" cy="33" r="13.5"/>`).join('')+[16,50,84].flatMap(x=>[[-4.8,-4.8],[4.8,-4.8],[-4.8,4.8],[4.8,4.8]].map(([a,b])=>`<circle class="pt" cx="${x+a}" cy="${33+b}" r="3.2"/>`)).join('')]};
+  S3:['algebra',[16,50,84].map(x=>`<circle class="pi" cx="${x}" cy="33" r="13.5"/><circle cx="${x}" cy="33" r="13.5"/>`).join('')+[16,50,84].flatMap(x=>[[-4.8,-4.8],[4.8,-4.8],[-4.8,4.8],[4.8,4.8]].map(([a,b])=>`<circle class="pt" cx="${x+a}" cy="${33+b}" r="3.2"/>`)).join('')],
+  // un abaco: ogni asta vale dieci volte quella alla sua destra
+  S4:['algebra','<path d="M2 62H98"/><path class="fi" d="M14 6V60M38 6V60M62 6V60M86 6V60"/>'+[[14,2],[38,4],[62,1],[86,3]].flatMap(([x,n])=>[0,1,2,3].slice(0,n).map(k=>`<rect class="pt" x="${x-9}" y="${49-k*12}" width="18" height="9" rx="4.5"/>`)).join('')]};
 module.exports=v=>{const[ramo,d]=DISEGNI[v]||['algebra',assi(50,33)+'<path d="M8 52L92 14"/>'+punto(50,33)];return{ramo,disegno:`<svg viewBox="-3 -2 ${W+6} ${H+4}" aria-hidden="true">${d}</svg>`}};
