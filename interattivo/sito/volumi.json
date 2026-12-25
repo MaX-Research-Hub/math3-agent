@@ -10,7 +10,7 @@
   {"v":"S21","titolo":"Calcolo combinatorio e probabilità","dir":"S21-counting-and-probability","pagina":"calcolo-combinatorio-e-probabilita","per":"Triennio","testo":"Permutazioni, combinazioni, triangolo di Tartaglia, probabilità condizionata, teorema di Bayes e distribuzione binomiale.","pronto":true},
   {"v":"S22","titolo":"Statistica","dir":"S22-statistics","pagina":"statistica","per":"Triennio","testo":"Studi ed esperimenti, media e deviazione standard, curva normale, correlazione, retta dei minimi quadrati, intervalli di confidenza e test.","pronto":true},
   {"v":"S23","titolo":"Vettori e numeri complessi","dir":"S23-vectors-and-complex-numbers","pagina":"vettori-e-numeri-complessi","per":"Triennio","testo":"Vettori nel piano e nello spazio, prodotto scalare, rette e piani, numeri complessi, formula di De Moivre, radici dell’unità.","pronto":true},
-  {"v":"S24","titolo":"Precalcolo"}]},
+  {"v":"S24","titolo":"Precalcolo","dir":"S24-precalculus","pagina":"precalcolo","per":"Triennio","testo":"Dodici funzioni da riconoscere, coniche, curve parametriche e polari, limiti, pendenze, aree e modelli: tutto pronto per l’analisi.","pronto":true}]},
  {"nome":"Scuola media","volumi":[
   {"v":"S9","titolo":"Rapporti e proporzioni"},
   {"v":"S10","titolo":"Numeri interi e razionali"},
