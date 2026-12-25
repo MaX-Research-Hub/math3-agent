@@ -58,8 +58,9 @@ function inline(s){const m=[],keep=h=>{m.push(h);return`\u0001${m.length-1}\u000
   s=s.replace(/`([^`]+)`/g,(_,t)=>keep(`<code>${esc(t)}</code>`));
   s=s.replace(/(\d)\.(\d)/g,'$1,$2');s=esc(s);
   s=s.replace(/\[(@[\w-]+(?:, [^;\]]+)?(?:; *@[\w-]+(?:, [^;\]]+)?)*)\]/g,(_,c)=>'('+c.split(/; */).map(x=>{const [,k,dove]=x.match(/^@([\w-]+)(.*)$/s);const b=cita(k);return keep(`<a href="#cit-${k}">${esc(b).replace(/'/g,'’')}</a>`)+dove}).join('; ')+')');
-  s=s.replace(/@((?:def|thm|prop|cor|lem|ex|fig|exr|chk|pit|eq|sec):[\w-]*\w)/g,(_,l)=>keep(ref(l)));
-  s=s.replace(/\[\[([\w-]+)\|([^\]]+)\]\]/g,'$2').replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g,(_,a,u)=>`${keep(`<a href="${u}">`)}${a}${keep('</a>')}`);
+  s=s.replace(/@((?:def|thm|prop|cor|lem|ex|fig|exr|chk|pit|eq|sec|rem):[\w-]*\w)/g,(_,l)=>keep(ref(l)));
+  // le parole del glossario, [[voce|testo]] o [[voce>|testo]], e quelle dell'indice, [testo]{.idx …}: resta il testo
+  s=s.replace(/\[\[([\w-]+)(?:&gt;)?\|([^\]]+)\]\]/g,'$2').replace(/\[([^\]]+)\]\{\.idx[^}]*\}/g,'$1').replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g,(_,a,u)=>`${keep(`<a href="${u}">`)}${a}${keep('</a>')}`);
   s=s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*\s][^*]*)\*/g,'<em>$1</em>').replace(/'/g,'’');
   s=s.replace(/((?:[(«]|&quot;)?\u0001\d+\u0002[)\].,;:?»]+|[(«]\u0001\d+\u0002)/g,'<span class="nb">$1</span>');
   return s.replace(/\u0001(\d+)\u0002/g,(_,i)=>m[+i])}
@@ -80,6 +81,11 @@ function blocks(L){let h='',i=0;
 let sol={},widgets=[];
 const wid=w=>{widgets.push(w);return`<div class="w" id="w-${w}" data-w="${w}"></div>`};
 const fogli=new Set();
+// riquadro «In Lean»: nome ed enunciato presi da lean/book.json, con il collegamento alla dimostrazione
+let LEAN;
+function inLean(l){LEAN=LEAN||JSON.parse(leggi(path.join(HB,'lean/book.json'))).decls.filter(d=>d.volume==V);
+  const D=LEAN.filter(d=>d.label==l);if(!D.length){avvisi.add('senza Lean '+l);return''}
+  return`<details class="lean"><summary>In Lean</summary>${D.map(d=>`<p><a href="https://github.com/tamnd/math3-lean/blob/main/${d.file}#L${d.lines[0]}"><code>${esc(d.name.split('.').slice(2).join('.'))}</code></a></p><pre>${esc(d.statement)}</pre>`).join('')}</details>`}
 function box(k,l,title,attr,body){
   const t=title?` <span class="tt">${inline(title)}</span>`:'',r=num[l]||{};
   if(k=='figure'){const w=l.replace('fig:',''),cp=`<figcaption><b>Figura ${r.n}.</b> ${inline(body.join(' '))}</figcaption>`;
@@ -88,6 +94,7 @@ function box(k,l,title,attr,body){
     const s=leggi(path.join(HB,f)),wp=+s.match(/width="([\d.]+)pt"/)[1],ay=path.join(HB,`i18n/it/figs/${V}/${a}.yaml`);let alt='';if(esiste(ay)){const m=leggi(ay).match(/^alt: *(.*)$/m);if(m)alt=m[1].replace(/^(["'])(.*)\1$/,'$2')}
     return`<figure class="fissa" id="${id(l)}"><div class="fig"><img src="figs/${path.basename(f)}" width="${Math.round(wp*1.75)}" loading="lazy" alt="${esc(alt||body.join(' ').replace(/\$/g,''))}"></div>${cp}</figure>`}
   if(k=='note'){const m=(attr.match(/for=(\w+)/)||[])[1];return`<details class="doc"><summary>${NOTA[m]||'Nota'}</summary>${blocks(body)}</details>`}
+  if(k=='lean')return inLean(l);
   if(k=='proof')return`<div class="proof"><p class="ph">Dimostrazione</p>${blocks(body)}</div>`;
   if(k=='answer'||k=='solution'||k=='hint')return'';
   const s=(sol[l]||[]).map(([kk,b])=>`<details><summary>${W[kk]}</summary>${blocks(b)}</details>`).join('');
@@ -129,10 +136,11 @@ dirs.forEach((d,n)=>{nuovaPagina();usati=new Set();opere=new Set();widgets=[];so
   const metti=(f,pre)=>{const x=file(path.join(D,f)),b=blocks(x.l);if(!b.trim())return;const i=id(sec(f));nav+=`<a href="#${i}">${inline(x.t)}</a>`;corpo+=`<section class="cap" id="${i}"><h2>${pre?`<span class="n">${pre}</span> `:''}${inline(x.t)}</h2>${b}</section>`};
   if(!speciale)corpo+=`<div class="cap">${blocks(file(D+'/index.md').l)}</div>`;
   sez.forEach(f=>metti(f,speciale?'':`${N}.${+f.slice(0,2)}`));if(!speciale)for(const f of['summary.md','exercises.md','notes.md'])metti(f,'');
+  // prima gli enunciati richiamati: anche le loro citazioni vanno tra le opere citate
+  let ric='';const fatti=new Set();while([...usati].some(l=>!fatti.has(l)))for(const l of[...usati])if(!fatti.has(l)){fatti.add(l);const e=enunciato(l),r=num[l];ric+=`<template id="r-${id(l)}"><b>${nomeRef(l)}${r.v!=V?' di '+r.v:''}.</b>${e.t?` <span class="tt">${inline(e.t)}</span>`:''} ${blocks(e.b)}${r.v==V?`<a class="vai" href="${pag(r.f)}#${id(l)}">Vai alla pagina</a>`:''}</template>`}
   if(opere.size)corpo+=`<section class="cap" id="opere"><h2>Opere citate</h2><ul>${[...opere].sort().map(c=>{const b=bib[c],q=s=>esc(s).replace(/'/g,'’');return`<li id="cit-${c}">${q(b.a.join(', '))}${b.a.length?', ':''}${b.u?`<a href="${esc(b.u)}"><i>${q(b.t)}</i></a>`:`<i>${q(b.t)}</i>`}${b.e?', '+q(b.e):''}${b.y?', '+b.y:''}.</li>`}).join('')}</ul></section>`;
   const P=dirs[n-1],S=dirs[n+1],lk=x=>pag(VOLDIR+'/'+x),nm=x=>/^(00|99)/.test(x)?titolo(x):`${+x.slice(0,2)}. ${inline(titolo(x))}`;
   corpo+=`<div class="pag">${P?`<a href="${lk(P)}">Indietro: ${nm(P)}</a>`:'<span></span>'}${S?`<a href="${lk(S)}">Avanti: ${nm(S)}</a>`:''}</div>`;
-  let ric='';const fatti=new Set();while([...usati].some(l=>!fatti.has(l)))for(const l of[...usati])if(!fatti.has(l)){fatti.add(l);const e=enunciato(l),r=num[l];ric+=`<template id="r-${id(l)}"><b>${nomeRef(l)}${r.v!=V?' di '+r.v:''}.</b>${e.t?` <span class="tt">${inline(e.t)}</span>`:''} ${blocks(e.b)}${r.v==V?`<a class="vai" href="${pag(r.f)}#${id(l)}">Vai alla pagina</a>`:''}</template>`}
   const t=titolo(d);fs.writeFileSync(path.join(OUT,qui),guscio(`${speciale?'':N+'. '}${t}`,`<p class="libro"><a href="index.html">${esc(vol)}</a>${speciale?"":`, Capitolo ${N}`}</p><h1>${inline(t)}</h1>`,nav,corpo,ric));
   stat.push(`${qui} ${widgets.length} interattive`);tuttiW.push(...widgets)});
 nuovaPagina();widgets=[];

@@ -12986,15 +12986,15 @@
    },
    "n5-argp-nyquist": {
     "file": "argp-nyquist",
-    "en": "Two panels. On the left, a curve that starts in the lower left, passes to the right of the origin through 1 on the real axis, and leaves in the upper left, going around the origin counterclockwise. On the right, a curve that comes from the lower left, makes a small loop near 2 on the real axis and leaves at the upper left, so that it passes the origin clockwise."
+    "en": "Two panels. On the left, a curve that starts in the upper left, passes to the right of the origin through 1 on the real axis, and leaves in the lower left, going around the origin counterclockwise. On the right, a curve that comes from the upper left, makes a small loop near 2 on the real axis and leaves at the lower left, so that it passes the origin clockwise."
    },
    "n5-argp-open": {
     "file": "argp-open",
-    "en": "Two panels. On the left, the unit disc with a point a in the first quadrant and a small disc around it. On the right, a heart shaped closed curve, the image of the unit circle, and inside it a small closed curve around the point f of a, with a shaded disc about f of a that fits inside the small curve."
+    "en": "Two panels. On the left, the unit disc with a point a in the first quadrant and a small disc around it. On the right, a closed curve that crosses itself at minus 1 and has a small inner loop on the left, the image of the unit circle, and inside it a small closed curve around the point f of a, with a shaded disc about f of a that fits inside the small curve."
    },
    "n5-argp-opening": {
     "file": "argp-opening",
-    "en": "Two panels. On the left, a circle of radius 1.5 with three dots inside it: one on the negative real axis and a pair of conjugate points on the right. On the right, a closed curve that loops three times around the origin, with three lobes, never coming close to the origin."
+    "en": "Two panels. On the left, a circle of radius 1.5 with three dots inside it: one on the negative real axis and a pair of conjugate points on the right. On the right, a closed curve that crosses itself and loops three times around the origin, never coming close to it."
    },
    "n5-argp-rouche": {
     "file": "argp-rouche",
@@ -13054,7 +13054,7 @@
    },
    "n5-cint-goursat": {
     "file": "cint-goursat",
-    "en": "A triangle with the vertices 0, 4 and 1 + 3i, cut into four by the segments between the midpoints of its sides. One of the four parts, T_1, is shaded and cut again, and so on four times. The kept triangles T_1 to T_4 are shaded darker and darker and shrink towards a point near the right side of T."
+    "en": "A triangle with the vertices 0, 4 and 1 + 3i, cut into four by the segments between the midpoints of its sides. One of the four parts, T_1, is shaded and cut again, and so on four times. The kept triangles T_1 to T_4 are shaded darker and darker and shrink towards a point in the lower right part of T."
    },
    "n5-cint-hole": {
     "file": "cint-hole",
@@ -13110,7 +13110,7 @@
    },
    "n5-conf-schwarz-christoffel": {
     "file": "conf-schwarz-christoffel",
-    "en": "Left: the upper half plane with marked points -2, -1, 1, 2 on the real axis, three half circles around 0 and five rays from 0. Right: a rectangle with corners at -K, K, K + iK' and -K + iK', with the image curves inside it: arcs around 0, a horizontal segment at half height and curves from 0 to the top midpoint."
+    "en": "Left: the upper half plane with marked points -2, -1, 1, 2 on the real axis, three half circles around 0 and five rays from 0. Right: a rectangle with corners at -K, K, K + iK' and -K + iK', with the image curves inside it: an arc around 0, an arc around the top midpoint, a horizontal segment at half height and curves from 0 to the top midpoint."
    },
    "n5-conf-schwarz": {
     "file": "conf-schwarz",
@@ -13122,7 +13122,7 @@
    },
    "n5-conf-types": {
     "file": "conf-types",
-    "en": "Left: three circles, two around the point 1 and one around -1, each carrying twelve equally spaced orbit points of an elliptic map. Right: four circles through -1 and 1, each carrying orbit points that start near -1 and crowd together near 1."
+    "en": "Left: three circles, two around the point 1 and one around -1, each carrying twelve orbit points of an elliptic map. Right: four circles through -1 and 1, each carrying orbit points that start near -1 and crowd together near 1."
    },
    "n5-cps-boundary": {
     "file": "cps-boundary",
@@ -13162,7 +13162,7 @@
    },
    "n5-ell-addition": {
     "file": "ell-addition",
-    "en": "A curve that opens to the right, crossing the x-axis once on the left. Two points P and Q on its upper half lie on a straight line, which meets the curve again at a third point R on the lower half. A dashed vertical segment joins R to its mirror image in the x-axis, labelled P + Q."
+    "en": "A curve that opens to the right, crossing the x-axis once on the left. Two points P and Q on its upper half lie on a straight line, which meets the curve again at a third point R between them, also on the upper half. A dashed vertical segment joins R to its mirror image in the x-axis, labelled P + Q."
    },
    "n5-ell-agm": {
     "file": "ell-agm",
@@ -13206,7 +13206,7 @@
    },
    "n5-ent-cotangent": {
     "file": "ent-cotangent",
-    "en": "A graph over x from 0 to 2 with vertical asymptotes at 0 and 1. The thick curve pi cot pi x falls from plus infinity to minus infinity on each interval between the asymptotes and crosses zero at 1/2 and 3/2. Two thin curves follow it near the poles and lie above it in the middle, the curve for N = 4 closer than the one for N = 1."
+    "en": "A graph over x from 0 to 2 with vertical asymptotes at 0 and 1. The thick curve pi cot pi x falls from plus infinity to minus infinity on each interval between the asymptotes and crosses zero at 1/2 and 3/2. Two thin curves lie above it and follow it near 0 and 1, the curve for N = 4 closer than the one for N = 1. The curve for N = 1 does not fall near 2 but stays positive."
    },
    "n5-ent-counting": {
     "file": "ent-counting",
@@ -13214,7 +13214,7 @@
    },
    "n5-ent-elementary": {
     "file": "ent-elementary",
-    "en": "A graph over x from -1 to 1 with a logarithmic vertical scale from 1e-4 to 1. Three solid curves dip towards 0 at x = 0, more steeply for larger p, and all reach 1 at x = 1. Three dashed curves, the powers |x|, |x|^2 and |x|^3, lie above the solid curve of the same colour."
+    "en": "A graph over x from -1 to 1 with a logarithmic vertical scale from 1e-4 to 1. Three solid curves dip towards 0 at x = 0, more steeply for larger p, and all reach 1 at x = 1. Two dashed curves, the powers |x|^2 and |x|^3, lie above the solid curves for p = 1 and p = 2; for p = 0 the solid curve is |x| itself."
    },
    "n5-ent-hadamard": {
     "file": "ent-hadamard",
@@ -13230,7 +13230,7 @@
    },
    "n5-ent-opening": {
     "file": "ent-opening",
-    "en": "A graph over x from -3 to 3. The thick sine curve sin pi x has zeros at the integers and height 1. Three thin curves follow it near 0 with the same zeros up to 1, 3 and 10, and leave it farther out, the one for N = 1 at once after x = 1, the one for N = 10 hardly in this range."
+    "en": "A graph over x from -3 to 3. The thick sine curve sin pi x has zeros at the integers and height 1. Three thin curves follow it near 0 with the same zeros up to 1, 3 and 10, and leave it farther out, the one for N = 1 at once after x = 1, the one for N = 10 slowly, with a wave of height about 1.8 between 2 and 3."
    },
    "n5-ent-order": {
     "file": "ent-order",
@@ -13254,11 +13254,11 @@
    },
    "n5-gz-gamma-real": {
     "file": "gz-gamma-real",
-    "en": "The graph of the gamma function between -4.6 and 4.6. On the right it falls from large values near 0 to a minimum near 1.46 and rises again through 1, 1, 2 and 6. On the left there are vertical dashed lines at 0, -1, -2, -3 and -4, and between them branches that alternate in sign and shrink in height."
+    "en": "The graph of the gamma function between -4.6 and 4.6. On the right it falls from large values near 0 to a minimum near 1.46 and rises again through 1, 1 and 2 at x = 1, 2 and 3. On the left there are vertical dashed lines at 0, -1, -2, -3 and -4, and between them branches that alternate in sign and shrink in height."
    },
    "n5-gz-log-paths": {
     "file": "gz-log-paths",
-    "en": "The unit circle split into two halves. The upper half runs from 1 to -1 and is labelled log(-1) = i pi; the lower half, dashed, runs from 1 to -1 and is labelled log(-1) = -i pi. The point 0 is a hollow dot."
+    "en": "The unit circle split into two halves. The upper half runs from 1 to -1 and is labelled i pi, a value of log(-1); the lower half, dashed, runs from 1 to -1 and is labelled -i pi, another value. The point 0 is a hollow dot."
    },
    "n5-gz-natural-boundary": {
     "file": "gz-natural-boundary",
@@ -13266,7 +13266,7 @@
    },
    "n5-gz-opening": {
     "file": "gz-opening",
-    "en": "A graph over the interval from 0 to 40 of a positive curve that starts at about 1.46, oscillates with growing peaks up to about 2.9, and touches the horizontal axis at six marked points; the first three are labelled 14.13, 21.02 and 25.01."
+    "en": "A graph over the interval from 0 to 40 of a positive curve that starts at about 1.46, oscillates with peaks of different heights up to about 2.9, and touches the horizontal axis at six marked points; the first three are labelled 14.13, 21.02 and 25.01."
    },
    "n5-gz-reflection": {
     "file": "gz-reflection",
@@ -13322,11 +13322,11 @@
    },
    "n5-hol-inversion": {
     "file": "hol-inversion",
-    "en": "Two panels. Left: a grid of six vertical and six horizontal lines and the two axes. Right: the images, circles that all touch one another at 0, with centers on the real axis for the vertical lines and on the imaginary axis for the horizontal lines."
+    "en": "Two panels. Left: a grid of six vertical and six horizontal lines and the two axes. Right: the images, circles that all pass through 0, with centers on the real axis for the vertical lines and on the imaginary axis for the horizontal lines."
    },
    "n5-hol-level-curves": {
     "file": "hol-level-curves",
-    "en": "A square plot with two families of hyperbolas. The curves of the first family open left and right and up and down, with the diagonals as the level 0. The curves of the second family lie in the quadrants, with the axes as the level 0. Every curve of one family crosses the curves of the other at right angles."
+    "en": "A square plot with two families of hyperbolas. The curves of the first family open left and right and up and down, with the diagonals as the level 0. The curves of the second family lie in the quadrants, with the axes as the level 0. Away from 0, every curve of one family crosses the curves of the other at right angles."
    },
    "n5-hol-multiplication": {
     "file": "hol-multiplication",
@@ -13334,7 +13334,7 @@
    },
    "n5-hol-opening": {
     "file": "hol-opening",
-    "en": "Two panels. Left: a square grid of seven vertical and seven horizontal lines in the first quadrant, with the point 1 + i marked. Right: the image grid, two families of parabolas that open left and right and fill the upper half plane, with the point 2i marked where two of them cross at a right angle."
+    "en": "Two panels. Left: a square grid of seven vertical and seven horizontal lines in the first quadrant, with the point 1 + i marked. Right: the image grid, two families of parabolas that open left and right and cover a pointed region of the upper half plane, with the point 2i marked where two of them cross at a right angle."
    },
    "n5-hol-principal-arg": {
     "file": "hol-principal-arg",
@@ -13358,7 +13358,7 @@
    },
    "n5-laur-casorati": {
     "file": "laur-casorati",
-    "en": "Two families of points that approach the origin from above and below: filled dots on a small circle through 0 to the right of the vertical axis, and hollow dots on the vertical axis. Two small circles about 0 of radii 0.1 and 0.05."
+    "en": "Two families of points that approach the origin from above and below: filled dots on an arc of a large circle through 0 to the right of the vertical axis, and hollow dots on the vertical axis. Two small circles about 0 of radii 0.1 and 0.05."
    },
    "n5-laur-essential": {
     "file": "laur-essential",
@@ -13402,7 +13402,7 @@
    },
    "n5-res-jordan": {
     "file": "res-jordan",
-    "en": "The graph of sin t for t from 0 to pi, and below it two straight segments, from (0, 0) to (pi/2, 1) and from (pi/2, 1) to (pi, 0). The thin region between the graph and the segments is shaded, and a short vertical line marks its widest point near t = 0.88."
+    "en": "The graph of sin theta for theta from 0 to pi, and below it two straight segments, from (0, 0) to (pi/2, 1) and from (pi/2, 1) to (pi, 0). The thin region between the graph and the segments is shaded, and a short vertical line marks its widest point near theta = 0.88."
    },
    "n5-res-keyhole": {
     "file": "res-keyhole",
@@ -13426,7 +13426,7 @@
    },
    "n5-res-trigonometric": {
     "file": "res-trigonometric",
-    "en": "Two panels. Left: the unit circle in the complex plane, a filled point at -0.268 inside it and a hollow point at -3.732 outside it. Right: the graph of 1/(2 + cos t) for t from 0 to 2 pi, with the area under it shaded; the graph starts at 1/3, rises to 1 at t = pi and falls back to 1/3."
+    "en": "Two panels. Left: the unit circle in the complex plane, a filled point at -0.268 inside it and a hollow point at -3.732 outside it. Right: the graph of 1/(2 + cos theta) for theta from 0 to 2 pi, with the area under it shaded; the graph starts at 1/3, rises to 1 at theta = pi and falls back to 1/3."
    },
    "n5-rmt-exhaustion": {
     "file": "rmt-exhaustion",
@@ -13434,7 +13434,7 @@
    },
    "n5-rmt-koebe-function": {
     "file": "rmt-koebe-function",
-    "en": "Two panels. On the left, the unit disc with four circles about the centre and twelve radii. On the right, the plane with a thick ray along the negative real axis from -1/4 to the left edge, nested closed curves around the origin that stretch far to the right, arcs that leave the origin and run out of the window, and a small dashed circle of radius 1/4 about the origin that touches the end of the ray."
+    "en": "Two panels. On the left, the unit disc with four circles about the centre and twelve radii. On the right, the plane with a thick ray along the negative real axis from -1/4 to the left edge, nested closed curves around the origin that stretch far to the right, arcs that leave the origin and bend back to the ray or run out of the window, and a small dashed circle of radius 1/4 about the origin that touches the end of the ray."
    },
    "n5-rmt-koebe-iteration": {
     "file": "rmt-koebe-iteration",
@@ -13450,11 +13450,11 @@
    },
    "n5-rmt-opening": {
     "file": "rmt-opening",
-    "en": "Two panels. On the left, the unit disc with a slit along the negative real radius, filled with a curved grid of closed curves around the point one half and of arcs that leave it; the curves crowd near the slit and near the circle. On the right, the unit disc with four circles about the centre and sixteen radii."
+    "en": "Two panels. On the left, the unit disc with a slit along the negative real radius, filled with a curved grid of closed curves around the point one half and of arcs that leave it; the curves crowd near the end of the slit at 0 and near the right side of the circle. On the right, the unit disc with four circles about the centre and sixteen radii."
    },
    "n5-rmt-square-root": {
     "file": "rmt-square-root",
-    "en": "Two panels. On the left, a shaded ring around the origin with a gap on the negative real axis, so that it is shaped like the letter C, and the dot 1. On the right, a smaller curved region on the right of the origin, its mirror image on the left, lighter, and a dashed circle about -1 inside the mirror image."
+    "en": "Two panels. On the left, a shaded ring around the origin with a gap on the negative real axis, so that it is shaped like a mirrored letter C, and the dot 1. On the right, a smaller curved region on the right of the origin, its mirror image on the left, lighter, and a dashed circle about -1 inside the mirror image."
    },
    "n5-rmt-square": {
     "file": "rmt-square",
@@ -13675,7 +13675,7 @@
    },
    "n6-fub-bad-function": {
     "file": "fub-bad-function",
-    "en": "Two panels. Left: the unit square with its diagonal, and four curves below the diagonal and four above it, mirror images of each other, which wrap tighter and tighter around the corner at the origin. Right: two graphs over [0, 1], one decreasing from 1 to 1/2 with the area under it shaded, the other its mirror image below the axis, rising from -1 to -1/2, with the area above it shaded."
+    "en": "Two panels. Left: the unit square with its diagonal, and four curves below the diagonal and four above it, mirror images of each other, each starting at the origin along the diagonal and bending back to an axis. Right: two graphs over [0, 1], one decreasing from 1 to 1/2 with the area under it shaded, the other its mirror image below the axis, rising from -1 to -1/2, with the area above it shaded."
    },
    "n6-fub-binary-digits": {
     "file": "fub-binary-digits",
@@ -13771,7 +13771,7 @@
    },
    "n6-ldiff-monotone": {
     "file": "ldiff-monotone",
-    "en": "Two panels. Left: an increasing function on [0, 1] that climbs along the line of slope one half and jumps up at the points 1/2, 1/3, 1/4 and so on, by smaller amounts towards 0, from 0 to 1; the line x/2 runs below it. Right: its difference quotients with step 0.01, which are one half except on short intervals to the left of the jump points, where they shoot up off the top of the graph."
+    "en": "Two panels. Left: an increasing function on [0, 1] that climbs along the line of slope one half and jumps up at the points 1/2, 1/3, 1/4 and so on, by smaller amounts towards 0, from 0 to 1; the line x/2 runs below it. Right: its difference quotients with step 0.01, which are one half except on short intervals to the left of the jump points, where they are larger; at 1/2, 1/3 and 1/4 they shoot up off the top of the graph."
    },
    "n6-ldiff-nicely": {
     "file": "ldiff-nicely",
@@ -13807,7 +13807,7 @@
    },
    "n6-lint-opening": {
     "file": "lint-opening",
-    "en": "A wavy graph over the interval from 0 to 3, with values from about 0.9 to 2.2. Under it is a shaded staircase with four heights, 1/2, 1, 3/2 and 2, each in its own colour. The parts at one height are spread over several intervals of the x-axis."
+    "en": "A wavy graph over the interval from 0 to 3, with values from about 0.9 to 2.2. Under it is a shaded staircase with four heights, 1/2, 1, 3/2 and 2, each in its own colour. The parts at height 1 and at height 3/2 are each spread over three intervals of the x-axis."
    },
    "n6-lint-parts": {
     "file": "lint-parts",
@@ -13947,7 +13947,7 @@
    },
    "n6-omeas-cantor": {
     "file": "omeas-cantor",
-    "en": "Five rows. The top row is the interval from 0 to 1. Each row below keeps the outer thirds of each piece of the row above, so the rows have 1, 2, 4, 8 and 16 pieces. The removed middle thirds are dashed, and the numbers 1/3, 2/9, 4/27 and 8/81 on the right give their total length in each row; the sum of all of them is 1."
+    "en": "Five rows. The top row is the interval from 0 to 1. Each row below keeps the outer thirds of each piece of the row above, so the rows have 1, 2, 4, 8 and 16 pieces. The removed middle thirds are dashed, and the numbers 1/3, 2/9, 4/27 and 8/81 on the right give their total length in each row; the whole series 1/3 + 2/9 + 4/27 and so on has the sum 1."
    },
    "n6-omeas-dilation": {
     "file": "omeas-dilation",
@@ -14007,7 +14007,7 @@
    },
    "n6-radn-ratios": {
     "file": "radn-ratios",
-    "en": "Three graphs on [0, 1] of a wave that rises to 1.8 and falls to 0.2. Over it, step functions with 4, 16 and 64 steps; the steps follow the wave more closely each time."
+    "en": "Three graphs on [0, 1] of a wave that rises to 1.8 and falls to 0.2. Over it, step functions on 4, 16 and 64 equal cells; the steps follow the wave more closely each time."
    },
    "n6-radn-singular": {
     "file": "radn-singular",
@@ -14031,7 +14031,7 @@
    },
    "n6-riem-opening": {
     "file": "riem-opening",
-    "en": "Two panels with the same wavy graph above [0, 1]. Left: ten bars of equal width under the graph. Right: dashed horizontal lines at the heights 0.2, 0.4, 0.6 and 0.8; the area under the graph is cut into horizontal slabs, and three short intervals on the axis are marked, where the graph lies between 0.6 and 0.8."
+    "en": "Two panels with the same wavy graph above [0, 1]. Left: ten bars of equal width, each as high as the graph at its left end. Right: dashed horizontal lines at the heights 0.2, 0.4, 0.6 and 0.8; the area under the graph is cut into horizontal slabs, and three short intervals on the axis are marked, where the graph lies between 0.6 and 0.8."
    },
    "n6-riem-rational-spikes": {
     "file": "riem-rational-spikes",
@@ -14402,7 +14402,7 @@
    },
    "n7-fred-alternative": {
     "file": "fred-alternative",
-    "en": "Two diagrams. In each, two rounded boxes stand for the space X, and an arrow labelled z - T goes from the left box to the right box. Left diagram: the left box has only the point 0 marked as the kernel, and the right box is shaded, since the range is all of X. Right diagram: the left box has a line through 0, the kernel of dimension n; the right box has a line through 0, the closed range, and an arrow out of it marked codimension n, with the note that the functionals vanishing on the range form the kernel of z - T'."
+    "en": "Two diagrams. In each, two rounded boxes stand for the space X, and an arrow labelled z - T goes from the left box to the right box. Left diagram: the left box has only the point 0 marked as the kernel, and the right box is shaded, since the range is all of X. Right diagram: the left box has a line through 0, the kernel of dimension n; the right box has a line through 0, the closed range, and an arrow out of it marked codimension n, with the caption dim ker(z - T) = dim ker(z - T') = n."
    },
    "n7-fred-chains": {
     "file": "fred-chains",
@@ -14426,7 +14426,7 @@
    },
    "n7-fred-schauder": {
     "file": "fred-schauder",
-    "en": "Two panels. Left: a closed disc with short arrows from points on two circles inside it to their images under a map f that turns and shrinks the disc, all pointing towards a marked fixed point near the centre. Right: a shaded ellipse, the set C, with a grid of dots in it, the points x_i of an epsilon-net. A point x has a dashed circle of radius epsilon around it; the five net points inside the circle span a shaded polygon, their convex hull, and the point P_eps(x), close to x, lies in that polygon."
+    "en": "Two panels. Left: a closed disc with short arrows from points on two circles inside it to their images under a map f that turns and shrinks the disc, and the arrows turn around a marked fixed point near the centre. Right: a shaded ellipse, the set C, with a grid of dots in it, the points x_i of an epsilon-net. A point x has a dashed circle of radius epsilon around it; the five net points inside the circle span a shaded polygon, their convex hull, and the point P_eps(x), close to x, lies in that polygon."
    },
    "n7-fred-spectrum": {
     "file": "fred-spectrum",
@@ -14454,7 +14454,7 @@
    },
    "n7-gelf-disc": {
     "file": "gelf-disc",
-    "en": "Two panels in the complex plane. Left: four circles about 0 with the radii 1/4, 1/2, 3/4 and 1, inside the shaded closed disc. Right: their images under w + 0.4 w^2: four nested closed curves about 0, the outer one drawn darker, a bean shape with a dent on the left at -0.6, reaching from about -0.71 to 1.4, with the region inside it shaded. The origin is marked on both sides."
+    "en": "Two panels in the complex plane. Left: four circles about 0 with the radii 1/4, 1/2, 3/4 and 1, inside the shaded closed disc. Right: their images under w + 0.4 w^2: four nested closed curves about 0, the outer one drawn thicker and in another colour, a bean shape with a dent on the left at -0.6, reaching from about -0.71 to 1.4, with the region inside it shaded. The origin is marked on both sides."
    },
    "n7-gelf-functional-calculus": {
     "file": "gelf-functional-calculus",
@@ -14646,7 +14646,7 @@
    },
    "n7-refl-no-nearest": {
     "file": "refl-no-nearest",
-    "en": "A graph over the interval from 0 to 1. A shaded band of half-width 1 surrounds the falling line x_0 from 2 to -2. Three broken lines n_2, n_4 and n_8 run from just below 1 at t = 0 to 0 at t = 1/2 and to just above -1 at t = 1, with a steep piece near the middle. Each one leaves the band near the ends and at its corners, and it comes closer to the band for larger k."
+    "en": "A graph over the interval from 0 to 1. A shaded band of half-width 1 surrounds the falling line x_0 from 2 to -2. Three broken lines n_2, n_4 and n_8 run from just below 1 at t = 0 to 0 at t = 1/2 and to just above -1 at t = 1, with a rising piece in the middle. The two outer pieces of each one run just outside the band, parallel to its edges, and they come closer to the band for larger k."
    },
    "n7-refl-not-attained": {
     "file": "refl-not-attained",
@@ -14702,7 +14702,7 @@
    },
    "n7-wtop-ball-c0": {
     "file": "wtop-ball-c0",
-    "en": "Twelve dots for the coordinates of a point x of the unit ball of c_0, alternating in sign and shrinking towards 0, between dashed lines at heights 1 and -1. At the place 4 a vertical segment goes from 0.3 - 1/2 to 0.3 + 1/2 with hollow dots at its ends, the coordinates of x - e_4/2 and x + e_4/2."
+    "en": "Twelve dots for the coordinates of a point x of the unit ball of c_0, some positive and some negative, that come close to 0, between dashed lines at heights 1 and -1. At the place 4 a vertical segment goes from 0.3 - 1/2 to 0.3 + 1/2 with hollow dots at its ends, the coordinates of x - e_4/2 and x + e_4/2."
    },
    "n7-wtop-dirac": {
     "file": "wtop-dirac",
@@ -14936,7 +14936,7 @@
    },
    "n8-fejr-dirichlet": {
     "file": "fejr-dirichlet",
-    "en": "On the interval from -pi to pi, two Dirichlet kernels. D_10 has a tall peak of height 21 at 0 and D_5 a peak of height 11; away from 0 both oscillate above and below the axis. Two dashed curves, plus and minus 1/sin(t/2), enclose the oscillations and do not shrink."
+    "en": "On the interval from -pi to pi, two Dirichlet kernels. D_10 has a tall peak of height 21 at 0 and D_5 a peak of height 11; away from 0 both oscillate above and below the axis. Two thin dashed curves, plus and minus 1/|sin(t/2)|, enclose the oscillations of both kernels; they fall from large values near 0 to the size 1 at the ends."
    },
    "n8-fejr-divergence": {
     "file": "fejr-divergence",
@@ -15076,7 +15076,7 @@
    },
    "n8-ftr-riemann-lebesgue": {
     "file": "ftr-riemann-lebesgue",
-    "en": "The curve sin(pi xi)/(pi xi) for xi from 0 to 10: it starts at 1, crosses zero at every integer, and its waves shrink slowly between the dashed curves 1/(pi xi) and -1/(pi xi). At xi = 9.5 the wave still has the height 0.0335."
+    "en": "The curve sin(pi xi)/(pi xi) for xi from 0 to 10: it starts at 1, crosses zero at every integer, and its waves shrink slowly between the dashed curves 1/(pi xi) and -1/(pi xi). At xi = 9.5, marked by a dot, the value is still -0.0335."
    },
    "n8-ftr-schwartz": {
     "file": "ftr-schwartz",
@@ -15200,7 +15200,7 @@
    },
    "n8-pont-groups": {
     "file": "pont-groups",
-    "en": "Left: a line with marks from -3 to 3 on which the interval from -1/2 to 1/2 is highlighted, and below it separate dots at the integers with the dot at 0 highlighted. Right: a circle on which a short arc around the point 0 is highlighted, and eight points of a circle with the point 0 highlighted."
+    "en": "Left: a line on which the point 0 and the interval from -1/2 to 1/2 around it are highlighted, and below it separate dots at the integers from -3 to 3 with the dot at 0 highlighted. Right: a circle on which a short arc around the point 0 is highlighted, and eight points of a circle with the point 0 highlighted."
    },
    "n8-pont-opening": {
     "file": "pont-opening",
@@ -19860,7 +19860,7 @@
    },
    "g6-hodg-bump": {
     "file": "hodg-bump",
-    "en": "Three graphs over the same interval. (a) A curve with a low and a high peak on the two sides of p, equal to 0 near both ends. (b) A smooth wave of small height. (c) The difference: the same two peaks, and then a smooth descent to 0 at the ends."
+    "en": "Three graphs over the same interval. (a) A curve with a deep valley on the left of 0 and an equally high peak on the right, equal to 0 near both ends. (b) A smooth wave of small height. (c) The difference: almost the same valley and peak, and then a smooth return to 0 at the ends."
    },
    "g6-hodg-energy": {
     "file": "hodg-energy",
@@ -19884,7 +19884,7 @@
    },
    "g6-hodg-second-kind": {
     "file": "hodg-second-kind",
-    "en": "The unit square with centre p. A dashed vertical line passes through p, and the left and right sides are dashed too. On each side of p closed curves touch the line at p, small ones nearly circles, larger ones flattened by the sides of the square. The right half and the left half are mirror images in two colours."
+    "en": "The unit square with centre p. A dashed vertical line passes through p, and the left and right sides are dashed too. On each side of p closed curves touch the line at p, small ones nearly circles, larger ones flattened by the sides of the square. On each side one more curve runs from p to the top and to the bottom of the square, and one runs from the top to the bottom near the outer side. The right half and the left half are mirror images in two colours."
    },
    "g6-hodg-third-kind": {
     "file": "hodg-third-kind",
@@ -19892,7 +19892,7 @@
    },
    "g6-hodg-three-spaces": {
     "file": "hodg-three-spaces",
-    "en": "Three axes from one point 0: E to the right, the space of harmonic forms upwards, and E star towards the lower left. The plane of E and the harmonic forms is shaded and labelled closed. A vector omega ends at the corner of a dashed box whose edges on the axes end at e, e star and h."
+    "en": "Three axes from one point 0: E to the right, the space of harmonic forms upwards, and E star towards the lower left. The plane of E and the harmonic forms is shaded and labelled d omega = 0, the closed forms. A vector omega ends at the corner of a dashed box whose edges on the axes end at e, e star and h."
    },
    "g6-rroc-add-point": {
     "file": "rroc-add-point",
@@ -19908,7 +19908,7 @@
    },
    "g6-rroc-flexes": {
     "file": "rroc-flexes",
-    "en": "A closed curve like a triangle with round corners, turned against the triangle of the three tangent lines. Six dots lie on it. Three of them are the corners of the triangle of the lines, marked with their coordinates."
+    "en": "A closed curve with three long rounded lobes and a dent between each two of them, like a propeller. Three straight lines, tangent to it, form a triangle in the middle. Six dots lie on it. Three of them are the corners of the triangle of the lines, marked with their coordinates."
    },
    "g6-rroc-genus-two": {
     "file": "rroc-genus-two",
@@ -19976,7 +19976,7 @@
    },
    "g6-sdf-cycles": {
     "file": "sdf-cycles",
-    "en": "Two panels. (a) A slanted parallelogram. A straight arrow line gamma crosses it from its left to its right side, and above it a wavy line gamma prime does the same; the band between them is shaded. (b) A torus. The two lines are closed loops round the ring, one on the outer side and one on the upper side, and the band between them is shaded."
+    "en": "Two panels. (a) A slanted parallelogram. A straight arrow line gamma crosses it from its left to its right side, and above it a wavy line gamma prime does the same; the band between them is shaded. (b) A torus. The two lines are closed loops round the ring, gamma on the outer side and gamma prime near the hole, and the band between them is shaded."
    },
    "g6-sdf-hyperelliptic-cycles": {
     "file": "sdf-hyperelliptic-cycles",
@@ -20008,7 +20008,7 @@
    },
    "g6-unfm-geodesics": {
     "file": "unfm-geodesics",
-    "en": "Two panels. (a) The unit disc. Five solid curves pass through a point a on the right. One is a diameter, the others are circular arcs that meet the unit circle at right angles. A dashed arc cuts off a part of the disc at the top. (b) The upper half-plane over the real line, with half circles of several sizes standing on the line and two vertical half lines."
+    "en": "Two panels. (a) The unit disc. Five solid curves pass through a point a on the right. One is a diameter, the others are circular arcs that meet the unit circle at right angles. A dashed arc cuts off a part of the disc at the upper left. (b) The upper half-plane over the real line, with half circles of several sizes standing on the line and two vertical half lines."
    },
    "g6-unfm-green-disc": {
     "file": "unfm-green-disc",
@@ -20024,7 +20024,7 @@
    },
    "g6-unfm-perron": {
     "file": "unfm-perron",
-    "en": "Graphs over the interval from -1 to 1, symmetric about 0. Over the short middle interval D nothing is drawn. On both sides four curves start at height 1 at the ends of D and fall. Three dashed ones reach 0 at the distances 0.35, 0.5 and 0.7 from 0. The solid one lies above them and reaches 0 at the distance 1."
+    "en": "Graphs over the interval from -1 to 1, symmetric about 0. Over the short middle interval D stands a grey band of the height 1. On both sides four curves start at height 1 at the ends of D and fall. Three dashed ones reach 0 at the distances 0.35, 0.5 and 0.7 from 0. The solid one lies above them and reaches 0 at the distance 1."
    },
    "g6-unfm-picard": {
     "file": "unfm-picard",
@@ -20036,7 +20036,7 @@
    },
    "g6-unfm-poisson": {
     "file": "unfm-poisson",
-    "en": "Two panels. (a) A graph over the real axis. The solid curve is a rounded bowl between -1 and 1, with the value 2 over pi at 0, and goes on as the lines of the absolute value outside. The dashed lines of the absolute value reach down to 0. (b) The unit circle with level lines. Outside the circle they are vertical. Inside, the lines with small values bend to the vertical axis and join there, and the lines with large values bend a little inwards."
+    "en": "Two panels. (a) A graph over the real axis. The solid curve is a rounded bowl between -1 and 1, with the value 2 over pi at 0, and goes on as the lines of the absolute value outside. The dashed lines of the absolute value reach down to 0. (b) The unit circle with level lines. Outside the circle they are vertical. Inside, the lines with small values bend to the vertical axis and join there. One pair of lines crosses at the centre, and the lines with large values bend a little inwards."
    },
    "g6-unfm-quotient-list": {
     "file": "unfm-quotient-list",
@@ -29596,7 +29596,536 @@
    "C1-numerical-analysis/12-stiffness/summary.md",
    "C1-numerical-analysis/99-back/01-c1-answers.md"
   ],
-  "alt": {},
+  "alt": {
+   "c1-bap-bernstein-ellipses": {
+    "file": "bap-bernstein-ellipses",
+    "en": "The complex plane from -1.4 to 1.4 across and -0.8 to 0.8 up. The interval from -1 to 1 on the real axis is drawn thick. Around it lie three nested ellipses with foci -1 and 1, labelled rho = 1.22, 1.5 and 2 from the inside out. The inner one, in the accent colour, passes through the two marked poles at i/5 and -i/5."
+   },
+   "c1-bap-chebyshev-t": {
+    "file": "bap-chebyshev-t",
+    "en": "A plot over x from -1 to 1 of the Chebyshev polynomials T_1 to T_5. Each one stays between -1 and 1. T_1 is the diagonal and T_k swings k times from one of the lines y = 1, y = -1 to the other. T_5 is drawn in the accent colour, with its five zeros as hollow circles and its six extreme points, at both ends and at four points inside, as dots on the lines y = 1 and y = -1."
+   },
+   "c1-bap-coefficients": {
+    "file": "bap-coefficients",
+    "en": "A plot of the size of the Chebyshev coefficients against k from 0 to 60, on a scale of powers of ten from 10^-16 to 1. The black dots of e^x fall faster and faster and reach 10^-15 by k = 14; the coefficients after that are rounding noise and are not drawn. The accent dots of Runge's function fall along a straight dashed line of slope rho^-k with rho = 1.22, to about 10^-6 at k = 60. The hollow dots of |x| fall slowly, like 1/k^2, to about 3 times 10^-4."
+   },
+   "c1-bap-equioscillation": {
+    "file": "bap-equioscillation",
+    "en": "A plot over x from -1 to 1 of the error of the best polynomial of degree 6 for |x|. The error is symmetric about x = 0, has a sharp corner at 0 where it reaches -0.046, and swings between the dashed lines at plus and minus 0.046. It touches them at nine marked points: 0, the two ends and three points on each side."
+   },
+   "c1-bap-hilbert": {
+    "file": "bap-hilbert",
+    "en": "A plot of the condition number of the Hilbert matrix against n from 1 to 14 on a scale of powers of ten from 1 to 10^20. The dots lie close to a straight line and pass 10^16, the inverse of the unit roundoff, at n = 12. A dashed horizontal line marks 10^16."
+   },
+   "c1-bap-legendre": {
+    "file": "bap-legendre",
+    "en": "A plot over x from -1 to 1 of six polynomial curves, all equal to 1 at x = 1. The constant P_0 is a horizontal line at 1 and P_1 is the diagonal. The curve P_k crosses zero k times and wiggles between -1 and 1; P_5 is drawn in the accent colour."
+   },
+   "c1-bap-monic": {
+    "file": "bap-monic",
+    "en": "A plot over x from -1 to 1 of two curves of degree 5 that both start with x^5. The accent curve, 2^-4 T_5, swings evenly between the dashed lines at plus and minus 1/16 and touches them six times. The black curve, with equally spaced zeros at -1, -1/2, 0, 1/2 and 1, stays small in the middle but swings out to 0.11 near the two ends."
+   },
+   "c1-bap-near-best": {
+    "file": "bap-near-best",
+    "en": "A plot against n from 0 to 40 on a scale of powers of ten from 10^-16 to 1. For e^x the dots for the best error and the hollow dots for the Chebyshev interpolant fall steeply together and reach 10^-14 by n = 12. For Runge's function, in the accent colour, both fall slowly along straight lines to about 10^-4 at n = 40. In both cases the interpolant error is at most about twice the best error."
+   },
+   "c1-bap-norms": {
+    "file": "bap-norms",
+    "en": "A plot over x from -1 to 1 of three error curves, each shaped like a U that is lower in the middle. The accent curve, of the best line in the max norm, stays between -0.28 and 0.28 and touches these values three times, at the three dots. The black curve, of the least squares line, reaches 0.44 at x = 1. The dashed curve, of the best line in the 1-norm, crosses zero at -1/2 and 1/2 and reaches 0.55 at x = 1."
+   },
+   "c1-bap-opening": {
+    "file": "bap-opening",
+    "en": "A plot over x from -1 to 1 of a wavy error curve between two dashed horizontal lines at plus and minus 5.47 times 10^-4. The curve touches the lines six times, alternately the upper and the lower one, at both ends and at four points inside; these six points are marked with dots."
+   },
+   "c1-bap-remez": {
+    "file": "bap-remez",
+    "en": "Three plots side by side over x from -1 to 1, each of an error curve with six dots and two dashed lines. (a) Step 1: the dots lie on the dashed lines at plus and minus 0.022, but the curve swings out to -0.08 near x = -1. (b) Step 2: the dashed lines are at 0.048 and the curve passes them only a little. (c) Step 3: the curve touches the dashed lines at 0.049 at six points, so it equioscillates to the eye."
+   },
+   "c1-dls-arrow": {
+    "file": "dls-arrow",
+    "en": "Two 8 by 8 grids of squares. In panel (a) the first row, the first column and the diagonal are black, and every other square is in the accent colour, so the factors are full. In panel (b) the last row, the last column and the diagonal are black and all the other squares are empty: no fill-in."
+   },
+   "c1-dls-backward": {
+    "file": "dls-backward",
+    "en": "A plot against the condition number kappa from 1 to 10^13, both axes on scales of powers of ten. The backward errors (black dots) lie in a flat band near 10^-17, below the unit roundoff. The forward errors (accent circles) rise from about 10^-16 to about 10^-4 with slope 1, below the dashed line kappa u."
+   },
+   "c1-dls-band": {
+    "file": "dls-band",
+    "en": "Four 10 by 10 grids of squares. Panel (a) shows a band matrix: filled squares on the diagonal, one diagonal above it and two below. Panel (b), the factor L, fills the diagonal and the two diagonals below. Panel (c), the factor U without pivoting, fills the diagonal and one diagonal above. Panel (d), U with partial pivoting, has entries up to three diagonals above the diagonal; the entries outside the band of panel (c) are in the accent colour."
+   },
+   "c1-dls-elimination-steps": {
+    "file": "dls-elimination-steps",
+    "en": "Four 5 by 5 grids of squares, one for each step of elimination. After step 1 the first column below the diagonal is empty and the 4 by 4 block to the lower right is in the accent colour. Each later step empties one more column below the diagonal and colours a smaller block, until after step 4 the grid is upper triangular."
+   },
+   "c1-dls-flops": {
+    "file": "dls-flops",
+    "en": "A plot of the time in seconds against n, both on scales of powers of ten, n from 50 to 1600. Eleven dots rise along a dashed line of slope 3, from about 10^-4 seconds at n = 50 to 5 seconds at n = 1600."
+   },
+   "c1-dls-graph-elimination": {
+    "file": "dls-graph-elimination",
+    "en": "Two drawings of a graph with six vertices on a hexagon, numbered 1 at the top and counter-clockwise. In (a) the edges are 1-2, 1-4, 1-6, 2-3, 3-4, 4-5 and 5-6, and vertex 1 is in the accent colour. In (b) vertex 1 is a hollow grey circle with no edges, and three accent edges join its neighbours 2, 4 and 6 to each other."
+   },
+   "c1-dls-growth": {
+    "file": "dls-growth",
+    "en": "A plot of the growth factor against n from 10 to 100, both on scales of powers of ten. For each n a column of 100 small dots lies between 1 and 9, and a line through their means rises gently from about 1.6 at n = 10 to about 5.4 at n = 100. An accent curve for Wilkinson's matrix rises steeply from 512 at n = 10 and leaves the top of the plot, at 10^10, near n = 34."
+   },
+   "c1-dls-laplacian-fill": {
+    "file": "dls-laplacian-fill",
+    "en": "Two square pictures of the lower triangle of a 144 by 144 Cholesky factor, as small squares. In (a), the natural order, the squares fill a band of width 12 below the diagonal: 1739 entries, most of them accent squares of fill-in. In (b), the minimum degree order, there are 1026 entries in a scattered pattern that is denser near the bottom right."
+   },
+   "c1-dls-least-squares": {
+    "file": "dls-least-squares",
+    "en": "A plot of the largest coefficient error against the degree d from 1 to 14, on a scale of powers of ten. The black points, for QR, rise from 0 at d = 1, drawn hollow at the bottom, to about 10^-7 at d = 14. The accent points, for the normal equations, rise about twice as fast and reach about 10^-4 at d = 9. From d = 12 on Cholesky fails on the normal equations, and the accent points are drawn hollow at the top."
+   },
+   "c1-dls-opening": {
+    "file": "dls-opening",
+    "en": "Two lines in the plane with axes x1 and x2: a horizontal line at x2 = 1 and a falling line x1 + x2 = 2. They cross at (1, 1), where a filled dot marks the solution computed with pivoting. A hollow dot at (0, 1) on the horizontal line marks the solution computed without pivoting, one unit away from the crossing."
+   },
+   "c1-dls-refinement": {
+    "file": "dls-refinement",
+    "en": "A plot of the relative error against the step of refinement, 0 to 5, on a scale of powers of ten. Both lines start near 10^-8. The black line, with the residual in working precision, stays between 10^-8 and 10^-7. The accent line, with the residual in twice the precision, drops to about 10^-16 after one step and to exactly 0, drawn at the bottom, after two."
+   },
+   "c1-evc-gauss-nodes": {
+    "file": "evc-gauss-nodes",
+    "en": "Eleven rows of points, one for each n from 2 at the bottom to 12 at the top, over the interval from -1 to 1. Each row shows the n Gauss-Legendre nodes; the points are larger where the weight is larger, so the middle points are the largest. As n grows the nodes crowd toward the two ends of the interval and each row interlaces with the one below."
+   },
+   "c1-evc-inverse": {
+    "file": "evc-inverse",
+    "en": "A plot of the convergence rate of inverse iteration, from 0 to 1, against the shift sigma from 0 to 5. The curve touches 0 at the eigenvalues 1, 2 and 4, which are marked on the axis, and rises to 1 at the midpoints 1.5 and 3, where two eigenvalues are equally near. Beyond 4 it rises again toward 1. Four points on the curve, at sigma = 0.3, 1.8, 2.6 and 4.5, are rates measured from runs of inverse iteration."
+   },
+   "c1-evc-jacobi": {
+    "file": "evc-jacobi",
+    "en": "A plot of the off-diagonal norm off(A) against the rotation count, 0 to 140, on a scale of powers of ten from 10^-16 to 10. Dotted vertical lines mark the ends of the five sweeps of 28 rotations. In the first two sweeps off(A) falls slowly, from about 5 to 0.3. Then each sweep squares it, roughly: about 10^-2 after three sweeps, 10^-6 after four, and about 10^-13 after five."
+   },
+   "c1-evc-jordan": {
+    "file": "evc-jordan",
+    "en": "The complex plane near 0, from -0.15 to 0.15 in each direction. A circle of radius 0.1 is drawn around 0. Six accent points sit on the circle at equal angles: the eigenvalues of the Jordan block with 10^-6 in the corner. Small grey points, from random perturbations of size 10^-6, lie inside the circle, most of them between radius 0.03 and 0.1."
+   },
+   "c1-evc-opening": {
+    "file": "evc-opening",
+    "en": "Two panels of the complex plane, one above the other, from 0.5 to 6.5 on the real axis. In panel (a), for the normal matrix, the 1,200 computed eigenvalues sit on the six points 1 to 6 and cannot be told apart. In panel (b), for the non-normal matrix, each eigenvalue has become a cloud of points inside a dashed circle; the circles around 3 and 4 have radius about 0.5, those around 2 and 5 about 0.23 and 0.29, and those around 1 and 6 are small."
+   },
+   "c1-evc-power-vectors": {
+    "file": "evc-power-vectors",
+    "en": "The unit circle with two dashed lines through the origin: the eigenvector line v_1 at 30 degrees and v_2 at 120 degrees. Seven arrows from the origin show the unit iterates x_0 to x_6 of the power method. x_0 points straight up, at 60 degrees from v_1; each later arrow lies closer to v_1, with the tangent of the angle halved each step, and x_6 is close to v_1."
+   },
+   "c1-evc-power": {
+    "file": "evc-power",
+    "en": "A plot against the step k, 0 to 60, on a scale of powers of ten. The black curve is the angle between the power iterate and the top eigenvector; after a slow start it falls along a straight line of slope 0.8 per step to about 3 x 10^-5 at step 60. The accent curve is the error of the Rayleigh quotient; it falls twice as fast on the log scale, along slope 0.64 per step, to about 10^-9. Dashed lines show the two rates."
+   },
+   "c1-evc-qr": {
+    "file": "evc-qr",
+    "en": "Two panels plotting the four subdiagonal entries of the QR iterates on a scale of powers of ten. In panel (a), without shifts, over 40 steps, the four entries fall along straight lines of different slopes: the last one, governed by the ratio 0.14, below 10^-16 by step 20; the others slowly, with ratios 0.6, 0.71 and 0.73, reaching only 10^-8 to 10^-4 at step 40. In panel (b), with the Wilkinson shift, over 9 steps, each entry stays between 1 and 0.01 until it becomes the last entry of the active block, and then drops below 10^-12 in two or three steps; the entries are dealt with one after another."
+   },
+   "c1-evc-rqi": {
+    "file": "evc-rqi",
+    "en": "A plot of the error of the Rayleigh quotient against the step k, 0 to 14, on a scale of powers of ten from 10^-16 to 1. The black curve, inverse iteration with the fixed shift 2.6, falls along a straight line, gaining a factor of about 4 per step, and reaches about 4 x 10^-9 at step 14. The accent curve, the Rayleigh quotient iteration, falls slowly for two steps and then plunges: about 10^-2 at step 3, 10^-7 at step 4, and below 10^-16 at step 5."
+   },
+   "c1-evc-sturm": {
+    "file": "evc-sturm",
+    "en": "A staircase plot of the Sturm count nu(x) from 0 to 6 against x from -3 to 6. The count is 0 left of the smallest eigenvalue -1.55 and rises by one at each eigenvalue -1.55, -0.80, 1.22, 2.25, 3.55 and 4.33, which are marked on the x axis. Below the axis, five nested bars show the first bisection intervals for the third eigenvalue, starting with the Gershgorin interval [-3, 5] and halving toward 1.22."
+   },
+   "c1-flp-cancellation": {
+    "file": "flp-cancellation",
+    "en": "A plot over x from about 10^-8 to 10^-1 on a scale of powers of ten, with heights from 0 to 1. The stable formula gives a flat accent line at 1/2. The direct formula gives dots on the same line for x above about 10^-4; to the left the dots scatter more and more, and below 10^-8 they jump between 0 and values near 1."
+   },
+   "c1-flp-error-model": {
+    "file": "flp-error-model",
+    "en": "Two ovals, the data on the left and the results on the right. In the left oval are the points x and x-hat, joined by a short brace marked backward error. In the right oval are f(x) and y-hat, joined by a brace marked forward error. A solid arrow f goes from x to f(x), a second solid arrow f goes from x-hat to y-hat, and a dashed accent arrow, the computed f-hat, goes from x to y-hat."
+   },
+   "c1-flp-horner": {
+    "file": "flp-horner",
+    "en": "A plot over x from 1.92 to 2.08 with heights from about -1.4 to 1.4 in units of 10^-10. An accent curve, the true (x - 2)^9, is flat near x = 2 and bends up to the right and down to the left. The computed values form a band of noise around it of height about 0.1 near the middle, so that near 2 the dots do not even have the right sign. Two thin lines bound the band."
+   },
+   "c1-flp-opening": {
+    "file": "flp-opening",
+    "en": "A number line from 0 to 7 with a tick at each number of the toy system. Three subnormal numbers 1/8, 1/4, 3/8 are hollow dots near 0. Then come four numbers between 1/2 and 1, four between 1 and 2, four between 2 and 4 and four between 4 and 8, the last of them 7; the gaps double from one group to the next, as the braces show. Two arrows show rounding: 2.7 goes to 2.5, and 5.5 goes to 6."
+   },
+   "c1-flp-quadratic": {
+    "file": "flp-quadratic",
+    "en": "A plot of the relative error of the small root against b from 10 to 10^9, both on scales of powers of ten. The school formula (dots) climbs from about 10^-16 at b = 10 to 1 near b = 10^8, close to a dashed line of slope 2. The stable formula (accent) stays at the bottom of the plot, below 10^-16, for every b."
+   },
+   "c1-flp-recurrence": {
+    "file": "flp-recurrence",
+    "en": "A plot of |I_n| against n from 0 to 25, on a scale of powers of ten. The backward values (accent) fall slowly from about 0.6 to about 0.04. The forward values (dots) follow them up to n = 15, then leave them and climb with a dashed curve, the size of n! times a tiny constant, to about 2 times 10^8 at n = 25."
+   },
+   "c1-flp-rounding": {
+    "file": "flp-rounding",
+    "en": "A cloud of 1,200 dots over x from 1 to 8, with heights between 0 and 1. Over each interval [1, 2), [2, 4) and [4, 8) a curve falls from 1 to 1/2; the dots fill the region under it evenly. No dot is above 1."
+   },
+   "c1-flp-spacing": {
+    "file": "flp-spacing",
+    "en": "Two plots. (a) The gap after x for x from 1/4 to 16, with both axes in powers of 2: a staircase with six flat steps, each step one power of 2 higher than the last. (b) The gap for the whole range of double precision, with both axes in powers of 10 from 10^-324 to 10^308: a flat piece at 2^-1074 for the subnormal numbers, then a straight line of slope 1 that ends near 10^292."
+   },
+   "c1-flp-summation": {
+    "file": "flp-summation",
+    "en": "A plot of the relative error against n from 18 to 10^6, both on scales of powers of ten. Recursive summation (dots) climbs with much noise from about 10^-8 to about 10^-5, far under a dashed line of slope 1, its bound. Pairwise summation (squares) stays near 10^-7. Kahan's summation (circles) stays at or below the level u, about 6 times 10^-8, for every n."
+   },
+   "c1-flp-wilkinson": {
+    "file": "flp-wilkinson",
+    "en": "The complex plane with the real axis from 0 to 21 and the imaginary axis from -3 to 3. Hollow dots mark the integers 1 to 20. Accent dots mark the new roots: from 1 to about 9 they sit on the hollow dots or close to them, then five pairs of roots leave the axis and form an arc that reaches 16.73 plus or minus 2.81 i, and one real root sits at 20.85."
+   },
+   "c1-front-chapter-graph": {
+    "file": "front-chapter-graph",
+    "en": "Four rounded boxes, one for each part of the book, with the numbers and titles of its chapters. Part I is a wide band along the bottom, under the other three parts. Above it, from left to right, are Part II, Part III and Part IV. Arrows go from Part II to Part III and from Part III to Part IV, and a third arrow goes over Part III from Part II to Part IV."
+   },
+   "c1-itm-cg-bound": {
+    "file": "itm-cg-bound",
+    "en": "A plot of the relative error in the A-norm against the step, 0 to 320, on a scale of powers of ten. The dashed bound is a straight line from 2 down to about 10^-8 at step 300. The accent curve, for eigenvalues crowded at the ends of the interval, runs close below the bound. The black curve, for evenly spread eigenvalues, follows the bound at first and then bends down and falls much faster."
+   },
+   "c1-itm-clusters": {
+    "file": "itm-clusters",
+    "en": "A plot of the relative A-norm error of conjugate gradients against the step, 0 to 80, on a scale of powers of ten. The black curve, for eigenvalues spread over [1, 100], falls steadily and reaches about 10^-8 at step 80. The accent curve, for a tight cluster near 1 and ten outliers, falls slowly for about ten steps, while CG removes the outliers, and then drops steeply below 10^-8 before step 20."
+   },
+   "c1-itm-eigenvectors": {
+    "file": "itm-eigenvectors",
+    "en": "Three panels, each with the interval from 0 to 1 and seven grid points inside. Panel (a) shows one hump of a sine curve through the grid values, for k = 1. Panel (b) shows a full sine wave, for k = 2. Panel (c) shows the fast wave sin(7 pi x); its values at the grid points alternate in sign, so the points zigzag."
+   },
+   "c1-itm-laplacian": {
+    "file": "itm-laplacian",
+    "en": "Two panels. Panel (a) shows five grid points in the shape of a plus sign: the centre point carries the weight 4 and each of its four neighbours, left, right, above and below, carries the weight -1. Panel (b) shows a 16 by 16 grid of squares split into 4 by 4 blocks: the diagonal blocks are tridiagonal with an accent diagonal, the blocks next to them have one diagonal of ink squares, and the other blocks are empty."
+   },
+   "c1-itm-opening": {
+    "file": "itm-opening",
+    "en": "A plot of the relative residual against the step, 0 to 300, on a scale of powers of ten from 1 down to 10^-12. The Jacobi and the Gauss-Seidel curves are nearly flat and end near 0.6 and 0.4. The SOR curve falls steadily and passes 10^-8 near step 250. The conjugate gradient curve, in the accent colour, first rises a little above 1, then falls fastest and passes 10^-8 near step 120."
+   },
+   "c1-itm-preconditioning": {
+    "file": "itm-preconditioning",
+    "en": "A plot on log scales of the number of steps to reach a residual of 10^-8 against the mesh width h, for h from about 1/129 to 1/17. Two nearly straight parallel lines of slope -1, with four points each: CG in black, from 28 steps at h = 1/17 to 239 steps at h = 1/129, and CG with the incomplete Cholesky preconditioner in the accent colour, from 17 to 100 steps."
+   },
+   "c1-itm-smoothing": {
+    "file": "itm-smoothing",
+    "en": "Three panels with the error plotted against x from 0 to 1. In panel (a), after 0 steps, the error is a hump with fast and medium wiggles on it. In panel (b), after 5 steps, the fast wiggle is gone and a smaller medium wiggle remains on the hump. In panel (c), after 50 steps, the error is a smooth hump, only a little lower than the hump of panel (a)."
+   },
+   "c1-itm-sor-omega": {
+    "file": "itm-sor-omega",
+    "en": "A plot of the spectral radius of SOR against omega from 0 to 2. The curve starts at 1 for omega = 0, falls slowly at first and then steeply to a sharp minimum of about 0.67 at omega about 1.67, and then rises along the straight line omega - 1 to 1 at omega = 2. Dots on the curve are computed eigenvalues. A dashed vertical line marks the optimal omega, and the Gauss-Seidel value at omega = 1 is about 0.96."
+   },
+   "c1-itm-spectral-radius": {
+    "file": "itm-spectral-radius",
+    "en": "A plot on log scales of one minus the spectral radius against the mesh width h, from 10^-3 to about 0.25. Three straight lines: the lowest, for Jacobi, has slope 2; the Gauss-Seidel line is parallel to it and a factor 2 higher; the SOR line, in the accent colour, has slope 1 and lies far above both for small h. Computed points for h = 1/4, 1/8 and 1/16 lie on the lines."
+   },
+   "c1-itm-work": {
+    "file": "itm-work",
+    "en": "A plot on log scales of flops against the number of unknowns n, from 256 to 16384. Six lines. Jacobi and Gauss-Seidel are the highest, with slope 2, Gauss-Seidel a factor 2 below Jacobi. The band Cholesky line also has slope 2 and starts lowest, but at n = 16384 it is about four times above the three lines of slope 1.5: optimal SOR and CG, which nearly coincide, and IC(0) preconditioned CG, a little lower."
+   },
+   "c1-itm-zigzag": {
+    "file": "itm-zigzag",
+    "en": "Nested ellipses, the level sets of a quadratic, tilted by 30 degrees and about three times longer than wide, around the minimum at the centre. From a start point at the lower left, the black path of steepest descent zigzags towards the centre in many short steps at right angles. The accent path of conjugate gradients takes two straight steps and lands on the centre."
+   },
+   "c1-itp-chebyshev-points": {
+    "file": "itp-chebyshev-points",
+    "en": "A half circle of radius 1 above a segment from -1 to 1. Eleven dots divide the half circle into ten equal arcs. From each dot a thin dashed line drops straight down to the segment, where an accent dot marks a Chebyshev point. The accent dots are far apart in the middle and crowd together near -1 and 1."
+   },
+   "c1-itp-convergence": {
+    "file": "itp-convergence",
+    "en": "A plot of the largest error against n from 0 to 200 on a scale of powers of ten from 10^-16 to 10^10. The black dots, Runge's function on equally spaced points, climb from about 1 to about 4 times 10^8 at n = 60. The accent dots, Runge's function on Chebyshev points, fall along a straight line to about 10^-14 near n = 160 and then level off near 10^-15. A thin dashed line beside them has the slope of 1.22 to the power -n. The hollow dots, |x| on Chebyshev points, fall slowly, from 10^-1 to about 3 times 10^-3."
+   },
+   "c1-itp-divided-table": {
+    "file": "itp-divided-table",
+    "en": "A triangle of numbers in five columns. The first column lists the points 0, 1, 3, 4 and the second their values 1, 3, 1, 5. The third column holds the first divided differences 2, -1, 4; the fourth the second differences -1, 5/3; the fifth the third difference 2/3. Each entry sits between the two entries to its left that it is made from, with arrows from them. The top edge 1, 2, -1, 2/3 is in the accent colour: the coefficients of the Newton form."
+   },
+   "c1-itp-hermite": {
+    "file": "itp-hermite",
+    "en": "A plot over x from 0 to 1 of a cubic curve that starts at height 0.2 rising steeply, climbs to a top near 0.92 and comes down to height 0.8 at x = 1, where it falls. Short dashed tangent segments at both ends show the slopes 1.5 and -1 that the cubic takes there."
+   },
+   "c1-itp-lagrange-basis": {
+    "file": "itp-lagrange-basis",
+    "en": "A plot over x from 0 to 5 with six thin curves. Each curve is 1 at one of the nodes 0, 1, 2, 3, 4, 5 and 0 at the other five; between the nodes they swing down to about -0.86 and up to about 1.26, most near the ends. The curve l_2, which is 1 at x = 2, is in the accent colour."
+   },
+   "c1-itp-lebesgue-growth": {
+    "file": "itp-lebesgue-growth",
+    "en": "A plot of the Lebesgue constant against n from 1 to 50 on a scale of powers of ten from 1 to 10^14. The black dots, for equally spaced points, rise along a nearly straight line to about 4 times 10^12 at n = 50, and a thin dashed line, the asymptotic form, runs just above them. The accent dots, for Chebyshev points, stay just above 1 and rise only to about 3.5, along a thin dashed curve that grows like the logarithm of n."
+   },
+   "c1-itp-lebesgue": {
+    "file": "itp-lebesgue",
+    "en": "A plot over x from -1 to 1 with heights from 0 to 18. Both curves touch 1 at their own nodes. The black curve, for 10 equally spaced points, has arches of height 2 to 4.4 in the inner gaps and tall arches in the two end gaps, reaching about 17.8. The accent curve, for 10 Chebyshev points, stays between 1 and about 2.4 everywhere."
+   },
+   "c1-itp-node-polynomial": {
+    "file": "itp-node-polynomial",
+    "en": "A plot over x from -1 to 1 of the size of the node polynomial on a scale of powers of ten from 10^-7 to 10^-2. The black curve, for 12 equally spaced points, dips to 0 at each point; its arches are low in the middle, near 3 times 10^-5, and rise to about 6 times 10^-3 in the end gaps. The accent curve, for 12 Chebyshev points, has arches near 10^-3 in the middle that get lower toward the ends, about 2 times 10^-4 in the end gaps."
+   },
+   "c1-itp-opening": {
+    "file": "itp-opening",
+    "en": "Two plots side by side over x from -1 to 1. In each, an accent bell curve, Runge's function, peaks at 1 at x = 0. On the left, the polynomial through 11 equally spaced dots follows the bell in the middle but swings up to almost 2 near both ends. On the right, the polynomial through 11 Chebyshev dots, which crowd toward the ends, stays close to the bell everywhere."
+   },
+   "c1-itp-spline": {
+    "file": "itp-spline",
+    "en": "A plot over x from 0 to 7 with eight dots: three at height 0, three at height 1 and two at height 0.5. The accent curve, the natural cubic spline, passes through the dots with small bumps near the steps. The black curve, the polynomial of degree 7 through the same dots, swings much further: up to about 0.95 between the first two dots, and down to about -0.35 near x = 1.5 and -0.28 near x = 6.6."
+   },
+   "c1-itp-vandermonde": {
+    "file": "itp-vandermonde",
+    "en": "A plot of the condition number against n from 1 to 40, with a scale of powers of ten from 1 to 10^15. Three nearly straight rising lines: the steepest, for equally spaced points of [0, 1], reaches 10^14 at n = 17; the dashed line for equally spaced points of [-1, 1] rises more slowly and reaches 10^15 near n = 32, and the accent line for Chebyshev points is slower still and reaches 10^15 at n = 40."
+   },
+   "c1-lmm-adams-errors": {
+    "file": "lmm-adams-errors",
+    "en": "A plot of the error at t = 1 against the number of steps n from 10 to 320, both on scales of powers of ten. Four pairs of falling lines, solid for Adams-Bashforth and dashed for Adams-Moulton, with slopes -1, -2, -3 and -4. Each dashed line lies below the solid line of the same order: for order 4 the errors at n = 320 are 7 x 10^-11 and 6 x 10^-12, and for order 1 the two lines nearly coincide near 10^-3."
+   },
+   "c1-lmm-adams-interpolant": {
+    "file": "lmm-adams-interpolant",
+    "en": "A plot over t from 0 to 3.2. A grey curve g rises from 1 to about 1.6 and falls below 0.6 near t = 3. Three dots mark g at t_n = 0, t_{n+1} = 1 and t_{n+2} = 2. An accent parabola p passes through the three dots and goes on past t = 2. The region under p between t_{n+2} and t_{n+3} is shaded; its area is the increment y_{n+3} - y_{n+2} of the Adams-Bashforth method."
+   },
+   "c1-lmm-barrier": {
+    "file": "lmm-barrier",
+    "en": "A plot of the order p against the number of steps k from 1 to 8. A grey dashed line p = 2k is the highest order without stability. A black staircase is the first Dahlquist barrier: k + 1 for odd k and k + 2 for even k. A lower line p = k is the barrier for explicit methods. Dots: Adams-Bashforth on the line p = k, BDF on the same line up to k = 6, Adams-Moulton at p = k + 1, Milne-Simpson at (2, 4) on the barrier, and an hollow black ring at (2, 3) for the unstable explicit method, above the explicit barrier."
+   },
+   "c1-lmm-bdf-roots": {
+    "file": "lmm-bdf-roots",
+    "en": "A plot of the largest modulus of the other roots of rho against k from 1 to 8. The dots rise: 0 for BDF1, 0.33, 0.43, 0.56, 0.71, 0.86 for BDF2 to BDF6, then 1.02 for BDF7 and above that for BDF8. A dashed line at height 1 marks the unit circle; the dots of k = 7 and 8 lie above it and are drawn in the accent colour."
+   },
+   "c1-lmm-companion-powers": {
+    "file": "lmm-companion-powers",
+    "en": "A plot of the norm of A^n against n from 0 to 40, on a scale of powers of ten from 1 to 10^30. Milne-Simpson stays at 1. BDF6 rises within two steps to 17.4 and then stays between 14 and 17.4. The double root grows slowly, as 2n + 1, to 81. The order 3 method rises on a straight line of slope log 5 to about 10^28."
+   },
+   "c1-lmm-difference": {
+    "file": "lmm-difference",
+    "en": "Three panels of dots x_n against n from 0 to 30. Left: roots inside the circle, the dots swing above and below zero and die out. Middle: a double root at 1, the dots lie on a rising line from 1 to 4. Right: a root 1.1 outside the circle, the dots rise slowly at first and then grow like 1.1^n, to 14.5 at n = 30."
+   },
+   "c1-lmm-equivalence": {
+    "file": "lmm-equivalence",
+    "en": "A diagram with three rounded boxes. On the left, one above the other: consistent, rho(1) = 0 and rho'(1) = sigma(1); and zero-stable, the root condition. On the right: convergent. Two solid arrows go from the left boxes to the right box, labelled with the three steps of the proof of sufficiency: one-step form in k values, a norm with norm of A at most 1, and the discrete Gronwall lemma. Two dashed accent arrows go back from convergent to the left boxes: y' = 0 to the root condition, and y' = 0 and y' = 1 to consistency."
+   },
+   "c1-lmm-kepler": {
+    "file": "lmm-kepler",
+    "en": "Two panels. Left: the exact ellipse with eccentricity 0.5, from x = -1.5 to 0.5, drawn in grey, and the AB4 orbit with 100 steps per period, a black curve that winds around it ten times and drifts away from it, most near the far end of the ellipse. Right: the largest error in each of the 10 periods on a scale of powers of ten. AB4 with 200 steps per period rises from 0.04 to 0.14, and with 400 steps from 0.003 to 0.018. The PECE pair stays between 2 x 10^-3 and 7 x 10^-2 with 200 steps and between 10^-4 and 10^-3 with 400 steps."
+   },
+   "c1-lmm-opening": {
+    "file": "lmm-opening",
+    "en": "A plot of the error against t from 0 to 1, with the error on a scale of powers of ten from 10^-8 to 10^20. Three accent curves for the order 3 method with h = 0.1, 0.05 and 0.025 rise like straight lines, each steeper than the last: at t = 1 the errors are 2.8, 1.6 x 10^6 and 9 x 10^18. The black curve of AB2 with h = 0.025 stays flat between 10^-5 and 10^-3."
+   },
+   "c1-lmm-roots": {
+    "file": "lmm-roots",
+    "en": "Four panels in two rows, each with the unit circle in the complex plane and the roots of rho as dots. AB2 has roots at 0 and 1; BDF2 at 1/3 and 1; Milne-Simpson at -1 and 1, both on the circle; the explicit order 3 method at 1 and at -5, far outside the circle, drawn in the accent colour."
+   },
+   "c1-lmm-work": {
+    "file": "lmm-work",
+    "en": "Two panels of the error against the number of evaluations of f, both on scales of powers of ten, the evaluations from 10^3 to 10^5 and the error from 10^-12 to 10. Left, e = 0.2: the PECE pair of order 6 has the steepest line and lies below the Dormand-Prince line, by about a factor 30 at 8000 evaluations; the order 4 pair is near Dormand-Prince and the order 2 pair far above. Right, e = 0.5: all PECE lines move up and to the right, Dormand-Prince is now the lowest line, and the order 6 pair comes close to it only for errors below 10^-6."
+   },
+   "c1-nle-aitken": {
+    "file": "nle-aitken",
+    "en": "A plot of the error against the number of evaluations of cos, from 0 to 40, on a scale of powers of ten from 10^-17 to 1. Fixed point iteration (solid) falls along a straight line to about 10^-7 at 40. The Aitken values (dashed) fall faster, to about 10^-13 at 40. Steffensen's method (dotted, with dots) drops to 10^-16 within 8 evaluations."
+   },
+   "c1-nle-brent": {
+    "file": "nle-brent",
+    "en": "The graph of y = x^3 - 2x - 5 for x from 1.4 to 3.05, with three marked points at x = 1.5, 2.5 and 3. A dashed sideways parabola, a quadratic in y, passes through the three points and cuts the x-axis at 2.013, near the root 2.095. A thin straight line through the first two points cuts the axis further away, at 1.951."
+   },
+   "c1-nle-cobweb-orders": {
+    "file": "nle-cobweb-orders",
+    "en": "Two square plots over [0, 1.05] with the diagonal y = x. Left: the curve y = cos x and a cobweb from x = 1 that spirals in to the crossing at 0.739, with the steps changing sides. Right: the curve of Newton's map, flat where it meets the diagonal at 0.739, and a cobweb from 0 that goes to 1, then 0.750, then onto the fixed point."
+   },
+   "c1-nle-deflation": {
+    "file": "nle-deflation",
+    "en": "A plot of the relative error of the computed root 2^-k against k from 1 to 14, on a scale of powers of ten from 10^-17 to 1. With the small roots found first (solid) every error stays near 10^-15. With the large roots found first (dashed) the error climbs by about three powers of ten per root, from 10^-12 at k = 3 to 10^-3 at k = 6, and sits at the top of the plot from k = 7 on."
+   },
+   "c1-nle-multiple-root": {
+    "file": "nle-multiple-root",
+    "en": "A plot of the error |x_n - 1| against n from 0 to 40 on a scale of powers of ten. Plain Newton steps (dots) fall along a straight line by a factor 2/3 per step to about 10^-5 near n = 30, then stay at 4.4 times 10^-6, just below a dashed line at 7.6 times 10^-6. The modified steps (accent) drop to 5 times 10^-8 in three steps and stay there."
+   },
+   "c1-nle-newton-basins": {
+    "file": "nle-newton-basins",
+    "en": "A square picture of the complex plane from -1.6 to 1.6 in both directions, in three colours. Each colour fills the region of starting points from which Newton's method goes to one of the cube roots of 1, marked by dots at 1 and at -1/2 plus or minus 0.866 i. Each root has a large region around it, and the three regions meet along three lines of tiny blobs of all three colours, which repeat at smaller and smaller scales."
+   },
+   "c1-nle-opening": {
+    "file": "nle-opening",
+    "en": "The graph of y = x^3 - 2x - 5 for x from 1.9 to 3.1, rising from about -2 to about 18. From the point of the graph above x = 3 a tangent goes down to the x-axis at 2.36; from there a dashed line goes up to the graph and the next tangent meets the axis at 2.127, then 2.095, next to the root 2.0946. Below the axis five bars show the bisection intervals [2, 3], [2, 2.5], [2, 2.25], [2, 2.125] and [2.0625, 2.125]."
+   },
+   "c1-nle-orders": {
+    "file": "nle-orders",
+    "en": "A plot of the error against the number of evaluations of f, from 0 to 36, on a scale of powers of ten from 10^-17 to 1. Bisection falls along a straight line with slope log10 2 per evaluation and reaches about 10^-10 at 36. Regula falsi falls along a steeper straight line and reaches 10^-15 near 35. The Illinois, secant and Newton curves bend down ever faster and reach the root within 8 to 14 evaluations; Brent's points, drawn as dots, do the same in 8."
+   },
+   "c1-nle-regula-falsi": {
+    "file": "nle-regula-falsi",
+    "en": "The graph of y = x^3 - 2x - 5 from x = 1.95 to 3.05. Three chords in ink go from the point (3, 16) to the points of the graph above 2, 2.059 and 2.081, and cut the x-axis at 2.059, 2.081 and 2.090, all left of the root 2.0946. A dashed chord from (3, 8), half of 16, to the point above 2.081 cuts the axis at 2.098, right of the root."
+   },
+   "c1-nle-system": {
+    "file": "nle-system",
+    "en": "Two panels. Left: the circle of radius 2 about the origin and the parabola y = x^2 - 1, which cross at two points, about (1.517, 1.303) and (-1.517, 1.303), with a small box around the right one. Right: the box enlarged, from x = 0.9 to 1.8. Arrows go from the start (1, 1) to (1.667, 1.333), then to (1.524, 1.303), then onto the crossing."
+   },
+   "c1-osm-arenstorf": {
+    "file": "osm-arenstorf",
+    "en": "The plane of the earth and the moon, y1 across from -1.4 to 1.2 and y2 up from -1.2 to 1.2. The earth is a large dot at the origin and the moon a small dot at (0.99, 0). The accent curve is the orbit: it starts at (0.994, 0), close to the moon, turns around the moon in a small narrow loop, and makes three large loops, above, to the left of and below the earth, crossing itself near (-0.6, 0). Black dots mark the 134 steps of the run with tolerance 10^-6: they are evenly spaced on the large loops and crowd together in the small loop at the moon."
+   },
+   "c1-osm-energy": {
+    "file": "osm-energy",
+    "en": "A plot of the relative energy error against the number of periods from 1 to 1,000, both on scales of powers of ten, the error from 10^-16 to 10^3. Euler's method starts at 0.5 after one period and leaves the top of the plot within 20 periods. The classical Runge-Kutta method rises along a straight line of slope 1, from 8.5 x 10^-8 to 8.5 x 10^-5: its error grows in proportion to time. The symplectic Euler method is a flat line at 0.032 for all 1,000 periods. The trapezoidal method stays at the level of rounding, between 10^-16 and 10^-14."
+   },
+   "c1-osm-gronwall": {
+    "file": "osm-gronwall",
+    "en": "A plot against t from 0 to 10, with a scale of powers of ten from 10^-4 to 10^3. The black curve is the error of Euler's method: it rises to 4 x 10^-3, falls to zero twice where the error changes sign, near t = 1.3 and t = 3.5, and then stays below 5 x 10^-2, with its largest value 4 x 10^-2 near t = 7.5. The dashed accent curve is the bound of the convergence theorem; it grows like e^t, a straight line on this scale, to 300 at t = 10."
+   },
+   "c1-osm-implicit": {
+    "file": "osm-implicit",
+    "en": "Two panels side by side, t from 0 to 1.5 and y from -2.5 to 3.3, each with the grey curve cos t. Panel (a), Euler's method: with h = 0.03 the values jump above and below the curve for the first few steps and then follow it; with h = 0.042 the values swing between about 2 and 0 and then ever wider, and leave the panel near t = 0.4. Panel (b), the implicit Euler method: the values rise close to the curve, with h = 0.3 in one step and with h = 0.1 in two steps, and then follow it closely, with no swings."
+   },
+   "c1-osm-local-global": {
+    "file": "osm-local-global",
+    "en": "A plot of y against t from 0 to 1. The accent curve is the solution e^t from 1 to 2.72. The black broken line joins the five Euler points, from (0, 1) to (1, 2.44). From each Euler point a grey dashed curve, the exact solution through that point, runs on to t = 1, so the curves fan out between 2.44 and 2.72. Short vertical bars mark the jump from each curve down to the next Euler point; at t = 1 the gaps between the ends of the curves are these jumps after they have grown."
+   },
+   "c1-osm-opening": {
+    "file": "osm-opening",
+    "en": "A plot of the error at t = 1 against the step h, both on scales of powers of ten, h from 10^-4 to 1 and the error from 10^-16 to 1. Three falling lines: Euler's method with slope 1, from 0.47 at h = 1/2 to 3 x 10^-4 at h = 1/4096; Heun's method with slope 2, down to 3 x 10^-8; and the classical Runge-Kutta method with slope 4, from 10^-3 down to 10^-14 at h = 1/1024, where rounding stops it."
+   },
+   "c1-osm-order-check": {
+    "file": "osm-order-check",
+    "en": "A plot of the error at t = 2 against the step h from 0.006 to 0.2, both on scales of powers of ten. Four groups of falling lines. Euler's method and the implicit Euler method lie on top of each other with slope 1, from 0.15 to 5 x 10^-3. Heun's method and the trapezoidal method lie close together with slope 2, from 0.02 to 10^-5. Heun's method of order 3 falls with slope 3 to 3 x 10^-9, and the classical Runge-Kutta method with slope 4 to 2 x 10^-11. Each line is marked with its measured order: 1.00, 1.00, 2.00, 2.00, 2.96 and 4.00."
+   },
+   "c1-osm-pendulum": {
+    "file": "osm-pendulum",
+    "en": "The phase plane of the pendulum, angle y1 across from -3 to 3 and velocity y2 up from -2.2 to 2.2. Grey closed curves are level curves of the energy. The accent curve of the Runge-Kutta method lies on the level curve through (1, 0) for all 20 time units. The black curve of Euler's method starts at the same point and spirals outward over the level curves, reaching an angle of about 2.2 and an energy higher by 1.2."
+   },
+   "c1-osm-rounding": {
+    "file": "osm-rounding",
+    "en": "A plot of the error against the step h from 10^-6 to 10^-1, both on scales of powers of ten, the error from 10^-16 to 10^-2. In double precision the error falls along a line of slope 4 from 10^-6 at h = 0.1 to 10^-14 at h = 10^-3, and then stays flat near 2 x 10^-14 as h shrinks further. In single precision the error falls to 5 x 10^-8 at h = 10^-2 and then rises again as h shrinks, to between 4 x 10^-4 and 2 x 10^-3 at the smallest steps: rounding has taken over."
+   },
+   "c1-osm-stages": {
+    "file": "osm-stages",
+    "en": "The direction field of y' = t - y^2 for t from 0 to 1.1 and y from 0 to 1.3, drawn as short grey strokes. The accent curve is the solution from (0, 1), which falls to about 0.83 at t = 1. Four black dots mark the points where the four slopes are taken: (0, 1), (0.5, 0.5), (0.5, 1.125) and (1, 0.23), each with a short black stroke of its slope k1 = -1, k2 = 0.25, k3 = -0.77 and k4 = 0.95. A dashed line goes from (0, 1) to the new value 0.819 at t = 1, close to the solution."
+   },
+   "c1-osm-step-sizes": {
+    "file": "osm-step-sizes",
+    "en": "A plot of the step size against t from 0 to 17, on a scale of powers of ten from 10^-4 to 1. Two curves of the same shape. The upper one, for the tolerance 10^-6, stays between 0.09 and 0.3, with shallow dips near t = 1, 6, 11 and 16 where the orbit passes nearest the earth; the lower one, for 10^-10, stays between 0.014 and 0.05. At both ends, where the orbit is close to the moon, the steps fall steeply, to 10^-3 and 1.4 x 10^-4. The 40 hollow dots of rejected steps of the upper run sit mostly just after the shallow dips and on the final steep fall."
+   },
+   "c1-osm-work": {
+    "file": "osm-work",
+    "en": "A plot of the error after one orbit against the number of evaluations of f, both on scales of powers of ten, evaluations from 100 to 2 x 10^6 and error from 10^-10 to 10. Euler's method falls slowly and stays high: its error is still 0.15 after a million evaluations. The classical Runge-Kutta method falls steeply with slope -4 from 1.8 at 512 evaluations to 3.5 x 10^-10 at 130,000. The Dormand-Prince pair lies left of it: it reaches the same errors with about ten times fewer evaluations, down to 1.5 x 10^-9 at 3,500 evaluations."
+   },
+   "c1-qdr-adaptive": {
+    "file": "qdr-adaptive",
+    "en": "Above, the graph of log10 f over [0, 1]: a sharp peak at x = 0.3 reaching 10^4, and low values near 1 elsewhere. Below, the 84 intervals of adaptive Simpson as short vertical ticks on a line: they are packed tightly around 0.3 and far apart elsewhere, the longest a quarter of the interval."
+   },
+   "c1-qdr-bernoulli": {
+    "file": "qdr-bernoulli",
+    "en": "Four curves over x from 0 to 1. B_1 is the line from -1/2 to 1/2. B_2 is a parabola with value 1/6 at both ends and -1/12 in the middle. B_3 is a small S shape through 0 at 0, 1/2 and 1. B_4 (accent) is a flat W shape with value -1/30 at both ends."
+   },
+   "c1-qdr-dimension": {
+    "file": "qdr-dimension",
+    "en": "A plot of the number of nodes against the dimension d from 1 to 10, the number on a scale of powers of ten. Three straight lines of dots rise from 3, 5 and 10 at d = 1 to 3^10, 5^10 and 10^10 at d = 10. A dashed horizontal line at 10^9 marks a billion values; the line for m = 10 crosses it at d = 9."
+   },
+   "c1-qdr-gauss-nodes": {
+    "file": "qdr-gauss-nodes",
+    "en": "Nine rows of dots on copies of the interval [-1, 1], for n = 2 at the top to n = 10 at the bottom. Row n has n dots, placed symmetrically, closer together near the ends than in the middle. The row for n = 5 is in the accent colour."
+   },
+   "c1-qdr-gauss-vs-cc": {
+    "file": "qdr-gauss-vs-cc",
+    "en": "Three panels of the error against the number of points N, from 0 to 65, on scales of powers of ten. Black dots are Gauss and accent hollow dots Clenshaw-Curtis. (a) For e^x both fall steeply to 10^-16, Gauss by N = 7 and Clenshaw-Curtis by N = 13. (b) For 1/(1 + 16 x^2) the two sets of dots fall together along a straight line to about 10^-13. (c) For |x|^3 the two sets fall together, slowly, to about 10^-7."
+   },
+   "c1-qdr-newton-cotes-weights": {
+    "file": "qdr-newton-cotes-weights",
+    "en": "Eleven rows, one for each n from 2 at the top to 12 at the bottom. In each row, n + 1 vertical bars stand at the equally spaced nodes across [0, 1], with heights equal to the weights. For small n all bars point up. From n = 8 on, some bars point down (accent), and the bars for n = 12 are much longer than the others, up and down."
+   },
+   "c1-qdr-opening": {
+    "file": "qdr-opening",
+    "en": "A plot of the error against the step h, both on scales of powers of ten, h from 10^-16 on the left to 1 on the right. The forward difference (black) and the central difference (dashed) form V shapes: going left from h = 1 their errors fall along straight lines, reach a bottom near h = 10^-8 and h = 10^-5, and rise again to about 1 at h = 10^-16. The complex step (accent) falls with the central difference down to 10^-16 and stays there for all smaller h."
+   },
+   "c1-qdr-peano-kernels": {
+    "file": "qdr-peano-kernels",
+    "en": "Two panels. (a) Over t from 0 to 1, the trapezoidal kernel is a parabola below the axis, zero at both ends and lowest, -1/8, at t = 1/2. (b) Over t from -1 to 1, the Simpson kernel is a bell shape below the axis, zero at both ends and lowest, -1/72, at t = 0. Both kernels keep one sign."
+   },
+   "c1-qdr-romberg": {
+    "file": "qdr-romberg",
+    "en": "A plot of the error against the row k of the Romberg table, k = 0 to 6, on a scale of powers of ten. Each column of the table is a line of dots starting at its own row: column 0 (black) falls slowly, and each later column falls more steeply, until the lines reach the rounding level near 10^-16 by row 5."
+   },
+   "c1-qdr-singular": {
+    "file": "qdr-singular",
+    "en": "A plot of the error against the number of nodes n from 2 to 128, both on scales of powers of ten. The black dots for x^(-1/2) cos x fall along a straight line of slope -1, from 0.35 to about 0.007. The accent dots after the change of variable fall steeply to 10^-14 at n = 8 and stay at the rounding level."
+   },
+   "c1-qdr-spike-miss": {
+    "file": "qdr-spike-miss",
+    "en": "The graph of f over [0, 1]: zero everywhere except a narrow spike of height 1 at x = 0.3. Five accent dots on the x axis at 0, 1/4, 1/2, 3/4 and 1 mark the points where the program looks; none of them is near the spike."
+   },
+   "c1-qdr-trapezoid-periodic": {
+    "file": "qdr-trapezoid-periodic",
+    "en": "A plot of the error against the number of panels n from 0 to 64, on a scale of powers of ten from 10^-16 to 1. The accent dots for the full period fall steeply, reach the rounding level near 10^-15 at n = 16 and stay there. The black dots for the interval [0, pi/2] fall slowly along a gentle curve, from 10^-2 to about 10^-5."
+   },
+   "c1-stf-adams-regions": {
+    "file": "stf-adams-regions",
+    "en": "Two panels in the complex plane. Panel (a) shows four closed curves for AB1 to AB4. AB1 is the circle of radius 1 about -1. AB2 reaches -1 and 0.8 up. AB3 reaches -0.55 and has two small lobes that cross the imaginary axis near plus or minus 0.7i. AB4 reaches -0.3 and 0.42 up. The regions shrink as the order goes up. Panel (b), on a scale about three times larger, shows AM3 reaching -6 and 3.2 up, AM4 reaching -3 and 1.9 up, and AM5 reaching -1.84 and 1.5 up."
+   },
+   "c1-stf-barrier-proof": {
+    "file": "stf-barrier-proof",
+    "en": "Two panels. Panel (a), the zeta plane from -3.3 to 3.3 with no tick marks: the unit circle in accent colour, three grey circles of radius 1.5, 2 and 3 about 0, and the outside of the unit circle shaded. Points A at -1, B at i, C at -i, D at 2 and E at -2. Panel (b), the w plane: the imaginary axis drawn in accent colour, the right half plane shaded, and three grey circles inside it: the image of radius 3 is a small circle about 1.25, the image of radius 2 a circle about 1.67 of radius 1.33, and the image of radius 1.5 a larger circle about 2.6 of radius 2.4. All three pass around the point 1, the image of infinity. A is at 0, B at -i, C at i, D at 3 and E at 1/3."
+   },
+   "c1-stf-bdf-regions": {
+    "file": "stf-bdf-regions",
+    "en": "Six panels in two rows, BDF1 to BDF6, each a part of the complex plane with the stable region shaded and a white set on the right where the method is not stable. For BDF1 the white set is the disc of radius 1 about 1, and for BDF2 it is an oval through 0 and 4; both stay in the right half plane. From BDF3 on the white set grows (it reaches 6.67, 10.67, 17.07 and 27.73 on the real axis) and bulges into the left half plane near the imaginary axis. Dashed rays from 0 mark the angle alpha: 86.03 degrees for BDF3, 73.35 for BDF4, 51.84 for BDF5 and 17.84 for BDF6."
+   },
+   "c1-stf-boundary-locus": {
+    "file": "stf-boundary-locus",
+    "en": "Two panels. Panel (a) is the unit circle in the zeta plane with six points marked at the angles 0, pi/3, 2pi/3, pi, 4pi/3 and 5pi/3. Panel (b) is the z plane from -1.4 to 0.4 across. The image of the circle is a closed curve shaped like a bean through 0 and -1, about 1.5 high, and the shaded region of absolute stability is its inside. The six marked points appear on the curve with the same labels: 0 goes to 0 and pi goes to -1."
+   },
+   "c1-stf-eigenvalues": {
+    "file": "stf-eigenvalues",
+    "en": "Two panels. Panel (a) shows the RK4 region, shaded grey, for real parts from -4 to 0.5. Twenty blue dots just above the real axis run from near 0 to -2.63, all inside the region. Twenty orange dots just below the axis run from near 0 to -3.51; the six on the far left lie outside the region, past -2.79. Panel (b) plots the largest value of the solution against t from 0 to 0.1 on a scale of powers of ten. The blue run with h = 0.0015 stays near 1 and falls to 0.47. The orange run with h = 0.002 climbs like a straight line to about 10^18."
+   },
+   "c1-stf-implicit-regions": {
+    "file": "stf-implicit-regions",
+    "en": "Four panels of the complex plane, each from -3 to 7 across. Implicit Euler: everything is shaded except the disc of radius 1 about 1. The trapezoidal rule and the two-stage Gauss method: the left half plane is shaded and the right half plane is white, with the boundary on the imaginary axis. The two-stage Radau IIA method: everything is shaded except a white oval in the right half plane that touches 0, reaches 6 on the real axis and 3.9 up, with the two poles 2 plus or minus i root 2 marked inside it."
+   },
+   "c1-stf-l-stability": {
+    "file": "stf-l-stability",
+    "en": "A plot of the size of R(-x) against x from 0.1 to 10^4, both on scales of powers of ten, with the grey dashed curve e^{-x} that drops out of the plot before x = 20. The trapezoid curve dips to zero at x = 2 and then climbs back to 1. The Gauss curve dips to about 0.07 near x = 3.5 and climbs back to 1. The implicit Euler curve falls like a straight line of slope -1 to 10^-4. The Radau IIA curve falls below it at first, rises above it near x = 10, and then runs parallel to it, ending at 3 x 10^-4."
+   },
+   "c1-stf-opening": {
+    "file": "stf-opening",
+    "en": "A plot of the number of steps against lambda from 1 to 10^4, both on scales of powers of ten. The Dormand-Prince line rises from 36 steps at lambda = 1 to 30217 at lambda = 10^4, close to a straight line of slope 1 after lambda = 100. The Radau IIA line stays between 8 and 22 steps."
+   },
+   "c1-stf-order-star": {
+    "file": "stf-order-star",
+    "en": "Two panels of the complex plane from -4 to 4 each way, with the set where |R(z)| > |e^z| shaded. Panel (a), the trapezoidal rule: the left half plane is shaded except one white petal along the negative real axis from 0 to -2.4, and the right half plane is white except one shaded petal along the positive real axis from 0 to 2.4, around the pole 2. With the four quarter parts, six sectors meet at 0. The imaginary axis is the border, and nothing shaded crosses it. Panel (b), RK4: the plane is shaded except a white sector that opens to the right and four white petals at 0, two near the imaginary axis reaching about 2.8 up and down and two smaller ones to the left. Ten sectors meet at 0, and the shaded set crosses the imaginary axis above 2.8 and below -2.8."
+   },
+   "c1-stf-rk-regions": {
+    "file": "stf-rk-regions",
+    "en": "The complex plane from -4 to 1.5 across and -4 to 4 up, with five closed curves around the left half. Each of the first four lies inside the next. The Euler curve is the circle of radius 1 about -1. The Heun curve is an oval through -2 that reaches 1.75 up. The RK3 curve reaches -2.51 on the real axis and crosses the imaginary axis at 1.73. The RK4 curve reaches -2.79 and crosses the imaginary axis at 2.83. The shaded Dormand-Prince region contains the first three but not all of the RK4 region; it reaches -3.31 and 3.09 up, and it has two small shaded islands in the right half plane near 0.95 plus or minus 3.6i."
+   },
+   "c1-stf-robertson": {
+    "file": "stf-robertson",
+    "en": "Two panels. Panel (a) shows the three concentrations against t from 10^-5 to 10^5 on a scale of powers of ten. y1 starts at 1, stays near 1 until t = 1 and falls to 0.02 at t = 10^5. y3 does the opposite and rises to 0.98. y2, drawn 10^4 times larger, rises to 0.36 by t = 10^-2, stays there until t = 0.1 and then falls slowly. Panel (b) shows the step size against t on [10^-6, 40], both on powers of ten. The 23 Radau dots climb from 10^-6 to about 15. The Dormand-Prince line, 36141 steps, climbs with them to about 10^-3 near t = 10^-2 and then stays between 10^-3 and 2 x 10^-3 to the end, with small jags."
+   },
+   "c1-tgi-aliasing": {
+    "file": "tgi-aliasing",
+    "en": "A plot over x from 0 to 2 pi. The slow wave cos x makes one swing, and the fast wave cos 9x, in the accent colour, makes nine. Eight dots at the points 2 pi j/8 lie on both curves: at these points the two waves have the same values."
+   },
+   "c1-tgi-bit-reversal": {
+    "file": "tgi-bit-reversal",
+    "en": "Two rows of sixteen labels, each an index from 0 to 15 with its four bits, as 3 = 0011. Lines join each index in the top row to its bit reversal in the bottom row: 1 = 0001 goes to 8 = 1000, 3 = 0011 to 12 = 1100, and so on. The four indices 0, 6, 9 and 15 are joined to themselves by straight vertical lines in the accent colour."
+   },
+   "c1-tgi-butterfly": {
+    "file": "tgi-butterfly",
+    "en": "A diagram with four columns of eight dots. The left column is labelled f_0, f_4, f_2, f_6, f_1, f_5, f_3, f_7 from top to bottom, and the right column F_0 to F_7. Between each pair of columns, crossing lines join pairs of rows: neighbours in stage 1, rows two apart in stage 2 and rows four apart in stage 3. One butterfly of stage 3, joining rows 1 and 5 with the factor w_8^1, is drawn in the accent colour."
+   },
+   "c1-tgi-chebyshev": {
+    "file": "tgi-chebyshev",
+    "en": "The upper half of the unit circle over the interval from -1 to 1. Nine dots on the arc are spaced at equal angles of pi/8. From each dot a dashed vertical line drops to a dot on the interval, in the accent colour. The dots on the interval are close together near -1 and 1 and far apart near 0."
+   },
+   "c1-tgi-coefficients": {
+    "file": "tgi-coefficients",
+    "en": "A plot of the size of the coefficients against k from 0 to 32 on a scale of powers of ten from 10^-17 to 1. The black dots for e^{sin x} fall faster and faster and reach the rounding level of 10^-16 by k = 14, then scatter there. The accent dots for 1/(2 - cos x) fall along a straight line, a factor 0.27 per step, and reach 10^-16 near k = 28. The hollow dots for |sin x| fall slowly, like 1/k^2, to about 10^-3."
+   },
+   "c1-tgi-convergence": {
+    "file": "tgi-convergence",
+    "en": "A plot of the largest error against N from 0 to 64 on a scale of powers of ten from 10^-16 to 1. The accent dots for 1/(2 - cos x) fall along a straight line, following the dashed line (2 - sqrt 3)^{N/2}, to the rounding level near 10^-15 at N = 52 and stay there. The black dots for |sin x| fall slowly, like 1/N, from 0.1 to about 0.01."
+   },
+   "c1-tgi-convolution": {
+    "file": "tgi-convolution",
+    "en": "Three stem plots against the index j. (a) The signal: zeros up to j = 9 and ones from j = 10 to 15, with the kernel of four values 1/4 in the accent colour at j = 0 to 3. (b) The circular convolution of length 16: a ramp up from j = 10 to 13 at height 1, and at j = 0, 1, 2 the values 3/4, 1/2, 1/4 that wrapped around from the end. (c) The linear convolution of length 19: the same ramp, and the tail 3/4, 1/2, 1/4 at j = 16, 17, 18 where it belongs."
+   },
+   "c1-tgi-cost": {
+    "file": "tgi-cost",
+    "en": "A plot against N from 2 to about 2 million on scales of powers of ten. The black line of slope 2 for the direct sum, N^2, rises to 4 times 10^12. The accent line for the FFT, (N/2) log2 N, rises with slope a little above 1 to about 2 times 10^7. At N = 1024 the two are 10^6 and 5120."
+   },
+   "c1-tgi-opening": {
+    "file": "tgi-opening",
+    "en": "Two plots side by side over x from 0 to 2 pi of the function exp(sin 2x), which has two humps reaching e and two dips to 1/e. (a) Eight sample dots and the interpolant in the accent colour, which follows the function closely but misses it by up to 0.08 near the tops. (b) Sixteen sample dots; the interpolant and the function cannot be told apart."
+   },
+   "c1-tgi-rounding": {
+    "file": "tgi-rounding",
+    "en": "A plot of the measured error, in units of u, against N from 4 to 65536, both on scales of powers of ten. The accent dots of the FFT rise slowly from about 1 to about 4, like log N. The black dots of the direct sum rise from about 1 to 14 at N = 4096, along a line of slope near one half."
+   },
+   "c1-tgi-spectral": {
+    "file": "tgi-spectral",
+    "en": "A plot of the largest error of the derivative against N from 4 to 64, both on scales of powers of ten. The two finite difference errors fall along straight lines, of slope -2 (black) and -4 (black, dashed). The accent dots of the spectral derivative fall faster and faster and reach the rounding level of 10^-14 at N = 32, where the second-order difference still has an error of 0.03."
+   }
+  },
   "glossario": "Libro universitario di matematica applicata. numerical analysis = analisi numerica; floating point = virgola mobile; rounding error = errore di arrotondamento; truncation error = errore di troncamento; machine epsilon = precisione di macchina; condition number = numero di condizionamento; stable = stabile; backward error = errore all'indietro; root finding = ricerca degli zeri; bisection = bisezione; Newton's method = metodo di Newton; fixed point = punto fisso; interpolation = interpolazione; spline = spline; quadrature = quadratura; step size = passo; LU factorization = fattorizzazione LU; pivoting = pivoting; QR factorization = fattorizzazione QR; iterative method = metodo iterativo; conjugate gradient = gradiente coniugato; sparse matrix = matrice sparsa; eigenvalue = autovalore; singular value = valore singolare; optimization = ottimizzazione; objective function = funzione obiettivo; constraint = vincolo; feasible = ammissibile; convex = convesso; linear programming = programmazione lineare; simplex method = metodo del simplesso; duality = dualità; gradient descent = discesa del gradiente; Lagrange multiplier = moltiplicatore di Lagrange; data set = insieme di dati; training/test set = insieme di addestramento/di prova; overfitting = sovradattamento; cross-validation = validazione incrociata; clustering = raggruppamento; principal component = componente principale; signal = segnale; sampling = campionamento; aliasing = aliasing; filter = filtro; convolution = convoluzione; frequency = frequenza; bandwidth = larghezza di banda; wavelet = wavelet; force = forza; momentum = quantità di moto; angular momentum = momento angolare; torque = momento della forza; kinetic/potential energy = energia cinetica/potenziale; work = lavoro; generalized coordinates = coordinate generalizzate; rigid body = corpo rigido; inertia tensor = tensore d'inerzia; encryption/decryption = cifratura/decifratura; plaintext/ciphertext = testo in chiaro/testo cifrato; public/private key = chiave pubblica/privata; key exchange = scambio di chiavi; digital signature = firma digitale; hash function = funzione hash; block/stream cipher = cifrario a blocchi/a flusso; adversary = avversario; discrete logarithm = logaritmo discreto; pitfall = Attenzione."
  },
  "C3-numerical-linear-algebra": {
@@ -30992,7 +31521,492 @@
    "C5-data-analysis/99-back/01-c5-answers.md",
    "C5-data-analysis/99-back/02-c5-where-next.md"
   ],
-  "alt": {},
+  "alt": {
+   "c5-clf-bayes": {
+    "file": "clf-bayes",
+    "en": "Two bell curves on a line from -3.5 to 5.5: a tall one centred at 0 and a lower one centred at 2. They cross at a dashed vertical line at 1.4236. The area under the lower of the two curves at each point is shaded, a thin region on both sides of the line. Below the axis, short ticks mark 158 points of class 0; above it, ticks mark 42 points of class 1."
+   },
+   "c5-clf-digits-confusion": {
+    "file": "clf-digits-confusion",
+    "en": "A ten by ten table with the true digits 0 to 9 down the left and the predicted digits 0 to 9 across the top. The diagonal cells are dark and hold the counts of right calls, from 47 to 64. Most other cells are empty. The off-diagonal cells with errors are shaded and hold small counts; the largest are 4 in row 5, column 9 and 3 in row 8, column 1."
+   },
+   "c5-clf-fisher": {
+    "file": "clf-fisher",
+    "en": "A scatter plot of 342 penguins on two axes. The Gentoo crosses form a cloud on the far left around (-5, 0). The Adelie filled dots lie on the right around (3, -1), and the Chinstrap hollow dots above them around (2, 3). Four points near the border of the Adelie and Chinstrap clouds are circled."
+   },
+   "c5-clf-knn": {
+    "file": "clf-knn",
+    "en": "Three square panels of the same 200 points, filled dots in the lower left and hollow dots in the upper right. In each, a shaded area marks where the rule says class 1, and a dashed diagonal line marks the Bayes boundary. For k = 1 the shaded area has a ragged edge with islands around single points. For k = 5 the edge is smoother, and for k = 25 it lies close to the dashed line."
+   },
+   "c5-clf-lda-qda": {
+    "file": "clf-lda-qda",
+    "en": "A scatter plot of 200 points: filled dots of class 0 in a round cloud around the origin and hollow dots of class 1 in a long cloud tilted up to the right around (2, 1). A straight line and a curved line both run between the clouds. The curve bends around the round cloud."
+   },
+   "c5-clf-logistic": {
+    "file": "clf-logistic",
+    "en": "An S-shaped curve rising from 0 on the left to 1 on the right, crossing 0.5 at eta = 0 on the vertical axis. Short ticks along the bottom at height 0 mark the benign test tumours, mostly left of 0, and ticks along the top at height 1 mark the malignant ones, mostly right of 0. Nine benign ticks lie right of the axis and three malignant ticks left of it."
+   },
+   "c5-clf-newton": {
+    "file": "clf-newton",
+    "en": "A plot on log scales of the error against the number of steps plus one, from 1 to 100001. The dots of IRLS fall slowly at first and then plunge: 223 at the start, then below 10 to the -9 after 8 steps. The line of gradient ascent starts at the same point and falls slowly, to 23 after 10 steps, 5.81 after 100 and 0.090 after 100000."
+   },
+   "c5-clf-opening": {
+    "file": "clf-opening",
+    "en": "A scatter plot of 569 tumours, mean radius from 7 to 28 across and mean concave points from 0 to 0.2 up. The hollow benign dots crowd the lower left. The filled malignant dots spread to the upper right. A dashed horizontal line at 0.04846 separates most of them; a few dots of each kind lie on the wrong side."
+   },
+   "c5-clf-roc": {
+    "file": "clf-roc",
+    "en": "Four step curves in the corner of the ROC square with the false positive rate from 0 to 0.4 across and the sensitivity from 0.6 to 1 up. All four climb close to the left edge and reach 0.9 before a false positive rate of 0.1. A dot on each curve marks the rule with the threshold one half: LDA at the lowest false positive rate, the logistic model at the highest."
+   },
+   "c5-clf-separation": {
+    "file": "clf-separation",
+    "en": "Two panels. Left: 20 filled dots around the origin and 20 hollow dots around (2, 2), with a straight line between them that no point crosses. Right: a curve of the log-likelihood against t from 0 to 8, rising steeply from -27.73 and flattening below 0."
+   },
+   "c5-dmx-concentration": {
+    "file": "dmx-concentration",
+    "en": "A falling curve on log-log axes, dimension from 2 to 1000 across and the ratio of the largest to the smallest distance from 1 to 100 up, with a shaded band around it. The ratio is about 16 at dimension 2, 2.6 at 10, 1.3 at 100 and 1.09 at 1000, and the band narrows as it falls."
+   },
+   "c5-dmx-correlation": {
+    "file": "dmx-correlation",
+    "en": "An 11 by 11 grid of coloured cells for the correlations of the wine measurements, with the names on the left and the numbers 1 to 11 on top. The diagonal is dark blue. Most other cells are pale. The darkest are fixed acidity with citric acid and with density, 0.67, free with total sulfur dioxide, 0.67, and fixed acidity with pH, -0.68, in orange."
+   },
+   "c5-dmx-mahalanobis": {
+    "file": "dmx-mahalanobis",
+    "en": "A scatter plot of 221 points in standardized units, falling from upper left to lower right. Around the origin are two dashed circles of radius 1 and 2, and two tilted ellipses for Mahalanobis distance 1 and 2, long along the falling diagonal. Point A, at the upper right, is on the outer circle but far outside the ellipses. Point B, at the lower right, is on the same circle and inside the outer ellipse."
+   },
+   "c5-dmx-missing": {
+    "file": "dmx-missing",
+    "en": "A scatter plot of cars with weight from 1600 to 5100 pounds across and horsepower from 46 to 230 up. The grey points rise from light, weak cars to heavy, strong cars. Six accent points sit on a dashed horizontal line at 104.5, at weights from 1835 to 3035. The three lightest, at 1835, 2046 and 2320 pounds, lie above every grey car within 100 pounds of their weight, except one car near 2320 pounds. The other three lie inside the grey cloud."
+   },
+   "c5-dmx-opening": {
+    "file": "dmx-opening",
+    "en": "A scatter plot of 342 points with bill length from 32 to 60 mm across and flipper length from 172 to 231 mm up. Three groups appear. Adelie birds, filled dots, sit at short bills and short flippers. Chinstrap birds, hollow dots, have long bills and short flippers. Gentoo birds, crosses, have long bills and long flippers."
+   },
+   "c5-dmx-parallel": {
+    "file": "dmx-parallel",
+    "en": "Four vertical axes for sepal length, sepal width, petal length and petal width, each from its least to its largest value. 150 broken lines cross them. The setosa lines, solid, run low on the two petal axes and high on sepal width. The versicolor and virginica lines, dashed and dotted, run high on the petal axes and overlap each other."
+   },
+   "c5-dmx-scaling": {
+    "file": "dmx-scaling",
+    "en": "Two bar charts of the four entries of the first principal direction, for bill length, bill depth, flipper length and body mass. Left, raw data: the bar for body mass reaches 1.00 and the other three are near 0. Right, standardized data: the bars are 0.46, -0.40, 0.58 and 0.55."
+   },
+   "c5-dmx-scatter-matrix": {
+    "file": "dmx-scatter-matrix",
+    "en": "A 4 by 4 grid of cells for bill length, bill depth, flipper length and body mass. The diagonal cells name the variables and their ranges. The six cells below the diagonal are scatter plots of the 342 birds with a dot, a triangle or a square for the species. The six cells above give the correlations, from -0.58 to 0.87. Flipper length and body mass lie close to a line."
+   },
+   "c5-dmx-table": {
+    "file": "dmx-table",
+    "en": "A table with four columns headed bill length, bill depth, flipper and body mass, and five rows of numbers, the first five complete birds, then a row of dots and the word 342 rows. Row 2 is shaded and marked one bird. The column flipper is shaded and marked one variable."
+   },
+   "c5-dmx-whitening": {
+    "file": "dmx-whitening",
+    "en": "Two scatter plots. Left, the eruptions with wait from 43 to 108 minutes across and duration from 0.8 to 5.5 minutes up: short waits come with long durations, and a tilted ellipse surrounds most points. Right, the whitened points form a round cloud around the origin inside a circle of radius 2."
+   },
+   "c5-eym-cities": {
+    "file": "eym-cities",
+    "en": "Left: twenty labelled dots, a flat map of the cities. Europe, Africa and Moscow crowd at the top, with London close to Lagos. Asia runs down the right side to Sydney and Auckland at the bottom right. The Americas lie on the left, from New York down to Lima and Sao Paulo. Right: 190 dots of distance in the plane against distance on the sphere, from 0 to 19000 km. Many lie near the diagonal line, but some fall far below it."
+   },
+   "c5-eym-gauge": {
+    "file": "eym-gauge",
+    "en": "Three closed curves around the origin of the plane. The square with corners at plus and minus 1 is the ball of the max norm. The circle of radius 1 inside it is the ball of the 2-norm. The diamond with corners on the axes at distance 1 is the ball of the 1-norm. A shaded box from minus y to y, with y = (0.8, 0.6) on the circle, lies inside the circle and touches it at its four corners."
+   },
+   "c5-eym-mean-loadings": {
+    "file": "eym-mean-loadings",
+    "en": "Seven small grey squares of 8 by 8 cells. The first is the mean digit, a blurred dark ring with a lighter centre, wider at the top. The other six are the loadings, mid-grey on average with darker and lighter patches. The first loading is dark at the left of the lower middle, and light at the top and bottom of the centre columns and at the upper right. The second is a dark vertical bar in the two middle columns, light at the lower right and in the column left of the bar. The later ones show finer patterns of patches."
+   },
+   "c5-eym-opening": {
+    "file": "eym-opening",
+    "en": "A scatter plot of 1797 small squares and triangles in five colours, the first score across from -30 to 30 and the second score up from -30 to 28. Each digit forms a cloud marked by its numeral in large black type. The zeros sit at the bottom, the sixes at the lower right and the fours at the right. The ones and sevens sit at the top, the twos and threes at the left and the nines at the lower left. The fives and eights lie in the middle and overlap other digits."
+   },
+   "c5-eym-outlier": {
+    "file": "eym-outlier",
+    "en": "A scatter plot of 50 grey dots in a thin cloud along a line rising at about 30 degrees, and one accent dot far below at (2, -12). A solid line through the cloud at 33 degrees is the first direction without the outlier. A dashed line at 56 degrees, turned toward the outlier, is the first direction with it."
+   },
+   "c5-eym-penguins": {
+    "file": "eym-penguins",
+    "en": "A scatter plot of 342 birds in three groups: Adelie filled dots on the left, Chinstrap hollow dots above the middle, Gentoo crosses on the right. Four arrows start at the origin. Flipper length and body mass point right, along the first axis, and share one label. Bill length points up and to the right. Bill depth points up and to the left. The Gentoo birds lie in the direction of flipper and mass, away from bill depth."
+   },
+   "c5-eym-reconstruction": {
+    "file": "eym-reconstruction",
+    "en": "Six grey squares of 8 by 8 cells. The first is a handwritten zero, a dark oval ring. The next five are its reconstructions from 1, 2, 5, 10 and 20 components. With 1 component the picture is close to the blurred mean digit. With 2 the ring appears, with 5 and 10 its shape sharpens, and with 20 it is close to the zero."
+   },
+   "c5-eym-scree": {
+    "file": "eym-scree",
+    "en": "A plot of 30 accent dots, the variances of the digit components against their number. They fall fast from 179 to 59 over the first six and then slowly to about 5. A grey dashed curve, the parallel analysis curve, falls slowly from 47 to about 19 and crosses the dots between components 9 and 10. A grey horizontal line at 18.8, Kaiser's line, crosses them between components 14 and 15."
+   },
+   "c5-eym-stability": {
+    "file": "eym-stability",
+    "en": "Two panels, each with 200 thin line segments through the origin. On the left, with the variances 4 and 1, the segments form a narrow fan around the horizontal axis, all within 15 degrees of it. On the right, with the variances 1.2 and 1, the segments point in all directions, though more of them lie near the horizontal."
+   },
+   "c5-eym-tail": {
+    "file": "eym-tail",
+    "en": "A plot of two falling curves against k from 0 to 40, each with dots on it. The upper curve, the Frobenius error, starts at 1469 and falls to about 160. The lower curve, the 2-norm error, starts at 567 and falls to about 64. Every dot, an error computed from the matrix, lies on its curve, the tail of the singular values."
+   },
+   "c5-front-chapter-graph": {
+    "file": "front-chapter-graph",
+    "en": "Four rounded boxes, one for each part of the book, with the numbers and short titles of its chapters. Part I, Data and linear models, with Chapters 1 to 4, is a wide shaded band along the bottom, under the other three parts. Above the middle of the band is Part II, Prediction, with Chapters 5 and 6. In the top row, Part III, Clustering, with Chapters 7 to 9, is on the left, and Part IV, High dimensions, with Chapters 10 to 12, is on the right. Two arrows go straight up from Part II, one to Part III and one to Part IV."
+   },
+   "c5-gmm-bic": {
+    "file": "gmm-bic",
+    "en": "Two small plots of BIC against the number of components k from 1 to 5. Left, Old Faithful: BIC falls steeply from 2410 at k = 1 to 2152 at k = 2, then slowly to its least value 2112 at k = 4, ringed, and rises to 2125 at k = 5. Right, penguins: BIC falls from 3114 at k = 1 to 2583 at k = 2 and to its least value 2550 at k = 3, ringed, then rises to 2588 and 2637."
+   },
+   "c5-gmm-convergence": {
+    "file": "gmm-convergence",
+    "en": "Two plots of the gap to the final log-likelihood on a log scale against the step. Left, for two groups 4 apart: the gap falls along a straight line from about 100 to 10 to the minus 12 in 50 steps, and crosses the dotted level 10 to the minus 6 at step 26. Right, for two groups 1.5 apart: after a fall in the first step the gap stays near 0.2 for some hundred steps, then falls along a nearly flat straight line and crosses 10 to the minus 6 only at step 2288, of 3382."
+   },
+   "c5-gmm-elbo": {
+    "file": "gmm-elbo",
+    "en": "Two curves against the second mean from 30 to 90. The solid curve, the log-likelihood, rises to a broad top near 65 and falls again. The dashed curve, the lower bound, is a narrower hill that lies below the solid curve everywhere and touches it at 50, the start. The top of the dashed hill is at 58.81, and a dotted line goes up from it to the solid curve, at -1232.45, higher than the start at -1268.08."
+   },
+   "c5-gmm-hard": {
+    "file": "gmm-hard",
+    "en": "Three scatter plots of the same 120 simulated points in two round groups, left and right. In the first, with sigma = 2, every point has a mixed colour and the two crosses, the means, sit close together near the middle. In the second, with sigma = 0.5, the groups are blue and orange and only a few points between them have mixed colours; the means sit in the two groups. In the third, with sigma = 0.1, every point is clearly blue or orange, as in Lloyd's algorithm."
+   },
+   "c5-gmm-missing": {
+    "file": "gmm-missing",
+    "en": "A scatter plot of horsepower against weight for 392 cars, rising from lower left to upper right, with a straight line through the cloud. Six cars without a horsepower, at weights from about 1800 to 3000 pounds, are drawn twice: as hollow dots on a level of 104.47, and as filled dots on the line, five of them lower. A vertical bar of about 19 above and below each filled dot shows the spread of horsepower at that weight."
+   },
+   "c5-gmm-opening": {
+    "file": "gmm-opening",
+    "en": "A histogram of 299 waits between 40 and 112 minutes in bins of 4 minutes. It has two humps: a smaller one near 54 minutes and a larger one near 80 minutes, with few waits near 65. A solid curve follows both humps. Two dashed curves under it are the two normal parts. A dotted single bell curve with its top near 72 minutes is too low at both humps and too high in the dip between them."
+   },
+   "c5-gmm-penguins": {
+    "file": "gmm-penguins",
+    "en": "A scatter plot of the 342 penguins, bill length across and bill depth up, in three clouds: short and deep bills at the left with filled dots, long and deep bills at the upper right with hollow dots, and long shallow bills at the lower right with crosses. Five rings mark the birds whose cluster is not their species, and eight squares mark the uncertain birds. All of them lie where the dots and the hollow dots meet, at bill lengths of about 41 to 46 mm. A dashed ellipse in the colour of each cluster surrounds its cloud."
+   },
+   "c5-gmm-responsibilities": {
+    "file": "gmm-responsibilities",
+    "en": "Two scatter plots of the 221 eruptions, wait across and duration up, each with two ellipses. Left, the best fit: a small blue ellipse holds the short eruptions at long waits, lower right, and a long orange ellipse tilted down to the right holds the long eruptions; every point is clearly blue or clearly orange. Right, the local maximum: a tall blue ellipse holds all the waits above about 70 minutes, short and long eruptions together, and an orange ellipse holds the short waits; points near a wait of 70 have mixed colours."
+   },
+   "c5-gmm-steps": {
+    "file": "gmm-steps",
+    "en": "Four scatter plots of the same 221 eruptions, wait across and duration up, in two rows. Each shows two ellipses, one solid and one dashed, and colours each dot by its hard cluster. At the start the two ellipses are large, the same shape and cut by the frame, centred at (50, 5.45) and (70, 3.70). After 3 steps, with log-likelihood -1108.49, one ellipse near (60, 4.5) is flat and the other, near (80, 2.8), is tall. After 10 and 21 steps the second shrinks onto the short eruptions at the lower right, the first covers the long eruptions, tilted down to the right, and the log-likelihood reaches -1046.39."
+   },
+   "c5-gmm-unbounded": {
+    "file": "gmm-unbounded",
+    "en": "A curve of the log-likelihood against the standard deviation s of the second part, on a log scale from 10 to the minus 9 up to about 30. From the right the curve rises to a top, about -1211, near s = 5.9, falls to its lowest value, about -1363, near s = 0.26, then rises along a straight line as s shrinks. A dashed level line at -1157.54 marks the fitted mixture; the curve passes above it near s = 3.3 times 10 to the minus 8 and keeps rising."
+   },
+   "c5-jll-chi": {
+    "file": "jll-chi",
+    "en": "A plot against k from 2 to 400 on a logarithmic scale from 1e-10 to 2. For eps = 0.25 the exact tail, a solid line, falls from about 0.8 to about 0.0005, under its dashed bound, which falls from 1.9 to about 0.01. For eps = 0.5 the solid line falls from about 0.6 to about 3e-10 and its dashed bound from 1.8 to about 1e-7. On the log scale each bound is close to a straight line, steeper for the larger eps."
+   },
+   "c5-jll-distortion": {
+    "file": "jll-distortion",
+    "en": "A plot of the distortion against k from 10 to 400 on a logarithmic vertical scale from 0.25 to 4. The solid line of the Gaussian matrix and the dashed-dotted line of the sign matrix fall together from about 3 at k = 10 to about 0.35 at k = 400. The dashed curve of the lemma starts at 1 for k = 180 and falls to 0.47 at k = 400, above both lines. A dotted line marks the distortion 0.5 and a vertical line k = 360."
+   },
+   "c5-jll-neighbours": {
+    "file": "jll-neighbours",
+    "en": "A plot of the recall against k from 10 to 400, from 0 to 1. The line of the principal components rises fast from 0.63 at k = 10 to 0.86 at k = 40 and to 0.99 at k = 400. The line of the random projection lies below it everywhere: it rises from 0.17 at k = 10 to 0.50 at k = 40 and to 0.83 at k = 400."
+   },
+   "c5-jll-net": {
+    "file": "jll-net",
+    "en": "Two panels with the unit circle and twelve points on it, equally spaced. Left: a light disc of radius 0.5 around each point; together the discs cover the whole circle. Right: smaller discs of radius 0.25 around the points, which do not overlap, all inside a dashed circle of radius 1.25."
+   },
+   "c5-jll-opening": {
+    "file": "jll-opening",
+    "en": "Three histograms side by side, each over ratios from 0 to 3.3, with a dotted line at 1. For k = 10 the bars spread from near 0 to about 3.2 with a long right tail. For k = 40 they lie between about 0.3 and 1.8. For k = 160 they form a narrow peak around 1, between about 0.7 and 1.5."
+   },
+   "c5-jll-pca-vs-random": {
+    "file": "jll-pca-vs-random",
+    "en": "A plot of ratios against k from 40 to 400. Two solid lines for the principal components stay below 1: the largest ratio rises from 0.89 to 0.99 and the least from 0.11 to 0.71. Two dashed lines for the random projection surround 1: the largest falls from 2.4 to 1.35 and the least rises from 0.3 to 0.67."
+   },
+   "c5-jll-randomized": {
+    "file": "jll-randomized",
+    "en": "A plot of the error ratio against the oversampling p from 0 to 20, from 1 to 1.5. The dots of the 20 draws form a narrow band around the mean line, which falls from 1.24 at p = 0 to 1.03 at p = 20. The dashed bound falls from 1.5 at p = 9 to 1.24 at p = 20, well above the data."
+   },
+   "c5-jll-sketch": {
+    "file": "jll-sketch",
+    "en": "Two panels of ratios against the number m of sketch rows on a logarithmic scale. Left, the simulated problem with m from 20 to 800: the dots spread from 1.1 to 1.8 at m = 20 and close in on 1 as m grows, and the middle line falls from 1.45 to 1.01. Right, the wines with m from 25 to 400: the same picture, with the middle line falling from about 1.37 to 1.01."
+   },
+   "c5-jll-subgaussian": {
+    "file": "jll-subgaussian",
+    "en": "A plot of tail probabilities against s from 0 to 4 on a logarithmic scale from 0.0001 to 2. The dashed bound 2 exp(-s^2/2) starts at 2 and falls to about 0.0007 at s = 4. The normal tail starts at 1 and falls below the bound everywhere, and it leaves the plot near s = 3.9. The sign tail stays at 1 up to s = 1, and the uniform tail falls from 1 towards 0 on [0, 1]. Both lines end at s = 1, beyond which both tails are 0."
+   },
+   "c5-jll-subspace": {
+    "file": "jll-subspace",
+    "en": "A plot of 13 singular values against m from 20 to 800. At m = 20 they spread from about 0.3 to 1.8. The spread narrows as m grows, to between 0.87 and 1.09 at m = 800. Two dashed curves, 1 plus and 1 minus the square root of 13/m, enclose the largest and the least singular values, drawn thick, for all m but 780."
+   },
+   "c5-kmc-dendrogram": {
+    "file": "kmc-dendrogram",
+    "en": "A tree drawn upside down over 150 leaves, with the square root of the merge height going up to about 23. The last merge joins a left branch of 50 leaves, all setosa (filled dots), to a right branch of 100 leaves. A dashed line near height 6.6 cuts the right branch into two clusters: 64 leaves with 49 versicolor (hollow dots) and 15 virginica (crosses), and 36 leaves with 35 virginica and one versicolor."
+   },
+   "c5-kmc-elbow": {
+    "file": "kmc-elbow",
+    "en": "Three small plots against k from 1 to 8. Left: the within-cluster sum of squares falls from 1364 at k = 1 to 564 at k = 2 and 378 at k = 3, then slowly to 171; the bend is at k = 2 or 3. Middle: the mean silhouette is largest, 0.53, at k = 2 and falls to 0.29 at k = 8. Right: the gap statistic rises from 0.52 to a flat top near 1.58 at k = 5 to 8, with short error bars. Rings mark k = 2 in the middle plot and k = 5, the choice of the gap rule, on the right."
+   },
+   "c5-kmc-linkage": {
+    "file": "kmc-linkage",
+    "en": "Three panels of the same points: two long horizontal strips on the left and a round group on the right. Single linkage gives the lower strip, the upper strip and the round group a mark each. Complete linkage cuts both strips across into a left part and a middle part, and joins their right ends to the round group. Ward linkage cuts both strips across in the middle and keeps the round group whole."
+   },
+   "c5-kmc-lloyd": {
+    "file": "kmc-lloyd",
+    "en": "Four small panels of the same 90 points in three round groups: lower left, lower right and top. Three centres start in a column at the far left. In panel 1 the clusters cut across the groups: the crosses take the top group and part of the lower right one, and the objective is 294.04. In panels 2 and 3 the centres move out toward the groups, and the objective falls to 89.22 and 65.93. In panel 4 each centre sits in its own group and the objective is 64.14."
+   },
+   "c5-kmc-local-min": {
+    "file": "kmc-local-min",
+    "en": "Two panels of the same 100 points in four round groups at the corners of a rectangle. Left: two centres split the lower left group, one centre sits in the upper left group, and one centre sits in the empty middle of the right side, so that the two right groups form one cluster; the cost is 377.35. Right: one centre in each group, with cost 76.67."
+   },
+   "c5-kmc-mst": {
+    "file": "kmc-mst",
+    "en": "Two panels of the same 36 points in three loose groups: lower left, lower right and top. Left: a tree of 35 grey segments joins all points with short edges inside the groups and two longer edges between them. Right: the two long edges are dashed, and the three pieces that remain carry three marks: filled dots, hollow dots and crosses, one mark for each group."
+   },
+   "c5-kmc-opening": {
+    "file": "kmc-opening",
+    "en": "Two scatter plots of the same 342 penguins, bill length across and bill depth up. On the left all birds are grey dots, and two or three loose clouds show. On the right each bird has the mark of its cluster: filled dots at short bills, hollow dots at long and deep bills, crosses at long and shallow bills. Rings mark 29 birds, most of them where the filled and hollow dots meet."
+   },
+   "c5-kmc-plusplus": {
+    "file": "kmc-plusplus",
+    "en": "Two box plots on a log scale from 1 to 300, the ratio of the cost to the optimum. Random seeding: a tall box from about 31 to 92 with the median near 58, whiskers from 1 to 176, and dots spread over the whole range. k-means++: the box shrinks to a line at 1, where 94 of the 100 dots lie; six dots lie near 19 to 23."
+   },
+   "c5-kmc-rings": {
+    "file": "kmc-rings",
+    "en": "Two panels of the same points on two circles, one inside the other. Left: the two k-means clusters are the left and the right half of the plane, each with half of each circle, and two large dots mark their centres. Right: the inner circle is one cluster and the outer circle the other."
+   },
+   "c5-kmc-voronoi": {
+    "file": "kmc-voronoi",
+    "en": "A rectangle cut into three convex cells by straight borders. Each cell holds one large dot, its centre: lower left, lower right and top. The sixty points carry the mark of their cell: 20 filled dots in the lower left cell, 25 hollow dots in the right cell, 15 crosses in the top cell. A small hollow square in each cell marks the mean of its points, a little away from the centre."
+   },
+   "c5-krn-features": {
+    "file": "krn-features",
+    "en": "A bell-shaped curve falling from 1 at t = 0 to nearly 0 at t = 4, and three estimates of it. The estimate with 10 features wanders far from the curve and falls to about -0.85. The one with 100 features keeps the shape but lies 0.07 to 0.13 above the curve. The one with 1000 features lies close to it. A key at the upper right names the four lines."
+   },
+   "c5-krn-gram": {
+    "file": "krn-gram",
+    "en": "Three square grids of 40 by 40 cells, shaded from white for 0 to dark for 1, each with a dark diagonal. Left, width 0.3: only a thin band along the diagonal is dark. Middle, width 1: the top left block of the inner ring is darker than the two blocks between the rings, the bottom right block shows bands along its diagonal, and the two other blocks are pale. Right, width 3: the cells between the rings are mid dark, and the palest cells lie in the bottom right block of the outer ring."
+   },
+   "c5-krn-hinge": {
+    "file": "krn-hinge",
+    "en": "Four losses over the margin from -2 to 3. The 0-1 loss is a step from 1 down to 0 at margin 0. The hinge loss is a straight line falling to 0 at margin 1 and flat after it. The logistic loss is a smooth curve through 1 at margin 0 that tends to 0. The squared loss is a parabola with its lowest point 0 at margin 1, rising again to the right."
+   },
+   "c5-krn-kernels": {
+    "file": "krn-kernels",
+    "en": "Three panels over x from -2 to 2, each with three curves for y = -1, 0.5 and 1. Left, linear: three straight lines through the origin with slopes -1, 0.5 and 1. Middle, polynomial: three parabolas that equal 1 at x = 0, the steepest rising to 9. Right, Gaussian: three bell curves of height 1, centred at -1, 0.5 and 1."
+   },
+   "c5-krn-kpca": {
+    "file": "krn-kpca",
+    "en": "Two scatter plots of the ring points on new axes. Left: the inner ring points all have a positive first coordinate and the outer ring points all have a negative one, with a gap between them; the outer ring forms a thin loop on the left. Right: the outer ring forms a large circle and the inner ring a small circle inside it."
+   },
+   "c5-krn-opening": {
+    "file": "krn-opening",
+    "en": "Two panels. Left: the points of two circles in the plane, of radii 1 and 3, and a dashed circle of radius 2 between them. Right: the same points lifted onto a bowl-shaped surface, the inner circle low and the outer circle high, with a flat square at height 4 between the two groups, meeting the bowl in a circle."
+   },
+   "c5-krn-ridge": {
+    "file": "krn-ridge",
+    "en": "A scatter plot of 392 cars, horsepower from 46 to 230 across and miles per gallon up. Three fitted curves. The curve of width 2 wiggles up and down from car to car. The dashed curve of width 20 falls from 33.2 at 46 horsepower to 12.5 near 206 and rises to 15.9 at 230. The curve of width 100 falls from 35.3 to 12.9 near 187 and ends at 14.4, a gentle bend."
+   },
+   "c5-krn-svm-rings": {
+    "file": "krn-svm-rings",
+    "en": "Two circles of points, a filled inner ring and a hollow outer ring. A solid closed curve between them, at a distance between 1.75 and 2 from the centre, is the boundary. A dashed closed curve runs along the outer edge of the inner ring. Another dashed closed curve hugs the outer ring from inside, and dashed arcs run outside the outer ring near the frame. A few points on each ring, on the side facing the other ring, are circled."
+   },
+   "c5-krn-svm": {
+    "file": "krn-svm",
+    "en": "About 40 points in two overlapping clouds, filled dots up and to the right and hollow dots down and to the left. A solid line runs from upper left to lower right between them, with a dashed line on each side bounding a strip. Eight points are circled: three on the dashed lines, four inside the strip and one filled dot beyond the solid line on the side of the hollow dots."
+   },
+   "c5-krn-tumours": {
+    "file": "krn-tumours",
+    "en": "A five by five table of shaded cells. Rows are the widths 0.5, 1, 2, 4 and 8, columns the penalties 0.1, 1, 10, 100 and 1000. The numbers are 59, 19, 19, 19, 19 in the first row; 9, 9, 11, 11, 11; 11, 5, 7, 8, 10; 11, 8, 7, 6, 7; and 13, 8, 9, 8, 6. The darkest cell is the 5 at width 2 and penalty 1."
+   },
+   "c5-linm-condition": {
+    "file": "linm-condition",
+    "en": "A plot of the base 10 logarithm of a condition number, from 0 to 28 up, against the degree from 1 to 10 across. The points of the raw powers of horsepower rise on a straight line from 322 at degree 1 to 7.0 times 10 to the 26 at degree 10, and cross a dashed line at 9.0 times 10 to the 15, the reciprocal of the unit roundoff, between degrees 6 and 7. The points of horsepower mapped onto the interval from -1 to 1 rise slowly from 2.77 to about 4100."
+   },
+   "c5-linm-huber": {
+    "file": "linm-huber",
+    "en": "Three loss curves over residuals r from -3 to 3. The squared loss r squared over 2 is a parabola that reaches 4.5 at both ends. The absolute loss is a V with its corner at 0 that reaches 3. The Huber loss with c = 1 follows the parabola between -1 and 1, marked by dashed lines, and outside them is a straight line parallel to the V, half a unit below it, reaching 2.5."
+   },
+   "c5-linm-interaction": {
+    "file": "linm-interaction",
+    "en": "A scatter plot of fuel economy against weight, with the cars in three colours by region and a line for each region over its range of weight. The line of the 245 cars from the USA runs from 1800 to 5140 pounds with slope -6.85 miles per gallon per 1000 pounds. The line of the 68 European cars, from 1825 to 3820 pounds, has nearly the same slope and lies about 1.1 above it. The line of the 79 Japanese cars, from 1613 to 2930 pounds, is steeper, with slope -10.7, and lies highest at the light end."
+   },
+   "c5-linm-opening": {
+    "file": "linm-opening",
+    "en": "A scatter plot of 392 cars with weight from 1600 to 5100 pounds across and fuel economy from 9 to 46.6 miles per gallon up. The grey points fall from upper left to lower right in a band that bends a little, flatter for heavy cars. The accent least squares line falls from about 34.0 miles per gallon at 1600 pounds to about 7.2 at 5100 pounds."
+   },
+   "c5-linm-polynomial": {
+    "file": "linm-polynomial",
+    "en": "A scatter plot of 392 cars with horsepower from 46 to 230 across and miles per gallon from 9 to 46.6 up, with four fitted curves. The line of degree 1 misses the bend of the grey points: it lies below them at both ends and above them in the middle. The curves of degree 2, 5 and 10 follow the bend and stay within 1.5 miles per gallon of each other from 80 to 180 horsepower. At the ends, where there are few cars, they part: at 46 horsepower they give 38.1, 35.0 and 32.7, and at 230 horsepower 14.8, 16.4 and 14.8."
+   },
+   "c5-linm-quantile": {
+    "file": "linm-quantile",
+    "en": "A scatter plot of fuel economy against weight for 392 cars, with three falling lines. The lowest line, for tau = 0.1, has 38 cars below it; the middle line, for tau = 0.5, has 195; the top line, for tau = 0.9, has 352. The lines spread apart for light cars and come together for heavy cars: at 2000 pounds the top line is 13.4 miles per gallon above the lowest, and at 5000 pounds only 4.3."
+   },
+   "c5-linm-residuals": {
+    "file": "linm-residuals",
+    "en": "A scatter plot of residuals from -13.6 to 16.9 up against fitted values from 3.6 to 32.7 miles per gallon across, with a horizontal line at 0. The grey points do not spread evenly about the line: they sit mostly above it at both ends and below it in the middle. An accent curve shaped like a U follows them, from 11.1 at the left end down to -2.35 near the fitted value 20.2 and up to 5.4 at the right end."
+   },
+   "c5-linm-robust": {
+    "file": "linm-robust",
+    "en": "A scatter plot of simulated data with x from 0 to 10 across and y from -1.2 to 7.3 up. Thirty-five grey points rise along a line from about 2 at x = 0 to about 7 at x = 10. Five hollow points sit near 0 at x from 7.5 to 9.5. A dashed least squares line, 2.43 + 0.283 x, is pulled down toward the hollow points and lies below most grey points on the right. The accent Huber line, 1.90 + 0.470 x, stays with the grey points."
+   },
+   "c5-linm-spline-basis": {
+    "file": "linm-spline-basis",
+    "en": "A plot of seven bell-shaped and corner curves over horsepower from 46 to 230, with values from 0 to 1. Dashed vertical lines mark the knots 46, 75, 93, 125 and 230. The first curve starts at 1 at the left end and the last ends at 1 at the right end; each of the other curves rises from 0 and falls back to 0 over at most four intervals between knots. At every point the seven heights add up to 1."
+   },
+   "c5-linm-spline-fit": {
+    "file": "linm-spline-fit",
+    "en": "A scatter plot of 392 cars with horsepower from 46 to 230 across and miles per gallon from 9 to 46.6 up. Dashed vertical lines mark the knots 75, 93 and 125. The accent spline curve has a top of 35.2 miles per gallon near 55 horsepower, falls fast to 21.8 at 100 and then more slowly to a bottom of 12.3 near 198, and ends at 14.4 at 230. A dashed straight line lies above the curve from 80 to 165 horsepower and below it from 47 to 80 and from 165 to 230."
+   },
+   "c5-mcp-als": {
+    "file": "mcp-als",
+    "en": "Sixty falling curves over the step from 1 to 100, twenty for each number of columns, with the gap to the optimal value of the convex problem on a log scale. All start near 10^5. The curves for 12 columns level off together at 363. The curves for 16 columns, the rank of the solution, spread out: most fall below 10^-2, some stay on a plateau longer and end near 1. The curves for 20 columns stay together and end below 10^-2."
+   },
+   "c5-mcp-balls": {
+    "file": "mcp-balls",
+    "en": "Two panels. On the left, in the plane of the diagonal entries, a shaded square with corners on the axes, the nuclear ball, inside the unit circle, the Frobenius ball, inside a dashed square, the spectral ball. The axes, the matrices of rank one, pass through the corners of the shaded square. On the right, for trace one half, a small circle of rank one matrices inside a shaded disc of radius 1/2, the nuclear ball, inside two larger circles of radius 0.66 and 0.75, the Frobenius and spectral balls."
+   },
+   "c5-mcp-coherent": {
+    "file": "mcp-coherent",
+    "en": "Two grids of 10 by 10 cells with dots in the observed cells, about half of them. On the left only the top left cell is dark, and it has no dot, so every observed cell is blank. On the right every cell is blue or orange in a pattern of rows and columns, and the dots are spread over all rows and columns."
+   },
+   "c5-mcp-error": {
+    "file": "mcp-error",
+    "en": "Two curves over the fraction observed from 0.1 to 0.9, with the relative error from 0.3 to 0.6 up. The column means give a flat line near 0.555. Soft-impute starts at 0.53 for the fraction 0.1 and falls steadily to 0.33 at 0.9."
+   },
+   "c5-mcp-opening": {
+    "file": "mcp-opening",
+    "en": "Three rows of six grey squares of 8 by 8 cells, the digits 0 to 5. The top row is the images. In the middle row about half of the cells of each image are coloured to show that they are hidden. The bottom row is the completed images: each digit can be read again, a little blurred."
+   },
+   "c5-mcp-path": {
+    "file": "mcp-path",
+    "en": "Two falling curves over the penalty on a log scale from 2 to 216, read from right to left. The error on the hidden entries falls from 4.0 to 3.2 and is flat for penalties below 25. The error on the observed entries falls from 3.8 to near 0. A dashed line at 4.3 marks the column means."
+   },
+   "c5-mcp-phase": {
+    "file": "mcp-phase",
+    "en": "A grid of cells, the fraction observed from 0.1 to 0.9 across and the rank from 1 to 6 up. Dark cells, where all five matrices are recovered, fill the right side, and blank cells, with no recovery, the left. The border between them moves right as the rank grows, from 0.5 for rank 1 to 0.9 for rank 6. A dashed curve, the number of degrees of freedom, runs from about 0.03 to 0.39, to the left of the border."
+   },
+   "c5-mcp-rpca": {
+    "file": "mcp-rpca",
+    "en": "Three grids of 30 by 30 coloured cells. The first, the observed matrix, shows a pattern of stripes of blue and orange with scattered cells of strong colour. The second, the low rank part, has only the stripes. The third, the sparse part, is blank except for the scattered cells."
+   },
+   "c5-mcp-soft-impute": {
+    "file": "mcp-soft-impute",
+    "en": "A falling curve over the step from 1 to 150, with the gap to the optimal value on a log scale from 10^-6 to 10^5 up. It starts near 10^4, falls slowly for 20 steps, then falls along a straight line on the log scale, and passes 10^-2 before step 100."
+   },
+   "c5-mcp-svt": {
+    "file": "mcp-svt",
+    "en": "Three sequences over the index from 1 to 64. The singular values fall from 309 to near 0. A dashed line marks the threshold 106. Hard thresholding keeps the first 33 values and sets the rest to zero. Soft thresholding moves the first 33 down by 106, from 203 to near 0, and sets the rest to zero."
+   },
+   "c5-msel-bias-variance": {
+    "file": "msel-bias-variance",
+    "en": "Two panels. Left: 50 simulated points with x from -1 to 1, the true curve e^x cos 4x dashed, which dips to -2.3 near x = 0.8, and the fitted polynomial of degree 5 close to it. Right, on a logarithmic scale against the degree from 0 to 12: the squared bias falls from 1.02 to below 10^-3 by degree 7, the variance rises from 0.005 to 0.399, and their sum is least at degree 5, 0.040."
+   },
+   "c5-msel-bootstrap": {
+    "file": "msel-bootstrap",
+    "en": "The fraction of distinct rows of a bootstrap sample against n from 1 to 1000 on a logarithmic scale. It falls from 1 at n = 1 to 0.75 at n = 2, 0.651 at n = 10 and 0.634 at n = 100, and approaches the dotted line at 1 - 1/e = 0.632 from above."
+   },
+   "c5-msel-criteria": {
+    "file": "msel-criteria",
+    "en": "AIC and BIC against the degree from 1 to 10 for all 392 cars. Both fall steeply from degree 1, AIC 2363.3 and BIC 2375.2, to degree 2. BIC is least at degree 2, 2290.2, and then rises steadily to 2317.3 at degree 10. AIC keeps a flat valley and is least at degree 7, 2265.2."
+   },
+   "c5-msel-cv-curve": {
+    "file": "msel-cv-curve",
+    "en": "The 10-fold cross-validated error of the lasso of the wines against the weight, which falls to the right on a logarithmic scale from 0.39 to 0.00039. The error falls from 0.66 at the largest weight, flattens near 0.42 and is least, 0.422, at lam = 0.0042, with bars of one standard error, 0.013. A dotted line at 0.435 meets the curve first at lam = 0.045, the choice of the one standard error rule."
+   },
+   "c5-msel-fits": {
+    "file": "msel-fits",
+    "en": "A scatter plot of mpg against horsepower, 46 to 230. Fifty dark training points and 342 grey test points. The line of degree 1 falls steadily and misses the bend. The cubic follows the bend. The curve of degree 12 bends to pass near the training points. Between 180 and 200 horsepower, where there are few training cars, it shoots up out of the frame to 433 mpg, comes back at 200, and then plunges below zero."
+   },
+   "c5-msel-folds": {
+    "file": "msel-folds",
+    "en": "A grid of 10 rows and 50 columns of small squares. Each row is one round of 10-fold cross-validation and each column is one of the 50 training cars in the order of the file. In each row 5 squares are dark: the cars held out in that round, scattered along the row. Each column has exactly one dark square."
+   },
+   "c5-msel-knn": {
+    "file": "msel-knn",
+    "en": "Three curves against k from 1 to 50. The variance 0.25/k falls from 0.25 toward 0. The squared bias starts near 0, stays small up to about k = 10, and then climbs to 1.02 at k = 50. Their sum falls from 0.26 to its least value 0.049 at k = 9 and then climbs with the bias."
+   },
+   "c5-msel-opening": {
+    "file": "msel-opening",
+    "en": "Two curves against the degree of the polynomial, 1 to 12, with the error on a logarithmic scale from 10 to 10^9. The training error falls at every step, from 25.4 to 17.2. The test error falls from 24.5 at degree 1 to 19.1 at degree 2, then rises at every step: 5268 at degree 8 and 6.6 times 10^8 at degree 12."
+   },
+   "c5-msel-optimism": {
+    "file": "msel-optimism",
+    "en": "Three curves against the effective degrees of freedom of ridge regression, from 0 to 11. The training error falls from 0.656 to 0.412. The test error falls from 0.634 to 0.430 at 8.07 degrees of freedom and then rises a little to 0.436. Mallows's Cp lies above the training error, close to the test error, and is least at 10.2 degrees of freedom."
+   },
+   "c5-msel-pitfall": {
+    "file": "msel-pitfall",
+    "en": "Error rate against the number of selected features m on a logarithmic scale, m = 1, 2, 5, 10, 20, 50 and 100. A dotted line at 0.5 is the true error. With the features chosen inside the folds the estimate stays near 0.5 for every m. With the features chosen once on all rows the estimate falls from 0.307 at m = 1 to 0.010 at m = 100."
+   },
+   "c5-rgl-balls": {
+    "file": "rgl-balls",
+    "en": "Two panels with the same tilted ellipses around the point c = (1.6, 0.4), the level sets of a quadratic. Left: the unit disc, and the smallest ellipse that touches it meets it at about (0.92, 0.39), where both coordinates are nonzero. Right: the unit square turned by 45 degrees, the l1 ball, and the smallest ellipse that touches it meets it at the corner (1, 0) on the horizontal axis."
+   },
+   "c5-rgl-coordinate": {
+    "file": "rgl-coordinate",
+    "en": "Three curves of the gap in the lasso objective of the wines, on a logarithmic scale from 1 down to 10^-13, against the sweep from 0 to 40. Coordinate descent with lam = 0.03 falls fastest and is below 10^-13 within about 16 sweeps. With lam = 0.003 it falls more slowly and passes 10^-11 after 37 sweeps. The proximal gradient method with lam = 0.003 stays above 10^-4 after 40 steps."
+   },
+   "c5-rgl-elastic": {
+    "file": "rgl-elastic",
+    "en": "Three closed curves around the origin, all through the points (1, 0), (0, 1), (-1, 0) and (0, -1). The innermost is the square turned by 45 degrees, the l1 ball. The outermost is the unit circle. The elastic net ball lies between them: it has corners at the four points on the axes and curved sides that bulge outward."
+   },
+   "c5-rgl-lasso-path": {
+    "file": "rgl-lasso-path",
+    "en": "Eleven lasso coefficients of the wines against the weight, which falls from 0.394 on the left to 0.0004 on the right on a logarithmic scale. All coefficients are 0 at the left. Alcohol leaves 0 first and rises to 0.32, volatile acidity enters second and falls to -0.20, sulphates enter third and rise to 0.17. Fixed acidity enters, returns to 0 and enters again; density enters last. A dashed line marks lam = 0.030."
+   },
+   "c5-rgl-opening": {
+    "file": "rgl-opening",
+    "en": "Eleven rows, one per measurement of the wines, sorted by the least squares coefficient, with a bar of two standard errors to each side. Alcohol is largest at 0.32 and sulphates follow at 0.17; volatile acidity is most negative at -0.20. The bars of fixed acidity and density are the widest, and they and three other rows cross zero."
+   },
+   "c5-rgl-recovery": {
+    "file": "rgl-recovery",
+    "en": "Two rows of dots, the share of 100 simulated problems in which the lasso finds the true support, against the number n of rows from 20 to 300. For 5 true coefficients the share rises from 0 at n = 20 through 0.48 at n = 60 to 1 from n = 160 on. For 10 true coefficients it stays 0 up to n = 60, is 0.42 at n = 100 and reaches 0.99 at n = 200. Each rise passes one half near n = 2k ln(p - k), 53 and 105."
+   },
+   "c5-rgl-ridge-path": {
+    "file": "rgl-ridge-path",
+    "en": "Eleven curves of ridge coefficients against the effective degrees of freedom from 0 to 11. All start at 0 on the left and fan out to the least squares values on the right. Alcohol rises to 0.32, sulphates to 0.17 and volatile acidity falls to -0.20. Density first falls to about -0.06 and then comes back to -0.01 near 11. A dashed line marks 8.07 degrees of freedom, the weight with the least test error."
+   },
+   "c5-rgl-shrink": {
+    "file": "rgl-shrink",
+    "en": "Three broken lines over the principal directions 1 to 11 of the wines, with the shrink factor from 0 to 1 on the vertical axis. Each line falls from left to right. For lam = 100 it falls from 0.97 to 0.42, for the chosen weight 224 from 0.94 to 0.24, and for lam = 1000 from 0.79 to 0.07."
+   },
+   "c5-rgl-soft": {
+    "file": "rgl-soft",
+    "en": "Three functions of the least squares coefficient z from -3 to 3, with the line of slope 1 in light grey. Soft thresholding is 0 between -1 and 1 and parallel to the light line, one unit below it, outside. Hard thresholding is 0 between -1 and 1 and jumps to the light line at -1 and 1. Ridge is the line z/2, which is never 0 except at z = 0."
+   },
+   "c5-rgl-test-error": {
+    "file": "rgl-test-error",
+    "en": "Two panels of test error against the weight, which falls to the right on a logarithmic scale. Left, ridge: the error falls from 0.63 at lam = 10^6 to its least value 0.430 at lam = 224 and rises a little to the least squares value 0.436. Right, the lasso: the error falls from 0.64 at lam_max to 0.432 at lam = 0.030, with six measurements, and ends near 0.436."
+   },
+   "c5-spc-cheeger": {
+    "file": "spc-cheeger",
+    "en": "Two panels. Left: a broken line of 33 conductances against j, high at both ends and low in the middle, with its least value 0.13 at j = 18 marked by a ring, between two dashed horizontal lines at 0.07 and 0.51. Right: 100 pairs of marks against lambda_2, filled dots for the conductance of the graph and rings for the best sweep set, often on top of each other. All marks lie between the lower curve lambda / 2 and the upper curve, the square root of 2 lambda, and nearer the lower one."
+   },
+   "c5-spc-cuts": {
+    "file": "spc-cuts",
+    "en": "Two copies of the same graph: two pentagons with all their diagonals, joined by two horizontal edges, and one extra vertex hanging off the left pentagon. Left: a dashed line cuts the single edge to the extra vertex, which is drawn in the accent colour. Right: a dashed line between the pentagons cuts the two edges that join them, both in the accent colour."
+   },
+   "c5-spc-digits": {
+    "file": "spc-digits",
+    "en": "Two panels. Left: twelve eigenvalues rising slowly from 0 to about 0.037 over the first eleven positions, then a larger step to 0.055 at the twelfth. Right: a table of ten rows and ten columns of counts, shaded by size. Most rows have one large count on a diagonal pattern, but the ones are spread over three rows, together with the eights, the nines and the threes."
+   },
+   "c5-spc-embedding": {
+    "file": "spc-embedding",
+    "en": "Two panels. Left: the points of the two circles, mapped by two eigenvectors, lie on two short line segments from near the origin, at right angles to each other, one for each circle. Right: after the scaling to length 1, all points of a circle fall on one spot of the unit circle, and the two spots are a quarter turn apart."
+   },
+   "c5-spc-fiedler": {
+    "file": "spc-fiedler",
+    "en": "A plot of 34 marks rising from left to right, from about -0.42 to about 0.19, with a horizontal line at zero. The first 15 marks lie below zero and are all dots. Of the 19 marks above zero, 17 are squares and two are dots with rings, close above zero."
+   },
+   "c5-spc-graphs": {
+    "file": "spc-graphs",
+    "en": "Three panels of the same 60 points on two interleaved arcs, dots on the upper arc and rings on the lower. Left: grey edges join close points, and the graph falls into four pieces, two on each arc. Middle: each point is joined to its nearest points, and the two arcs are the two pieces. Right: edges of many shades join close points, darker for closer points, with no edge between the arcs except faint ones near their tips."
+   },
+   "c5-spc-opening": {
+    "file": "spc-opening",
+    "en": "A network of 34 dots and squares joined by 78 grey lines, with a dense group on the left around member 1 and another on the right around member 34. Dots fill most of the left group and squares most of the right group. All marks on the left are in the accent colour and all marks on the right are grey, except two grey dots in the middle, members 3 and 9, which carry rings."
+   },
+   "c5-spc-perturbation": {
+    "file": "spc-perturbation",
+    "en": "A plot against t from 0 to 1 on a logarithmic vertical scale from 0.01 to 10. The solid accent curve, the sine of the angle, rises from about 0.02 to about 0.16. The dashed curve, the bound, rises from about 0.14 to about 3, always well above the sine, and crosses the horizontal line at 1 between t = 0.3 and 0.35."
+   },
+   "c5-spc-rings": {
+    "file": "spc-rings",
+    "en": "Two panels of the same points on two circles, one inside the other. Left: the two k-means clusters are the left and the right half of the plane, each with half of each circle. Right: spectral clustering puts the inner circle in one cluster and the outer circle in the other."
+   },
+   "c5-spc-spectrum": {
+    "file": "spc-spectrum",
+    "en": "Four broken lines over the positions 1 to 6, one for each width sigma. Each line stays near zero for the first three positions and then jumps up at the fourth. The jump is large for sigma = 0.5 and 0.7 and smaller for sigma = 2, whose second and third values already lie near 0.4."
+   }
+  },
   "glossario": "Libro universitario di matematica applicata. numerical analysis = analisi numerica; floating point = virgola mobile; rounding error = errore di arrotondamento; truncation error = errore di troncamento; machine epsilon = precisione di macchina; condition number = numero di condizionamento; stable = stabile; backward error = errore all'indietro; root finding = ricerca degli zeri; bisection = bisezione; Newton's method = metodo di Newton; fixed point = punto fisso; interpolation = interpolazione; spline = spline; quadrature = quadratura; step size = passo; LU factorization = fattorizzazione LU; pivoting = pivoting; QR factorization = fattorizzazione QR; iterative method = metodo iterativo; conjugate gradient = gradiente coniugato; sparse matrix = matrice sparsa; eigenvalue = autovalore; singular value = valore singolare; optimization = ottimizzazione; objective function = funzione obiettivo; constraint = vincolo; feasible = ammissibile; convex = convesso; linear programming = programmazione lineare; simplex method = metodo del simplesso; duality = dualità; gradient descent = discesa del gradiente; Lagrange multiplier = moltiplicatore di Lagrange; data set = insieme di dati; training/test set = insieme di addestramento/di prova; overfitting = sovradattamento; cross-validation = validazione incrociata; clustering = raggruppamento; principal component = componente principale; signal = segnale; sampling = campionamento; aliasing = aliasing; filter = filtro; convolution = convoluzione; frequency = frequenza; bandwidth = larghezza di banda; wavelet = wavelet; force = forza; momentum = quantità di moto; angular momentum = momento angolare; torque = momento della forza; kinetic/potential energy = energia cinetica/potenziale; work = lavoro; generalized coordinates = coordinate generalizzate; rigid body = corpo rigido; inertia tensor = tensore d'inerzia; encryption/decryption = cifratura/decifratura; plaintext/ciphertext = testo in chiaro/testo cifrato; public/private key = chiave pubblica/privata; key exchange = scambio di chiavi; digital signature = firma digitale; hash function = funzione hash; block/stream cipher = cifrario a blocchi/a flusso; adversary = avversario; discrete logarithm = logaritmo discreto; pitfall = Attenzione."
  },
  "C6-signal-processing": {
@@ -32487,6 +33501,42 @@
    "f9-gchl-tree": {
     "file": "gchl-tree",
     "en": "A tree that grows upward from one root on the level T_0, with three nodes on T_1, six on T_2 in a shaded row, and nine on T_3, and dashed lines that go on upward. A thick path goes from the root through one node of each level. Three larger white nodes, on the levels 1, 2 and 3, form an antichain."
+   },
+   "f9-pcar-closed": {
+    "file": "pcar-closed",
+    "en": "Points p_0, p_1, p_2 and p_3 go down from left to right, joined by lines. Under each step stands the value that the next condition decides: f(0), f(1) and f(2). Dots follow, and then a larger point p_omega, lower than all of them. Next to it stands what it decides: the list f(0), f(1), f(2) and so on. One more line goes from p_omega down to p_(omega+1), and dots follow."
+   },
+   "f9-pcar-club": {
+    "file": "pcar-club",
+    "en": "The top line ends at omega_1, and small vertical marks show the points of S. Below it four rows p_0 to p_3 show sets of points under marks of S. Each row has all points of the row above it and new points to the right of them. The last row q has the points of p_3, more points that come close to a dashed vertical line, and a larger point on this line. The line is at a mark of S with the name delta."
+   },
+   "f9-pcar-delta-system": {
+    "file": "pcar-delta-system",
+    "en": "Three rows of points on horizontal lines that end at theta. A shaded column on the left, below gamma, has the same three points in each row, and it has the name R. To the right of gamma each row has a tick at its own place: delta, delta' and delta''. The other points of a row are on its tick or to the right of it, and left of the tick of the next row if there is one. So no two rows share a point there."
+   },
+   "f9-pcar-levy-collapse": {
+    "file": "pcar-levy-collapse",
+    "en": "Two horizontal lines. The upper one is M, with the points omega, omega_1, omega_2, omega_3, dots, lambda, dots, theta and theta^+. The lower one is M[G], with the points omega, omega_1, omega_2 and omega_3. Arrows go straight down from omega, omega_1, theta and theta^+. The upper points omega_2, omega_3 and lambda are hollow, and their dashed arrows all go to the lower omega_1. So theta stands above the lower omega_2."
+   },
+   "f9-pcar-master": {
+    "file": "pcar-master",
+    "en": "A large frame is the poset P. In its left part a smaller frame is X. Three horizontal bands D_0, D_1 and D_2 cross the large frame, one below the other, and each has three dots inside X. The point p is in X above the bands. The point q is outside X, lower than p, and a line joins them. The point r is below q. Dashed lines go from r to one dot in each band."
+   },
+   "f9-pcar-opening": {
+    "file": "pcar-opening",
+    "en": "Two panels. Left: the numbers 0 to 6 of omega on a horizontal line, and a vertical line that goes a little above omega_1. A dot above each number shows the value g(n). The first four dots have a frame with the name p. The heights come close to a dashed line at omega_1. Right: a horizontal line from 0 to omega_1 with a row of zeros and ones above it. The first seven digits have a frame with the name p, and dots stand before omega_1."
+   },
+   "f9-pcar-product": {
+    "file": "pcar-product",
+    "en": "A diamond of four models: M at the bottom, M[G] on the left, M[H] on the right, and M[G][H] = M[H][G] at the top. The arrow from M to M[G] has the label G, and the one from M[G] to the top has the label H. The arrow from M to M[H] has the label H, and the one from M[H] to the top has the label G."
+   },
+   "f9-pcar-spectrum": {
+    "file": "pcar-spectrum",
+    "en": "Two rows with the same marks omega, omega_1, dots, kappa, kappa^+, kappa^++, kappa^+3 and kappa^+4. In both rows a bar with the name closed goes from omega to kappa. In the top row a second bar with the name theta-cc starts at kappa^+ and goes on to the right, so each mark has a bar. In the bottom row the second bar starts at kappa^+3. The marks kappa^+ and kappa^++ have no bar, and hollow points stand there."
+   },
+   "f9-pcar-suslin-square": {
+    "file": "pcar-suslin-square",
+    "en": "Two panels with trees that grow upward. Left: above the root stands a node t with the successors t_0 on the left and t_1 on the right. The node u is above t_0, and it has the successors u_0 and u_1. The nodes t_1 and u_1 are ringed, and they are in different parts of the tree. Right: a thick path goes up from the root. At each of its first four nodes a thin line leads to one ringed node that is not on the path."
    }
   },
   "glossario": "Libro universitario di fondamenti. statement = enunciato; proof = dimostrazione; proof by contradiction = dimostrazione per assurdo; contrapositive = contronominale; converse = viceversa; if and only if = se e solo se; induction = induzione; strong induction = induzione forte; well-ordering = buon ordinamento; set = insieme; subset = sottoinsieme; union/intersection = unione/intersezione; power set = insieme delle parti; one-to-one/injective = iniettiva; onto/surjective = suriettiva; bijection = biiezione; equivalence class = classe di equivalenza; countable/uncountable = numerabile/più che numerabile; cardinal/ordinal = cardinale/ordinale; axiom of choice = assioma della scelta; truth table = tavola di verità; propositional/first-order logic = logica proposizionale/del primo ordine; quantifier = quantificatore; sound/soundness = corretto/correttezza; complete/completeness = completo/completezza; satisfiable = soddisfacibile; model = modello; compactness = compattezza; Turing machine = macchina di Turing; halting problem = problema dell'arresto; computable = calcolabile; decidable = decidibile; recursively enumerable = ricorsivamente enumerabile; reduction = riduzione; category = categoria; functor = funtore; natural transformation = trasformazione naturale; limit/colimit = limite/colimite; adjoint = aggiunto; monad = monade; type = tipo; term = termine; dependent type = tipo dipendente; forcing = forcing; generic filter = filtro generico; poset = insieme parzialmente ordinato; checker = verificatore; pitfall = Attenzione."
@@ -33981,7 +35031,7 @@
    },
    "n12-front-chapter-graph": {
     "file": "front-chapter-graph",
-    "en": "Twelve small boxes, one for each chapter of the book, with its number and a short title, in five labeled frames for the five parts. The boxes of Chapters 1 to 5, which hold the proof of the milestone, are shaded. The boxes stand in three rows. The bottom row holds Part I with Chapters 1 and 2 and Part II with Chapters 3, 4 and 5, and arrows run to the right from each chapter to the next. An arrow runs up from 5 to Chapter 6 at the right end of the middle row. The middle row holds Part IV on the left, with Chapters 9 and 8, and Part III on the right, with Chapters 7 and 6, and arrows run to the left from 6 to 7, from 7 to 8 and from 8 to 9. The top row holds Part V on the left, with Chapters 10, 11 and 12. Arrows run straight up from 8 to 12 and from 9 to 11. An arrow leaves 9 to the left and turns up to 10."
+    "en": "Twelve small boxes, one for each chapter of the book, with its number and a short title, in five labeled frames for the five parts. The boxes of Chapters 1 to 5, which hold the proof of the milestone, are shaded. The boxes stand in three rows. The bottom row holds Part I with Chapters 1 and 2 and Part II with Chapters 3, 4 and 5. Arrows run to the right from 1 to 2, from 3 to 4 and from 4 to 5. There is no arrow from 2 to 3. An arrow leaves 1 downward, runs below 2 and comes up into 3, and an arrow leaves 2 upward, runs above 3 and comes down into 4. An arrow runs up from 5 to Chapter 6 at the right end of the middle row. The middle row holds Part IV on the left, with Chapters 9 and 8, and Part III on the right, with Chapters 7 and 6, and arrows run to the left from 6 to 7, from 7 to 8 and from 8 to 9. The top row holds Part V on the left, with Chapters 10, 11 and 12. An arrow leaves the top of 7, runs to the left between the frames and goes up into 12. An arrow runs straight up from 9 to 11, and an arrow leaves 9 to the left and turns up to 10."
    },
    "n12-krel-anharmonic": {
     "file": "krel-anharmonic",
@@ -37382,7 +38432,7 @@
    },
    "g12-gexp-discrete": {
     "file": "gexp-discrete",
-    "en": "Points of a lattice on four parallel lines. A circle around the point 0 passes through the end of the arrow v1, and no point is inside it. A second arrow v2 leads from 0 to a point of the next line."
+    "en": "Points of a lattice on four parallel lines. A circle around the point 0 passes through the end of the arrow v1, and no other point is inside it. A second arrow v2 leads from 0 to a point of the next line."
    },
    "g12-gexp-domain": {
     "file": "gexp-domain",
@@ -37426,7 +38476,7 @@
    },
    "g12-gliea-coset": {
     "file": "gliea-coset",
-    "en": "On the left seven rings. The inner one is a short arc at the right, each next one is longer, and the outer one is a whole circle. On the right two circles: the left one is solid with the point e, the right one is dashed."
+    "en": "On the left seven rings. The inner one is a short arc at the right, each next one is longer, and the outer one is a whole circle. On the right two circles: the left one is solid with the point e in the middle of a thick arc U, the right one is dashed."
    },
    "g12-gliea-opening": {
     "file": "gliea-opening",
@@ -37462,7 +38512,7 @@
    },
    "g12-gsub-opening": {
     "file": "gsub-opening",
-    "en": "Two squares. The left one has four parallel segments of slope 2/3. The right one is filled with many parallel steep segments. Three points on its left side, near the two lower and upper corners, are marked 5, 29 and 12."
+    "en": "Two squares. The left one has four parallel segments of slope 2/3. The right one is filled with many parallel steep segments. Three points on its left side are marked: 29 and 5 near the lower corner, and 12 near the upper corner."
    },
    "g12-gsub-orbits": {
     "file": "gsub-orbits",
@@ -37474,7 +38524,7 @@
    },
    "g12-gsub-slice": {
     "file": "gsub-slice",
-    "en": "On the left a square with parallel shaded bands. A thick short segment crosses the middle band at the center. On the right a circle with a thick arc on its right side, and the points eH and gH on the arc."
+    "en": "On the left a square with parallel shaded bands. A solid line runs along the middle of each band, and a dashed line runs beside it. A thick short segment crosses the middle band at the center. On the right a circle with a thick arc on its right side, and the points eH and gH on the arc."
    },
    "g12-lcor-cover": {
     "file": "lcor-cover",
@@ -37510,7 +38560,7 @@
    },
    "g12-lcor-winding": {
     "file": "lcor-winding",
-    "en": "On the left the unit disc and a closed curve that runs around it once. The curve has a small loop on the right and one on the left, and it touches the disc there. On the right the angle as a function of t from 0 to 1. It first falls a little below 0 and then rises to 2 pi. Dots mark 25 times."
+    "en": "On the left the unit disc and a closed curve that runs around it once. The curve has a small loop on the right and one on the left, and it touches the disc there. On the right the angle as a function of t from 0 to 1. It first falls a little below 0, then rises with a small dip at pi, goes a little above 2 pi and ends at 2 pi. Dots mark 25 times."
    },
    "g12-lhaa-average": {
     "file": "lhaa-average",
@@ -37534,7 +38584,7 @@
    },
    "g12-lhaa-lines": {
     "file": "lhaa-lines",
-    "en": "A circle with an ellipse inside and sixty lines in all directions. The lines that cross the ellipse are blue, the other lines are gray."
+    "en": "A circle with an ellipse inside and sixty lines in all directions. The lines that cross the ellipse are green, the other lines are gray."
    },
    "g12-lhaa-modular": {
     "file": "lhaa-modular",
@@ -37554,7 +38604,7 @@
    },
    "g12-mahl-count": {
     "file": "mahl-count",
-    "en": "Three histograms. For the disk around the origin only even numbers occur, most often 2 and 4. For the half disk the numbers from 1 to 8 occur, and for the other disk the numbers from 0 to 8. A dashed line at 3.04 marks the mean in each panel."
+    "en": "Three histograms. For the disk around the origin there are bars only at 2, 4 and 6, and the highest is at 2. For the half disk there are bars from 1 to 5, and for the other disk bars from 0 to 6. In both the highest bar is at 4. A dashed line at 3.04 marks the mean in each panel."
    },
    "g12-mahl-cusp": {
     "file": "mahl-cusp",
@@ -37726,7 +38776,7 @@
    },
    "g12-sutw-wigner": {
     "file": "sutw-wigner",
-    "en": "Two graphs over the interval from 0 to 180 degrees. Left: a falling curve, a rising curve and three waves with one top or bottom. Right: the middle entry falls from 1 to -1/2 at 90 degrees and rises to 1, with two smaller waves."
+    "en": "Two graphs over the interval from 0 to 180 degrees. Left: a falling curve, a rising curve and three waves with one top or bottom. Right: the middle entry falls from 1 to -1/2 at 90 degrees and rises to 1, with two smaller waves that cross 0 at 90 degrees and one arch with its top at 90 degrees."
    },
    "g12-wint-alternating": {
     "file": "wint-alternating",
@@ -38071,7 +39121,7 @@
    },
    "g13-fpr-geometric": {
     "file": "fpr-geometric",
-    "en": "Above, two lines that cross at one point, x + iy = 0 and x - iy = 0. A double arrow with the letter sigma joins a point of one line to a point of the other. Below, one line with one marked point, the origin. Dashed vertical segments join the crossing point to the origin, and the two points that sigma exchanges to one point of the line below."
+    "en": "Above, two lines that cross at one point, x + iy = 0 and x - iy = 0. A double arrow with the letter sigma joins a point of one line to a point of the other. Below, one line with two marked points, the origin and one more. Dashed vertical segments join the crossing point to the origin, and the two points that sigma exchanges to one point of the line below."
    },
    "g13-fpr-gluing": {
     "file": "fpr-gluing",
@@ -38203,7 +39253,7 @@
    },
    "g13-mph-semicontinuity": {
     "file": "mph-semicontinuity",
-    "en": "Left, a twisted surface like a spiral staircase around a thick vertical curve, the fibre over the origin. Nine horizontal lines on the surface cross the curve at different heights. An arrow with the letter beta leads to the right picture, the plane as a disc with lines through the origin. The origin has the label dim = 1, and another point has the label dim = 0."
+    "en": "Left, a twisted surface like a spiral staircase around a thick vertical curve, the fibre over the origin. Eight straight lines on the surface cross the curve at different heights, and the highest and the lowest are its edges. An arrow with the letter beta leads to the right picture, the plane as a disc with lines through the origin. The origin has the label dim = 1, and another point has the label dim = 0."
    },
    "g13-mph-spreading": {
     "file": "mph-spreading",
@@ -38279,7 +39329,7 @@
    },
    "g13-qcoh-twist": {
     "file": "qcoh-twist",
-    "en": "A table of marks with a row for each d from -2 to 3 and a column for each a from -3 to 5. A vertical line stands left of the column a = 0, and a slanted line has the marks with a at most d on its left. The marks between the two lines are filled: none for d = -2 and -1, then 1, 2, 3 and 4. A column at the right has these numbers."
+    "en": "A table of marks with a row for each d from -2 to 3 and a column for each a from -3 to 5. A vertical line stands left of the column a = 0, and a slanted line has the marks with a at most d on its left. The marks between the two lines are filled: none for d = -2 and -1, then 1, 2, 3 and 4. In the row d = -2 the mark at a = -1 is fainter than the others, because it lies on the wrong side of both lines. A column at the right has these numbers of filled marks."
    },
    "g13-qcoh-z12": {
     "file": "qcoh-z12",
@@ -38375,7 +39425,7 @@
    },
    "g13-vlc-graph": {
     "file": "vlc-graph",
-    "en": "Left, two axes and a parabola, which is a closed curve in the plane. Right, a diagonal line. At the place of the zeros the vertical axis has two points, one above the other. The line goes through the lower point, which is filled. The upper one is an open circle."
+    "en": "Left, two axes and a parabola, which is a closed curve in the plane. Right, a diagonal line. A vertical axis stands at the far right. At the place of the zero it has two filled points, o_1 below and o_2 above. The diagonal line goes through the filled point (0, o_1). Just above this point is an open circle, the point (0, o_2)."
    },
    "g13-vlc-not-closed": {
     "file": "vlc-not-closed",
@@ -40265,6 +41315,42 @@
    "T8-diophantine-approximation/99-back/02-t8-where-next.md"
   ],
   "alt": {
+   "t8-dbak-circles": {
+    "file": "dbak-circles",
+    "en": "A circle with the radius rho around 0. On the horizontal radius there are four filled points, then four hollow points, and then a gap as long as all of them up to the circle."
+   },
+   "t8-dbak-extrapolation": {
+    "file": "dbak-extrapolation",
+    "en": "Axes with the exponent of the number of points from 1 to 6 and the order from 0 to 1. A staircase starts at (1, 1) and halves its height in each short step to the right. After about eight steps it is close to the axis and goes on to the dashed line at 6."
+   },
+   "t8-dbak-mahler": {
+    "file": "dbak-mahler",
+    "en": "The unit circle with ten points. Eight are on the circle, in four pairs of conjugates. On the real axis one point is inside the circle at 0.85 and one is outside at 1.18."
+   },
+   "t8-dbak-northcott": {
+    "file": "dbak-northcott",
+    "en": "Small points in the complex plane, symmetric in both axes. Many are on the real axis between -4 and 4, on the unit circle and near it, and none has an absolute value above 2 off the real axis. Seven larger points mark 0, 1, -1, 2, -2, 1/2, -1/2."
+   },
+   "t8-dbak-pipeline": {
+    "file": "dbak-pipeline",
+    "en": "Four boxes from left to right, joined by arrows. Linear form: 0 < |Gamma| < 2.3 phi^-n. First bound: n < 10^15. Reduction: n at most 82. Table: F_10 = 55."
+   },
+   "t8-dbak-places": {
+    "file": "dbak-places",
+    "en": "Two bar charts with the places infinity, 2, 3 and 5. For 2/3 there is one bar, of height log 3, at the place 3. For 3/2 there is a bar of height log(3/2) at infinity and a bar of height log 2 at the place 2."
+   },
+   "t8-dbak-powers": {
+    "file": "dbak-powers",
+    "en": "A horizontal line with marks above it for the powers of 2 up to 2^20 and marks below it for the powers of 3 up to 3^12. The marks of 2^8 and 3^5 almost meet, and those of 2^19 and 3^12 lie nearer still. Both pairs are drawn thicker."
+   },
+   "t8-dbak-reduction": {
+    "file": "dbak-reduction",
+    "en": "Axes with n from 0 to 100 and distances from 0 to 0.4. A shaded strip lies between 0.15 and 0.25, with a dashed middle line. A row of points crosses the strip slowly. A curve falls steeply and is below the strip from n = 19 on."
+   },
+   "t8-dbak-small-values": {
+    "file": "dbak-small-values",
+    "en": "Axes with b from 1 to 1000 and the value of the form from 1 down to one millionth, both logarithmic. From b = 3 on, a cloud of points lies between 1 and the straight line b^-2. Eight larger points mark the best pairs, each lower than every point to its left. The curve 3^-b/2 falls steeply and leaves the picture near b = 12."
+   },
    "t8-dcfr-constant": {
     "file": "dcfr-constant",
     "en": "Two panels of dots over q from 1 to 100, up to the height 3. Most dots are scattered. The dots of the Fibonacci numbers on the left lie near the dashed line at 0.447, and the dots of 1, 2, 5, 12, 29 and 70 on the right lie near the dashed line at 0.354. No other dots lie so low."
@@ -40336,6 +41422,42 @@
    "t8-dgeo-two-numbers": {
     "file": "dgeo-two-numbers",
     "en": "A unit square with 300 dots that are spread over it. Six large dots have the numbers 1, 3, 7, 22, 34 and 41. The dot 1 is far from every corner, and the dot 41 is almost at the corner at the bottom right."
+   },
+   "t8-dgsc-circles": {
+    "file": "dgsc-circles",
+    "en": "The complex plane with a circle of radius 8 around 0. Four points at 1, 2, 3, 4 on the real axis inside it. A double arrow of length 4 goes from the point 4 to the circle at 8."
+   },
+   "t8-dgsc-exponentials": {
+    "file": "dgsc-exponentials",
+    "en": "A table with the rows x = 1 and x = t and the columns y = log 2, log 3, log 5. The entries are 2, 3, 5 in the first row and 2 to the t, 3 to the t, 5 to the t in the second row. A dashed frame is around the four entries for 2 and 3."
+   },
+   "t8-dgsc-parameters": {
+    "file": "dgsc-parameters",
+    "en": "Left: a square of 8 times 8 cells for the unknowns, with a and b from 1 to 8. Right: a rectangle of 8 rows for the orders r = 0 to 7 and 4 columns for the points l = 1 to 4. The square has 64 cells and the rectangle has 32."
+   },
+   "t8-dgsc-points": {
+    "file": "dgsc-points",
+    "en": "Four rows for t = 3, 2, 1, 0 with four points each. The row for t starts at t times the square root of 2, and the steps are 1. A number line from 0 to 7 below has all 16 points, and no two of them coincide."
+   },
+   "t8-dgsc-power": {
+    "file": "dgsc-power",
+    "en": "The graph of 2 to the x from x = -1.5 to 1.75. Ten filled points at the multiples of 1/3 from -4/3 to 5/3. One hollow point at the square root of 2 with the height 2.66514, with dashed lines to both axes."
+   },
+   "t8-dgsc-real-zeros": {
+    "file": "dgsc-real-zeros",
+    "en": "Two graphs. Left: 2 to the x minus x squared, with filled points at its zeros -0.767, 2 and 4. Right: 1 minus x squared over 2 to the x, with the same zeros, and hollow points at the maximum for x = 0 and at the minimum for x = 2.885."
+   },
+   "t8-dgsc-siegel-table": {
+    "file": "dgsc-siegel-table",
+    "en": "A table with five rows. N = 2, M = 1: exponent 1, bound 18. N = 6, M = 2: exponent 1/2, bound 7.34. N = 4, M = 3: exponent 3, bound 46656. N = 20, M = 10: exponent 1, bound 180. N = 100, M = 1: exponent 1/99, bound 1.07. A bar in each row shows the part M of N."
+   },
+   "t8-dgsc-siegel": {
+    "file": "dgsc-siegel",
+    "en": "Left: a square grid of 49 points, with (0, 0) and (2, 3) in color and a segment between them. Right: the integers from -12 to 18 as points in four rows, with 0 in color. The points -11 and 17 are hollow, because no pair has these values."
+   },
+   "t8-dgsc-sizes": {
+    "file": "dgsc-sizes",
+    "en": "Two falling lines against the base 10 logarithm of r, from 0 to 7. The upper bound starts at 1 and falls faster, with the slope -3/2. The lower bound starts at -1 with the slope -1. They cross at 4, where r is 10^4. The wedge between them to the left of 4 is filled."
    },
    "t8-dliu-baire": {
     "file": "dliu-baire",
@@ -40700,7 +41822,79 @@
    },
    "d7-front-chapter-graph": {
     "file": "front-chapter-graph",
-    "en": "Twelve small boxes, one for each chapter of the book, with its number and a short title, in four labeled frames for the four parts. The box of Chapter 12, which has the milestone, is shaded. Part I is the top row, with 1, 2 and 3 from left to right and an arrow from each to the next. Part II is below it on the left, with an arrow from 4 right to 5. Part IV is the third row, on the right, with 11, 12 and 10 from left to right and no arrow between them. Part III is the bottom row, with 8, 6, 7 and 9 from left to right. Arrows go from 6 left to 8 and right to 7, and from 7 right to 9. Between the parts, arrows go from 2 down to 5, from 5 down to 11 and from 3 down to 12. An arrow leaves 2 at the top, passes above 3 and goes down to 10."
+    "en": "Twelve small boxes, one for each chapter of the book, with its number and a short title, in four labeled frames for the four parts. The box of Chapter 12, which has the milestone, is shaded. Part I is the top row, with 1, 2 and 3 from left to right. Part II is below it on the left, with 4 and 5. Part IV is the third row, on the right, with 11, 12 and 10 from left to right. Part III is the bottom row, with 8, 6, 7 and 9 from left to right. Three arrows end at 5: from 4 at its left, from 2 above it, and from 1, which runs right and then down. Two arrows leave 5: down to 11, and right and then down to 12. Arrows go from 6 left to 8 and right to 7. Two arrows end at 10: one leaves 2 at the top, passes above 3 and comes down, and one leaves 6 at the top, runs right and goes up. Boxes 3 and 9 have no arrow."
+   },
+   "d7-glim-cut-norm": {
+    "file": "glim-cut-norm",
+    "en": "Three squares with six rows and six columns of cells. The first two have different shades of gray. The third one is the difference: red cells where the first is darker, blue cells where the second is darker. A dark frame marks the cells of the chosen rows and columns. Most of them have the same color."
+   },
+   "d7-glim-density": {
+    "file": "glim-density",
+    "en": "Left: a square cut into four blocks. The small block at the upper left is black with the number 1, and the other three are gray with the number one half. Right: eight bars side by side over an interval of length 1. Their heights are 1, one half, one quarter, one quarter, one half, one quarter, one quarter, one quarter, and the last bar, for the choice 2, 2, 2, is the widest."
+   },
+   "d7-glim-dominating-vertex": {
+    "file": "glim-dominating-vertex",
+    "en": "Three pictures of the same seven dots: a0 at the top, b1 to b4 in a row below it, and a1 and a2 in a third row. Left: only a0 is black, the others are gray rings, and there are no lines. Middle: b1 to b4 are black too and joined to a0 by red lines. Right: all dots are black. a1 is joined to b1, b2 and b3, and a2 to b3 and b4 by red lines, and the lines from a0 are gray."
+   },
+   "d7-glim-graphon": {
+    "file": "glim-graphon",
+    "en": "Left: a graph with a triangle 1, 2, 3, an edge from 3 to 4 and an edge from 4 to 5. Middle: the matrix with five rows and columns of zeros and ones. Right: a square with an axis x down and an axis y to the right, cut into 25 blocks. The blocks at the places of the ones are black, and the diagonal is white."
+   },
+   "d7-glim-martingale": {
+    "file": "glim-martingale",
+    "en": "Four squares. The first has four even blocks, the second 16, the third 64, and the last has smooth shades of gray. In all of them the cells near the diagonal from the upper left to the lower right are dark, and the upper right and lower left corners are light."
+   },
+   "d7-glim-opening": {
+    "file": "glim-opening",
+    "en": "Three rows of four squares. In the first row black and white cells without a pattern get finer and finer, and the last square is an even gray. In the second row a black staircase fills the lower right half and becomes a black triangle. In the third row the cells near the diagonal from the upper left to the lower right are mostly black, and the upper right and lower left corners are mostly white. The last square of this row shows the same with smooth shades of gray."
+   },
+   "d7-glim-samples": {
+    "file": "glim-samples",
+    "en": "Four squares. The first has 20 rows of black and white cells, the second 80 rows, and the third 40 rows of gray cells. The last has smooth shades of gray, white along the upper and the left side and black in the lower right corner. The samples have few black cells near the upper left corner and many near the lower right one."
+   },
+   "d7-glim-sidorenko": {
+    "file": "glim-sidorenko",
+    "en": "A square with the edge density to the right and the density of the 4-cycle upward. A curve rises slowly at first and then steeply to the upper right corner. Many small gray dots lie above it, most of them near the curve. Two black dots, for the functions xy and K2, are above the curve."
+   },
+   "d7-glim-triangle": {
+    "file": "glim-triangle",
+    "en": "Left: a square with the edge density to the right and the triangle density upward. Small gray dots lie below a curve that rises from the origin to the upper right corner, many of them on the lower axis for edge densities up to one half. Right: a small part of the square with three red rings above each other. Black dots come close to each ring; those of the highest ring are on a vertical line below it."
+   },
+   "d7-hcon-counts": {
+    "file": "hcon-counts",
+    "en": "Points over n from 2 to 7. The filled points begin at the height 1 and go down to about 0.81. The hollow points are the same up to n = 4 and then a little lower, and the last one is at about 0.79. A dashed line has the height one half."
+   },
+   "d7-hcon-fingerprint": {
+    "file": "hcon-fingerprint",
+    "en": "A gray rectangle V with a white oval f(S) inside. In the oval there are two sets that overlap, I with a full line and I' with a dashed line. A small filled oval S lies in both of them."
+   },
+   "d7-hcon-graph-algorithm": {
+    "file": "hcon-graph-algorithm",
+    "en": "Three cycles with eight vertices, with 1 above and the numbers clockwise. On the left 1 is a filled square, 2 and 8 have crosses, 4 and 7 are open squares, and 3, 5 and 6 are open circles. In the middle 1 and 4 are filled squares, 2, 3, 5 and 8 have crosses, 6 is an open circle and 7 is an open square. On the right 1, 4, 6 and 7 are in a gray region, and the other vertices are small points."
+   },
+   "d7-hcon-iteration": {
+    "file": "hcon-iteration",
+    "en": "A tree over a scale from 0 to 9. The point 1234567 is at the height 9. Seven lines go down from it, to 124567 and 134567 at the height 5, 234567 at 4, 14567 at 3, 24567 at 2, 34567 at 1 and 4567 at 0. The points at the heights 9 and 5 are hollow, and a dashed line marks the height 5. Lines go down from 124567 to 12457 and 12467 at 2 and to 1247 at 0, and from 134567 to 13567 at 2 and to 1357 at 0."
+   },
+   "d7-hcon-link": {
+    "file": "hcon-link",
+    "en": "Two panels. On the left the point 1 is above a row of the points 2 to 7, and five shaded triangles join it to 2 and 3, to 3 and 4, to 4 and 5, to 5 and 6, and to 6 and 7. On the right the points 2 to 7 are in a row, and five lines join each point to the next. Above that row a hollow point has the label 1 in I."
+   },
+   "d7-hcon-opening": {
+    "file": "hcon-opening",
+    "en": "Three rows of small graphs with five points each. The first graph of each row has thick lines: a star with four edges, a graph with two points above and three below and all six lines between them, and a cycle with five edges. The first row has four more graphs, with 3, 2, 1 and 0 edges of the star. The second row has seven more graphs, with 5, 4, 4, 4, 3, 3 and 2 edges. The third row has no other graph."
+   },
+   "d7-hcon-random-turan": {
+    "file": "hcon-random-turan",
+    "en": "Two panels with heights from 0.4 to 1. On the left ten points over p from 0.1 to 1 go down from about 0.97 to about 0.55. On the right, over the exponent a from 0 to 1.5, the value is one half for a below one half and 1 for a above one half. The part with a above 1 is shaded."
+   },
+   "d7-hcon-sum-free": {
+    "file": "hcon-sum-free",
+    "en": "The question whether 1 is a member stands above two strips of five cells, joined to it by an arrow with yes and an arrow with no. The left strip has the numbers 1, 3, 4 and 5, and the right strip 2, 3, 4 and 5; the other cell has a cross. Below the left strip are 5 strips with shaded cells for the members of the sets, and below the right strip are 11."
+   },
+   "d7-hcon-two-density": {
+    "file": "hcon-two-density",
+    "en": "Five small graphs in a row: a cycle with six edges, a cycle with four edges, a triangle, a triangle with one more edge at one corner, and a complete graph on four points. The edges are thick, but the extra edge of the fourth graph is thin. Below are the values 5/4, 3/2, 2, 2 and 5/2 and the powers of n with the exponents -4/5, -2/3, -1/2, -1/2 and -2/5."
    },
    "d7-ldim-borsuk-count": {
     "file": "ldim-borsuk-count",
@@ -40997,6 +42191,42 @@
     "file": "front-chapter-graph",
     "en": "Twelve small boxes, one for each chapter of the book, with its number and a short title, in four labeled frames for the four parts. The boxes of Chapters 5, 11 and 12, which lead to the milestone, are shaded. Part I, on the left, is a square with Chapters 1 and 3 below and Chapters 2 and 4 above. Part II, in the middle, is a column with Chapters 6, 5, 7 and 8 from top to bottom. Part III, at the top right, has only Chapter 9. Part IV, at the bottom right, has Chapters 10 and 11 side by side and Chapter 12 below 11. Arrows go up from 1 to 2, from 3 to 4 and from 5 to 6. Arrows go right from 1 to 3, from 2 to 4, from 4 to 5, from 6 to 9 and from 7 to 10. Arrows go down from 5 to 7, from 7 to 8 and from 11 to 12. An arrow from 6 runs down between the frames to 10, and one from 6 runs above the frames to 11."
    },
+   "d14-npcr-between": {
+    "file": "npcr-between",
+    "en": "Two large ellipses that overlap. The left one is NP and the right one is coNP. A small ellipse P lies in the lower half of the common part, and a dot for factoring lies above it, in the common part but outside P. The left end of NP is shaded and has the label NP-complete, and the right end of coNP is shaded and has the label coNP-complete. A dot for graph isomorphism lies in NP, outside coNP and outside the shaded part."
+   },
+   "d14-npcr-dovetail": {
+    "file": "npcr-dovetail",
+    "en": "Four rising lines of dots over the stages 2 to 13, with the steps on a logarithmic axis from 1 to 2048. The line of A1 starts at stage 2 and ends at 2048. The lines of A2, A3 and A4 start at the stages 4, 6 and 8 and end at 512, 128 and 32. All four have the same slope. A dashed horizontal line is at 20 steps, and only the last dot of A4, at stage 13, is above it on its line. This dot has a ring."
+   },
+   "d14-npcr-ladner-steps": {
+    "file": "npcr-ladner-steps",
+    "en": "A graph with five horizontal steps. The axis for n is logarithmic and goes from 1 to 10 to the power 6. H is 1 at the start and goes up by one at 37, 506, 6991 and 102564, so it is 5 at the right end. Dotted vertical lines join the jumps with their numbers on the axis."
+   },
+   "d14-npcr-left-set": {
+    "file": "npcr-left-set",
+    "en": "A row of 32 dots, numbered from 0 to 31. The dots 0 to 12 are empty, and the dots 13 to 31 are filled. A dashed vertical line stands in front of dot 13, which has the label a star. Eight dots have a ring around them: 13, 14, 16, 17, 18, 24, 25 and 26. On the left of the line stands the word no, and on the right the word yes."
+   },
+   "d14-npcr-pruning": {
+    "file": "npcr-pruning",
+    "en": "Five rows of boxes over the numbers 0 to 32, one row for each round, from top to bottom. Each box is the interval of a word, and the boxes of a row are half as wide as those of the row above. Row 1: two filled boxes with the labels s0 and s1. Row 2: an empty box t2 and three filled boxes. Row 3: an empty box, three filled boxes and two boxes with stripes. Row 4: three filled boxes and three with stripes. Row 5: an empty box, three filled boxes and two with stripes. A dashed vertical line at 13 goes through a filled box in each row."
+   },
+   "d14-npcr-sizes": {
+    "file": "npcr-sizes",
+    "en": "Two curves over T from 10 to the power 2 to 10 to the power 8, with powers of ten on both axes. The upper, solid line is T squared and goes from 10 to the 4 to 10 to the 16. The lower, dashed curve is T log T and ends a little above 10 to the 9. A vertical dotted line at T equal to 10 to the 6 joins the dots at 10 to the 12 and at about 2 times 10 to the 7."
+   },
+   "d14-npcr-snapshots": {
+    "file": "npcr-snapshots",
+    "en": "Above, a graph of the head position over the steps 1 to 8: 1, 2, 3, 4, 3, 2, 1, 0. Below, eight boxes in a row, one under each step, with four rows: state, input, work and choice. States: four times guess, then 3 with the carries 0, 0, 1 and 0. Input: 1, 1, 0, blank, 0, 1, 1, blank. Work: four blanks, 0, 1, 0, blank. Choice: 0, 1, 0, 0, 0, 0, 0, 0. Three curved arrows below the boxes go from box 5 to box 3, from box 6 to box 2 and from box 7 to box 1."
+   },
+   "d14-npcr-tfnp": {
+    "file": "npcr-tfnp",
+    "en": "Sixteen dots with words of four letters. The upper row is a path of seven dots from 0000, an empty dot with the word known, to 1101: 0000, 0110, 1011, 0101, 1000, 0011, 1101. Below on the left is a path of four dots: 0100, 1110, 1001, 0010. Below on the right is a cycle of five dots: 0001, 1010, 0111, 1111, 1100. The ends 1101, 0100 and 0010 have rings and are the solutions."
+   },
+   "d14-npcr-zigzag": {
+    "file": "npcr-zigzag",
+    "en": "Two columns of dots, the left copy and the right copy of the words, with the length of a word as height. Three zigzag chains of arrows go to and fro between the columns, and each arrow goes up. The arrows from left to right are solid and are f, those from right to left are dashed and are g. The first chain starts with a ring on the left, and its solid arrows are thick. The other two start with a ring on the right, and their dashed arrows are thick."
+   },
    "d14-tihi-classes": {
     "file": "tihi-classes",
     "en": "Seven classes in two columns, joined by lines that go up from a class to a larger one. The left column has, from below, DTIME(n), DTIME(n squared), P and EXP. The right column has NTIME(n), NP and NEXP. Thick lines go from DTIME(n) to NTIME(n) and to DTIME(n squared), from DTIME(n squared) to P, and from NTIME(n) to NP. Thin lines go from P to NP, from NP to EXP and from EXP to NEXP. A dashed arc at the left goes from P to EXP, and one at the right goes from NP to NEXP."
@@ -41007,7 +42237,7 @@
    },
    "d14-tihi-gap": {
     "file": "tihi-gap",
-    "en": "A horizontal axis for the number of steps with the marks 4, 16, 2 to the power 17 and 2 to the power 131073. Three dots on it mark the halting times 4, 13 and 64. Above the axis are three bars, each open at its left end and closed at its right end. The first goes from 4 to 16 and is above the dot for 13. The second goes from 17 to 2 to the power 17 and is above the dot for 64. The third is shaded and about six times as long as the second. There is no dot below it, and its left end is marked as t(3)."
+    "en": "A horizontal axis for the number of steps with the marks 4, 16, 2 to the power 17 and 2 to the power 131073. Three dots on it mark the halting times 4, 13 and 64. Above the axis are three bars for three intervals. The left end of a bar does not belong to its interval, and the right end does. The first goes from 4 to 16 and is above the dot for 13. The second goes from 17 to 2 to the power 17 and is above the dot for 64. The third is in another color than the first two and about six times as long as the second. There is no dot below it, and its left end is marked as t(3)."
    },
    "d14-tihi-lazy": {
     "file": "tihi-lazy",
