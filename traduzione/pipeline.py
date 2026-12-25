@@ -16,7 +16,7 @@ from pathlib import Path
 QUI = Path(__file__).parent
 OLLAMA = "http://127.0.0.1:11500/api/chat"
 MODELLO = "qwen4:35b-a3b"
-INGLESE = "https://raw.githubusercontent.com/MaX-Research-Hub/math3-handbook/main/content/"
+INGLESE = "https://raw.githubusercontent.com/MaX-Research-Hub/math3-handbook/it/S19-onde/content/"
 BOZZE = Path("math3-it")
 ELENCHI = ("liceo.json", "medie.json", "primaria.json", "resto.json")
 
