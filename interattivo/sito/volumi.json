@@ -13,7 +13,7 @@
   {"v":"S24","titolo":"Precalcolo","dir":"S24-precalculus","pagina":"precalcolo","per":"Triennio","testo":"Dodici funzioni da riconoscere, coniche, curve parametriche e polari, limiti, pendenze, aree e modelli: tutto pronto per l’analisi.","pronto":true}]},
  {"nome":"Scuola media","volumi":[
   {"v":"S9","titolo":"Rapporti e proporzioni","dir":"S9-ratio-and-rate","pagina":"rapporti-e-proporzioni","per":"Prima e seconda media","testo":"Rapporti, prezzi e velocità, percentuali, interesse, disegni in scala, proporzionalità diretta e inversa.","pronto":true},
-  {"v":"S10","titolo":"Numeri interi e razionali"},
+  {"v":"S10","titolo":"Numeri interi e razionali","dir":"S10-integers-and-rational-numbers","pagina":"numeri-interi-e-razionali","per":"Prima e seconda media","testo":"Numeri sotto zero, le quattro operazioni con i segni, numeri primi, MCD e mcm, frazioni negative, potenze e piano cartesiano.","pronto":true},
   {"v":"S11","titolo":"Espressioni ed equazioni"},
   {"v":"S12","titolo":"Geometria e trasformazioni"},
   {"v":"S13","titolo":"Dati e probabilità"}]},
