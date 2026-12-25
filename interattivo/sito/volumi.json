@@ -16,7 +16,7 @@
   {"v":"ANALISI3","titolo":"Integrali","dir":"ANALISI3-integrali","pagina":"integrali","per":"Quinto anno","testo":"Integrale di Riemann, teorema fondamentale del calcolo, integrazione per parti e per sostituzione, fratti semplici, integrali impropri, integrale di Gauss e formula di Stirling, con le dimostrazioni.","pronto":true},
   {"v":"ANALISI4","titolo":"Equazioni differenziali"},
   {"v":"MATRICI","titolo":"Sistemi, matrici e determinanti","dir":"MATRICI-sistemi","pagina":"sistemi-matrici-e-determinanti","per":"Triennio","testo":"Sistemi lineari per righe e per colonne, eliminazione di Gauss, prodotto di matrici, matrice inversa, determinanti come aree e volumi, regola di Cramer, con le dimostrazioni.","pronto":true},
-  {"v":"ANALITICA1","titolo":"Rette e circonferenze"},
+  {"v":"ANALITICA1","titolo":"Rette e circonferenze","dir":"ANALITICA1-rette","pagina":"rette-e-circonferenze","per":"Biennio e triennio","testo":"Coefficiente angolare, equazione della retta, rette parallele e perpendicolari, distanza di un punto da una retta, equazione della circonferenza, tangenti, dimostrazioni con le coordinate, rette in forma vettoriale.","pronto":true},
   {"v":"ANALITICA2","titolo":"Coniche"},
   {"v":"ANALITICA3","titolo":"Lo spazio"}]},
  {"nome":"Scuola media","volumi":[
