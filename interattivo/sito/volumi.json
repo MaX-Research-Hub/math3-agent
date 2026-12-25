@@ -15,7 +15,7 @@
   {"v":"S9","titolo":"Rapporti e proporzioni","dir":"S9-ratio-and-rate","pagina":"rapporti-e-proporzioni","per":"Prima e seconda media","testo":"Rapporti, prezzi e velocità, percentuali, interesse, disegni in scala, proporzionalità diretta e inversa.","pronto":true},
   {"v":"S10","titolo":"Numeri interi e razionali","dir":"S10-integers-and-rational-numbers","pagina":"numeri-interi-e-razionali","per":"Prima e seconda media","testo":"Numeri sotto zero, le quattro operazioni con i segni, numeri primi, MCD e mcm, frazioni negative, potenze e piano cartesiano.","pronto":true},
   {"v":"S11","titolo":"Espressioni ed equazioni","dir":"S11-expressions-and-equations","pagina":"espressioni-ed-equazioni","per":"Seconda e terza media","testo":"Lettere al posto dei numeri, termini simili, equazioni con la bilancia, frazioni e parentesi, problemi, disequazioni e formule.","pronto":true},
-  {"v":"S12","titolo":"Geometria e trasformazioni"},
+  {"v":"S12","titolo":"Geometria e trasformazioni","dir":"S12-geometry-and-transformations","pagina":"geometria-e-trasformazioni","per":"Seconda e terza media","testo":"Angoli e parallele, riga e compasso, traslazioni, simmetrie e rotazioni, congruenza e similitudine, radici quadrate, teorema di Pitagora, prismi, cilindri, coni e sfere.","pronto":true},
   {"v":"S13","titolo":"Dati e probabilità"}]},
  {"nome":"Scuola primaria","volumi":[
   {"v":"S1","titolo":"I numeri fino a 100"},
