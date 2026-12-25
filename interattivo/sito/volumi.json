@@ -32,7 +32,7 @@
   {"v":"S4","titolo":"Numeri grandi","dir":"S4-big-numbers","pagina":"numeri-grandi","per":"Quarta elementare","testo":"Migliaia e milioni, moltiplicazioni e divisioni in colonna, ordine delle operazioni, divisori, numeri primi, misure e stime.","pronto":true},
   {"v":"S5","titolo":"Le frazioni","dir":"S5-fractions","pagina":"le-frazioni","per":"Quinta elementare","testo":"Parti uguali, linea dei numeri, frazioni equivalenti, confronti, numeri misti e le quattro operazioni con le frazioni.","pronto":true},
   {"v":"S6","titolo":"Decimali e percentuali","dir":"S6-decimals-and-percent","pagina":"decimali-e-percentuali","per":"Quinta elementare","testo":"Decimi, centesimi e millesimi, le quattro operazioni con la virgola, decimali periodici, misure, percentuali, sconti e grafici a linee.","pronto":true},
-  {"v":"S7","titolo":"Figure, aree e volumi"},
+  {"v":"S7","titolo":"Forme, aree e volumi","dir":"S7-shapes-area-and-volume","pagina":"forme-aree-e-volumi","per":"Quinta elementare","testo":"Angoli e goniometro, triangoli e quadrilateri, simmetrie, perimetri e aree, il cerchio, il volume delle scatole e gli sviluppi dei solidi.","pronto":true},
   {"v":"S8","titolo":"Regolarità, regole e dati"}]},
  {"nome":"Università e oltre","volumi":[
   {"titolo":"Algebra"},
