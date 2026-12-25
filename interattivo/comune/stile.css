@@ -59,3 +59,5 @@ code{overflow-wrap:anywhere}.nb code{white-space:normal}
 /* blocchi in base dieci, soldi, frutti */
 .b1{fill:color-mix(in srgb,var(--se) 38%,var(--bg));stroke:var(--ink);stroke-width:1}.b2{fill:var(--bg);stroke:var(--ink);stroke-width:1}.b0{fill:none;stroke:var(--ink);stroke-width:.6;opacity:.45}.cro2{stroke:var(--man);stroke-width:2;stroke-linecap:round}.tela .rip{fill:var(--man);font-family:Figtree,system-ui,sans-serif;font-weight:700}.mon{fill:none;stroke:var(--ink);stroke-width:.8;opacity:.6}.ban{fill:light-dark(#ffd84d,#e8c03a);stroke:var(--ink);stroke-width:1.2}.ara{fill:light-dark(#ff9d3b,#f08a24);stroke:var(--ink);stroke-width:1.2}.uvs{fill:light-dark(#8f5bc4,#a77be0);stroke:var(--ink);stroke-width:1}
 .cq{fill:none;stroke:var(--mu);stroke-width:.8;opacity:.6}.gri{stroke:var(--ln);stroke-width:1}.cio{fill:light-dark(#8a5a3a,#a06c48);stroke:var(--ink);stroke-width:1.2}
+/* frazioni */
+.fz{display:inline-block;vertical-align:middle;text-align:center;font-size:.82em;line-height:1.15;margin:0 .15em}.fz>span{display:block;padding:0 .2em}.fz>span:first-child{border-bottom:1.5px solid}.trf{fill:none;stroke:var(--man);stroke-width:1.7}
