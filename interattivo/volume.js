@@ -17,7 +17,7 @@ function tex(t,display){t=stampa(t);const k=display+t;
   if(!cache[k]){const h=ad.innerHTML(doc.convert(t,{display}));if(/data-mml-node="merror"|data-mjx-error/.test(h))errs.push(t);
     cache[k]=h.replace(/^<svg /,`<svg role="img" aria-label="${esc(t)}" `).replace(/ xmlns(:xlink)?="[^"]*"/g,'').replace(/xlink:href/g,'href').replace(/ focusable="false"/,'').replace(/ data-mml-node="[^"]*"/g,'').replace(/ data-c="[^"]*"/g,'').replace(/ role="img" focusable="false"/,'')}
   return cache[k]}
-const W={definition:'Definizione',theorem:'Teorema',proposition:'Proposizione',lemma:'Lemma',corollary:'Corollario',remark:'Osservazione',example:'Esempio',exercise:'Esercizio',figure:'Figura',pitfall:'Attenzione',check:'Verifica se hai capito',proof:'Dimostrazione',solution:'Soluzione',answer:'Risposte',hint:'Suggerimento',equation:'Equazione',section:'Sezione'};
+const W={definition:'Definizione',theorem:'Teorema',proposition:'Proposizione',lemma:'Lemma',corollary:'Corollario',remark:'Osservazione',example:'Esempio',exercise:'Esercizio',figure:'Figura',pitfall:'Attenzione',algorithm:'Procedimento',check:'Verifica se hai capito',proof:'Dimostrazione',solution:'Soluzione',answer:'Risposte',hint:'Suggerimento',equation:'Equazione',section:'Sezione'};
 const NOTA={teachers:'Per i docenti e i genitori',parents:'Per i genitori',history:'Lo sapevi?'};
 const id=l=>l.replace(/:/g,'-');
 // numeri ufficiali calcolati da mhb, di questo volume e degli altri presenti nella cartella
@@ -105,7 +105,7 @@ function box(k,l,title,attr,body){
   return`<section class="st-${k}" id="${id(l)}"><h4>${W[k]} ${r.n||''}.${t}</h4>${blocks(body)}</section>`+(DOPO[l]||[]).map(w=>`<figure class="agg">${wid(w)}<figcaption>Figura aggiunta all’edizione italiana.</figcaption></figure>`).join('')}
 // ---- pagine ----
 const conf=esiste(DATI+'/libro.json')?JSON.parse(leggi(DATI+'/libro.json')):{},figjs=esiste(DATI+'/figure.js')?leggi(DATI+'/figure.js'):'';
-FIG=new Set([...figjs.matchAll(/^(?:figura|piano|foglio|geo|dividi|forma|macchina|ragna|molt|graf|largo|doppia|perc|tabella|cento|linea|scala|gett|due|reg|semi|pari|tempo|strati|dadi|pia|cpia|tab2|quad|dis|onda|spazio|proie|[IFR])\('([\w-]+)'/gm)].map(m=>m[1]));DOPO=conf.dopo||{};
+FIG=new Set([...figjs.matchAll(/^(?:figura|piano|foglio|geo|dividi|forma|macchina|ragna|molt|graf|largo|doppia|perc|tabella|cento|linea|scala|gett|due|reg|semi|pari|tempo|strati|dadi|pia|cpia|tab2|quad|dis|onda|spazio|proie|lav|bilancia|barre|[IFR])\('([\w-]+)'/gm)].map(m=>m[1]));DOPO=conf.dopo||{};
 const vol=leggi(SRC+'/volume.yaml').match(/^title: *(.*)$/m)[1].replace(/^(["'])(.*)\1$/,'$2');
 const capt=d=>{const m=leggi(path.join(SRC,d,'chapter.yaml')).match(/^title: *(.*)$/m)[1];return yaml(m)};
 const dirs=fs.readdirSync(path.join(HB,'content',VOLDIR)).filter(d=>/^\d\d-/.test(d)&&esiste(path.join(SRC,d))&&(!/^(?!00|99)/.test(d)||esiste(path.join(SRC,d,'solutions.md'))));
