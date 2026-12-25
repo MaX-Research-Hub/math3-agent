@@ -18,3 +18,8 @@ body.pagina .testa img{max-width:none;height:62px;width:auto;margin-left:max(-16
 nav .home{position:sticky;left:calc(-1*max(6px,calc(5vw - 10px),calc(50vw - 550px)));z-index:1;background:var(--bg);display:flex;align-items:center;padding-inline:12px;color:var(--man)}
 @media(max-width:700px){.testa img,body.pagina .testa img{height:auto;aspect-ratio:460/135;width:300px;margin-left:-10px;object-fit:cover}}
 nav{padding-inline:max(6px,calc(5vw - 10px),calc(50vw - 550px))}
+/* i pulsanti PDF ed ePub nella pagina del volume */
+.scarica li{margin:0}
+.scarica{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.scarica a{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;box-sizing:border-box;min-height:48px;padding:10px 20px;border-radius:24px;background:#fff;color:#232122;text-decoration:none;font:400 17px/1.5 Cabin,"Gill Sans",system-ui,sans-serif}
+.scarica small{font-size:15px}.scarica a:hover strong{text-decoration:underline;text-underline-offset:4px}
