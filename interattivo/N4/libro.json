@@ -1,0 +1,16 @@
+{
+ "figure": [
+  "ANALISI4"
+ ],
+ "sottotitolo": "Sistemi, serie, problemi al contorno, stabilità e piano delle fasi, con tutte le dimostrazioni.",
+ "descrizione": "Il corso completo di equazioni differenziali ordinarie: primo ordine, sistemi lineari, esistenza e unicità, dipendenza dai dati, coefficienti variabili, soluzioni in serie, problemi al contorno, Sturm-Liouville, linearizzazione, stabilità secondo Ljapunov, piano delle fasi e teorema di Poincaré-Bendixson, con dimostrazioni e figure interattive.",
+ "stampa": true,
+ "commenti": {
+  "the series, for small |q t^2|": "la serie, per |q t^2| piccolo",
+  "also true for NaN": "vero anche per NaN",
+  "equation (i, j): sum_k A[k][i] P[k][j] + P[i][k] A[k][j] = -Q[i][j]": "equazione (i, j): sum_k A[k][i] P[k][j] + P[i][k] A[k][j] = -Q[i][j]",
+  "near an equilibrium": "vicino a un equilibrio",
+  "left the frame": "uscita dal riquadro",
+  "secant method for the step theta with side = 0": "metodo delle secanti per il passo theta con side = 0"
+ }
+}
