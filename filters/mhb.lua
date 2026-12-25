@@ -242,6 +242,10 @@ function Span(el)
 end
 
 function Link(el)
+  if is_latex and has(el, "extra") then    -- a figure that only the site has (mhb/edition.py)
+    return pandoc.RawInline("latex", "\\mhbextra{" .. el.target:gsub("([#%%_])", "\\%1") .. "}{" ..
+      latex_inlines(el.content) .. "}")
+  end
   if not has(el, "pageref") then return nil end
   if not is_latex then
     el.classes = el.classes:filter(function(c) return c ~= "pageref" end)

@@ -22,7 +22,11 @@ REL = {"=": "=", "<": "&lt;", ">": "&gt;", r"\leq": "≤", r"\le": "≤", r"\geq
 BIN = {"+": "+", "-": "−", r"\times": "×", r"\div": "÷", r"\cdot": "·", r"\pm": "±"}
 SYM = {r"\dots": "…", r"\ldots": "…", r"\cdots": "…", r"\%": "%", r"\$": "$", r"\circ": "°", r"\infty": "∞",
        r"\pi": "π", r"\alpha": "α", r"\beta": "β", r"\gamma": "γ", r"\theta": "θ", r"\{": "{", r"\}": "}",
-       r"\triangle": "△", r"\angle": "∠", r"\parallel": "∥", r"\perp": "⊥"}
+       r"\triangle": "△", r"\angle": "∠", r"\parallel": "∥", r"\perp": "⊥", r"\varphi": "φ", r"\delta": "δ",
+       r"\varepsilon": "ε", r"\lambda": "λ", r"\mu": "μ", r"\sigma": "σ", r"\omega": "ω", r"\Delta": "Δ",
+       r"\lvert": "|", r"\rvert": "|"}
+FUN = {rf"\{f}" for f in ("sin", "cos", "tan", "cot", "sec", "csc", "arcsin", "arccos", "arctan", "sinh", "cosh",
+                          "tanh", "ln", "log", "exp", "gcd", "lcm", "max", "min")}
 SPACE = {r"\,": "\u202f", r"\;": NB, r"\ ": NB, r"\quad": NB + " ", r"\qquad": NB + NB + " ", r"\!": "", "~": NB}
 _TOKEN = re.compile(r"\\[A-Za-z]+|\\.|\s+|\d+(?:\{,\}\d+)?|.", re.S)
 
@@ -55,11 +59,20 @@ class _Line:
 
 def _run(tokens: list[str], small: bool = False) -> str:
     """HTML of a list of tokens. `small`: inside a script or a fraction, with no script, fraction or wide space."""
-    p, out, unary, depth = _Line(""), [], True, 0
+    p, out, unary, depth, fun = _Line(""), [], True, 0, False
     p.t = tokens
     while p.i < len(p.t):
         x = p.t[p.i]
         p.i += 1
+        if fun and x not in ("^", "_"):       # sin x and sin² x, but sin(x + 1)
+            out.append("" if x in "()[],;" or x in REL or x in SPACE else NB)
+            fun = False
+        if x in FUN:
+            if out and re.search(r"[\w>°′)]$", out[-1]):
+                out.append(NB)
+            out.append(x[1:])
+            fun, unary = True, True
+            continue
         if x in REL:
             out.append(REL[x] if small else f"{NB}{REL[x]} ")
             unary = True
@@ -101,6 +114,8 @@ def _run(tokens: list[str], small: bool = False) -> str:
                 out.append(f"<{tag}>{_run(a, small=True)}</{tag}>")
             if p.i < len(p.t) and p.t[p.i] in "^_":
                 raise _Hard      # a letter with both scripts
+            if fun:
+                continue
         elif x in (r"\frac", r"\tfrac", r"\dfrac") and not small:
             a, b = p.arg(), p.arg()
             if not all(len(z) <= 2 and all(re.fullmatch(r"[A-Za-z]|\d+", y) for y in z) for z in (a, b)):
@@ -131,7 +146,7 @@ def html_of(tex: str) -> str | None:
 
 _MATH = re.compile(r"\$\$(.*?)\$\$|(?<![\\$])\$((?:\\[^\n]|[^$\\\n])+)\$", re.S)
 _TAG = re.compile(r"\\tag\{[^{}]*\}\s*$")
-DPI = 600
+DPI = 400
 
 
 def key(tex: str, display: bool) -> str:

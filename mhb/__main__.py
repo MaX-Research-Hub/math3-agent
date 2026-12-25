@@ -380,6 +380,7 @@ def cmd_build(args) -> int:
         if book.lang is None:
             raise SystemExit("mhb: --edition is for a translated book: give --lang")
         book.edition = edition.load(args.edition, args.covers)
+        edition.add_collections(book, args.volume)
         for v in pick(book, args.volume):
             edition.apply(book.edition, v)
     out = os.path.abspath(args.out if os.path.isabs(args.out) else os.path.join(book.root, args.out))
@@ -404,7 +405,7 @@ def cmd_build(args) -> int:
         if not v.chapters:
             print(f"{v.code} {v.title}: no chapters yet, not built", file=sys.stderr)
     # the figures of all the volumes at once, a process for each volume, as many as the cores (figs.run_volumes)
-    codes = ",".join(v.code for v in vols)
+    codes = ",".join(dict.fromkeys(x.code for v in vols for x in v.sources or [v]))
     failed = figs.run(book.root, codes, jobs=pool.fig_jobs())[1] if vols else []
     if book.lang is not None and vols:        # the pictures with translated labels, where a sidecar gives them
         failed += figs.run(book.root, codes, jobs=pool.fig_jobs(), lang=book.lang.tag)[1]
@@ -418,7 +419,7 @@ def cmd_build(args) -> int:
             info["translation"] = dict(v.translation)
         d = os.path.join(out, v.code if book.lang is None else f"{v.code}-{lang}")
         os.makedirs(d, exist_ok=True)
-        name = out_name(v, version)
+        name = (book.edition.pages.get(v.code) if book.edition else "") or out_name(v, version)
         ikey = volume_key(book, v, md, fmts) if use_store else ""
         okey = bookstore.lookup(ikey) if ikey else ""
         if okey and bookstore.complete(okey, fmts):

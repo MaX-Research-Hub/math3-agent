@@ -23,7 +23,7 @@ from .util import shelf_hue
 
 def volume_css(vol: Volume, outdir: str, edition: bool = False) -> str:
     """web/book.css with the blue of the template replaced by the hue of the shelf."""
-    hue = shelf_hue(vol.code)
+    hue = shelf_hue((vol.sources or [vol])[0].code)
     rgb = [int(hue[i:i + 2], 16) for i in (0, 2, 4)]
     dark = "".join(f"{int(c * 0.75):02X}" for c in rgb)
     tint = "".join(f"{int(c + (255 - c) * 0.94):02X}" for c in rgb)
@@ -46,6 +46,7 @@ def _q(s: str) -> str:
 def metadata(book: Book, vol: Volume, version: str, date: str) -> str:
     se, s, e = book.series, book.s, book.edition
     series = e["serie"] if e else se.title
+    place = e.place(book, vol) if e else s("book.volume", code=vol.code)
     editor = f"""
 - role: editor
   text: "{_q(e.data["cura"])}\"""" if e and e.data.get("cura") else ""
@@ -54,7 +55,7 @@ title:
 - type: main
   text: "{_q(vol.title)}"
 - type: subtitle
-  text: "{_q(series)}, {_q(s("book.volume", code=vol.code))}"
+  text: "{_q(series)}, {_q(place)}"
 creator:
 - role: author
   text: "{_q(se.author)}"{editor}
@@ -75,7 +76,7 @@ def copyright_md(book: Book, vol: Volume, version: str, date: str) -> str:
     paras = copyright_text(book, vol, version, date)
     if (e := book.edition) is not None:
         paras = [] if date.startswith("@") else [
-            f"**{vol.title}.** {e['serie']}, {book.s('book.volume', code=vol.code)}. {e.date(date)}.", e["guida_epub"],
+            f"**{vol.title}.** {e['serie']}, {e.place(book, vol)}. {e.date(date)}.", e["guida_epub"],
             *(re.sub(r"https://[^\s):]*[^\s):.]", r"<\g<0>>", p) for p in e.license(date))]
     return f"# {book.s('book.about')} {{.unnumbered .unlisted}}\n\n" + "\n\n".join(paras) + "\n"
 
@@ -184,6 +185,7 @@ def prepare(book: Book, vol: Volume, md: str, outdir: str, version: str, date: s
     if book.edition is not None:
         from . import epubmath
         md = png_figures(md, outdir).replace(' live="', f' live-text="{book.edition["collegamento"]}" live="')
+        md = _EXTRA.sub(rf"{book.edition['aggiunta']} [\1](\2){{.live}}", md)     # edition._add_figures
         epubmath.write(md, outdir, FORMULA_TEX, tex_command)
     body = heading_ids(figure_math(mathml_safe(md) if book.edition is None else md))
     open(os.path.join(outdir, "epub.md"), "w", encoding="utf-8").write(source(book, vol, body, version, date))
@@ -211,6 +213,9 @@ FORMULA_TEX = r"""\documentclass[10pt]{article}
 \setmathfont{LibertinusMath-Regular.otf}
 """
 _SVG = re.compile(r' pdf="([^"]*\.pdf)" svg="([^"]*)"')
+
+
+_EXTRA = re.compile(r"^\[(.*)\]\((\S+)\)\{\.extra\}$", re.M)
 
 
 def png_figures(md: str, outdir: str, width: int = 1400) -> str:
@@ -274,6 +279,9 @@ _SP = '<mspace width="0.1667em"></mspace>'
 _LANDMARK = re.compile(r'(<a href="[^"]*" epub:type="(toc|cover)">)[^<]*(</a>)')
 
 
+_NAV_IMG = re.compile(r'<img [^<>]*?alt="([^"]*)"[^<>]*>')
+
+
 def fix_epub(path: str, landmarks: dict[str, str]) -> None:
     """Put a thin space around the functions of the MathML, and the words of the book on the landmarks."""
     tmp = path + ".tmp"
@@ -284,6 +292,7 @@ def fix_epub(path: str, landmarks: dict[str, str]) -> None:
                 text = _FN.sub(lambda m: (m.group(1) or "") + _SP + m.group(2) + _SP + (m.group(3) or ""),
                                data.decode())
                 if item.filename.endswith("nav.xhtml"):
+                    text = _NAV_IMG.sub(r"\1", text)     # a formula of a heading (epubmath.py): its words
                     text = _LANDMARK.sub(lambda m: m.group(1) + html.escape(landmarks[m.group(2)]) + m.group(3), text)
                 data = text.encode()
             # mimetype first and stored, as EPUB requires

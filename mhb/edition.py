@@ -20,7 +20,8 @@ from dataclasses import dataclass, field
 
 import yaml
 
-from .content import Volume
+from . import collection
+from .content import File, Volume
 
 MONTHS = ("gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre").split()
 
@@ -50,18 +51,37 @@ class Edition:
         p = os.path.join(self.covers, f"{code}.{ext}") if self.covers else ""
         return p if p and os.path.exists(p) else None
 
+    def book(self, code: str) -> dict:
+        """The libro.json of a volume: the chapters of a collection, the figures added after a statement (`dopo`) and
+        the translated comments of the programs (`commenti`)."""
+        p = os.path.join(self.folder, "..", code, "libro.json")
+        return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+
+    def place(self, book, vol: Volume) -> str:
+        """The line under the series on the title page: the volume, or the volumes of a collection."""
+        codes = list(dict.fromkeys(v.code for v in vol.sources))
+        if not codes:
+            return book.s("book.volume", code=vol.code)
+        return self["raccolta" if len(codes) == 1 else "raccolte"].format(volumi=" e ".join(codes))
+
+    def _figures(self, code: str) -> str:
+        p = os.path.join(self.folder, "..", code, "figure.js")
+        return open(p, encoding="utf-8").read() if code in self.pages and os.path.exists(p) else ""
+
     def live(self, code: str) -> set[str]:
         """The names of the figures of a volume that are interactive: the first argument of each call of figure.js."""
-        p = os.path.join(self.folder, "..", code, "figure.js")
-        if code not in self.pages or not os.path.exists(p):
-            return set()
-        return set(re.findall(r"^\w+\('([\w-]+)'", open(p, encoding="utf-8").read(), re.M))
+        return set(re.findall(r"^\w+\('([\w-]+)'", self._figures(code), re.M))
 
-    def url(self, code: str, chapter: str, figure: str) -> str:
+    def extra(self, code: str, figure: str) -> str:
+        """The title of an interactive figure that the site adds to the volume: the second argument of its call."""
+        m = re.search(r"\w+\('" + re.escape(figure) + r"','((?:[^'\\]|\\.)*)'", self._figures(code))
+        return m[1].replace("\\'", "'") if m else ""
+
+    def url(self, code: str, chapter: str, figure: str, kind: str = "fig") -> str:
         """The interactive figure on the site: the page of its chapter (inizio.html before chapter 1, fine.html after
-        the last one) and its anchor, as interattivo/volume.js writes them."""
+        the last one) and its anchor, as interattivo/volume.js writes them; an added figure has the anchor #w-<name>."""
         page = f"cap{int(chapter):02d}.html" if chapter.isdigit() else "fine.html" if chapter else "inizio.html"
-        return f"{self['sito']}{self.pages[code]}/{page}#fig-{figure}"
+        return f"{self['sito']}{self.pages[code]}/{page}#{kind}-{figure}"
 
 
 def load(path: str, covers: str = "") -> Edition:
@@ -78,17 +98,59 @@ def load(path: str, covers: str = "") -> Edition:
     return e
 
 
+def add_collections(book, which: str) -> None:
+    """The collections among the volumes of --volume (collection.py). A collection takes the labels of its chapters
+    for itself, so it is built alone."""
+    codes = [c.strip() for c in which.split(",") if c.strip()]
+    for code in codes:
+        data = book.edition.book(code)
+        if collection.sources(data):
+            if len(codes) > 1:
+                raise SystemExit(f"mhb: build the collection {code} alone")
+            collection.make(book, code, os.path.join(book.edition.folder, "..", code), data)
+
+
 def apply(edition: Edition, vol: Volume) -> None:
-    """Write the numbers of the translated files of a volume with the comma, in place."""
-    parts = [f for ch in vol.chapters for f in (ch.index, *ch.sections, ch.notes, ch.summary, ch.exercises,
-                                                ch.solutions)]
-    for f in (*vol.front, *parts, *vol.back):
+    """Write the translated files of a volume as the edition prints them, in place: the numbers with the comma, the
+    comments of the programs in the language, a link after each statement that has one more figure on the site."""
+    data = edition.book(vol.code)
+    parts = [(f, str(ch.num)) for ch in vol.chapters for f in (ch.index, *ch.sections, ch.notes, ch.summary,
+                                                               ch.exercises, ch.solutions)]
+    for f, chap in (*((f, "") for f in vol.front), *parts, *((f, "A") for f in vol.back)):
         if f is not None and not f.fallback:
-            f.body = print_numbers(f.body)
+            for old, new in edition.data.get("parole", {}).items():
+                f.body = f.body.replace(old, new)
+            f.body = comments(print_numbers(f.body), data.get("commenti", {}))
+            _add_figures(edition, vol.code, f, chap, data.get("dopo", {}))
             if f.fm.get("title"):
                 f.fm["title"] = print_numbers(str(f.fm["title"]))
     for ch in vol.chapters:
         ch.title = print_numbers(ch.title)
+
+
+_CODE = re.compile(r"^(`{3,}|~{3,}).*?^\1", re.S | re.M)
+
+
+def comments(body: str, words: dict[str, str]) -> str:
+    """The comments of the programs (// ...) in the language: the source keeps the programs of the English text."""
+    if not words:
+        return body
+    return _CODE.sub(lambda c: re.sub(r"// (.*)", lambda m: "// " + words.get(m[1], m[1]), c[0]), body)
+
+
+def _add_figures(edition: Edition, code: str, f: File, chapter: str, after: dict[str, list[str]]) -> None:
+    for label, names in after.items():
+        lines = f.body.split("\n")
+        start = next((i for i, ln in enumerate(lines) if re.match(rf"::: \w+ {re.escape(label)}(?![\w-])", ln)), None)
+        if start is None:
+            continue
+        depth = 0
+        for end in range(start, len(lines)):
+            depth += -1 if lines[end].strip() == ":::" else 1 if re.match(r"::: ?\w", lines[end]) else 0
+            if not depth:
+                break
+        links = [f"[{edition.extra(code, n)}]({edition.url(code, chapter, n, 'w')}){{.extra}}" for n in names]
+        f.body = "\n".join([*lines[:end + 1], *(x for ln in links for x in ("", ln)), "", *lines[end + 1:]])
 
 
 _DECIMAL = re.compile(r"(\d)\.(?=\d)")

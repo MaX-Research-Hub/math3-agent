@@ -140,6 +140,8 @@ class Volume:
     back: list[File] = field(default_factory=list)
     lang: str = "en"         # the language of the text (translation.py swaps in the translated files)
     translation: dict = field(default_factory=dict)   # in a translated book: the count of files in each state
+    sources: list[Volume] = field(default_factory=list)   # in a collection: the volume of each chapter (collection.py)
+    given: dict[str, str] = field(default_factory=dict)   # and the numbers of the statements in its first pages
     description: str = ""    # optional: one paragraph on what the volume gives the reader, for its page on the site
 
     @property

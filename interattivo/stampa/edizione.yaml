@@ -7,6 +7,18 @@ originale: Dall’opera Math 3.0 di Duc-Tam Nguyen
 data: Edizione del {data}
 qr: Questa figura si muove sul sito
 collegamento: Apri la figura interattiva
+aggiunta: "Una figura in più, sul sito:"
+raccolta: Capitoli scelti dal volume {volumi} di Math 3.0
+raccolte: Capitoli scelti dai volumi {volumi} di Math 3.0
+# le frasi che parlano del sito, e come si leggono sulla carta
+parole:
+  Sotto ogni esercizio trovi la soluzione o un suggerimento.: In fondo al libro trovi le soluzioni degli esercizi o un suggerimento.
+  Sotto gli esercizi trovi la soluzione o un suggerimento;: In fondo al libro trovi le soluzioni o un suggerimento;
+  Qui trovi gli enunciati che i due capitoli usano. Tocca un nome per leggere l'enunciato completo.: >-
+    Qui trovi gli enunciati che i due capitoli usano. Quelli con il solo nome sono nel volume *Limiti e continuità*.
+  Qui trovi gli enunciati che i tre capitoli usano. Tocca un nome per leggere l'enunciato completo.: >-
+    Qui trovi gli enunciati che i tre capitoli usano. Quelli con il solo nome sono nei volumi *Limiti e continuità* e
+    *Derivate*.
 guida: >-
   Le figure con un codice QR accanto si possono muovere sul sito: inquadra il codice con il telefono, oppure toccalo
   se leggi il PDF su uno schermo.

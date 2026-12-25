@@ -30,6 +30,13 @@
       {\fontsize{7}{8}\selectfont\color{black!70}\mhbqrtext\par}}\par
   \fi\endgroup\global\let\mhb@live\relax
   \addvspace{10pt plus 2pt}\aftergroup\mhbnoindentnext}
+% \mhbextra{url}{title}: a figure that only the site has, after the statement it belongs to
+\newcommand\mhbextratext{}
+\newcommand\mhbextra[2]{\par\needspace{5\baselineskip}\addvspace{8pt plus 2pt}%
+  \begingroup\small\sffamily\setlength{\parindent}{0pt}\raggedright
+  \parbox[c]{\dimexpr\linewidth-26mm\relax}{{\bfseries\color{mhbaccentdark}\mhbextratext}\enspace #2}\hfill
+  \parbox[c]{21mm}{\centering\mhb@qr{#1}}\par\endgroup
+  \addvspace{10pt plus 2pt}\aftergroup\mhbnoindentnext}
 % xdvipdfmx makes no link of a picture alone: \XeTeXLinkBox of hyperref gives it a size
 \newcommand\mhb@qr[1]{\href{#1}{\XeTeXLinkBox{\color{black}\qrcode[nolink,height=17mm,level=L]{#1}}}}
 % \mhbedtitle{logo}{series}{volume}{title}{original}{editor}{date}

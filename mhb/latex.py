@@ -107,7 +107,7 @@ EDITION_FONTS = ("Cabin-Regular.otf", "Cabin-Bold.otf", "Cabin-Italic.otf")     
 def edition_tex(book: Book, vol: Volume, date: str) -> str:
     """main.tex of an edition with its own look (mhb/edition.py): A4, 11 pt, its title page and its license."""
     s, se, e = book.s, book.series, book.edition
-    title, volume = tex(vol.title), tex(s("book.volume", code=vol.code))
+    title, volume = tex(vol.title), tex(e.place(book, vol))
     day = date if date.startswith("@") else e.date(date)
     lic = r"\par ".join(re.sub(r"https://[^\s):]*[^\s):.]", lambda m: rf"\url{{{m[0]}}}", tex(p))
                        for p in (e.license(date) if not date.startswith("@") else []))
@@ -116,7 +116,7 @@ def edition_tex(book: Book, vol: Volume, date: str) -> str:
     language = {"it": "italian"}.get(vol.lang, vol.lang)
     return rf"""\documentclass[11pt,twoside,openany]{{book}}
 \RequirePackage{{xcolor}}
-\definecolor{{mhbaccent}}{{HTML}}{{{shelf_hue(vol.code)}}}
+\definecolor{{mhbaccent}}{{HTML}}{{{shelf_hue((vol.sources or [vol])[0].code)}}}
 \usepackage{{math3}}
 \usepackage{{edition}}
 \mhblanguage{{{language}}}
@@ -124,6 +124,7 @@ def edition_tex(book: Book, vol: Volume, date: str) -> str:
 \renewcommand\mhbfigurename{{{tex(s("kind.figure"))}}}
 \renewcommand\mhbfigmissing{{{tex(s("figure.missing"))}}}
 \renewcommand\mhbqrtext{{{tex(e["qr"])}}}
+\renewcommand\mhbextratext{{{tex(e["aggiunta"])}}}
 \renewcommand\mhbvolumeline{{{title}}}
 \hypersetup{{{meta}}}
 \begin{{document}}
