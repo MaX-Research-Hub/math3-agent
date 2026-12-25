@@ -39,6 +39,10 @@ Se i capitoli hanno già le loro figure interattive in altre cartelle, per esemp
 node volume.js ../../math3-handbook ANALISI1-limiti out /tmp/analisi1
 ```
 
+### I volumi della primaria
+
+`"kit":"piccoli.js"` in `libro.json` mette davanti alle figure del volume i disegni di `comune/piccoli.js`: tabella del dieci, mazzi di bastoncini, torri, linea dei numeri, orologio, dadi e oggetti da contare. Lì ci sono anche tre tipi di figura da toccare: `gioco` (disegno libero con zone da toccare), `conta` (tocca e conta gli oggetti) e `domande` (una domanda con i tasti delle risposte, poi un'altra). Un esempio è `S1/`. Con `"stampa":true` la figura a riquadri del libro resta sotto quella interattiva, in un richiamo chiuso: il testo nomina i riquadri (a) e (b).
+
 ## Il sito con tutti i volumi
 
 `sito/` contiene la pagina iniziale, la veste grafica e il programma che chiama `volume.js` per ogni volume pronto.

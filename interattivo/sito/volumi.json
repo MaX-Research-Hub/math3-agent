@@ -26,7 +26,7 @@
   {"v":"S12","titolo":"Geometria e trasformazioni","dir":"S12-geometry-and-transformations","pagina":"geometria-e-trasformazioni","per":"Seconda e terza media","testo":"Angoli e parallele, riga e compasso, traslazioni, simmetrie e rotazioni, congruenza e similitudine, radici quadrate, teorema di Pitagora, prismi, cilindri, coni e sfere.","pronto":true},
   {"v":"S13","titolo":"Dati e probabilità","dir":"S13-data-and-chance","pagina":"dati-e-probabilita","per":"Seconda e terza media","testo":"Domande statistiche, diagrammi a punti e istogrammi, media, mediana e moda, quartili, diagrammi a scatola, campioni, probabilità, frequenze relative, alberi e giochi equi.","pronto":true}]},
  {"nome":"Scuola primaria","volumi":[
-  {"v":"S1","titolo":"I numeri fino a 100"},
+  {"v":"S1","titolo":"Numeri fino a 100","dir":"S1-numbers-to-100","pagina":"numeri-fino-a-100","per":"Prima elementare","testo":"Contare, tabella del dieci, addizioni e sottrazioni, decine e unità, figure, lunghezze e orologio.","pronto":true},
   {"v":"S2","titolo":"Addizione e sottrazione"},
   {"v":"S3","titolo":"Moltiplicazione e divisione"},
   {"v":"S4","titolo":"I numeri grandi"},
