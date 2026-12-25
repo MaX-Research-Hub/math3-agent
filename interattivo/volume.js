@@ -38,7 +38,8 @@ const posto=(c,f)=>{const[a,d]=f.split('/');return c.fonti.flatMap(x=>x.capitoli
 const pagDi=(k,f)=>{const c=f.split('/')[1].slice(0,2);return c=='00'?'inizio.html':c=='99'?'fine.html':`cap${k.fonti?String(posto(k,f)).padStart(2,'0'):c}.html`},pag=f=>pagDi(conf,f);
 // Una stringa di YAML: tra virgolette doppie le barre rovesciate sono raddoppiate, tra apici lo sono gli apici.
 const yaml=s=>/^"/.test(s)?JSON.parse(s.trim()):/^'/.test(s)?s.trim().slice(1,-1).replace(/''/g,"'"):s;
-function file(f){const s=leggi(f),m=s.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);return{t:yaml(m[1].match(/^title: *(.*)$/m)[1]),l:m[2].split('\n')}}
+// il dollaro come simbolo dentro una formula diventa un carattere, così non chiude la formula
+function file(f){const s=leggi(f).replace(/\\\$/g,"\\unicode{x24}"),m=s.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);return{t:yaml(m[1].match(/^title: *(.*)$/m)[1]),l:m[2].split('\n')}}
 // in una raccolta: capitoli presenti, ed enunciati riportati nelle pagine iniziali (etichetta -> file)
 // "solo" e "senza" nella fonte: le pagine di un capitolo da prendere o da lasciare, per esempio {"06":["05"]}
 const tenuta=(x,d,p)=>{const k=d.slice(0,2),c=l=>l.some(y=>p.startsWith(y));return!p||p=='chapter.yaml'||p=='solutions.md'||!(x.solo?.[k]&&!c(x.solo[k]))&&!(x.senza?.[k]&&c(x.senza[k]))};
@@ -159,7 +160,7 @@ function box(k,l,title,attr,body){
 // ---- pagine ----
 // "figure" in libro.json: cartelle di altri volumi di cui si riusano le figure; ciascuna resta in un blocco a sé, così i nomi non si scontrano
 const kit=conf.kit?leggi(path.join(COM,conf.kit))+'\n':'',figjs=(conf.figure||[]).map(d=>`{\n${leggi(path.join(__dirname,d,'figure.js'))}}\n`).join('')+(esiste(DATI+'/figure.js')?leggi(DATI+'/figure.js'):'');
-FIG=new Set([...figjs.matchAll(/^(?:figura|piano|foglio|geo|dividi|forma|macchina|ragna|molt|graf|largo|doppia|prova|schede|perc|tabella|cento|linea|scala|gett|due|reg|semi|pari|tempo|strati|dadi|pia|cpia|tab2|quad|dis|onda|spazio|proie|lav|bilancia|barre|gioco|deriva|conta|domande|ore3|incolonna|strada|correggi|memory|arrotonda|bors|leggi|quiz|catalogo|mondo|[IFR])\('([\w-]+)'/gm)].map(m=>m[1]));DOPO=conf.dopo||{};
+FIG=new Set([...figjs.matchAll(/^(?:figura|piano|foglio|geo|dividi|forma|macchina|ragna|molt|graf|largo|doppia|prova|schede|perc|tabella|cento|linea|scala|gett|due|reg|semi|pari|tempo|strati|dadi|pia|cpia|tab2|quad|dis|onda|spazio|proie|lav|bilancia|barre|gioco|deriva|conta|domande|ore3|incolonna|strada|correggi|memory|arrotonda|bors|leggi|quiz|regi|ridu|turi|mappa|fila|catalogo|mondo|[IFR])\('([\w-]+)'/gm)].map(m=>m[1]));DOPO=conf.dopo||{};
 const vol=conf.titolo||leggi(SRC+'/volume.yaml').match(/^title: *(.*)$/m)[1].replace(/^(["'])(.*)\1$/,'$2');
 const capt=(vd,d)=>{const mio=conf.titoli?.[vd.split('-')[0]+'-'+d.slice(0,2)];if(mio)return mio;const m=leggi(path.join(HB,'i18n/it',vd,d,'chapter.yaml')).match(/^title: *(.*)$/m)[1];return yaml(m)};
 const dirs=FONTI.flatMap(({da,capitoli},i)=>fs.readdirSync(path.join(HB,'content',da)).filter(d=>/^\d\d-/.test(d)&&(!RAC||d=='00-front'&&!i||capitoli.includes(d.slice(0,2)))).map(d=>[da,d])).filter(([da,d])=>{passa(da);return esiste(cartella(d))&&(/^(00|99)/.test(d)||esiste(path.join(SRC,d,'solutions.md')))});
