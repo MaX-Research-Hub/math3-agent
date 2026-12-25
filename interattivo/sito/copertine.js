@@ -75,5 +75,7 @@ const DISEGNI={
   // la tavola di verità di «se p, allora q»: falsa in un solo caso
   F2:['algebra','<path class="pi" d="M63 2H87V64H63z"/><path class="fi" d="M13 17.5H87M13 33H87M13 48.5H87M38 2V64"/><path d="M63 2V64"/>'+[[1,1,1],[1,0,0],[0,1,1],[0,0,1]].flatMap((r,i)=>r.map((v,k)=>v?punto(25.5+25*k,9.75+15.5*i):`<circle class="fi" cx="${25.5+25*k}" cy="${9.75+15.5*i}" r="4.5"/>`)).join('')],
   // tre insiemi e le loro intersezioni
-  F3:['algebra',[[50,22],[38,43],[62,43]].map(([x,y])=>`<circle class="pi" cx="${x}" cy="${y}" r="20"/>`).join('')+[[50,22],[38,43],[62,43]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="20"/>`).join('')+punto(50,36)]};
+  F3:['algebra',[[50,22],[38,43],[62,43]].map(([x,y])=>`<circle class="pi" cx="${x}" cy="${y}" r="20"/>`).join('')+[[50,22],[38,43],[62,43]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="20"/>`).join('')+punto(50,36)],
+  // le ipotesi e, sotto, l'obiettivo da dimostrare, con il suo segno ⊢
+  F4:['algebra','<path class="pi" d="M6 38H94V63H6z"/><path class="fi" d="M26 8H70M26 18H84M26 28H58"/><path d="M6 38H94V63H6zM17 43.5V57.5M17 50.5H31M42 50.5H84"/>'+[8,18,28].map(y=>punto(14,y).replace('r="5"','r="3.4"')).join('')]};
 module.exports=v=>{const[ramo,d]=DISEGNI[v]||['algebra',assi(50,33)+'<path d="M8 52L92 14"/>'+punto(50,33)];return{ramo,disegno:`<svg viewBox="-3 -2 ${W+6} ${H+4}" aria-hidden="true">${d}</svg>`}};

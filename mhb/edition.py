@@ -158,7 +158,8 @@ _GROUP = re.compile(r"\([^()]*\)|\\\{[^{}]*\\\}")
 _THOUSANDS = re.compile(r"\d{1,3}(?:\{,\}\d{3})+")
 _LIST = re.compile(r"-?[\d.]+(?:, (?:-?[\d.]+|\\[lc]?dots))+")
 # what is not text: code, display and inline math, attributes, citations, comments and addresses
-_PIECE = re.compile(r"(?P<skip>^(?P<f>`{3,}|~{3,}).*?^(?P=f)|`[^`\n]+`|<!--.*?-->|(?<!\\)\{[^{}\n]*\}|\[@[^\]\n]*\]"
+_PIECE = re.compile(r"(?P<skip>^(?P<f>`{3,}|~{3,}).*?^(?P=f)|(?<!`)(?P<t>`+)(?!`)[^\n]+?(?<!`)(?P=t)(?!`)"
+                    r"|<!--.*?-->|(?<!\\)\{[^{}\n]*\}|\[@[^\]\n]*\]"
                     r"|https?://[^\s)>\]]+)|(?P<math>\$\$.*?\$\$|(?<![\\$])\$(?:\\[^\n]|[^$\\\n])+\$)", re.S | re.M)
 
 
@@ -180,17 +181,17 @@ def math_numbers(tex: str) -> str:
 
 
 _NUMBER = re.compile(r"\d+(?:\.\d+)+")
-# 25.000 and 3.040.500 in the text have the points of the thousands (S4, how other countries write them): they stay, as
-# on the site
-_POINTS = re.compile(r"[1-9]\d{1,2}\.000|[1-9]\d{0,2}(?:\.\d{3}){2,}")
+# 25.000 and 3.040.500 in the text have the points of the thousands (S4, how other countries write them), and 4.36.0 is
+# a version: they stay, as on the site
+_POINTS = re.compile(r"[1-9]\d{1,2}\.000|\d+(?:\.\d+){2,}")
 _PAIR = re.compile(r"\((?:[^()\d]{0,2}[\d.]+)(?:, [^()\d]{0,2}[\d.]+)+\)")
 
 
 # «Sezioni 4.7 e 10.6» names parts of a book: these are not decimals
 _REFERENCE = re.compile(
     r"\b(?:Capitol[oi]|Sezion[ei]|Teorem[ai]|Lemm[ai]|Corollari?o?|Proposizion[ei]|Definizion[ei]|Osservazion[ei]"
-    r"|Esempi?o?|Esercizi?o?|Figur[ae]|Tabell[ae]|Equazion[ei]|Algoritm[oi]) \d+(?:\.\d+)*"
-    r"(?:(?:, | e | o | a |-)\d+(?:\.\d+)*)*")
+    r"|Esempi?o?|Esercizi?o?|Figur[ae]|Tabell[ae]|Equazion[ei]|Algoritm[oi]) (?:da )?\d+(?:\.\d+)*"
+    r"(?:(?:, | e | o | a |-)(?:da )?\d+(?:\.\d+)*)*")
 
 
 def _text_numbers(text: str) -> str:

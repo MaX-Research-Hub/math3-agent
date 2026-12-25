@@ -17,7 +17,7 @@ def test_numbers_get_the_comma_in_text_and_in_math():
 
 
 def test_the_numbers_of_sections_and_theorems_keep_the_point():
-    t = "Le Sezioni 4.7, 5.1-5.3 e 10.6, il Teorema 8.4 e la Sezione 4.5.2 costano 2.5 euro."
+    t = "Sezioni 4.7, 5.1-5.3 e 10.6, Sezioni da 6.1 a 6.3 e da 8.4 a 8.6, il Teorema 8.4 e la 4.5.2 costano 2.5 euro."
     assert edition.print_numbers(t) == t.replace("2.5", "2,5")
 
 
@@ -26,7 +26,7 @@ def test_coordinates_with_a_decimal_get_a_semicolon():
 
 
 def test_numbers_stay_in_code_attributes_citations_and_addresses():
-    for s in ("`v1.2`", "::: figure fig:a {fig=s14-a width=0.6}", "[@wu2020, 1.2]", "<https://a.org/1.2>"):
+    for s in ("`v1.2`", "``` ``a.1.2 ```", "Lean 4.36.0", "::: figure fig:a {fig=s14-a width=0.6}", "[@wu2020, 1.2]", "<https://a.org/1.2>"):
         assert edition.print_numbers(s) == s
 
 
