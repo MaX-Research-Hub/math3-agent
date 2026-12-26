@@ -180,7 +180,7 @@ def math_numbers(tex: str) -> str:
     return _DECIMAL.sub(r"\1{,}", tex)
 
 
-_NUMBER = re.compile(r"\d+(?:\.\d+)+")
+_NUMBER = re.compile(r"(?<![IVX]\.)(?<![\d.])\d+(?:\.\d+)+")    # not the III.9.9 of a theorem
 # 25.000 and 3.040.500 in the text have the points of the thousands (S4, how other countries write them), and 4.36.0 is
 # a version: they stay, as on the site
 _POINTS = re.compile(r"[1-9]\d{1,2}\.000|\d+(?:\.\d+){2,}")
@@ -197,6 +197,7 @@ _REFERENCE = re.compile(
 def _text_numbers(text: str) -> str:
     text = _PAIR.sub(lambda m: m[0].replace(", ", "; ") if _DECIMAL.search(m[0]) else m[0], text)
     text = _REFERENCE.sub(lambda m: m[0].replace(".", "\0"), text)
+    text = re.sub(r"\bGo 1\.(?=\d)", "Go 1\0", text)    # a version of the language
     text = _NUMBER.sub(lambda m: m[0] if _POINTS.fullmatch(m[0]) else m[0].replace(".", ","), text)
     return text.replace("\0", ".")
 

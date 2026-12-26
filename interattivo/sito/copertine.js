@@ -77,5 +77,23 @@ const DISEGNI={
   // tre insiemi e le loro intersezioni
   F3:['algebra',[[50,22],[38,43],[62,43]].map(([x,y])=>`<circle class="pi" cx="${x}" cy="${y}" r="20"/>`).join('')+[[50,22],[38,43],[62,43]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="20"/>`).join('')+punto(50,36)],
   // le ipotesi e, sotto, l'obiettivo da dimostrare, con il suo segno ⊢
-  F4:['algebra','<path class="pi" d="M6 38H94V63H6z"/><path class="fi" d="M26 8H70M26 18H84M26 28H58"/><path d="M6 38H94V63H6zM17 43.5V57.5M17 50.5H31M42 50.5H84"/>'+[8,18,28].map(y=>punto(14,y).replace('r="5"','r="3.4"')).join('')]};
+  F4:['algebra','<path class="pi" d="M6 38H94V63H6z"/><path class="fi" d="M26 8H70M26 18H84M26 28H58"/><path d="M6 38H94V63H6zM17 43.5V57.5M17 50.5H31M42 50.5H84"/>'+[8,18,28].map(y=>punto(14,y).replace('r="5"','r="3.4"')).join('')],
+  // una macchina di Turing: il nastro e, sotto, la testina con il suo stato
+  F5:['algebra','<path class="pi" d="M42 12H58V30H42z"/><path class="fi" d="M26 12V30M42 12V30M58 12V30M74 12V30"/><path d="M2 12H98M2 30H98M10 12V30M90 12V30M50 33L43 42H57ZM34 42H66V63H34z"/>'+[[18,1],[34,0],[50,1],[66,1],[82,0]].map(([x,v])=>v?`<path d="M${x} 16.5V25.5"/>`:`<ellipse cx="${x}" cy="21" rx="3.4" ry="4.8"/>`).join('')+punto(50,52.5)],
+  // un quadrato commutativo: i due cammini dal primo oggetto all'ultimo sono uguali
+  F6:['algebra','<path class="pi" d="M20 10H80V56H20z"/>'+[[27,10,72,10],[27,56,72,56],[20,16,20,48],[80,16,80,48]].map(a=>freccia(...a)).join('')+[[20,10],[80,10],[20,56],[80,56]].map(p=>punto(...p)).join('')],
+  // il tipo dell'uguaglianza: due cammini tra gli stessi punti e, in mezzo, il passaggio dall'uno all'altro
+  F7:['algebra','<path class="pi" d="M12 33C30 -4 70 -4 88 33C70 70 30 70 12 33z"/><path class="fi" d="M12 33C32 16 68 16 88 33M12 33C32 50 68 50 88 33"/><path d="M12 33C30 -4 70 -4 88 33M12 33C30 70 70 70 88 33"/>'+freccia(50,14,50,52)+punto(12,33)+punto(88,33)],
+  // la forma di Jordan: i blocchi lungo la diagonale di una matrice
+  A2:['algebra','<path class="pi" d="M26 7H49V30H26zM49 30H64V45H49zM64 45H74V59H64z"/><path class="fi" d="M26 7H49V30H26zM49 30H64V45H49zM64 45H74V59H64z"/><path d="M24 2H17V64H24M76 2H83V64H76"/>'+[[30,11],[37.5,18.5],[45,26],[53,34],[60,41],[69,52]].map(([x,y])=>punto(x,y).replace('r="5"','r="2.8"')).join('')],
+  // il grafo di Cayley delle simmetrie del triangolo: tre rotazioni fuori, tre ribaltamenti dentro
+  A3:['algebra','<path class="pi" d="M50 4L86 62H14z"/><path class="fi" d="M50 4V26M86 62L62 47M14 62L38 47"/>'+[[53,9,82.5,57],[80,62,21,62],[17.5,57,47,9]].map(a=>freccia(...a)).join('')+'<path d="M50 26L62 47H38z"/>'+[[50,4],[86,62],[14,62]].map(p=>punto(...p)).join('')+[[50,26],[62,47],[38,47]].map(p=>punto(...p).replace('r="5"','r="4"')).join('')],
+  // gli interi di Gauss e, in grande, l'ideale dei multipli di 2 + i
+  A4:['algebra','<path class="pi" d="M38 45 62 33 50 9 26 21z"/><path d="M2 57h.01M2 45h.01M2 33h.01M2 21h.01M2 9h.01M14 57h.01M14 45h.01M14 33h.01M14 21h.01M14 9h.01M26 57h.01M26 45h.01M26 33h.01M26 21h.01M26 9h.01M38 57h.01M38 45h.01M38 33h.01M38 21h.01M38 9h.01M50 57h.01M50 45h.01M50 33h.01M50 21h.01M50 9h.01M62 57h.01M62 45h.01M62 33h.01M62 21h.01M62 9h.01M74 57h.01M74 45h.01M74 33h.01M74 21h.01M74 9h.01M86 57h.01M86 45h.01M86 33h.01M86 21h.01M86 9h.01M98 57h.01M98 45h.01M98 33h.01M98 21h.01M98 9h.01"/><path class="fi" d="M38 45 62 33 50 9 26 21z"/>'+[[2, 33], [14, 57], [26, 21], [38, 45], [50, 9], [62, 33], [74, 57], [86, 21], [98, 45]].map(p=>punto(...p)).join('')],
+  // le radici quinte dell'unità e una loro permutazione
+  A5:['algebra','<circle class="pi" cx="50" cy="33" r="29"/><circle class="fi" cx="50" cy="33" r="29"/><path d="M79.0 33.0L26.5 16.0L59.0 60.6L59.0 5.4L26.5 50.0Z"/>'+[[79.0, 33.0], [59.0, 5.4], [26.5, 16.0], [26.5, 50.0], [59.0, 60.6]].map(p=>punto(...p)).join('')],
+  // il lemma del serpente: due righe esatte e il cammino che le unisce
+  A6:['algebra','<path class="fi" d="M20 22H80M20 44H80M20 22V44M50 22V44M80 22V44"/><path d="M4 8H86C100 8 100 22 80 22"/><path d="M20 44C0 44 0 58 14 58H86"/><path d="M80 22C64 34 36 32 20 44"/>'+freccia(86,58,96,58)+[[20,22],[50,22],[80,22],[20,44],[50,44],[80,44]].map(p=>punto(...p)).join('')],
+  // la scala di un ideale di monomi: sopra i gradini i monomi dell'ideale, sotto la base del quoziente
+  A7:['algebra','<path class="pi" d="M14 2V13H38V25H62V49H86V58H98V2z"/><path d="M14 2V58H98"/><path d="M14 13H38V25H62V49H86V58"/>'+[[14,58],[26,58],[38,58],[50,58],[62,58],[74,58],[14,46],[26,46],[38,46],[50,46],[14,34],[26,34],[38,34],[50,34],[14,22],[26,22]].map(([x,y])=>punto(x,y).replace('r="5"','r="2.6"')).join('')]};
 module.exports=v=>{const[ramo,d]=DISEGNI[v]||['algebra',assi(50,33)+'<path d="M8 52L92 14"/>'+punto(50,33)];return{ramo,disegno:`<svg viewBox="-3 -2 ${W+6} ${H+4}" aria-hidden="true">${d}</svg>`}};

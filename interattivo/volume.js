@@ -33,12 +33,15 @@ const NOTA={teachers:'Per i docenti e i genitori',parents:'Per i genitori',histo
 const id=l=>l.replace(/:/g,'-');
 // numeri ufficiali calcolati da mhb, di questo volume e degli altri presenti nella cartella
 const num={};for(const f of fs.readdirSync(NUM).filter(f=>/^num-.*\.txt$/.test(f)))for(const l of leggi(path.join(NUM,f)).split('\n')){const a=l.split('\t');if(a.length>4&&a[1])num[a[1]]={v:a[0],k:a[2],n:a[3],f:a[4].replace(/:\d+$/,'').replace(/^content\//,'')}}
+// l'etichetta di ogni sezione, dal suo file
+const sezioneDi={};for(const k in num)if(num[k].k=='section')sezioneDi[num[k].f]??=k;
 // posto di un capitolo in una raccolta da più volumi: 1, 2, 3; 0 se non c'è
 const posto=(c,f)=>{const[a,d]=f.split('/');return c.fonti.flatMap(x=>x.capitoli.map(k=>x.da+'/'+k)).indexOf(a+'/'+d.slice(0,2))+1};
 const pagDi=(k,f)=>{const c=f.split('/')[1].slice(0,2);return c=='00'?'inizio.html':c=='99'?'fine.html':`cap${k.fonti?String(posto(k,f)).padStart(2,'0'):c}.html`},pag=f=>pagDi(conf,f);
 // Una stringa di YAML: tra virgolette doppie le barre rovesciate sono raddoppiate, tra apici lo sono gli apici.
 const yaml=s=>/^"/.test(s)?JSON.parse(s.trim()):/^'/.test(s)?s.trim().slice(1,-1).replace(/''/g,"'"):s;
-function file(f){const s=leggi(f),m=s.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);return{t:yaml(m[1].match(/^title: *(.*)$/m)[1]),l:m[2].split('\n')}}
+// il dollaro come simbolo dentro una formula diventa un carattere, così non chiude la formula
+function file(f){const s=leggi(f).replace(/\\\$/g,"\\unicode{x24}"),m=s.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);return{t:yaml(m[1].match(/^title: *(.*)$/m)[1]),l:m[2].split('\n')}}
 // in una raccolta: capitoli presenti, ed enunciati riportati nelle pagine iniziali (etichetta -> file)
 // "solo" e "senza" nella fonte: le pagine di un capitolo da prendere o da lasciare, per esempio {"06":["05"]}
 const tenuta=(x,d,p)=>{const k=d.slice(0,2),c=l=>l.some(y=>p.startsWith(y));return!p||p=='chapter.yaml'||p=='solutions.md'||!(x.solo?.[k]&&!c(x.solo[k]))&&!(x.senza?.[k]&&c(x.senza[k]))};
@@ -95,17 +98,18 @@ function capitoli(s){return!MULTI||!voce?s:s.replace(/(?<![A-Z]\d{1,2}, |@[\w-]+
 const CODICE=/(?<!`)(`+)(?!`)(.+?)(?<!`)\1(?!`)/g;
 const RIMANDO=/(?<!\p{L})(?:Capitol[oi]|Sezion[ei]|Teorem[ai]|Lemm[ai]|Corollari?o?|Proposizion[ei]|Definizion[ei]|Osservazion[ei]|Esempi?o?|Esercizi?o?|Figur[ae]|Tabell[ae]|Equazion[ei]|Algoritm[oi]) (?:da )?\d+(?:\.\d+)*(?:(?:, | e | o | a |-)(?:da )?\d+(?:\.\d+)*)*/gu;
 function inline(s){s=capitoli(s);const m=[],keep=h=>{m.push(h);return`\u0001${m.length-1}\u0002`};
+  s=s.replace(/ *\$\$(.+?)\$\$ */g,(_,t)=>keep(`<div class="dm">${tex(t.trim(),true)}</div>`)); // formula a sé dentro un elenco
   s=s.replace(/\$([^$]+)\$/g,(_,t)=>spezza(t).map(x=>keep(`<span class="m">${tex(x,false)}</span>`)).join(' '));
   s=s.replace(CODICE,(_,a,t)=>keep(`<code>${esc(t.replace(/^ (.*\S.*) $/,'$1'))}</code>`));
-  s=s.replace(RIMANDO,x=>x.replace(/\./g,'\u0005')); // «Sezioni 4.7 e 10.6» sono numeri d'ordine, non decimali
-  s=s.replace(/\d+(?:\.\d+)+/g,n=>/^[1-9]\d{1,2}\.000$|\..*\./.test(n)?n:n.replace('.',',')); // restano 25.000 e 3.040.500, con i punti delle migliaia, e le versioni come 4.36.0
+  s=s.replace(RIMANDO,x=>x.replace(/\./g,'\u0005')).replace(/\bGo 1\.(?=\d)/g,'Go 1\u0005'); // «Sezioni 4.7 e 10.6» sono numeri d'ordine e Go 1.26 una versione, non decimali
+  s=s.replace(/(?<![IVX]\.|[\d.])\d+(?:\.\d+)+/g,n=>/^[1-9]\d{1,2}\.000$|\..*\./.test(n)?n:n.replace('.',',')); // restano 25.000 e 3.040.500, con i punti delle migliaia, e le versioni come 4.36.0
   s=s.replace(/[a-zàù]{26,}/g,p=>p.replace(/(mila|mille|cento)(?=[a-z])/g,'$1\u00ad')); // i numeri scritti in lettere vanno a capo
   s=s.replace(/\u0005/g,'.');
   s=esc(s);
   s=s.replace(/\[(@[\w-]+(?:, [^;\]]+)?(?:; *@[\w-]+(?:, [^;\]]+)?)*)\]/g,(_,c)=>'('+c.split(/; */).map(x=>{const [,k,dove]=x.match(/^@([\w-]+)(.*)$/s);const b=cita(k);return keep(`<a href="#cit-${k}">${esc(b).replace(/'/g,'’')}</a>`)+dove}).join('; ')+')');
   s=s.replace(/@((?:def|thm|prop|cor|lem|ex|fig|exr|chk|pit|eq|sec|rem|alg):[\w-]*\w)/g,(_,l)=>keep(ref(l)));
   // le parole del glossario, [[voce|testo]] o [[voce>|testo]], e quelle dell'indice, [testo]{.idx …}: resta il testo
-  s=s.replace(/\[\[([\w-]+)(?:&gt;)?\|([^\]]+)\]\]/g,'$2').replace(/\[([^\]]+)\]\{\.idx[^}]*\}/g,'$1').replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g,(_,a,u)=>`${keep(`<a href="${u}">`)}${a}${keep('</a>')}`);
+  s=s.replace(/\[\[([\w-]+)(?:&gt;)?\|([^\]]+)\]\]/g,'$2').replace(/\[((?:[^[\]]|\[[^[\]]*\])+)\]\{\.idx[^}]*\}/g,'$1').replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g,(_,a,u)=>`${keep(`<a href="${u}">`)}${a}${keep('</a>')}`);
   s=s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*\s][^*]*)\*/g,'<em>$1</em>').replace(/'/g,'’');
   s=s.replace(/((?:[(«]|&quot;)?\u0001\d+\u0002[)\].,;:?»]+|[(«]\u0001\d+\u0002)/g,'<span class="nb">$1</span>');
   return s.replace(/\u0001(\d+)\u0002/g,(_,i)=>m[+i])}
@@ -159,7 +163,7 @@ function box(k,l,title,attr,body){
 // ---- pagine ----
 // "figure" in libro.json: cartelle di altri volumi di cui si riusano le figure; ciascuna resta in un blocco a sé, così i nomi non si scontrano
 const kit=conf.kit?leggi(path.join(COM,conf.kit))+'\n':'',figjs=(conf.figure||[]).map(d=>`{\n${leggi(path.join(__dirname,d,'figure.js'))}}\n`).join('')+(esiste(DATI+'/figure.js')?leggi(DATI+'/figure.js'):'');
-FIG=new Set([...figjs.matchAll(/^(?:figura|piano|foglio|geo|dividi|forma|macchina|ragna|molt|graf|largo|doppia|prova|schede|perc|tabella|cento|linea|scala|gett|due|reg|semi|pari|tempo|strati|dadi|pia|cpia|tab2|quad|dis|onda|spazio|proie|lav|bilancia|barre|gioco|deriva|conta|domande|ore3|incolonna|strada|correggi|memory|arrotonda|bors|leggi|quiz|catalogo|mondo|[IFR])\('([\w-]+)'/gm)].map(m=>m[1]));DOPO=conf.dopo||{};
+FIG=new Set([...figjs.matchAll(/^(?:figura|piano|foglio|geo|dividi|forma|macchina|ragna|molt|graf|largo|doppia|prova|schede|perc|tabella|cento|linea|scala|gett|due|reg|semi|pari|tempo|strati|dadi|pia|cpia|tab2|quad|dis|onda|spazio|proie|lav|bilancia|barre|gioco|scegli|tipa|alberi|dimo|passaggi|fasce|scatole|deriva|conta|domande|ore3|incolonna|strada|correggi|memory|arrotonda|bors|leggi|quiz|regi|ridu|turi|mappa|fila|cay|gri|pri|reticolo|blocchi|catalogo|galois|mondo|insegui|ordine|[IFR])\('([\w-]+)'/gm)].map(m=>m[1]));DOPO=conf.dopo||{};
 const vol=conf.titolo||leggi(SRC+'/volume.yaml').match(/^title: *(.*)$/m)[1].replace(/^(["'])(.*)\1$/,'$2');
 const capt=(vd,d)=>{const mio=conf.titoli?.[vd.split('-')[0]+'-'+d.slice(0,2)];if(mio)return mio;const m=leggi(path.join(HB,'i18n/it',vd,d,'chapter.yaml')).match(/^title: *(.*)$/m)[1];return yaml(m)};
 const dirs=FONTI.flatMap(({da,capitoli},i)=>fs.readdirSync(path.join(HB,'content',da)).filter(d=>/^\d\d-/.test(d)&&(!RAC||d=='00-front'&&!i||capitoli.includes(d.slice(0,2)))).map(d=>[da,d])).filter(([da,d])=>{passa(da);return esiste(cartella(d))&&(/^(00|99)/.test(d)||esiste(path.join(SRC,d,'solutions.md')))});
@@ -187,7 +191,7 @@ dirs.forEach((x,n)=>{const[da,d]=x;passa(da);voce=d=='00-front'?'':V;nuovaPagina
   const speciale=/^(00|99)/.test(d),ff=fs.readdirSync(D).filter(f=>/\.md$/.test(f)&&(speciale||presente(`${VOLDIR}/${d}/${f}`))),sez=ff.filter(f=>/^\d\d-/.test(f)).sort();
   const sf=speciale?sez.map(f=>path.join(D,f)):[D+'/solutions.md'];
   for(const f of sf){const L=file(f).l;for(let i=0;i<L.length;i++){const o=L[i].match(APRE);if(o&&['answer','solution','hint'].includes(o[1])){const j=fineBlocco(L,i);(sol[o[2]]=sol[o[2]]||[]).push([o[1],L.slice(i+1,j)]);i=j}}}
-  let nav='',corpo='';const N=ncap(x),sec=f=>(Object.entries(num).find(([k,r])=>r.k=='section'&&r.f==`${VOLDIR}/${d}/${f}`)||[f.replace('.md','')])[0];
+  let nav='',corpo='';const N=ncap(x),sec=f=>sezioneDi[`${VOLDIR}/${d}/${f}`]||f.replace('.md','');
   const metti=(f,pre)=>{const x=file(pagina(D,f)),b=blocks(x.l);if(!b.trim())return;const i=id(sec(f));nav+=`<a href="#${i}">${inline(x.t)}</a>`;corpo+=`<section class="cap" id="${i}"><h2>${pre?`<span class="n">${pre}</span> `:''}${inline(x.t)}</h2>${b}</section>`};
   if(!speciale)corpo+=`<div class="cap">${blocks(file(pagina(D,'index.md')).l)}</div>`;
   sez.forEach(f=>metti(f,speciale?'':`${N}.${nsez(`${VOLDIR}/${d}/${f}`)}`));if(!speciale)for(const f of['summary.md','exercises.md','notes.md'])if(ff.includes(f))metti(f,'');

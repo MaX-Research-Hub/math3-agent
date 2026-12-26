@@ -1,0 +1,26 @@
+{
+ "kit": "piccoli.js",
+ "sottotitolo": "Dalle simmetrie alla classificazione dei gruppi piccoli, con tutte le dimostrazioni.",
+ "descrizione": "Un corso di teoria dei gruppi: simmetrie, sottogruppi e classi laterali, omomorfismi e quozienti, azioni, teoremi di Sylow, gruppi simmetrici e alternanti, prodotti diretti e semidiretti, gruppi abeliani, serie di composizione, gruppi risolubili e nilpotenti, gruppi liberi e presentazioni, gruppi di ordine fino a 15, con figure interattive.",
+ "stampa": true,
+ "commenti": {
+  "i goes to q[i], and then to p[q[i]]": "i va in q[i], e poi in p[q[i]]",
+  "first x, then s": "prima x, poi s",
+  "first g, then x": "prima g, poi x",
+  "the generator s moves y to z": "il generatore s manda y in z",
+  "the sum is a multiple of |G|": "la somma è un multiplo di |G|",
+  "a prime power": "una potenza di un primo",
+  "n_p = 1 is forced": "n_p = 1 è imposto",
+  "the rest of d is 0": "il resto di d è 0",
+  "a remainder is smaller than the pivot": "un resto è più piccolo del pivot",
+  "the pivot divides every entry below and right of it": "il pivot divide ogni elemento sotto e a destra di esso",
+  "G' = G: the series is stuck": "G' = G: la serie si ferma",
+  "G is solvable": "G è risolubile",
+  "x cancels the letter on top": "x cancella la lettera in cima",
+  "the forward trace has reached f after i letters": "la traccia in avanti ha raggiunto f dopo i lettere",
+  "the backward trace has reached b before letter j": "la traccia all'indietro ha raggiunto b prima della lettera j",
+  "the trace closes: f and b are the same coset": "la traccia si chiude: f e b sono la stessa classe laterale",
+  "one gap: a deduction": "un vuoto: una deduzione",
+  "row c was identified with an earlier row": "la riga c è stata identificata con una riga precedente"
+ }
+}
