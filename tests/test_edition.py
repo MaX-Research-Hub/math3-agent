@@ -4,6 +4,8 @@ import os
 import re
 from types import SimpleNamespace
 
+import pytest
+
 from mhb import collection, edition, epubmath
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -50,6 +52,12 @@ def test_functions_stand_apart_from_their_argument():
 def test_other_formulas_need_a_picture():
     for t in (r"\frac{y_2 - y_1}{x_2 - x_1}", r"\sqrt{2}", "x_1^2", r"\begin{cases}a\end{cases}"):
         assert epubmath.html_of(t) is None
+
+
+def test_the_formulas_of_the_epub_have_the_repairs_of_the_pdf(tmp_path):
+    with pytest.raises(RuntimeError):     # `false` in place of XeTeX: only the source of the formulas counts here
+        epubmath.write(r"$\mathsf{Vect}_\mathbb{Q} \to \frac{1}{2}$", str(tmp_path), "", lambda f: ["false"])
+    assert r"\mathsf{Vect}_{\mathbb{Q}}" in (tmp_path / "formule.tex").read_text()
 
 
 def test_the_italian_edition_knows_its_figures():
