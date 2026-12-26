@@ -102,7 +102,7 @@ function inline(s){s=capitoli(s);const m=[],keep=h=>{m.push(h);return`\u0001${m.
   s=s.replace(/\$([^$]+)\$/g,(_,t)=>spezza(t).map(x=>keep(`<span class="m">${tex(x,false)}</span>`)).join(' '));
   s=s.replace(CODICE,(_,a,t)=>keep(`<code>${esc(t.replace(/^ (.*\S.*) $/,'$1'))}</code>`));
   s=s.replace(RIMANDO,x=>x.replace(/\./g,'\u0005')).replace(/\bGo 1\.(?=\d)/g,'Go 1\u0005'); // «Sezioni 4.7 e 10.6» sono numeri d'ordine e Go 1.26 una versione, non decimali
-  s=s.replace(/\d+(?:\.\d+)+/g,n=>/^[1-9]\d{1,2}\.000$|\..*\./.test(n)?n:n.replace('.',',')); // restano 25.000 e 3.040.500, con i punti delle migliaia, e le versioni come 4.36.0
+  s=s.replace(/(?<![IVX]\.|[\d.])\d+(?:\.\d+)+/g,n=>/^[1-9]\d{1,2}\.000$|\..*\./.test(n)?n:n.replace('.',',')); // restano 25.000 e 3.040.500, con i punti delle migliaia, e le versioni come 4.36.0
   s=s.replace(/[a-zàù]{26,}/g,p=>p.replace(/(mila|mille|cento)(?=[a-z])/g,'$1\u00ad')); // i numeri scritti in lettere vanno a capo
   s=s.replace(/\u0005/g,'.');
   s=esc(s);

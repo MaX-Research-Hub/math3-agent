@@ -93,5 +93,7 @@ const DISEGNI={
   // le radici quinte dell'unità e una loro permutazione
   A5:['algebra','<circle class="pi" cx="50" cy="33" r="29"/><circle class="fi" cx="50" cy="33" r="29"/><path d="M79.0 33.0L26.5 16.0L59.0 60.6L59.0 5.4L26.5 50.0Z"/>'+[[79.0, 33.0], [59.0, 5.4], [26.5, 16.0], [26.5, 50.0], [59.0, 60.6]].map(p=>punto(...p)).join('')],
   // il lemma del serpente: due righe esatte e il cammino che le unisce
-  A6:['algebra','<path class="fi" d="M20 22H80M20 44H80M20 22V44M50 22V44M80 22V44"/><path d="M4 8H86C100 8 100 22 80 22"/><path d="M20 44C0 44 0 58 14 58H86"/><path d="M80 22C64 34 36 32 20 44"/>'+freccia(86,58,96,58)+[[20,22],[50,22],[80,22],[20,44],[50,44],[80,44]].map(p=>punto(...p)).join('')]};
+  A6:['algebra','<path class="fi" d="M20 22H80M20 44H80M20 22V44M50 22V44M80 22V44"/><path d="M4 8H86C100 8 100 22 80 22"/><path d="M20 44C0 44 0 58 14 58H86"/><path d="M80 22C64 34 36 32 20 44"/>'+freccia(86,58,96,58)+[[20,22],[50,22],[80,22],[20,44],[50,44],[80,44]].map(p=>punto(...p)).join('')],
+  // la scala di un ideale di monomi: sopra i gradini i monomi dell'ideale, sotto la base del quoziente
+  A7:['algebra','<path class="pi" d="M14 2V13H38V25H62V49H86V58H98V2z"/><path d="M14 2V58H98"/><path d="M14 13H38V25H62V49H86V58"/>'+[[14,58],[26,58],[38,58],[50,58],[62,58],[74,58],[14,46],[26,46],[38,46],[50,46],[14,34],[26,34],[38,34],[50,34],[14,22],[26,22]].map(([x,y])=>punto(x,y).replace('r="5"','r="2.6"')).join('')]};
 module.exports=v=>{const[ramo,d]=DISEGNI[v]||['algebra',assi(50,33)+'<path d="M8 52L92 14"/>'+punto(50,33)];return{ramo,disegno:`<svg viewBox="-3 -2 ${W+6} ${H+4}" aria-hidden="true">${d}</svg>`}};

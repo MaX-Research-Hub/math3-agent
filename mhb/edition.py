@@ -180,7 +180,7 @@ def math_numbers(tex: str) -> str:
     return _DECIMAL.sub(r"\1{,}", tex)
 
 
-_NUMBER = re.compile(r"\d+(?:\.\d+)+")
+_NUMBER = re.compile(r"(?<![IVX]\.)(?<![\d.])\d+(?:\.\d+)+")    # not the III.9.9 of a theorem
 # 25.000 and 3.040.500 in the text have the points of the thousands (S4, how other countries write them), and 4.36.0 is
 # a version: they stay, as on the site
 _POINTS = re.compile(r"[1-9]\d{1,2}\.000|\d+(?:\.\d+){2,}")
