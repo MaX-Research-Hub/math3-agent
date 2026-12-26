@@ -113,5 +113,7 @@ const DISEGNI={
   // un'onda quadra e la somma dei primi termini della sua serie di Fourier, con il fenomeno di Gibbs
   N8:['funzioni','<path class="fi" d="M2 33H98"/><path class="fi" d="M2 13H50V53H98"/>'+linea(x=>[x,33-20*4/Math.PI*[1,3,5,7].reduce((s,k)=>s+Math.sin(k*Math.PI*(x-2)/48)/k,0)],2,98)],
   // l'equazione delle onde: un impulso si divide in due metà che si allontanano
-  N9:['funzioni',(()=>{const u=(c,h)=>x=>[x,56-h*Math.exp(-(((x-c)/7)**2))];return linea(u(50,46),26,74).replace('<path','<path class="fi"')+linea(x=>[x,56-23*Math.exp(-(((x-24)/7)**2))-23*Math.exp(-(((x-76)/7)**2))],2,98)+freccia(24,20,6,20)+freccia(76,20,94,20)})()]};
+  N9:['funzioni',(()=>{const u=(c,h)=>x=>[x,56-h*Math.exp(-(((x-c)/7)**2))];return linea(u(50,46),26,74).replace('<path','<path class="fi"')+linea(x=>[x,56-23*Math.exp(-(((x-24)/7)**2))-23*Math.exp(-(((x-76)/7)**2))],2,98)+freccia(24,20,6,20)+freccia(76,20,94,20)})()],
+  // l'insieme di Mandelbrot: la cardioide, i dischi più grandi e l'antenna
+  N10:['funzioni',(()=>{const X=x=>f1(75+35*x),Y=y=>f1(33-35*y),D=[[-1,0,.25],[-.1226,.7449,.0945],[-.1226,-.7449,.0945],[-1.3107,0,.0588],[.282,.53,.044],[.282,-.53,.044],[-.504,.563,.036],[-.504,-.563,.036]].map(([x,y,r])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="${f1(35*r)}"/>`).join(''),c=linea(t=>[75+35*(Math.cos(t)/2-Math.cos(2*t)/4),33-35*(Math.sin(t)/2-Math.sin(2*t)/4)],0,2*Math.PI);return '<g class="pi">'+(c+D).replace(/<(path|circle)/g,'<$1 class="pi"')+'</g><path class="fi" d="M5 33H26"/>'+c+D})()]};
 module.exports=v=>{const[ramo,d]=DISEGNI[v]||['algebra',assi(50,33)+'<path d="M8 52L92 14"/>'+punto(50,33)];return{ramo,disegno:`<svg viewBox="-3 -2 ${W+6} ${H+4}" aria-hidden="true">${d}</svg>`}};
