@@ -97,5 +97,7 @@ const DISEGNI={
   // la scala di un ideale di monomi: sopra i gradini i monomi dell'ideale, sotto la base del quoziente
   A7:['algebra','<path class="pi" d="M14 2V13H38V25H62V49H86V58H98V2z"/><path d="M14 2V58H98"/><path d="M14 13H38V25H62V49H86V58"/>'+[[14,58],[26,58],[38,58],[50,58],[62,58],[74,58],[14,46],[26,46],[38,46],[50,46],[14,34],[26,34],[38,34],[50,34],[14,22],[26,22]].map(([x,y])=>punto(x,y).replace('r="5"','r="2.6"')).join('')],
   // un gruppo che agisce sullo spazio: il cubo e un suo asse di rotazione
-  A8:['algebra','<path class="pi" d="M50 14L74 24L50 34L26 24z"/><path d="M50 14L74 24V48L50 58L26 48V24z"/><path d="M26 24L50 34L74 24M50 34V58"/><path class="fi" d="M50 1V14M50 58V65"/><path class="fi" d="M80 30C94 36 90 46 78 52M20 52C8 46 6 36 20 30"/>'+punto(50,14)+punto(50,58)]};
+  A8:['algebra','<path class="pi" d="M50 14L74 24L50 34L26 24z"/><path d="M50 14L74 24V48L50 58L26 48V24z"/><path d="M26 24L50 34L74 24M50 34V58"/><path class="fi" d="M50 1V14M50 58V65"/><path class="fi" d="M80 30C94 36 90 46 78 52M20 52C8 46 6 36 20 30"/>'+punto(50,14)+punto(50,58)],
+  // il sistema di radici G2: sei radici corte e sei lunghe
+  A9:['algebra',Array.from({length:12},(_,k)=>{const r=k%2?31:18,g=k*Math.PI/6,x=f1(50+r*Math.cos(g)),y=f1(33-r*Math.sin(g));return `<path ${k%2?'':'class="fi" '}d="M50 33L${x} ${y}"/>`+punto(x,y).replace('r="5"','r="3.6"')}).join('')]};
 module.exports=v=>{const[ramo,d]=DISEGNI[v]||['algebra',assi(50,33)+'<path d="M8 52L92 14"/>'+punto(50,33)];return{ramo,disegno:`<svg viewBox="-3 -2 ${W+6} ${H+4}" aria-hidden="true">${d}</svg>`}};
