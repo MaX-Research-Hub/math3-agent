@@ -111,5 +111,7 @@ const DISEGNI={
   // le palle unitarie di tre norme: massimo, euclidea e somma
   N7:['funzioni','<path d="M20 3H80V63H20z"/><circle cx="50" cy="33" r="30"/><path class="pi" d="M50 3L80 33L50 63L20 33z"/><path d="M50 3L80 33L50 63L20 33z"/>'],
   // un'onda quadra e la somma dei primi termini della sua serie di Fourier, con il fenomeno di Gibbs
-  N8:['funzioni','<path class="fi" d="M2 33H98"/><path class="fi" d="M2 13H50V53H98"/>'+linea(x=>[x,33-20*4/Math.PI*[1,3,5,7].reduce((s,k)=>s+Math.sin(k*Math.PI*(x-2)/48)/k,0)],2,98)]};
+  N8:['funzioni','<path class="fi" d="M2 33H98"/><path class="fi" d="M2 13H50V53H98"/>'+linea(x=>[x,33-20*4/Math.PI*[1,3,5,7].reduce((s,k)=>s+Math.sin(k*Math.PI*(x-2)/48)/k,0)],2,98)],
+  // l'equazione delle onde: un impulso si divide in due metà che si allontanano
+  N9:['funzioni',(()=>{const u=(c,h)=>x=>[x,56-h*Math.exp(-(((x-c)/7)**2))];return linea(u(50,46),26,74).replace('<path','<path class="fi"')+linea(x=>[x,56-23*Math.exp(-(((x-24)/7)**2))-23*Math.exp(-(((x-76)/7)**2))],2,98)+freccia(24,20,6,20)+freccia(76,20,94,20)})()]};
 module.exports=v=>{const[ramo,d]=DISEGNI[v]||['algebra',assi(50,33)+'<path d="M8 52L92 14"/>'+punto(50,33)];return{ramo,disegno:`<svg viewBox="-3 -2 ${W+6} ${H+4}" aria-hidden="true">${d}</svg>`}};
