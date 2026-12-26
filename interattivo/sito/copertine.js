@@ -101,5 +101,7 @@ const DISEGNI={
   // il sistema di radici G2: sei radici corte e sei lunghe
   A9:['algebra',Array.from({length:12},(_,k)=>{const r=k%2?31:18,g=k*Math.PI/6,x=f1(50+r*Math.cos(g)),y=f1(33-r*Math.sin(g));return `<path ${k%2?'':'class="fi" '}d="M50 33L${x} ${y}"/>`+punto(x,y).replace('r="5"','r="3.6"')}).join('')],
   // le curve di livello di una funzione di due variabili e il suo gradiente
-  N2:['funzioni','<g transform="rotate(-18 46 36)"><ellipse class="fi" cx="46" cy="36" rx="42" ry="25"/><ellipse cx="46" cy="36" rx="28" ry="16.5"/><ellipse class="pi" cx="46" cy="36" rx="14" ry="8"/></g>'+punto(65.5,18)+freccia(65.5,18,79,1)]};
+  N2:['funzioni','<g transform="rotate(-18 46 36)"><ellipse class="fi" cx="46" cy="36" rx="42" ry="25"/><ellipse cx="46" cy="36" rx="28" ry="16.5"/><ellipse class="pi" cx="46" cy="36" rx="14" ry="8"/></g>'+punto(65.5,18)+freccia(65.5,18,79,1)],
+  // l'insieme di Cantor: a ogni passo si toglie il terzo centrale
+  N3:['funzioni',(()=>{let r='',a=[[3,97]];for(let k=0;k<4;k++){r+=a.map(([x,y])=>`<path style="stroke-linecap:butt" d="M${f1(x)} ${9+16*k}H${f1(y)}"/>`).join('');a=a.flatMap(([x,y])=>[[x,x+(y-x)/3],[y-(y-x)/3,y]])}return r})()]};
 module.exports=v=>{const[ramo,d]=DISEGNI[v]||['algebra',assi(50,33)+'<path d="M8 52L92 14"/>'+punto(50,33)];return{ramo,disegno:`<svg viewBox="-3 -2 ${W+6} ${H+4}" aria-hidden="true">${d}</svg>`}};
