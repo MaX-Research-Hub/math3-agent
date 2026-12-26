@@ -81,5 +81,7 @@ const DISEGNI={
   // una macchina di Turing: il nastro e, sotto, la testina con il suo stato
   F5:['algebra','<path class="pi" d="M42 12H58V30H42z"/><path class="fi" d="M26 12V30M42 12V30M58 12V30M74 12V30"/><path d="M2 12H98M2 30H98M10 12V30M90 12V30M50 33L43 42H57ZM34 42H66V63H34z"/>'+[[18,1],[34,0],[50,1],[66,1],[82,0]].map(([x,v])=>v?`<path d="M${x} 16.5V25.5"/>`:`<ellipse cx="${x}" cy="21" rx="3.4" ry="4.8"/>`).join('')+punto(50,52.5)],
   // un quadrato commutativo: i due cammini dal primo oggetto all'ultimo sono uguali
-  F6:['algebra','<path class="pi" d="M20 10H80V56H20z"/>'+[[27,10,72,10],[27,56,72,56],[20,16,20,48],[80,16,80,48]].map(a=>freccia(...a)).join('')+[[20,10],[80,10],[20,56],[80,56]].map(p=>punto(...p)).join('')]};
+  F6:['algebra','<path class="pi" d="M20 10H80V56H20z"/>'+[[27,10,72,10],[27,56,72,56],[20,16,20,48],[80,16,80,48]].map(a=>freccia(...a)).join('')+[[20,10],[80,10],[20,56],[80,56]].map(p=>punto(...p)).join('')],
+  // il tipo dell'uguaglianza: due cammini tra gli stessi punti e, in mezzo, il passaggio dall'uno all'altro
+  F7:['algebra','<path class="pi" d="M12 33C30 -4 70 -4 88 33C70 70 30 70 12 33z"/><path class="fi" d="M12 33C32 16 68 16 88 33M12 33C32 50 68 50 88 33"/><path d="M12 33C30 -4 70 -4 88 33M12 33C30 70 70 70 88 33"/>'+freccia(50,14,50,52)+punto(12,33)+punto(88,33)]};
 module.exports=v=>{const[ramo,d]=DISEGNI[v]||['algebra',assi(50,33)+'<path d="M8 52L92 14"/>'+punto(50,33)];return{ramo,disegno:`<svg viewBox="-3 -2 ${W+6} ${H+4}" aria-hidden="true">${d}</svg>`}};

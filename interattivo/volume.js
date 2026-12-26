@@ -96,6 +96,7 @@ function capitoli(s){return!MULTI||!voce?s:s.replace(/(?<![A-Z]\d{1,2}, |@[\w-]+
 const CODICE=/(?<!`)(`+)(?!`)(.+?)(?<!`)\1(?!`)/g;
 const RIMANDO=/(?<!\p{L})(?:Capitol[oi]|Sezion[ei]|Teorem[ai]|Lemm[ai]|Corollari?o?|Proposizion[ei]|Definizion[ei]|Osservazion[ei]|Esempi?o?|Esercizi?o?|Figur[ae]|Tabell[ae]|Equazion[ei]|Algoritm[oi]) (?:da )?\d+(?:\.\d+)*(?:(?:, | e | o | a |-)(?:da )?\d+(?:\.\d+)*)*/gu;
 function inline(s){s=capitoli(s);const m=[],keep=h=>{m.push(h);return`\u0001${m.length-1}\u0002`};
+  s=s.replace(/ *\$\$(.+?)\$\$ */g,(_,t)=>keep(`<div class="dm">${tex(t.trim(),true)}</div>`)); // formula a sé dentro un elenco
   s=s.replace(/\$([^$]+)\$/g,(_,t)=>spezza(t).map(x=>keep(`<span class="m">${tex(x,false)}</span>`)).join(' '));
   s=s.replace(CODICE,(_,a,t)=>keep(`<code>${esc(t.replace(/^ (.*\S.*) $/,'$1'))}</code>`));
   s=s.replace(RIMANDO,x=>x.replace(/\./g,'\u0005')); // «Sezioni 4.7 e 10.6» sono numeri d'ordine, non decimali
