@@ -1,0 +1,14 @@
+{
+ "kit": "piccoli.js",
+ "sottotitolo": "Serie di Fourier, convergenza e sommabilità, teoria L², trasformata di Fourier, Plancherel, somma di Poisson, distribuzioni temperate, gruppi finiti, indeterminazione ed equazioni, con tutte le dimostrazioni.",
+ "descrizione": "Un corso di analisi di Fourier: serie di Fourier e convergenza, nuclei di Dirichlet e di Fejér, fenomeno di Gibbs, teoria L², equidistribuzione e disuguaglianza isoperimetrica, trasformata di Fourier e teorema di Plancherel, formula di Poisson e campionamento, distribuzioni temperate, gruppi finiti e trasformata rapida, dualità di Pontryagin, principi di indeterminazione, equazioni del calore, delle onde e di Schrödinger, con figure interattive.",
+ "stampa": true,
+ "commenti": {
+  "exp(-i n theta_j), with n j reduced modulo M": "exp(-i n theta_j), con n j ridotto modulo M",
+  "binom(m+1, m) B_m = -sum_{j<m} binom(m+1, j) B_j, and binom(m+1, m) = m+1": "binom(m+1, m) B_m = -sum_{j<m} binom(m+1, j) B_j, e binom(m+1, m) = m+1",
+  "the coefficient of f * g is the product": "il coefficiente di f * g è il prodotto",
+  "the first and second derivatives": "la derivata prima e la derivata seconda",
+  "s is s_N, sum is s_0 + ... + s_N": "s è s_N, sum è s_0 + ... + s_N",
+  "a first guess near pi/(N + 1)": "un primo valore vicino a pi/(N + 1)"
+ }
+}
