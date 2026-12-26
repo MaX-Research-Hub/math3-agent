@@ -83,5 +83,7 @@ const DISEGNI={
   // un quadrato commutativo: i due cammini dal primo oggetto all'ultimo sono uguali
   F6:['algebra','<path class="pi" d="M20 10H80V56H20z"/>'+[[27,10,72,10],[27,56,72,56],[20,16,20,48],[80,16,80,48]].map(a=>freccia(...a)).join('')+[[20,10],[80,10],[20,56],[80,56]].map(p=>punto(...p)).join('')],
   // il tipo dell'uguaglianza: due cammini tra gli stessi punti e, in mezzo, il passaggio dall'uno all'altro
-  F7:['algebra','<path class="pi" d="M12 33C30 -4 70 -4 88 33C70 70 30 70 12 33z"/><path class="fi" d="M12 33C32 16 68 16 88 33M12 33C32 50 68 50 88 33"/><path d="M12 33C30 -4 70 -4 88 33M12 33C30 70 70 70 88 33"/>'+freccia(50,14,50,52)+punto(12,33)+punto(88,33)]};
+  F7:['algebra','<path class="pi" d="M12 33C30 -4 70 -4 88 33C70 70 30 70 12 33z"/><path class="fi" d="M12 33C32 16 68 16 88 33M12 33C32 50 68 50 88 33"/><path d="M12 33C30 -4 70 -4 88 33M12 33C30 70 70 70 88 33"/>'+freccia(50,14,50,52)+punto(12,33)+punto(88,33)],
+  // la forma di Jordan: i blocchi lungo la diagonale di una matrice
+  A2:['algebra','<path class="pi" d="M26 7H49V30H26zM49 30H64V45H49zM64 45H74V59H64z"/><path class="fi" d="M26 7H49V30H26zM49 30H64V45H49zM64 45H74V59H64z"/><path d="M24 2H17V64H24M76 2H83V64H76"/>'+[[30,11],[37.5,18.5],[45,26],[53,34],[60,41],[69,52]].map(([x,y])=>punto(x,y).replace('r="5"','r="2.8"')).join('')]};
 module.exports=v=>{const[ramo,d]=DISEGNI[v]||['algebra',assi(50,33)+'<path d="M8 52L92 14"/>'+punto(50,33)];return{ramo,disegno:`<svg viewBox="-3 -2 ${W+6} ${H+4}" aria-hidden="true">${d}</svg>`}};

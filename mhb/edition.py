@@ -197,6 +197,7 @@ _REFERENCE = re.compile(
 def _text_numbers(text: str) -> str:
     text = _PAIR.sub(lambda m: m[0].replace(", ", "; ") if _DECIMAL.search(m[0]) else m[0], text)
     text = _REFERENCE.sub(lambda m: m[0].replace(".", "\0"), text)
+    text = re.sub(r"\bGo 1\.(?=\d)", "Go 1\0", text)    # a version of the language
     text = _NUMBER.sub(lambda m: m[0] if _POINTS.fullmatch(m[0]) else m[0].replace(".", ","), text)
     return text.replace("\0", ".")
 
