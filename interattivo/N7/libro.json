@@ -1,0 +1,30 @@
+{
+ "kit": "piccoli.js",
+ "sottotitolo": "Spazi di Banach e di Hilbert, Hahn-Banach, i teoremi di Baire, topologie deboli, spettro, operatori compatti, algebre di Banach e distribuzioni, con tutte le dimostrazioni.",
+ "descrizione": "Un corso di analisi funzionale: spazi di Banach e di Hilbert, operatori limitati, teorema di Hahn-Banach, principio di limitatezza uniforme, applicazione aperta e grafico chiuso, duali di Lᵖ, topologie deboli, spettro, alternativa di Fredholm, teorema spettrale per operatori compatti autoaggiunti, algebre di Banach e trasformata di Gelfand, distribuzioni di Schwartz, con figure interattive.",
+ "stampa": true,
+ "commenti": {
+  "the distance from x grows with the turn u": "la distanza da x cresce con la rotazione u",
+  "the value where the rising piece j meets the falling piece k": "il valore dove il tratto crescente j incontra il tratto decrescente k",
+  "inf over t of p(t m + x0) - t phi": "estremo inferiore su t di p(t m + x0) - t phi",
+  "sup over t of t phi - p(t m - x0)": "estremo superiore su t di t phi - p(t m - x0)",
+  "the outer normal of the edge": "la normale esterna del lato",
+  "b > 0 since 0 is inside": "b > 0 perché 0 è all'interno",
+  "z is not the nearest point: 0 is in the hull": "z non è il punto più vicino: 0 sta nell'inviluppo",
+  "the width of a hat of level j": "la larghezza di un cappello di livello j",
+  "u_0 = 0": "u_0 = 0",
+  "the trapezoid sum of 2 a u - a^2 up to the last point": "la somma dei trapezi di 2 a u - a^2 fino all'ultimo punto",
+  "u_i + sum + (tau/2)(2 a_i u_i - a_i^2) = g(x_i)": "u_i + somma + (tau/2)(2 a_i u_i - a_i^2) = g(x_i)",
+  "the coefficients of the Lagrange polynomial, lowest degree first": "i coefficienti del polinomio di Lagrange, dal grado più basso",
+  "multiply by (x - i/n) / (j/n - i/n) = (n x - i) / (j - i)": "moltiplica per (x - i/n) / (j/n - i/n) = (n x - i) / (j - i)",
+  "integrate over [0, 1]: x^k gives 1/(k + 1)": "integra su [0, 1]: x^k dà 1/(k + 1)",
+  "G is positive definite, so the pivot A[k][k] is positive": "G è definita positiva, quindi il pivot A[k][k] è positivo",
+  "the diagonal and the entries next to it": "la diagonale e gli elementi accanto",
+  "the new upper entries": "i nuovi elementi sopra la diagonale",
+  "first the new right side, then the solution": "prima il nuovo secondo membro, poi la soluzione",
+  "w = x^k": "w = x^k",
+  "w = w - c u": "w = w - c u",
+  "a unit eigenvector (c, s) for l1": "un autovettore unitario (c, s) per l1",
+  "f(T) = f(l1) P1 + f(l2) P2 with P1 = v v^T and P2 = I - P1": "f(T) = f(l1) P1 + f(l2) P2 con P1 = v v^T e P2 = I - P1"
+ }
+}

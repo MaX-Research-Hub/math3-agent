@@ -41,7 +41,7 @@
   "blocks of size exactly k": "blocchi di ordine esattamente k",
   "a_j less its parts along q_0, ..., q_{j-1}": "a_j senza le sue parti lungo q_0, ..., q_{j-1}",
   "remove the part along q_j": "toglie la parte lungo q_j",
-  "&lt;q_j, a_k&gt;: q_j in the first slot": "&lt;q_j, a_k&gt;: q_j al primo posto",
+  "<q_j, a_k>: q_j in the first slot": "<q_j, a_k>: q_j al primo posto",
   "the entry of A": "l'elemento di A",
   "the entry of B": "l'elemento di B",
   "look for a later nonzero diagonal entry": "cerca più avanti un elemento diagonale non nullo",

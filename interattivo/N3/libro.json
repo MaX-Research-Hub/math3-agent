@@ -1,0 +1,30 @@
+{
+ "kit": "piccoli.js",
+ "sottotitolo": "Spazi metrici, compattezza, contrazioni, teorema di Baire e un primo integrale di Lebesgue, con tutte le dimostrazioni.",
+ "descrizione": "Un corso di analisi reale: distanze e spazi metrici, insiemi aperti e chiusi, completezza, compattezza, connessione, convergenza uniforme e spazi normati, principio delle contrazioni, teorema di Baire, teorema di Arzelà-Ascoli, derivate negli spazi normati, variazione limitata, criterio di Lebesgue e teorema di Stone-Weierstrass, con figure interattive.",
+ "stampa": true,
+ "commenti": {
+  "D[i][j] is the distance from the first i letters of a": "D[i][j] è la distanza tra le prime i lettere di a",
+  "to the first j letters of b.": "e le prime j lettere di b.",
+  "delete i letters": "cancella i lettere",
+  "delete the last letter of a": "cancella l'ultima lettera di a",
+  "insert j letters": "inserisci j lettere",
+  "insert the last letter of b": "inserisci l'ultima lettera di b",
+  "substitute the last letter": "sostituisci l'ultima lettera",
+  "p divides m: divide it out": "p divide m: dividi per p",
+  "r beats the last candidate for the maximum": "r batte l'ultimo candidato per il massimo",
+  "r beats the last candidate for the minimum": "r batte l'ultimo candidato per il minimo",
+  "step 3: the levelled equations": "passo 3: le equazioni livellate",
+  "step 4: one extreme in each run of one sign": "passo 4: un estremo in ogni tratto di segno costante",
+  "step 5: |E| <= E(n)(f) <= worst": "passo 5: |E| <= E(n)(f) <= worst",
+  "step 6: the exchange": "passo 6: lo scambio",
+  "the error is >= 0": "l'errore è >= 0",
+  "the grid is too coarse to see n+2 runs": "la griglia è troppo rada per vedere n+2 tratti",
+  "the inverse of 2x modulo p": "l'inverso di 2x modulo p",
+  "the window keeps the samples within delta of xs[r]": "la finestra tiene i campioni a distanza al più delta da xs[r]",
+  "two ε-components merge into one": "due ε-componenti si fondono in una",
+  "x is covered by the ball about pts[j]": "x è coperto dalla palla attorno a pts[j]",
+  "x starts a new ball": "x inizia una nuova palla",
+  "x^2 - a = p^j c; find t with x + t p^j a root modulo p^(j+1).": "x^2 - a = p^j c; cerca t tale che x + t p^j sia una radice modulo p^(j+1)."
+ }
+}
