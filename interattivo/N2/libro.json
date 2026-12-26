@@ -1,0 +1,23 @@
+{
+ "kit": "piccoli.js",
+ "sottotitolo": "Derivate, estremi, integrali multipli e i teoremi di Green, Stokes e Gauss, con tutte le dimostrazioni.",
+ "descrizione": "Un corso di analisi in più variabili: lo spazio Rⁿ, limiti e continuità, curve, derivata totale e gradiente, regola della catena, formula di Taylor, massimi e minimi, teoremi della funzione inversa e delle funzioni implicite, moltiplicatori di Lagrange, integrali multipli e cambio di variabili, integrali di linea e di superficie, teoremi di Green, Stokes e Gauss, forme differenziali, con figure interattive.",
+ "stampa": true,
+ "commenti": {
+  "2h times r_u": "2h per r_u",
+  "2h times r_v": "2h per r_v",
+  "DF(0) is the zero matrix": "DF(0) è la matrice nulla",
+  "The limacon r = 1/2 + cos t and three points.": "La limaçon r = 1/2 + cos t e tre punti.",
+  "not enough decrease: halve the step": "la diminuzione non basta: dimezza il passo",
+  "solve DF(x) s = -F(x)": "risolvi DF(x) s = -F(x)",
+  "step to the next index, like a counter with n digits": "passa all'indice seguente, come un contatore a n cifre",
+  "the Jacobian matrix is singular": "la matrice jacobiana è singolare",
+  "the coordinates along the two faces": "le coordinate lungo le due facce",
+  "the gradient is small: stop": "il gradiente è piccolo: fermati",
+  "the index of the node in each coordinate": "l'indice del nodo in ogni coordinata",
+  "the matching points on the two faces": "i punti corrispondenti sulle due facce",
+  "the mean of the values so far, and N-1 times their variance": "la media dei valori fin qui, e N-1 volte la loro varianza",
+  "the next corner; the last corner is followed by the first": "il vertice seguente; dopo l'ultimo viene il primo",
+  "the sample standard deviation": "la deviazione standard del campione"
+ }
+}

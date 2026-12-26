@@ -186,10 +186,12 @@ def write(md: str, outdir: str, header: str, command) -> tuple[str, int]:
 
 def _draw(hard: list[tuple[str, str, bool]], outdir: str, header: str, command) -> list[tuple[str, float, float]]:
     """A picture of each formula, with its depth and its width in em, a hair of white round it included."""
+    from .latex import brace_scripts  # latex.py imports much: only when there is something to draw
     d = os.path.join(outdir, "formule")
     shutil.rmtree(d, ignore_errors=True)
     os.makedirs(d)
     body = "\n".join(r"\formula{$" + (r"\displaystyle " if display else "") + tex + "$}" for _, tex, display in hard)
+    body = brace_scripts(body)     # as in the PDF: `_\mathbb{Q}` stops XeTeX
     open(os.path.join(outdir, "formule.tex"), "w", encoding="utf-8").write(header + r"""
 \newsavebox\fbx \newwrite\fms \immediate\openout\fms=formule.txt
 \newcommand\formula[1]{\sbox\fbx{\color{black}#1}\immediate\write\fms{\the\ht\fbx\space\the\dp\fbx\space\the\wd\fbx}%
