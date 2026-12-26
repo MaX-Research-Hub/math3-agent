@@ -103,5 +103,7 @@ const DISEGNI={
   // le curve di livello di una funzione di due variabili e il suo gradiente
   N2:['funzioni','<g transform="rotate(-18 46 36)"><ellipse class="fi" cx="46" cy="36" rx="42" ry="25"/><ellipse cx="46" cy="36" rx="28" ry="16.5"/><ellipse class="pi" cx="46" cy="36" rx="14" ry="8"/></g>'+punto(65.5,18)+freccia(65.5,18,79,1)],
   // l'insieme di Cantor: a ogni passo si toglie il terzo centrale
-  N3:['funzioni',(()=>{let r='',a=[[3,97]];for(let k=0;k<4;k++){r+=a.map(([x,y])=>`<path style="stroke-linecap:butt" d="M${f1(x)} ${9+16*k}H${f1(y)}"/>`).join('');a=a.flatMap(([x,y])=>[[x,x+(y-x)/3],[y-(y-x)/3,y]])}return r})()]};
+  N3:['funzioni',(()=>{let r='',a=[[3,97]];for(let k=0;k<4;k++){r+=a.map(([x,y])=>`<path style="stroke-linecap:butt" d="M${f1(x)} ${9+16*k}H${f1(y)}"/>`).join('');a=a.flatMap(([x,y])=>[[x,x+(y-x)/3],[y-(y-x)/3,y]])}return r})()],
+  // un cammino chiuso percorso in senso antiorario attorno a due poli, e un terzo polo fuori
+  N5:['funzioni','<path class="fi" d="M2 40H98M34 2V64"/><path class="pi" d="M12 36C10 16 34 4 54 10S80 26 74 42S46 62 32 58S13 48 12 36z"/><path d="M12 36C10 16 34 4 54 10S80 26 74 42S46 62 32 58S13 48 12 36z"/><path d="M54 3L45 9L54 15"/>'+[[30,28],[56,34],[89,16]].map(([x,y])=>`<path d="M${x-4} ${y-4}L${x+4} ${y+4}M${x+4} ${y-4}L${x-4} ${y+4}"/>`).join('')]};
 module.exports=v=>{const[ramo,d]=DISEGNI[v]||['algebra',assi(50,33)+'<path d="M8 52L92 14"/>'+punto(50,33)];return{ramo,disegno:`<svg viewBox="-3 -2 ${W+6} ${H+4}" aria-hidden="true">${d}</svg>`}};
