@@ -1,0 +1,29 @@
+{
+ "kit": "piccoli.js",
+ "sottotitolo": "Orbite, iperbolicità, varietà stabili, biforcazioni, circonferenza, famiglia logistica, dinamica simbolica, ferro di cavallo, caos, teoria ergodica, biliardi e insiemi di Julia, con tutte le dimostrazioni.",
+ "descrizione": "Un corso di sistemi dinamici: orbite e punti periodici, teorema di Hartman-Grobman, varietà stabili, stabilità strutturale, biforcazioni, numero di rotazione, famiglia logistica e raddoppi del periodo, dinamica simbolica, ferro di cavallo di Smale, entropia ed esponenti di Ljapunov, primi teoremi ergodici, applicazione standard e biliardi, insiemi di Julia e di Mandelbrot, con figure interattive.",
+ "stampa": true,
+ "commenti": {
+  "Now f^k(x0) = f^{2k}(x0), so lambda divides k. Restart one pointer": "Ora f^k(x0) = f^{2k}(x0), quindi lambda divide k. Riporta un puntatore",
+  "at x0 and move both by one step: they meet at f^mu(x0).": "in x0 e muovi tutti e due di un passo: si incontrano in f^mu(x0).",
+  "forward orbit: unstable part": "orbita in avanti: parte instabile",
+  "backward orbit: stable part": "orbita all'indietro: parte stabile",
+  "stack of parameter intervals, processed left to right": "pila di intervalli del parametro, letti da sinistra a destra",
+  "a fold: the mu-component of the tangent changes sign": "una piega: la componente mu della tangente cambia segno",
+  "a flip: det(D_x f + I) changes sign": "un flip: det(D_x f + I) cambia segno",
+  "Now F^n(0) = m + x, and |F^n(0) - n rho| < 1.": "Ora F^n(0) = m + x, e |F^n(0) - n rho| < 1.",
+  "|F(x) - x - omega| <= c, so the end lies in [r - c, r + c].": "|F(x) - x - omega| <= c, quindi l'estremo sta in [r - c, r + c].",
+  "the contraction T(u)_k = s_k sqrt(a - u_{k+1} + b u_{k-1})": "la contrazione T(u)_k = s_k sqrt(a - u_{k+1} + b u_{k-1})",
+  "Newton's method on G(u)_k = u_{k+1} - a + u_k^2 - b u_{k-1}": "metodo di Newton su G(u)_k = u_{k+1} - a + u_k^2 - b u_{k-1}",
+  "the columns of Q, start from the identity": "le colonne di Q, a partire dall'identità",
+  "replace each column v by J v": "sostituisci ogni colonna v con J v",
+  "the bits of v lost in t": "i bit di v persi in t",
+  "the bits of sum lost in t": "i bit di sum persi in t",
+  "x is x_(i+1)": "x è x_(i+1)",
+  "the chain rule": "la regola della catena",
+  "the map has period 2 pi in both": "l'applicazione ha periodo 2 pi in tutte e due",
+  "side(s) > 0 while c(t+s) lies to the right of the ray, <= 0 after it": "side(s) > 0 finché c(t+s) sta a destra della semiretta, <= 0 dopo",
+  "bisection down to the last bit": "bisezione fino all'ultimo bit",
+  "reflect: keep the tangential part, reverse the normal part": "riflessione: conserva la parte tangente, cambia segno alla parte normale"
+ }
+}
