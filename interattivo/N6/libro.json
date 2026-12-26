@@ -1,0 +1,19 @@
+{
+ "kit": "piccoli.js",
+ "sottotitolo": "σ-algebre, misura e integrale di Lebesgue, teoremi della convergenza, spazi Lᵖ, Radon-Nikodym, misure di Radon e dimensione di Hausdorff, con tutte le dimostrazioni.",
+ "descrizione": "Un corso di teoria della misura: σ-algebre e misure, misura esterna, misura e integrale di Lebesgue, teoremi della convergenza monotona e dominata, misure prodotto e teorema di Fubini-Tonelli, spazi Lᵖ, misure con segno e teorema di Radon-Nikodym, funzioni massimali, cambio di variabili, misure di Radon e teorema di Riesz, misura e dimensione di Hausdorff, con figure interattive.",
+ "stampa": true,
+ "commenti": {
+  "2^-n": "2^-n",
+  "omega_0 and omega_1": "omega_0 e omega_1",
+  "row i, column j": "riga i, colonna j",
+  "row j, column i": "riga j, colonna i",
+  "size[k] is the length of E_k": "size[k] è la lunghezza di E_k",
+  "slab k = [k h, (k + 1) h) -> number of cells": "strato k = [k h, (k + 1) h) -> numero di celle",
+  "the answers for the point p": "le risposte per il punto p",
+  "the digit d_r goes to U_i": "la cifra d_r va a U_i",
+  "the height 2^-n of a slab": "l'altezza 2^-n di uno strato",
+  "the point i is in P": "il punto i è in P",
+  "x lies in (k w, (k+1) w], with w = 2^-n": "x sta in (k w, (k+1) w], con w = 2^-n"
+ }
+}
