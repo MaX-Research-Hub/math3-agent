@@ -1,0 +1,23 @@
+{
+ "kit": "piccoli.js",
+ "sottotitolo": "Funzioni olomorfe, teorema di Cauchy, residui, applicazioni conformi, gamma, zeta e funzioni ellittiche, con tutte le dimostrazioni.",
+ "descrizione": "Un corso di analisi complessa: funzioni olomorfe, serie di potenze, teorema e formula integrale di Cauchy, serie di Laurent, residui, principio dell'argomento, funzioni armoniche, applicazioni conformi, teorema di rappresentazione conforme di Riemann, funzioni intere, prolungamento analitico, gamma e zeta, funzioni ellittiche, con figure interattive.",
+ "stampa": true,
+ "commenti": {
+  "832/27 |z|/|w|^4 when |w| >= 2|z|; ring j has 4j pairs, |w| >= j h.": "832/27 |z|/|w|^4 quando |w| >= 2|z|; lo strato j ha 4j coppie, |w| >= j h.",
+  "AGM returns the arithmetic-geometric mean of a > 0 and b > 0 and the": "AGM restituisce la media aritmetico-geometrica di a > 0 e b > 0 e il",
+  "number of steps until the two means agree to the precision of float64.": "numero di passi finché le due medie coincidono nella precisione di float64.",
+  "Of the two branches keep the one whose image contains sqrt(-c).": "Dei due rami tieni quello la cui immagine contiene sqrt(-c).",
+  "RealHalfPeriod returns the integral of 1/sqrt(4(x-e1)(x-e2)(x-e3)) over": "RealHalfPeriod restituisce l'integrale di 1/sqrt(4(x-e1)(x-e2)(x-e3)) su",
+  "[e1, infinity), for real roots e1 > e2 > e3. It is the real half period": "[e1, infinito), per radici reali e1 > e2 > e3. È il semiperiodo reale",
+  "of the lattice whose cubic has these roots.": "del reticolo la cui cubica ha queste radici.",
+  "Square root along the boundary arc from c back to c, with a": "Radice quadrata lungo l'arco di bordo da c fino di nuovo a c, con un",
+  "continuous argument; the point c itself goes to 0.": "argomento continuo; il punto c va in 0.",
+  "Step does one step of the iteration.": "Step esegue un passo dell'iterazione.",
+  "The terms for w and -w together are at most 104/9 |z|^2/|w|^4 and": "I termini per w e -w insieme sono al più 104/9 |z|^2/|w|^4 e",
+  "Wp returns the values of the Weierstrass function and of its derivative at": "Wp restituisce i valori della funzione di Weierstrass e della sua derivata in",
+  "z, summed over the lattice points m W1 + k W2 with max(|m|, |k|) <= n, and": "z, sommati sui punti del reticolo m W1 + k W2 con max(|m|, |k|) <= n, e",
+  "a bound for the error of each sum. The point z must not be a lattice point.": "una stima dell'errore di ciascuna somma. Il punto z non deve essere un punto del reticolo.",
+  "the exponent -jk reduced modulo N": "l'esponente -jk ridotto modulo N"
+ }
+}
