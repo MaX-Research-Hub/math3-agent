@@ -1,0 +1,13 @@
+{
+ "kit": "piccoli.js",
+ "sottotitolo": "Caratteri, induzione, gruppi simmetrici e tableaux di Young, con tutte le dimostrazioni.",
+ "descrizione": "Un corso sulle rappresentazioni dei gruppi finiti: rappresentazioni e moduli, teorema di Maschke, caratteri e relazioni di ortogonalità, tabelle dei caratteri, induzione e reciprocità di Frobenius, teoria di Mackey e di Clifford, teorema di Burnside sui gruppi di ordine p^a q^b, gruppi simmetrici, tableaux di Young e moduli di Specht, indicatore di Frobenius-Schur, rappresentazioni modulari, con figure interattive.",
+ "stampa": true,
+ "commenti": {
+  "the columns of B are the new basis": "le colonne di B sono la nuova base",
+  "the projection onto W in the new basis": "la proiezione su W nella nuova base",
+  "Phi_d(a), by Horner's rule": "Phi_d(a), con la regola di Horner",
+  "Cholesky: H = L L*, L lower triangular": "Cholesky: H = L L*, con L triangolare inferiore",
+  "chi(Rep[k]) modulo p": "chi(Rep[k]) modulo p"
+ }
+}
