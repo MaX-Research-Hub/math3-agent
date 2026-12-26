@@ -44,7 +44,7 @@ function scaffale(){const S=lib.querySelectorAll('.scaffale');lib.classList.remo
 let largo=0;const guarda=new ResizeObserver(()=>{if(lib.clientWidth!=largo){largo=lib.clientWidth;scaffale()}});guarda.observe(lib);document.fonts.ready.then(scaffale);
 
 // ricerca: tutte le parole devono comparire, senza badare agli accenti
-const piano=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),IND=INDICE.map(r=>[...r,piano(r[0]+' '+r[1])]),lista=$('trovati'),campo=$('cerca');
+const piano=s=>s.normalize('NFKD').replace(/[\u0300-\u036f_^]/g,'').toLowerCase(),IND=INDICE.map(r=>[...r,piano(r[0]+' '+r[1])]),lista=$('trovati'),campo=$('cerca');
 function cerca(){const p=piano(campo.value).split(/\s+/).filter(Boolean);lista.replaceChildren();lista.hidden=!p.length||campo.value.trim().length<2;if(lista.hidden)return;
   const T=IND.filter(r=>p.every(w=>r[3].includes(w))).sort((a,b)=>p.every(w=>piano(b[0]).includes(w))-p.every(w=>piano(a[0]).includes(w))).slice(0,12);
   for(const[t,dove,href]of T){const li=document.createElement('li'),a=document.createElement('a'),s=document.createElement('small');a.href=href;a.textContent=t;s.textContent=dove;a.append(s);li.append(a);lista.append(li)}

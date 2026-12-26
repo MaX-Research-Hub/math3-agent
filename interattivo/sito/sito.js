@@ -21,7 +21,18 @@ const img=tes&&'testata'+path.extname(tes.immagine);if(tes)fs.copyFileSync(tes.i
 const testa=su=>tes?`<div class="testa"><img src="${su}${img}" width="1200" height="135" alt="${esc(tes.alt)}"></div>`:'';
 const cura=tes?[tes.curatore,tes.diritti].filter(Boolean).map(t=>`<p>${esc(t)}</p>`).join(''):'';
 // testo semplice di un titolo; le formule diventano la loro scrittura letta
-const formula=t=>t.replace(/\\(?:d?frac)\{([^{}]*)\}\{([^{}]*)\}/g,'$1/$2').replace(/\\pi/g,'π').replace(/\\theta/g,'θ').replace(/\\alpha/g,'α').replace(/\\cdot/g,'·').replace(/\\sqrt\{([^{}]*)\}/g,'√$1').replace(/\^2/g,'²').replace(/\^\\circ|\^\{\\circ\}/g,'°').replace(/\\([a-z]+)/gi,'$1').replace(/[{}]/g,'');
+const SEGNI={pi:'π',theta:'θ',alpha:'α',beta:'β',gamma:'γ',delta:'δ',varepsilon:'ε',epsilon:'ε',zeta:'ζ',eta:'η',iota:'ι',kappa:'κ',lambda:'λ',mu:'μ',nu:'ν',xi:'ξ',rho:'ρ',sigma:'σ',tau:'τ',varphi:'φ',phi:'φ',chi:'χ',psi:'ψ',omega:'ω',Gamma:'Γ',Delta:'Δ',Theta:'Θ',Lambda:'Λ',Xi:'Ξ',Pi:'Π',Sigma:'Σ',Phi:'Φ',Psi:'Ψ',Omega:'Ω',aleph:'ℵ',cdot:'·',times:'×',otimes:'⊗',oplus:'⊕',rtimes:'⋊',circ:'∘',le:'≤',leq:'≤',ge:'≥',geq:'≥',ne:'≠',neq:'≠',equiv:'≡',cong:'≅',simeq:'≃',approx:'≈',sim:'∼',in:'∈',subset:'⊂',subseteq:'⊆',cup:'∪',cap:'∩',to:'→',rightarrow:'→',mapsto:'↦',infty:'∞',pm:'±',int:'∫',sum:'∑',prod:'∏',partial:'∂',nabla:'∇',forall:'∀',exists:'∃',neg:'¬',land:'∧',lor:'∨',wedge:'∧',vee:'∨',emptyset:'∅',varnothing:'∅',dots:'…',ldots:'…',cdots:'…',ell:'ℓ',mid:'|',vdash:'⊢',models:'⊨',top:'⊤',bot:'⊥',perp:'⊥',triangle:'△',colon:':',ast:'∗',langle:'⟨',rangle:'⟩'};
+const su=t=>[...t].every(c=>'0123456789+-−ni'.includes(c))?[...t].map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁻ⁿⁱ'['0123456789+-−ni'.indexOf(c)]).join(''):/^.$/u.test(t)?'^'+t:/^[∘]$/.test(t)?'°':`^(${t})`;
+const giu=t=>[...t].every(c=>'0123456789+-−aeioxnkmp'.includes(c))?[...t].map(c=>'₀₁₂₃₄₅₆₇₈₉₊₋₋ₐₑᵢₒₓₙₖₘₚ'['0123456789+-−aeioxnkmp'.indexOf(c)]).join(''):'_'+t;
+const doppia=c=>({C:'ℂ',H:'ℍ',N:'ℕ',P:'ℙ',Q:'ℚ',R:'ℝ',Z:'ℤ'}[c]||(/[A-Z]/.test(c)?String.fromCodePoint(0x1D538+c.charCodeAt()-65):c));
+const formula=t=>{let a;t=t.replace(/\\[,;:! ]|~/g,' ').replace(/\\(?:left|right|big|Big|bigl|bigr|displaystyle)(?![a-zA-Z])/g,'').replace(/\\([a-zA-Z]+)/g,(m,n)=>SEGNI[n]?SEGNI[n]:m).replace(/\^∘|\^\{∘\}/g,'°').replace(/([^\s\\{])\s*\\([{}])/g,'$1$2').replace(/\\\{/g,'⦃').replace(/\\\}/g,'⦄');
+  t=t.replace(/\\[dt]?frac\s*(\d)\s*(\d)/g,'$1/$2');
+  do{a=t;t=t.replace(/\\mathbb\s*(?:\{([A-Z])\}|([A-Z]))/g,(_,x,y)=>doppia(x||y))
+    .replace(/\\(?:mathfrak|mathrm|mathcal|mathbf|mathsf|mathscr|mathit|text|textbf|textrm|operatorname\*?)\s*(?:\{([^{}]*)\}|(\w))/g,(m,x,y,k,z)=>(x??y)+(/^\\(?:operatorname|mathrm)/.test(m)&&/^[A-Za-z\\ℤ-ℿ]/.test(z.slice(k+m.length))?' ':''))
+    .replace(/\\(?:overline|bar|hat|widehat|tilde|widetilde|vec)\s*(?:\{([^{}]*)\}|(\w))/g,(_,x,y)=>x??y)
+    .replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g,'$1/$2').replace(/\\sqrt\[3\]\s*(?:\{([^{}]*)\}|(\w))/g,(_,x,y)=>'∛'+(x??y)).replace(/\\sqrt\s*(?:\{([^{}]*)\}|(\w))/g,(_,x,y)=>'√'+(x??y))
+    .replace(/\^\s*(?:\{([^{}\\]*)\}|([^\s{}\\]))/g,(_,x,y)=>su(x??y)).replace(/_\s*(?:\{([^{}\\]*)\}|([^\s{}\\]))/g,(_,x,y)=>giu(x??y))}while(t!=a);
+  return t.replace(/\\([a-z]+)/gi,'$1').replace(/[{}\\]/g,'').replace(/⦃/g,'{').replace(/⦄/g,'}')};
 const testo=h=>h.replace(/<svg[^>]*aria-label="([^"]*)"[\s\S]*?<\/svg>/g,(_,t)=>formula(t)).replace(/\$([^$]+)\$/g,(_,t)=>formula(t)).replace(/<[^>]*>/g,'').replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/'/g,'’').replace(/\s+/g,' ').trim();
 const tutti=conf.gradi.flatMap(g=>g.volumi),pronti=tutti.filter(v=>v.pronto),indice=[];
 // i volumi non dipendono l'uno dall'altro: se ne costruiscono più insieme, uno per processore
