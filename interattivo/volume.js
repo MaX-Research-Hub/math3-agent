@@ -76,7 +76,7 @@ function ref(l){const r=num[l],n=nomeRef(l);if(!n)throw Error('rimando '+l);
   if(/chapter\.yaml$/.test(r.f))return`<a href="${pag(r.f)}">${n}</a>`;
   const P=RIPRESI[l]?'inizio.html':pag(r.f);if(P==qui||r.k=='section'||r.k=='figure'||!enunciato(l))return`<a href="${P==qui?'':P}#${id(l)}">${n}${delVolume(r)}</a>`;
   usati.add(l);return`<button type="button" class="rc" data-r="${id(l)}">${n}${delVolume(r)}</button>`}
-const bib={};function cita(c){if(!bib[c]){const s=leggi(path.join(HB,'refs',c+'.yaml')),g=k=>{const m=s.match(new RegExp(`^${k}: *(.*)$`,'m'));return m?m[1].replace(/^(["'])(.*)\1$/,'$2'):''};
+const bib={};function cita(c){if(!bib[c]){const s=leggi(path.join(HB,'refs',c+'.yaml')),g=k=>{const m=s.match(new RegExp(`^${k}: *(.*)$`,'m'));return m?m[1].replace(/^(["'])(.*)\1$/,'$2').replace(/\\"/g,'"'):''};
     const a=g('authors').replace(/^\[|\]$/g,'').split(/, (?=[^,]+)/).filter(Boolean),co=a.map(x=>x.replace(/["']$/,'').split(' ').pop());
     bib[c]={breve:(co.length>2?co[0]+' e altri':co.join(' e ')||g('publisher'))+' '+g('year'),a,t:g('title'),e:g('journal')||g('publisher'),y:g('year'),u:g('url')}}
   opere.add(c);return bib[c].breve}
@@ -101,6 +101,7 @@ function inline(s){s=capitoli(s);const m=[],keep=h=>{m.push(h);return`\u0001${m.
   s=s.replace(/ *\$\$(.+?)\$\$ */g,(_,t)=>keep(`<div class="dm">${tex(t.trim(),true)}</div>`)); // formula a sé dentro un elenco
   s=s.replace(/\$([^$]+)\$/g,(_,t)=>spezza(t).map(x=>keep(`<span class="m">${tex(x,false)}</span>`)).join(' '));
   s=s.replace(CODICE,(_,a,t)=>keep(`<code>${esc(t.replace(/^ (.*\S.*) $/,'$1'))}</code>`));
+  s=s.replace(/\\([*&_#])/g,(_,c)=>String.fromCharCode(0xe000+c.charCodeAt())); // «debole\*»: il segno com'è, e non un corsivo
   s=s.replace(RIMANDO,x=>x.replace(/\./g,'\u0005')).replace(/\bGo 1\.(?=\d)/g,'Go 1\u0005'); // «Sezioni 4.7 e 10.6» sono numeri d'ordine e Go 1.26 una versione, non decimali
   s=s.replace(/(?<![IVX]\.|[\d.])\d+(?:\.\d+)+/g,n=>/^[1-9]\d{1,2}\.000$|\..*\./.test(n)?n:n.replace('.',',')); // restano 25.000 e 3.040.500, con i punti delle migliaia, e le versioni come 4.36.0
   s=s.replace(/[a-zàù]{26,}/g,p=>p.replace(/(mila|mille|cento)(?=[a-z])/g,'$1\u00ad')); // i numeri scritti in lettere vanno a capo
@@ -110,7 +111,7 @@ function inline(s){s=capitoli(s);const m=[],keep=h=>{m.push(h);return`\u0001${m.
   s=s.replace(/@((?:def|thm|prop|cor|lem|ex|fig|exr|chk|pit|eq|sec|rem|alg):[\w-]*\w)/g,(_,l)=>keep(ref(l)));
   // le parole del glossario, [[voce|testo]] o [[voce>|testo]], e quelle dell'indice, [testo]{.idx …}: resta il testo
   s=s.replace(/\[\[([\w-]+)(?:&gt;)?\|([^\]]+)\]\]/g,'$2').replace(/\[((?:[^[\]]|\[[^[\]]*\])+)\]\{\.idx[^}]*\}/g,'$1').replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g,(_,a,u)=>`${keep(`<a href="${u}">`)}${a}${keep('</a>')}`);
-  s=s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*\s][^*]*)\*/g,'<em>$1</em>').replace(/'/g,'’');
+  s=s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*\s][^*]*)\*/g,'<em>$1</em>').replace(/'/g,'’').replace(/[\ue000-\ue07f]/g,c=>esc(String.fromCharCode(c.charCodeAt()-0xe000)));
   s=s.replace(/((?:[(«]|&quot;)?\u0001\d+\u0002[)\].,;:?»]+|[(«]\u0001\d+\u0002)/g,'<span class="nb">$1</span>');
   return s.replace(/\u0001(\d+)\u0002/g,(_,i)=>m[+i])}
 function blocks(L){let h='',i=0;

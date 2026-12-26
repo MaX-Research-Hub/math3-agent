@@ -107,5 +107,7 @@ const DISEGNI={
   // un cammino chiuso percorso in senso antiorario attorno a due poli, e un terzo polo fuori
   N5:['funzioni','<path class="fi" d="M2 40H98M34 2V64"/><path class="pi" d="M12 36C10 16 34 4 54 10S80 26 74 42S46 62 32 58S13 48 12 36z"/><path d="M12 36C10 16 34 4 54 10S80 26 74 42S46 62 32 58S13 48 12 36z"/><path d="M54 3L45 9L54 15"/>'+[[30,28],[56,34],[89,16]].map(([x,y])=>`<path d="M${x-4} ${y-4}L${x+4} ${y+4}M${x+4} ${y-4}L${x-4} ${y+4}"/>`).join('')],
   // l'integrale di Lebesgue: l'area sotto una curva tagliata in strati orizzontali
-  N6:['funzioni',(()=>{const m=t=>20*Math.sqrt(-Math.log(t)),r=[.2,.4,.6,.8].map(t=>`<path class="pi" d="M${f1(50-m(t))} ${f1(60-52*(t-.2))}h${f1(2*m(t))}v-9h-${f1(2*m(t))}z"/>`).join('');return r+'<path class="fi" d="M2 60H98"/>'+linea(x=>[x,60-52*Math.exp(-(((x-50)/20)**2))],4,96)})()]};
+  N6:['funzioni',(()=>{const m=t=>20*Math.sqrt(-Math.log(t)),r=[.2,.4,.6,.8].map(t=>`<path class="pi" d="M${f1(50-m(t))} ${f1(60-52*(t-.2))}h${f1(2*m(t))}v-9h-${f1(2*m(t))}z"/>`).join('');return r+'<path class="fi" d="M2 60H98"/>'+linea(x=>[x,60-52*Math.exp(-(((x-50)/20)**2))],4,96)})()],
+  // le palle unitarie di tre norme: massimo, euclidea e somma
+  N7:['funzioni','<path d="M20 3H80V63H20z"/><circle cx="50" cy="33" r="30"/><path class="pi" d="M50 3L80 33L50 63L20 33z"/><path d="M50 3L80 33L50 63L20 33z"/>']};
 module.exports=v=>{const[ramo,d]=DISEGNI[v]||['algebra',assi(50,33)+'<path d="M8 52L92 14"/>'+punto(50,33)];return{ramo,disegno:`<svg viewBox="-3 -2 ${W+6} ${H+4}" aria-hidden="true">${d}</svg>`}};
