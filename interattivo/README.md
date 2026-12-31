@@ -54,7 +54,16 @@ interattivo/sito/costruisci.sh ../math3-handbook /tmp/sito
 
 Per aggiungere un volume finito si mette `"pronto":true` alla sua voce in `sito/volumi.json`: compare nella pagina iniziale, nella ricerca e, se ha una `curva`, tra le curve da provare.
 
-La pagina iniziale è uno scaffale: i volumi pronti si vedono di copertina, gli altri di costa. Colore e disegno della copertina stanno in `sito/copertine.js`; senza una voce lì il volume ha la copertina generica.
+La pagina iniziale porta a quattro sezioni, fatte da `sito/sezioni.js` a partire dai volumi costruiti:
+
+- `libri.html`, lo scaffale;
+- `applicazioni.html`, le figure scelte a mano in `sito/sezioni.json` (`v` è il volume, `id` il nome della figura), ognuna con una pagina sua;
+- `problemi.html`, gli esercizi di tutti i volumi per capitolo e livello, trovati da soli;
+- `problemi-interattivi.html`, le figure `domande` e `memory`, trovate da sole.
+
+Scuola e argomento vengono da `volumi.json` e dal colore in `copertine.js`. Le sezioni ancora vuote si nominano in `"preparazione"`. I disegni delle schede stanno in `sito/anteprime.json`: quando cambiano le figure scelte si rifanno con `node sito/anteprime.js SITO` e poi si ricostruisce il sito.
+
+Nello scaffale i volumi pronti si vedono di copertina, gli altri di costa. Colore e disegno della copertina stanno in `sito/copertine.js`; senza una voce lì il volume ha la copertina generica.
 
 Il terzo argomento, facoltativo, è un file JSON con `immagine`, `alt`, `curatore` e `diritti`: aggiunge la testata e la riga di chi cura l'edizione. `sito/testata/testata.json` contiene quella del Liceo Scientifico «Leonardo da Vinci» di Trento. Il logo appartiene al liceo e non è compreso nella licenza dei testi: chi riusa il sito toglie quella cartella.
 
