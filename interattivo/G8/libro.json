@@ -1,0 +1,7 @@
+{
+ "kit": "piccoli.js",
+ "sottotitolo": "Metriche riemanniane, connessione di Levi-Civita, geodetiche, curvatura, campi di Jacobi, teoremi di Hopf-Rinow, Bonnet-Myers, Cartan-Hadamard, Rauch e Toponogov, forme spaziali, spazi simmetrici, metodo di Bochner, con tutte le dimostrazioni.",
+ "descrizione": "Un corso di geometria riemanniana: metriche ed esempi, connessioni e trasporto parallelo, geodetiche e applicazione esponenziale, tensore di curvatura, campi di Jacobi, completezza, variazione seconda, curvatura e topologia, teoremi di confronto, spazi a curvatura costante, spazi simmetrici, forme armoniche e campi di Killing, con figure interattive.",
+ "stampa": true,
+ "commenti": {}
+}

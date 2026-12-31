@@ -118,12 +118,12 @@ function blocks(L){let h='',i=0;
   while(i<L.length){const l=L[i];
     if(!l.trim()){i++;continue}
     if(l.startsWith(':::')){const o=l.match(APRE);if(!o)throw Error(l);const j=fineBlocco(L,i);h+=box(o[1],o[2],o[3],o[4]||'',L.slice(i+1,j));i=j+1;continue}
-    const t=l.match(/^(#+) (.*)/);if(t){h+=`<h3>${inline(t[2].replace(/ \{#.*\}$/,''))}</h3>`;i++;continue}
+    const t=l.match(/^(#+) (.*)/);if(t){const q=t[2].match(/\{#([\w:-]+)\}$/);h+=`<h3${q?` id="${id(q[1])}"`:''}>${inline(t[2].replace(/ \{#.*\}$/,''))}</h3>`;i++;continue}
     if(l.startsWith('$$')){let s=l;while(!/\$\$(?: *\{#([\w:-]+)\})?$/.test(s.slice(2))){s+='\n'+L[++i]}i++;const m=s.match(/^\$\$([\s\S]*)\$\$(?: *\{#([\w:-]+)\})?$/),e=m[2];h+=`<div class="dm"${e?` id="${id(e)}"`:''}>${tex(m[1]+(e&&num[e]&&num[e].n?`\\qquad(${numero(num[e]).replace(".","{.}")})`:''),true)}</div>`;continue}
     // programmi: i commenti tradotti stanno in libro.json, perché il testo tradotto conserva il codice dell'originale
     const re=l.match(/^( *)```/);if(re){const r=[],n=re[1].length;while(L[++i]!=re[1]+'```'){if(i>=L.length)throw Error('codice aperto '+l);r.push(L[i].slice(0,n).trim()?L[i]:L[i].slice(n))}i++;h+=`<pre class="codice"><code>${esc(r.join('\n').replace(/\/\/ (.*)/g,(m,c)=>conf.commenti&&conf.commenti[c]?'// '+conf.commenti[c]:m))}</code></pre>`;continue}
     if(l.startsWith('|')){let r=[];while(i<L.length&&L[i].startsWith('|'))r.push(L[i++]);
-      const F=[],q=x=>x.replace(/`[^`]+`|\$[^$]+\$/g,z=>{F.push(z);return`\u0003${F.length-1}\u0004`}).replace(/^\||\|\s*$/g,'').split('|').map(c=>inline(c.trim().replace(/\u0003(\d+)\u0004/g,(_,n)=>F[+n])));
+      const F=[],q=x=>x.replace(/`[^`]+`|\$[^$]+\$|\[\[[^\]]+\]\]/g,z=>{F.push(z);return`\u0003${F.length-1}\u0004`}).replace(/^\||\|\s*$/g,'').split('|').map(c=>inline(c.trim().replace(/\u0003(\d+)\u0004/g,(_,n)=>F[+n])));
       const T=r.slice(2).map(q),H=q(r[0]);h+=`<div class="scroll"><table><thead><tr>${H.map((c,n)=>`<th${n?'':' class="name"'}>${c}</th>`).join('')}</tr></thead><tbody>${T.map(x=>`<tr>${x.map((c,n)=>n?`<td>${c}</td>`:`<th class="name">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;continue}
     const lista=(re,tag)=>{const r=[];while(i<L.length&&(re.test(L[i])||(/^ {2,}\S/.test(L[i])&&r.length))){if(re.test(L[i]))r.push([L[i].replace(re,'')]);else r[r.length-1].push(L[i].trim());i++}return`<${tag}>${r.map(x=>{const k=x.findIndex((y,j)=>j&&/^\d+\. /.test(y)),t=k<0?x:x.slice(0,k);return`<li>${t[0]?inline(t.join(' ')):''}${k<0?'':`<ol>${x.slice(k).map(y=>`<li>${inline(y.replace(/^\d+\. /,''))}</li>`).join('')}</ol>`}</li>`}).join('')}</${tag}>`};
     if(/^\d+\. /.test(l)){const s=+l.match(/^\d+/)[0];h+=lista(/^\d+\. /,'ol').replace('<ol>',s>1?`<ol start="${s}">`:'<ol>');continue}

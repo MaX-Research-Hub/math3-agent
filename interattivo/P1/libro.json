@@ -1,0 +1,7 @@
+{
+ "kit": "piccoli.js",
+ "sottotitolo": "Spazi di probabilità, probabilità condizionata, variabili aleatorie, leggi discrete e continue, legge dei grandi numeri, teorema del limite centrale, catene di Markov e simulazione, con tutte le dimostrazioni.",
+ "descrizione": "Un corso di probabilità per l’università: assiomi, probabilità condizionata e formula di Bayes, variabili aleatorie, valore atteso e varianza, distribuzioni classiche, funzioni generatrici, leggi dei grandi numeri, teorema del limite centrale, catene di Markov e metodi di simulazione, con figure interattive.",
+ "stampa": true,
+ "commenti": {}
+}
