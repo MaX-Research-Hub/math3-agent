@@ -132,6 +132,7 @@ const DISEGNI={
   G8:['geometria','<path class="fi" d="M19 33C30 45 70 45 81 33M50 2C36 14 36 52 50 64M50 2C64 14 64 52 50 64"/><path class="pi" d="M50 10C66 15 74 28 73 44C60 51 40 51 27 44C26 28 34 15 50 10z"/><circle cx="50" cy="33" r="31"/><path d="M50 10C66 15 74 28 73 44C60 51 40 51 27 44C26 28 34 15 50 10z"/>'+[[50,10],[73,44],[27,44]].map(p=>punto(...p)).join('')],
   // le radici di SU(3) dentro una circonferenza: sei frecce e una camera colorata
   G12:['geometria','<circle class="fi" cx="50" cy="33" r="31"/><path class="pi" d="M50 33V2A31 31 0 0 1 76.8 17.5z"/>'+[0,1,2,3,4,5].map(k=>freccia(50,33,f1(50+27*Math.cos(k*Math.PI/3)),f1(33-27*Math.sin(k*Math.PI/3)))).join('')+punto(50,33)],
+  G13:['geometria','<path class="fi" d="M18 4V46M46 4V46M74 4V46"/><path d="M4 58H96"/>'+linea(t=>[18+14*t*t,25+9.5*t],-2.2,2.2)+[[18,25],[46,11.6],[46,38.4],[74,6],[74,44],[18,58],[46,58],[74,58]].map(p=>punto(...p)).join('')],
   // la legge dei grandi numeri: la media di molti lanci si avvicina al valore atteso
   P1:['dati',(()=>{const b=(k,s)=>linea(x=>[x,33+s*k/Math.sqrt((x-1)/4)],5,98).replace('<path','<path class="fi"');let S=0,L=[];[...'110100001101100101011010011001010110100110010110'].forEach((c,i)=>{const n=i+1;S+=c*2-1;L.push(`${f1(4+n*1.95)} ${f1(33-28*S/n)}`)});return b(28,1)+b(28,-1)+'<path class="fi" d="M2 33H98"/><path d="M'+L.join('L')+'"/>'})()],
   // la legge delle aree: due settori uguali spazzati in tempi uguali
