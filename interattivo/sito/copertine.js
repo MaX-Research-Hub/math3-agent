@@ -134,6 +134,8 @@ const DISEGNI={
   G12:['geometria','<circle class="fi" cx="50" cy="33" r="31"/><path class="pi" d="M50 33V2A31 31 0 0 1 76.8 17.5z"/>'+[0,1,2,3,4,5].map(k=>freccia(50,33,f1(50+27*Math.cos(k*Math.PI/3)),f1(33-27*Math.sin(k*Math.PI/3)))).join('')+punto(50,33)],
   // tre punti della retta e le loro fibre in un rivestimento doppio
   G13:['geometria','<path class="fi" d="M18 4V46M46 4V46M74 4V46"/><path d="M4 58H96"/>'+linea(t=>[18+14*t*t,25+9.5*t],-2.2,2.2)+[[18,25],[46,11.6],[46,38.4],[74,6],[74,44],[18,58],[46,58],[74,58]].map(p=>punto(...p)).join('')],
+  // la palla di raggio 3 nell'albero di Cayley del gruppo libero con due generatori
+  G17:['geometria',(()=>{const D=[[1,0],[0,-1],[-1,0],[0,1]],s=[],p=[];const f=(x,y,l,n,k)=>{p.push(punto(f1(x),f1(y)));if(n)D.forEach(([a,b],i)=>{if(k!==undefined&&i===(k+2)%4)return;s.push('M'+f1(x)+' '+f1(y)+'l'+f1(a*l*1.5)+' '+f1(b*l));f(x+a*l*1.5,y+b*l,l*.48,n-1,i)})};f(50,33,16,3);return'<path d="'+s.join('')+'" style="stroke-width:1.6"/>'})()+punto(50,33)],
   // la legge dei grandi numeri: la media di molti lanci si avvicina al valore atteso
   P1:['dati',(()=>{const b=(k,s)=>linea(x=>[x,33+s*k/Math.sqrt((x-1)/4)],5,98).replace('<path','<path class="fi"');let S=0,L=[];[...'110100001101100101011010011001010110100110010110'].forEach((c,i)=>{const n=i+1;S+=c*2-1;L.push(`${f1(4+n*1.95)} ${f1(33-28*S/n)}`)});return b(28,1)+b(28,-1)+'<path class="fi" d="M2 33H98"/><path d="M'+L.join('L')+'"/>'})()],
   // la legge delle aree: due settori uguali spazzati in tempi uguali
