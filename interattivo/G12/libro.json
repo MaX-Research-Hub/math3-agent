@@ -1,0 +1,7 @@
+{
+ "kit": "piccoli.js",
+ "sottotitolo": "Gruppi di matrici, applicazione esponenziale, sottogruppi chiusi, misura di Haar, rappresentazioni di SU(2), teorema di Peter-Weyl, tori massimali, formule di Weyl, classificazione dei gruppi compatti, gruppi non compatti, reticoli, con tutte le dimostrazioni.",
+ "descrizione": "Un corso sui gruppi di Lie: algebra di Lie di un gruppo, esponenziale e formula di Baker, Campbell e Hausdorff, sottogruppi chiusi e quozienti, rivestimenti, misura di Haar, rappresentazioni di SU(2) e SO(3), teorema di Peter-Weyl, tori massimali e gruppo di Weyl, formule dei caratteri e delle dimensioni, classificazione dei gruppi compatti connessi, decomposizioni di Cartan, Iwasawa e Bruhat, reticoli di SL(2, ℤ), con figure interattive.",
+ "stampa": true,
+ "commenti": {}
+}
