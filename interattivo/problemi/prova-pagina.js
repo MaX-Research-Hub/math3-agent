@@ -1,0 +1,33 @@
+// Prova la pagina nel browser: ogni problema risolto subito, passo a passo e sbagliato due volte, con il dito e con la tastiera.
+// uso: node problemi/prova-pagina.js PAGINA.html [CARTELLA_IMMAGINI]   (SOLO='parabola formula' prova solo quelli)
+const {chromium}=require('playwright'),path=require('path');
+(async()=>{const b=await chromium.launch(),U='file://'+path.resolve(process.argv[2]),IM=process.argv[3],err=[];let n=0;
+await Promise.all([['tel',{viewport:{width:360,height:780},hasTouch:true,isMobile:true},1],['tel140',{viewport:{width:360,height:780},hasTouch:true,isMobile:true},1.4],['pc',{viewport:{width:1280,height:800}},1]].map(async([nome,o,z])=>{
+  const c=await b.newContext(o),p=await c.newPage();await p.route(/^https?:/,r=>/fonts\./.test(r.request().url())?r.continue():r.abort());p.on('pageerror',e=>err.push(nome+' '+p.url()+' '+e.message));
+  if(z>1)await p.addInitScript(z=>addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent=`html{text-size-adjust:${z*100}%!important;-webkit-text-size-adjust:${z*100}%!important}`;document.head.append(s)}),z);
+  await p.goto(U);const ids=await p.evaluate(()=>PROBLEMI_I.problemi.map(q=>[q.id,q.varianti().length])).then(L=>L.filter(x=>!process.env.SOLO||process.env.SOLO.split(' ').includes(x[0])));
+  const largo=async dove=>{const m=await p.evaluate(()=>{const W=innerWidth,L=[];if(document.documentElement.scrollWidth>W)L.push('pagina '+document.documentElement.scrollWidth);const c=document.querySelector('.carta');if(c){const R=c.getBoundingClientRect().right-4;for(const e of c.querySelectorAll('.mf,button,input,p,li,.riga-c,.tela text')){const r=e.getBoundingClientRect();if(r.width&&r.right>R+1)L.push(`${e.tagName}.${e.className.baseVal??e.className} «${e.textContent.slice(0,40)}» ${Math.round(r.right-R)}`)}
+      const B=c.querySelectorAll('.opz button,.bt button,.tasti button');for(const e of B)if(e.offsetWidth&&e.scrollWidth>e.clientWidth+1)L.push('pulsante stretto '+e.textContent)}return L.slice(0,3)});for(const x of m)err.push(`${nome} ${dove}: esce ${x}`)};
+  // risponde come uno studente, con la risposta giusta presa dal problema
+  const rispondi=(C,male)=>p.evaluate(([C,male])=>{const d=document.querySelector('.dom'),I=()=>[...d.querySelectorAll('.campo input')],B=()=>[...d.querySelectorAll('.opz button')],w=(i,v)=>{i.focus();i.value=v;i.dispatchEvent(new Event('input'))},s=male?'+7':'';
+    if(C.tipo=='num'||C.tipo=='esp')w(I()[0],C.giusta+s);if(C.tipo=='multi')C.campi.forEach((c,k)=>w(I()[k],c.giusta+s));if(C.tipo=='griglia')C.celle.forEach((c,k)=>w(I()[k],k==1?c+s:c));
+    if(C.tipo=='sol'){const G=male?['91']:C.giuste;B()[G.length].click();G.forEach((g,k)=>w(I()[k],g))}if(C.tipo=='punti'){const G=male?[['50','2']]:C.giusti;B()[G.length].click();G.flat().forEach((g,k)=>w(I()[k],g))}
+    if(C.tipo=='dis'){B()[['<','≤','>','≥'].indexOf(C.op)].click();w(I()[0],C.giusta+s)}if(C.tipo=='scelta'){const k=C.opzioni.findIndex(o=>o[1]===true);B()[male?(k+1)%C.opzioni.length:k].click();return}
+    if(C.tipo!='grafico')d.requestSubmit()},[C,male]);
+  const grafico=async C=>{const s=p.locator('.piano svg');await s.evaluate(e=>e.scrollIntoView({block:'center'}));const q=await s.boundingBox(),u=Math.min(q.width,460)/13.4,X=x=>q.x+q.width/2+x*u,Y=y=>q.y+u*7.7-y*u;const go=async(a,d)=>{await p.mouse.move(X(a[0]),Y(a[1]));await p.mouse.down();await p.mouse.move(X(d[0])+2,Y(d[1])-2,{steps:3});await p.mouse.up()};
+    const y=C.k+C.a;await go([2,2],[6,6]);await go([0,0],[C.h,C.k]);await go([6,6],[C.h+1,y]);await p.click('.dom .pieno')};
+  const dai=async(C,male)=>{if(C.tipo=='grafico')male?await p.click('.dom .pieno'):await grafico(C);else await rispondi(C,male)};
+  const apri=async h=>{await p.goto('about:blank');await p.goto(U+'#'+h);await p.waitForSelector('.dom')};
+  const dati=h=>p.evaluate(h=>{const[,i,k]=h.match(/^(.*)-(\d+)$/),q=PROBLEMI_I.problemi.find(q=>q.id==i),c=q.crea(q.varianti()[k-1]);return JSON.parse(JSON.stringify({f:c.finale,p:c.passi.map(x=>x.campo),g:!!q.guidato}))},h);
+  await largo('elenco');if(IM)await p.screenshot({path:`${IM}/${nome}-elenco.png`});
+  for(const[id,N]of ids){for(const k of[1,Math.ceil(N/2)]){const h=`${id}-${k}`;
+      await apri(h);const c=await dati(h);await largo(h+' inizio');
+      if(!c.g){await dai(c.f);await p.waitForTimeout(50);if(!await p.locator('.giusto').count())err.push(`${nome} ${h}: subito, non chiude: ${await p.locator('.esito').allTextContents()}`);else if(!/Senza aiuti/.test(await p.textContent('.giusto')))err.push(nome+' '+h+': senza aiuti');await largo(h+' risolto');if(IM&&k==1)await p.screenshot({path:`${IM}/${nome}-${id}-fine.png`,fullPage:true});n++}
+      await apri(h);if(!c.g)await p.click('text=Un passo alla volta');for(const q of c.p){await largo(h+' passo');if(IM&&k==1&&q==c.p[0])await p.screenshot({path:`${IM}/${nome}-${id}-passo.png`,fullPage:true});await dai(q)}await dai(c.f);await p.waitForTimeout(50);if(!await p.locator('.giusto').count())err.push(`${nome} ${h}: a passi, non chiude`);n++;
+      await apri(h);if(c.g)await dai(c.p[0]);while(await p.locator('text=/^(Aiuto|Altro aiuto)/').count())await p.locator('text=/^(Aiuto|Altro aiuto)/').click();await dai(c.f,true);await p.waitForTimeout(40);if(!await p.locator('.esito.no').count())err.push(`${nome} ${h}: errore non segnalato`);await dai(c.f,true);await largo(h+' aiuti');if(IM&&k==1)await p.screenshot({path:`${IM}/${nome}-${id}-aiuti.png`,fullPage:true});await p.click('text=Vedi la soluzione');if(!await p.locator('.sol-t[open]').count())err.push(`${nome} ${h}: soluzione`);await largo(h+' soluzione');
+      await p.click('.fine .pieno');await p.waitForTimeout(40);if(await p.locator('.fine>*').count())err.push(`${nome} ${h}: altri dati`);n++}}
+  // tasti del telefono: scrive (-3+√5)/2
+  if(o.hasTouch){await apri('completare-1');await p.locator('.campo input').tap();for(const k of['(','−','3','+','√','5',')','/','2','⌫','2'])await p.locator('.tasti button',{hasText:RegExp('^'+k.replace(/[()+/√]/g,'\\$&')+'$')}).tap();const v=await p.inputValue('.campo input');if(v!='(-3+√5)/2')err.push(nome+': tasti '+v)}
+  else{await apri('parabola-1');await p.focus('[data-p=V]');await p.keyboard.press('ArrowRight');await p.keyboard.press('ArrowDown');const t=await p.textContent('.dice');if(!t.includes('(1; −1)'))err.push('frecce '+t)}
+  await p.goto(U);await p.reload();if(!/Ne hai risolti/.test(await p.textContent('#problemi')))err.push(nome+': i risultati non restano');
+}));await b.close();console.log(n+' percorsi,',err.length,'errori');for(const e of err.slice(0,40))console.log(e);process.exitCode=err.length?1:0})();

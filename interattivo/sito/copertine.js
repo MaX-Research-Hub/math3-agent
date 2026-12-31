@@ -130,6 +130,8 @@ const DISEGNI={
   G7:['geometria','<path class="fi" d="M2 33H98M42 2V64M4 49L96 10"/>'+linea(t=>[42+36*(t*t-1),33-18*t*(t*t-1)],-1.45,1.45)+punto(42,33)],
   // un triangolo geodetico sulla sfera: i lati sono archi di cerchi massimi e gli angoli superano 180 gradi
   G8:['geometria','<path class="fi" d="M19 33C30 45 70 45 81 33M50 2C36 14 36 52 50 64M50 2C64 14 64 52 50 64"/><path class="pi" d="M50 10C66 15 74 28 73 44C60 51 40 51 27 44C26 28 34 15 50 10z"/><circle cx="50" cy="33" r="31"/><path d="M50 10C66 15 74 28 73 44C60 51 40 51 27 44C26 28 34 15 50 10z"/>'+[[50,10],[73,44],[27,44]].map(p=>punto(...p)).join('')],
+  // un toro in piedi e la funzione altezza: quattro punti critici e le curve di livello che passano per le due selle
+  G9:['geometria','<path class="pi" fill-rule="evenodd" d="M50 8C68 8 78 19 78 33S68 58 50 58S22 47 22 33S32 8 50 8zM50 23C44 23 41 28 41 33S44 43 50 43S59 38 59 33S56 23 50 23z"/><path class="fi" d="M4 8H96M4 23H96M4 43H96M4 58H96"/><path d="M50 8C68 8 78 19 78 33S68 58 50 58S22 47 22 33S32 8 50 8zM50 23C44 23 41 28 41 33S44 43 50 43S59 38 59 33S56 23 50 23z"/>'+[8,23,43,58].map(y=>punto(50,y)).join('')],
   // le radici di SU(3) dentro una circonferenza: sei frecce e una camera colorata
   G12:['geometria','<circle class="fi" cx="50" cy="33" r="31"/><path class="pi" d="M50 33V2A31 31 0 0 1 76.8 17.5z"/>'+[0,1,2,3,4,5].map(k=>freccia(50,33,f1(50+27*Math.cos(k*Math.PI/3)),f1(33-27*Math.sin(k*Math.PI/3)))).join('')+punto(50,33)],
   // tre punti della retta e le loro fibre in un rivestimento doppio
@@ -149,6 +151,9 @@ const DISEGNI={
   // il grafo di Petersen
   D1:['algebra',(()=>{const v=(r,k)=>[50+r*1.15*Math.sin(k*Math.PI*.4),35-r*Math.cos(k*Math.PI*.4)],l=(a,b)=>`M${f1(a[0])} ${f1(a[1])}L${f1(b[0])} ${f1(b[1])}`,K=[0,1,2,3,4];
     return`<path class="fi" d="${K.map(k=>l(v(30,k),v(15,k))+l(v(15,k),v(15,k+2))).join('')}"/><path d="${K.map(k=>l(v(30,k),v(30,k+1))).join('')}"/>`+K.map(k=>[30,15].map(r=>{const[x,y]=v(r,k);return`<circle class="pt" cx="${f1(x)}" cy="${f1(y)}" r="${r>20?4:3}"/>`}).join('')).join('')})()],
+  // il dodecaedro schiacciato sul piano,con il ciclo hamiltoniano di Hamilton
+  D3:['algebra',(()=>{const P=[[34,0],[24,0],[17.5,.5],[9,.5]].flatMap(([r,f])=>[0,1,2,3,4].map(k=>[50+r*1.3*Math.sin((k+f)*Math.PI*.4),35.5-r*Math.cos((k+f)*Math.PI*.4)])),l=(a,b)=>`M${f1(P[a][0])} ${f1(P[a][1])}L${f1(P[b][0])} ${f1(P[b][1])}`,C=[0,1,2,3,4,9,14,19,15,16,17,18,13,8,12,7,11,6,10,5],K=[0,1,2,3,4];
+    return`<path class="fi" d="${K.map(k=>l(k,(k+1)%5)+l(k,5+k)+l(5+k,10+k)+l(10+k,5+(k+1)%5)+l(10+k,15+k)+l(15+k,15+(k+1)%5)).join('')}"/><path style="stroke-width:2.6" d="M${C.map(i=>f1(P[i][0])+' '+f1(P[i][1])).join('L')}z"/>`+P.map(([x,y])=>`<circle class="pt" cx="${f1(x)}" cy="${f1(y)}" r="3" style="stroke-width:0"/>`).join('')})()],
   // la scacchiera senza due angoli opposti e una tessera del domino
   D11:['algebra',(()=>{let q='';for(let r=0;r<6;r++)for(let c=0;c<6;c++)if((r+c)%2&&!(r+c==0||r+c==10))q+=`M${20+c*10} ${3+r*10}h10v10h-10z`;
     return`<path class="pi" d="${q}"/><path class="fi" d="M30 3H80V53H70V63H20V13H30z"/><rect x="41" y="24" width="18" height="8" rx="2"/>`+'<circle class="pt" cx="45.5" cy="28" r="2"/><circle class="pt" cx="54.5" cy="28" r="2"/>'})()]};

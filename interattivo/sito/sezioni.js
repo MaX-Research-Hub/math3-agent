@@ -1,6 +1,7 @@
 // Le sezioni del sito: la pagina iniziale con le porte, i libri, le applicazioni, i problemi e i problemi interattivi.
 // La chiama sito.js quando i volumi sono già costruiti; legge da lì capitoli, esercizi e figure.
-// Le applicazioni si scelgono in sezioni.json; i problemi e i problemi interattivi si trovano da soli.
+// Le applicazioni si scelgono in sezioni.json; i problemi e i giochi di domande della primaria si trovano da soli.
+// I problemi interattivi del liceo stanno in ../problemi/, un file per volume (S15.js): una pagina per volume e una scheda per problema.
 const fs=require('fs'),path=require('path'),copertina=require('./copertine.js');
 const leggi=f=>fs.readFileSync(f,'utf8'),QUI=__dirname;
 const RAMI={algebra:'Numeri e algebra',geometria:'Geometria',funzioni:'Funzioni e analisi',dati:'Dati e probabilità'};
@@ -31,13 +32,13 @@ module.exports=({OUT,conf,testa,cura,FONT,ICONA,CASA,esc,testo,indice})=>{
   for(const q of quiz)q.nome=q.testo||q.cap;
   // ---- pezzi comuni ----
   const SEZ=[['libri.html','Libri'],['applicazioni.html','Applicazioni'],['problemi.html','Problemi'],['problemi-interattivi.html','Problemi interattivi']];
-  const guscio=({su='',file,titolo,cerca,classe,corpo,script='',barra=''})=>fs.writeFileSync(path.join(OUT,file),`<!DOCTYPE html>
+  const guscio=({su='',css='',file,titolo,cerca,classe,corpo,script='',barra=''})=>fs.writeFileSync(path.join(OUT,file),`<!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><title>${esc(titolo)}</title>
 <meta name="claude:search" content="${esc(cerca)}"><meta name="description" content="${esc(cerca)}">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 ${FONT}
-${['stile','veste','casa','sezioni'].map(c=>`<link rel="stylesheet" href="${su}${c}.css">`).join('')}${ICONA}</head><body class="${classe}">
+${['stile','veste','casa','sezioni'].map(c=>`<link rel="stylesheet" href="${su}${c}.css">`).join('')}${css}${ICONA}</head><body class="${classe}">
 ${testa(su)}${barra}
 <main>${corpo}</main>
 <footer><div class="dentro"><h2>Fonte e licenza</h2>${cura}
@@ -61,11 +62,19 @@ ${script}</body></html>`);
       script:`<script src="../${q.v.pagina}/base.js"></script><script src="../${q.v.pagina}/figure.js"></script>`});
       indice.push([q.nome,`${nomi}, ${breve(q.v)}`,`${dir}/${q.file}`])})};
   pagine(app,'applicazioni','applicazioni.html','Applicazione interattiva');pagine(quiz,'problemi-interattivi','problemi-interattivi.html','Problema interattivo');
+  // ---- problemi con dati che cambiano ----
+  const PI=path.join(QUI,'../problemi'),MOT=require(PI+'/motore.js'),prob=[],pv=fs.readdirSync(PI).filter(f=>/^[A-Z]+\d+\.js$/.test(f)).map(f=>[f,require(path.join(PI,f)),tutti.find(v=>v.v==path.basename(f,'.js'))]).filter(x=>x[2]);
+  for(const[f,P,v]of pv){const D=OUT+'/problemi-interattivi/';fs.mkdirSync(D,{recursive:true});for(const x of['motore.js','pagina.js','problemi.css',f])fs.copyFileSync(path.join(PI,x),D+x);
+    guscio({su:'../',file:`problemi-interattivi/${v.pagina}.html`,css:'<link rel="stylesheet" href="problemi.css">',titolo:`Problemi interattivi, ${v.titolo}`,cerca:`${P.problemi.length} problemi interattivi di matematica su «${v.titolo}»: scrivi la risposta, leggi perché è sbagliata, apri gli aiuti o lavora un passo alla volta. I dati cambiano a ogni prova.`,classe:'pagina sezione',barra:barra('../','problemi-interattivi.html'),
+      corpo:`<section class="testa-s interattivi intro"><div class="dentro"><div><h1>Problemi interattivi</h1><p>${esc(v.titolo)}</p></div>${disegno('interattivi')}</div></section><div class="dentro corpo"><div id="problemi" data-titolo="Problemi interattivi, ${esc(v.titolo)}" data-libro="../${v.pagina}/"></div></div>`,
+      script:`<script src="../${v.pagina}/base.js"></script><script src="motore.js"></script><script src="${f}"></script><script src="pagina.js"></script>`});
+    for(const p of P.problemi){prob.push({v,...p});indice.push([p.nome,`Problema interattivo, ${breve(v)}`,`problemi-interattivi/${v.pagina}.html#${p.id}`])}}
+  const schedeP=prob.map(p=>`<li data-g="${p.v.g}" data-r="${p.v.ramo}"><a href="problemi-interattivi/${p.v.pagina}.html#${p.id}"><span class="mini ${p.v.ramo} formula" aria-hidden="true">${MOT.mf(p.mini)}</span><strong>${esc(p.nome)}</strong><span class="che">${esc(p.che)}</span><small>${breve(p.v)} · ${esc(p.v.titolo)} · <span aria-label="Livello ${p.livello} su 4">${'★'.repeat(p.livello)}</span></small></a></li>`).join('');
   const vq=L=>L.map(q=>({g:q.v.g,ramo:q.v.ramo})),FILTRI='<script src="filtri.js"></script>';
   guscio({file:'applicazioni.html',titolo:'Applicazioni interattive',cerca:`${app.length} applicazioni interattive di matematica in italiano, divise per scuola e argomento: punti da trascinare, cursori, esperimenti.`,classe:'sezione',barra:barra('','applicazioni.html'),script:FILTRI,
     corpo:testata('applicazioni','Applicazioni interattive',`${app.length} figure scelte dai libri, da usare da sole: trascina, prova, guarda che cosa cambia.`)+`<div class="dentro corpo">${filtri(vq(app))}${elenco(app,'applicazioni')}</div>`});
-  guscio({file:'problemi-interattivi.html',titolo:'Problemi interattivi',cerca:`${quiz.length} problemi interattivi di matematica in italiano: scegli la risposta e sai subito se è giusta.`,classe:'sezione',barra:barra('','problemi-interattivi.html'),script:FILTRI,
-    corpo:testata('interattivi','Problemi interattivi',`${quiz.length} giochi di domande: rispondi e sai subito se è giusto. ${new Set(quiz.map(q=>q.v.g)).size==1?`Per ora sono tutti per la ${gradi[quiz[0].v.g].nome.toLowerCase()}.`:''}`)+`<div class="dentro corpo">${filtri(vq(quiz))}${elenco(quiz,'problemi-interattivi')}</div>`});
+  guscio({file:'problemi-interattivi.html',titolo:'Problemi interattivi',cerca:`${quiz.length+prob.length} problemi interattivi di matematica in italiano: rispondi e sai subito se è giusto e, al liceo, perché è sbagliato.`,css:prob.length?'<link rel="stylesheet" href="problemi-interattivi/problemi.css">':'',classe:'sezione',barra:barra('','problemi-interattivi.html'),script:FILTRI,
+    corpo:testata('interattivi','Problemi interattivi',`${prob.length?`${prob.length} problemi per il liceo, con aiuti, passaggi guidati e dati che cambiano ogni volta, e `:''}${quiz.length} giochi di domande per la primaria. Rispondi e sai subito se è giusto.`)+`<div class="dentro corpo">${filtri(vq([...quiz,...prob]))}${elenco(quiz,'problemi-interattivi').replace('<ul class="schede">',m=>m+schedeP)}</div>`});
   // ---- problemi: libro, capitolo, esercizi per livello; l'elenco si disegna quando si apre il libro ----
   const conE=tutti.filter(v=>v.cap.length);
   fs.writeFileSync(OUT+'/problemi.js','// pagina del libro: capitoli, con numero, titolo, file ed esercizi (numero, ancora, livello)\nconst PROBLEMI={\n'+conE.map(v=>`${JSON.stringify(v.pagina)}:${JSON.stringify(v.cap)}`).join(',\n')+'};\n');
@@ -86,11 +95,11 @@ ${gradi.map(g=>{const L=conE.filter(v=>v.g==g.i);return L.length?`<section class
 <p>Dalla primaria all’università, in italiano. Scegli una sezione o cerca un argomento.</p></div>
 <div><div class="cerca"><label for="cerca">Cerca un argomento</label><input id="cerca" type="search" autocomplete="off" placeholder="pendenza, seno, sistemi"><ul id="trovati" hidden></ul></div>
 <p id="riprendi" hidden></p></div></div></div></section>
-<section class="porte"><div class="dentro"><ul>${porta('libri','libri.html','Libri',tutti.length+' volumi','Spiegazioni, dimostrazioni e figure da muovere.')}${porta('applicazioni','applicazioni.html','Applicazioni interattive',app.length+' da provare','Una figura alla volta, pronta per la lezione.')}${porta('problemi','problemi.html','Problemi',num(esercizi)+' esercizi','Con le soluzioni, per capitolo e per difficoltà.')}${porta('interattivi','problemi-interattivi.html','Problemi interattivi',quiz.length+' giochi di domande','Rispondi e sai subito se è giusto.')}</ul>
+<section class="porte"><div class="dentro"><ul>${porta('libri','libri.html','Libri',tutti.length+' volumi','Spiegazioni, dimostrazioni e figure da muovere.')}${porta('applicazioni','applicazioni.html','Applicazioni interattive',app.length+' da provare','Una figura alla volta, pronta per la lezione.')}${porta('problemi','problemi.html','Problemi',num(esercizi)+' esercizi','Con le soluzioni, per capitolo e per difficoltà.')}${porta('interattivi','problemi-interattivi.html','Problemi interattivi',quiz.length+prob.length+' da risolvere','Rispondi e sai subito se è giusto.')}</ul>
 <div class="dopo"><h2>In preparazione</h2><dl>${scelte.preparazione.map(x=>`<div><dt>${esc(x.nome)}</dt><dd>${esc(x.testo)}</dd></div>`).join('')}</dl></div></div></section>
 <section class="prova"><div class="dentro"><h2>Prova una figura</h2><p>Trascina il punto rosso: è così che funzionano le figure.</p></div>
 <div class="curva"><svg id="quadro" data-curve="${tutti.map(v=>v.curva).filter(Boolean).join(' ')}"></svg></div></section>
 <div class="sotto"><div class="dentro"><p id="dice"></p><div class="scelte" id="scelte" role="group" aria-label="Scegli la curva"></div></div></div>`,
     script:`<script>if(/^#(${conf.gradi.map(ancora).join('|')})$/.test(location.hash))location.replace('libri.html'+location.hash)</script><script src="indice.js"></script><script src="casa.js"></script>`});
-  console.log(`sezioni: ${tutti.length} libri, ${app.length} applicazioni, ${esercizi} esercizi, ${quiz.length} problemi interattivi`);
+  console.log(`sezioni: ${tutti.length} libri, ${app.length} applicazioni, ${esercizi} esercizi, ${quiz.length} giochi di domande, ${prob.length} problemi interattivi`);
 };
