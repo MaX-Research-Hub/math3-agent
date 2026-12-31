@@ -1,0 +1,7 @@
+{
+ "kit": "piccoli.js",
+ "sottotitolo": "Aritmetica modulo n, radici primitive, residui quadratici, legge di reciprocità, funzioni aritmetiche, somme di quadrati, frazioni continue, equazione di Pell, equazioni diofantee, stime di Chebyshev, test di primalità e fattorizzazione, problemi delle Olimpiadi, con tutte le dimostrazioni.",
+ "descrizione": "Un corso di teoria elementare dei numeri: congruenze e sollevamento di Hensel, radici primitive, criterio di Eulero, reciprocità quadratica, funzioni moltiplicative, somme di due e quattro quadrati, frazioni continue, equazione di Pell, terne pitagoriche e discesa infinita, postulato di Bertrand, test di Miller-Rabin, RSA e metodi per le Olimpiadi, con figure interattive.",
+ "stampa": true,
+ "commenti": {}
+}

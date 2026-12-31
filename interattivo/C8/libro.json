@@ -1,0 +1,23 @@
+{
+ "kit": "piccoli.js",
+ "sottotitolo": "Leggi di Newton, equazioni di Lagrange, principi variazionali, piccole oscillazioni, teorema di Noether, corpi rigidi, equazioni di Hamilton, trasformazioni canoniche, equazione di Hamilton-Jacobi, sistemi integrabili e teorema KAM, con tutte le dimostrazioni.",
+ "descrizione": "Un corso di meccanica classica: problema dei due corpi e leggi di Keplero, vincoli ed equazioni di Lagrange, principio di Hamilton, piccole oscillazioni e risonanza, simmetrie e leggi di conservazione, corpo rigido e trottola, spazio delle fasi e teorema di Liouville, trasformazioni canoniche e integratori simplettici, equazione di Hamilton-Jacobi, variabili azione-angolo, metodo della media e teorema KAM, con figure interattive.",
+ "stampa": true,
+ "commenti": {
+  "the rows of B^T, for C B = U": "le righe di B^T, per C B = U",
+  "C A = B^T, and A is symmetric": "C A = B^T, e A è simmetrica",
+  "the two columns of the matrix": "le due colonne della matrice",
+  "V' falls from +inf to -inf": "V' scende da +inf a -inf",
+  "LieStep moves w and R by the time h: R is multiplied by the rotation with": "LieStep fa avanzare w e R del tempo h: R si moltiplica per la rotazione con",
+  "the angular velocity w(t + h/2) of the middle of the step.": "la velocità angolare w(t + h/2) a metà del passo.",
+  "Quadrature returns the time and the angle along a central orbit from the": "Quadrature dà il tempo e l’angolo lungo un’orbita centrale, dal punto di",
+  "turning point rmin to the point r(s1), for the mass m, the potential energy": "inversione rmin al punto r(s1), per la massa m, l’energia potenziale u,",
+  "u, the energy e and the angular momentum mm. It uses n equal steps with": "l’energia e e il momento angolare mm. Usa n passi uguali con",
+  "three Gauss points each.": "tre punti di Gauss ognuno.",
+  "Variables returns the Delaunay variables of the state (x, p) of a mass m in": "Variables dà le variabili di Delaunay dello stato (x, p) di una massa m",
+  "the potential energy -k/r. It fails if the orbit is not an ellipse with": "nell’energia potenziale -k/r. Dà errore se l’orbita non è un’ellisse con",
+  "0 < e < 1, or if its plane is the plane x3 = 0.": "0 < e < 1, o se il suo piano è il piano x3 = 0.",
+  "e cos u and e sin u": "e cos u ed e sin u",
+  "angle moves an angle to the interval [0, 2 pi).": "angle porta un angolo nell’intervallo [0, 2 pi)."
+ }
+}
