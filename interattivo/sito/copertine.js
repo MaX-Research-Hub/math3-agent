@@ -130,6 +130,8 @@ const DISEGNI={
   G7:['geometria','<path class="fi" d="M2 33H98M42 2V64M4 49L96 10"/>'+linea(t=>[42+36*(t*t-1),33-18*t*(t*t-1)],-1.45,1.45)+punto(42,33)],
   // un triangolo geodetico sulla sfera: i lati sono archi di cerchi massimi e gli angoli superano 180 gradi
   G8:['geometria','<path class="fi" d="M19 33C30 45 70 45 81 33M50 2C36 14 36 52 50 64M50 2C64 14 64 52 50 64"/><path class="pi" d="M50 10C66 15 74 28 73 44C60 51 40 51 27 44C26 28 34 15 50 10z"/><circle cx="50" cy="33" r="31"/><path d="M50 10C66 15 74 28 73 44C60 51 40 51 27 44C26 28 34 15 50 10z"/>'+[[50,10],[73,44],[27,44]].map(p=>punto(...p)).join('')],
+  // un toro in piedi e la funzione altezza: quattro punti critici e le curve di livello che passano per le due selle
+  G9:['geometria','<path class="pi" fill-rule="evenodd" d="M50 8C68 8 78 19 78 33S68 58 50 58S22 47 22 33S32 8 50 8zM50 23C44 23 41 28 41 33S44 43 50 43S59 38 59 33S56 23 50 23z"/><path class="fi" d="M4 8H96M4 23H96M4 43H96M4 58H96"/><path d="M50 8C68 8 78 19 78 33S68 58 50 58S22 47 22 33S32 8 50 8zM50 23C44 23 41 28 41 33S44 43 50 43S59 38 59 33S56 23 50 23z"/>'+[8,23,43,58].map(y=>punto(50,y)).join('')],
   // le radici di SU(3) dentro una circonferenza: sei frecce e una camera colorata
   G12:['geometria','<circle class="fi" cx="50" cy="33" r="31"/><path class="pi" d="M50 33V2A31 31 0 0 1 76.8 17.5z"/>'+[0,1,2,3,4,5].map(k=>freccia(50,33,f1(50+27*Math.cos(k*Math.PI/3)),f1(33-27*Math.sin(k*Math.PI/3)))).join('')+punto(50,33)],
   // tre punti della retta e le loro fibre in un rivestimento doppio
