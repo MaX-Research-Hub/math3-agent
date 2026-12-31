@@ -89,3 +89,20 @@ Che cosa serve su Ubuntu 24.04:
 - Chromium per la copertina: `npx playwright install --with-deps chromium` in `interattivo/`, oppure `CHROMIUM=/percorso/di/chrome` per usarne uno già installato, per esempio `/usr/bin/google-chrome`.
 
 Non serve Tectonic: se non c'è, `mhb` usa XeLaTeX. Un volume richiede da uno a tre minuti.
+
+## I problemi interattivi del liceo
+
+`problemi/` contiene i problemi in cui lo studente scrive la risposta. C'è un file per volume, per ora `S15.js`: il sito ne fa una pagina, `problemi-interattivi/secondo-grado.html`, e una scheda per ogni problema nel catalogo.
+
+- `motore.js` legge le formule scritte dallo studente (`(-3±√5)/2`, `x²-5x+6`, `1,5`), le confronta con la risposta giusta in qualunque forma equivalente e riconosce gli errori tipici. Funziona anche in Node.
+- `S15.js` descrive i problemi: le varianti dei dati (un elenco finito, in un ordine fisso), il testo, la risposta, i passaggi guidati, gli aiuti, la soluzione. Per ogni errore tipico c'è la spiegazione da mostrare.
+- `pagina.js` e `problemi.css` disegnano la pagina. L'indirizzo `#formula-37` apre il problema «formula» con i dati n. 37.
+
+Prima di pubblicare si controllano tutte le varianti: `prova.js` prova le risposte giuste in più forme, gli errori tipici e le uguaglianze scritte nei testi; `verifica.py` ricalcola ogni risposta con SymPy partendo solo dal testo stampato; `prova-pagina.js` risolve ogni problema nel browser, anche a 360 pixel con il testo ingrandito.
+
+```sh
+node problemi/prova.js /tmp/dati.json
+uv run --with sympy python problemi/verifica.py /tmp/dati.json
+node problemi/privata.js S15 /tmp/pagina.html   # una pagina sola, per una prova privata
+node problemi/prova-pagina.js /tmp/pagina.html
+```
