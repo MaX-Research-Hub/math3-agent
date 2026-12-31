@@ -1,0 +1,7 @@
+{
+ "kit": "piccoli.js",
+ "sottotitolo": "Dai dati ai modelli: distribuzioni campionarie, stimatori, intervalli di confidenza, test, metodi bayesiani e non parametrici, bootstrap, regressione e analisi della varianza, con tutte le dimostrazioni.",
+ "descrizione": "Un corso di statistica matematica: descrivere i dati, distribuzioni campionarie, stimatori e massima verosimiglianza, intervalli di confidenza, test di ipotesi, statistica bayesiana, metodi non parametrici, bootstrap, regressione lineare, analisi della varianza e teoria dei modelli lineari normali, con figure interattive.",
+ "stampa": true,
+ "commenti": {}
+}
