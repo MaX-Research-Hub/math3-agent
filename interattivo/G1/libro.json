@@ -1,0 +1,9 @@
+{
+ "kit": "piccoli.js",
+ "sottotitolo": "Insiemi aperti, applicazioni continue, prodotti e quozienti, connessione, compattezza, assiomi di separazione, funzioni di Urysohn, filtri e reti, teorema di Tychonoff, metrizzazione, spazi di Baire e spazi di funzioni, con tutte le dimostrazioni.",
+ "descrizione": "Un corso di topologia generale: spazi topologici e basi, omeomorfismi, sottospazi, prodotti e quozienti, connessione e compattezza, numerabilità e separazione, lemma di Urysohn e teorema di Tietze, filtri, reti e ultrafiltri, teorema di Tychonoff, compattificazione di Stone-Čech, teoremi di metrizzazione, spazi completi e teorema di Baire, topologia compatto-aperta e omotopie, con figure interattive.",
+ "stampa": true,
+ "commenti": {
+  "the new sets have odd multiples of step": "i nuovi insiemi hanno indici multipli dispari di step"
+ }
+}
