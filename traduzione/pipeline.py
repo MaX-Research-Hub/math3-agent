@@ -9,6 +9,7 @@ import json
 import re
 import sys
 import time
+import urllib.error
 import urllib.request
 from collections import Counter
 from pathlib import Path
@@ -88,7 +89,10 @@ def peso(errori: list[str]) -> tuple[int, int]:
 def traduci(inglese: str, sistema: str) -> tuple[str, list[tuple[int, list[str]]]]:
     """Traduce un file intero, poi ritenta i capoversi difettosi. Restituisce anche i difetti rimasti."""
     originali = inglese.strip().split("\n\n")
-    tradotti: list[str | None] = list(chiedi(inglese.strip(), sistema).split("\n\n"))
+    try:
+        tradotti: list[str | None] = list(chiedi(inglese.strip(), sistema).split("\n\n"))
+    except urllib.error.HTTPError:  # il file intero non passa: si traduce un capoverso alla volta
+        tradotti = [None] * len(originali)
     if len(tradotti) != len(originali):
         tradotti = [None] * len(originali)
     segnalati = []
@@ -101,7 +105,10 @@ def traduci(inglese: str, sistema: str) -> tuple[str, list[tuple[int, list[str]]
                 break
             avviso = f"\nIl tentativo precedente aveva questi errori: {', '.join(errori)}. Evitali."
             domanda = "Traduci solo questo frammento del file, senza aggiungere nulla:\n\n" + a
-            prova = chiedi(domanda, sistema + avviso, temperatura)
+            try:
+                prova = chiedi(domanda, sistema + avviso, temperatura)
+            except urllib.error.HTTPError:
+                continue
             nuovi = difetti(a, prova)
             if restano == ["mancante"] or peso(nuovi) < peso(restano):
                 migliore, restano = prova, nuovi

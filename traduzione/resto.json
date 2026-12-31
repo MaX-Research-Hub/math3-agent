@@ -33278,6 +33278,20 @@
    "F9-forcing/07-chain-conditions/notes.md",
    "F9-forcing/07-chain-conditions/solutions.md",
    "F9-forcing/07-chain-conditions/summary.md",
+   "F9-forcing/08-easton/01-east-opening.md",
+   "F9-forcing/08-easton/02-east-one.md",
+   "F9-forcing/08-easton/03-east-two.md",
+   "F9-forcing/08-easton/04-east-lemma.md",
+   "F9-forcing/08-easton/05-east-product.md",
+   "F9-forcing/08-easton/06-east-theorem.md",
+   "F9-forcing/08-easton/07-east-class.md",
+   "F9-forcing/08-easton/08-east-singular.md",
+   "F9-forcing/08-easton/09-east-computing.md",
+   "F9-forcing/08-easton/exercises.md",
+   "F9-forcing/08-easton/index.md",
+   "F9-forcing/08-easton/notes.md",
+   "F9-forcing/08-easton/solutions.md",
+   "F9-forcing/08-easton/summary.md",
    "F9-forcing/99-back/01-f9-answers.md",
    "F9-forcing/99-back/02-f9-where-next.md"
   ],
@@ -33537,6 +33551,42 @@
    "f9-pcar-suslin-square": {
     "file": "pcar-suslin-square",
     "en": "Two panels with trees that grow upward. Left: above the root stands a node t with the successors t_0 on the left and t_1 on the right. The node u is above t_0, and it has the successors u_0 and u_1. The nodes t_1 and u_1 are ringed, and they are in different parts of the tree. Right: a thick path goes up from the root. At each of its first four nodes a thin line leads to one ringed node that is not on the path."
+   },
+   "f9-east-calculator": {
+    "file": "east-calculator",
+    "en": "A tree of decisions with four questions. First: is aleph_beta regular? If yes, pi comes from the table. If no, the question is whether the cofinality of aleph_sigma is greater than aleph_beta. Yes gives pi = sigma, no gives pi = sigma + 1. All three ways lead to the question whether alpha is at most pi. Yes gives the answer pi. No leads to the question whether aleph_beta is less than the cofinality of aleph_alpha. Yes gives the answer alpha, no gives alpha + 1. A marked path has the notes beta = 1, pi = 5, omega greater than 5, aleph_1 at least aleph_0, and it ends at omega + 1."
+   },
+   "f9-east-laws": {
+    "file": "east-laws",
+    "en": "A grid with four columns, the powers of aleph_0 to aleph_3, and ten rows, from below aleph_1 to aleph_7, aleph_omega, aleph_(omega+1) and aleph_(omega_1). The row aleph_omega has a cross in each column, the row aleph_(omega_1) in all columns but the first, and the row aleph_(omega+1) has none. In column n the rows aleph_1 to aleph_n have a cross. Dots stand at aleph_3, aleph_5, aleph_5 and aleph_7. In column 1 the two rows below aleph_3 are shaded, in columns 2 and 3 the four rows below aleph_5."
+   },
+   "f9-east-lemma": {
+    "file": "east-lemma",
+    "en": "Four boxes in the form of a rhombus, M on the left, M[H] at the top, M[G] at the bottom and M[G][H] on the right. Four arrows go from left to right. From M to M[H] the poset is Q, with the words lambda-plus-closed. From M[H] to M[G][H] it is P, with the words still lambda-plus-cc. From M to M[G] it is P, with the words lambda-plus-cc. From M[G] to M[G][H] it is Q, with the words perhaps not closed, no new function on lambda."
+   },
+   "f9-east-opening": {
+    "file": "east-opening",
+    "en": "A diagram with n from 0 to 5 on the horizontal axis and the cardinals aleph_1 to aleph_6 and, above a gap, aleph_(omega+1) on the vertical axis. Circles on a full line have the heights 1, 2, 3, 4, 5, 6. Squares on a dashed line have the heights 3, 5, 5, 5, 5, 6, so they meet the circles at n = 4 and n = 5. Triangles on a dotted line are all in the top row, at aleph_(omega+1)."
+   },
+   "f9-east-order": {
+    "file": "east-order",
+    "en": "Two panels, each with three columns of dots for the cardinals aleph_0 to aleph_5 of M, joined by horizontal lines. On the left the columns are M, M[G_0] and M[G_0][K], and the steps are the posets P_0 and Q. In the last column aleph_2 and aleph_3 have a cross in place of a dot, and the dots of aleph_4 and aleph_5 have the new names aleph_2 and aleph_3. On the right the columns are M, M[H] and M[H][G], the steps are P_1 and P_0, and all six dots stay with their names in each column."
+   },
+   "f9-east-silver": {
+    "file": "east-silver",
+    "en": "Twenty steps of a grey staircase that goes up to the right. Its height at the place alpha is kappa_alpha. Black dots for a function f and rings for a function g are below the stairs. At four places on the left, the second, the fourth, the sixth and the tenth, the dot is in the ring. A dashed vertical line stands after the last of them, and to the right of it f and g differ at each place. A horizontal dotted line has the height kappa_beta. At four marked places of the set T, under the axis, the dot of f is below this line."
+   },
+   "f9-east-singular": {
+    "file": "east-singular",
+    "en": "Two diagrams with the powers of aleph_0, aleph_1, aleph_2 and so on, and of aleph_omega on the right side. On the vertical axis the rows aleph_n come closer and closer to a dashed row for aleph_omega. Above it are the rows aleph_(omega+1) to aleph_(omega+5). On the left the dots start at aleph_2 and climb towards the dashed row, and the ring at aleph_omega is in the row aleph_(omega+1). On the right all dots and the ring are in the row aleph_(omega+5)."
+   },
+   "f9-east-split": {
+    "file": "east-split",
+    "en": "Twelve columns whose heights increase from left to right, for regular cardinals. A dashed vertical line cuts them after the fifth column, which has the name lambda. The five columns on the left are shaded. The brace under them has the name P_E with the exponent at most lambda, and the words: coordinates kappa at most lambda, lambda-plus-cc. The brace under the seven columns on the right has the name P_E with the exponent greater than lambda, and the words: coordinates kappa greater than lambda, lambda-plus-closed. An arrow goes from the shaded columns up to the words: all subsets of lambda."
+   },
+   "f9-east-support": {
+    "file": "east-support",
+    "en": "Twenty-one columns side by side, whose heights increase from left to right. They stand for regular cardinals, and five have the names aleph_0, aleph_1, aleph_2, theta_0 and theta_1. In some columns the lower part is dark. The first group ends before theta_0: its last three columns are empty. The column theta_0 has a dark part again. The second group ends before theta_1 with three empty columns, and theta_1 has a dark part again. Braces under the empty columns have the label empty."
    }
   },
   "glossario": "Libro universitario di fondamenti. statement = enunciato; proof = dimostrazione; proof by contradiction = dimostrazione per assurdo; contrapositive = contronominale; converse = viceversa; if and only if = se e solo se; induction = induzione; strong induction = induzione forte; well-ordering = buon ordinamento; set = insieme; subset = sottoinsieme; union/intersection = unione/intersezione; power set = insieme delle parti; one-to-one/injective = iniettiva; onto/surjective = suriettiva; bijection = biiezione; equivalence class = classe di equivalenza; countable/uncountable = numerabile/più che numerabile; cardinal/ordinal = cardinale/ordinale; axiom of choice = assioma della scelta; truth table = tavola di verità; propositional/first-order logic = logica proposizionale/del primo ordine; quantifier = quantificatore; sound/soundness = corretto/correttezza; complete/completeness = completo/completezza; satisfiable = soddisfacibile; model = modello; compactness = compattezza; Turing machine = macchina di Turing; halting problem = problema dell'arresto; computable = calcolabile; decidable = decidibile; recursively enumerable = ricorsivamente enumerabile; reduction = riduzione; category = categoria; functor = funtore; natural transformation = trasformazione naturale; limit/colimit = limite/colimite; adjoint = aggiunto; monad = monade; type = tipo; term = termine; dependent type = tipo dipendente; forcing = forcing; generic filter = filtro generico; poset = insieme parzialmente ordinato; checker = verificatore; pitfall = Attenzione."
@@ -36741,6 +36791,20 @@
    "N20-geometric-measure-theory/06-finite-perimeter/notes.md",
    "N20-geometric-measure-theory/06-finite-perimeter/solutions.md",
    "N20-geometric-measure-theory/06-finite-perimeter/summary.md",
+   "N20-geometric-measure-theory/07-sharp-isoperimetry/01-isop-opening.md",
+   "N20-geometric-measure-theory/07-sharp-isoperimetry/02-isop-steiner.md",
+   "N20-geometric-measure-theory/07-sharp-isoperimetry/03-isop-inequality.md",
+   "N20-geometric-measure-theory/07-sharp-isoperimetry/04-isop-brunn-minkowski.md",
+   "N20-geometric-measure-theory/07-sharp-isoperimetry/05-isop-sobolev.md",
+   "N20-geometric-measure-theory/07-sharp-isoperimetry/06-isop-rearrangement.md",
+   "N20-geometric-measure-theory/07-sharp-isoperimetry/07-isop-first-variation.md",
+   "N20-geometric-measure-theory/07-sharp-isoperimetry/08-isop-neighbors.md",
+   "N20-geometric-measure-theory/07-sharp-isoperimetry/09-isop-computing.md",
+   "N20-geometric-measure-theory/07-sharp-isoperimetry/exercises.md",
+   "N20-geometric-measure-theory/07-sharp-isoperimetry/index.md",
+   "N20-geometric-measure-theory/07-sharp-isoperimetry/notes.md",
+   "N20-geometric-measure-theory/07-sharp-isoperimetry/solutions.md",
+   "N20-geometric-measure-theory/07-sharp-isoperimetry/summary.md",
    "N20-geometric-measure-theory/08-currents/01-curr-opening.md",
    "N20-geometric-measure-theory/08-currents/02-curr-comass.md",
    "N20-geometric-measure-theory/08-currents/03-curr-currents.md",
@@ -36755,6 +36819,62 @@
    "N20-geometric-measure-theory/08-currents/notes.md",
    "N20-geometric-measure-theory/08-currents/solutions.md",
    "N20-geometric-measure-theory/08-currents/summary.md",
+   "N20-geometric-measure-theory/09-federer-fleming/01-fefl-opening.md",
+   "N20-geometric-measure-theory/09-federer-fleming/02-fefl-deformation.md",
+   "N20-geometric-measure-theory/09-federer-fleming/03-fefl-isoperimetric.md",
+   "N20-geometric-measure-theory/09-federer-fleming/04-fefl-slices-bv.md",
+   "N20-geometric-measure-theory/09-federer-fleming/05-fefl-rectifiable-slices.md",
+   "N20-geometric-measure-theory/09-federer-fleming/06-fefl-compactness.md",
+   "N20-geometric-measure-theory/09-federer-fleming/07-fefl-plateau.md",
+   "N20-geometric-measure-theory/09-federer-fleming/08-fefl-calibrations.md",
+   "N20-geometric-measure-theory/09-federer-fleming/09-fefl-computing.md",
+   "N20-geometric-measure-theory/09-federer-fleming/exercises.md",
+   "N20-geometric-measure-theory/09-federer-fleming/index.md",
+   "N20-geometric-measure-theory/09-federer-fleming/notes.md",
+   "N20-geometric-measure-theory/09-federer-fleming/solutions.md",
+   "N20-geometric-measure-theory/09-federer-fleming/summary.md",
+   "N20-geometric-measure-theory/10-varifolds-allard/01-vrfd-opening.md",
+   "N20-geometric-measure-theory/10-varifolds-allard/02-vrfd-varifolds.md",
+   "N20-geometric-measure-theory/10-varifolds-allard/03-vrfd-first-variation.md",
+   "N20-geometric-measure-theory/10-varifolds-allard/04-vrfd-monotonicity.md",
+   "N20-geometric-measure-theory/10-varifolds-allard/05-vrfd-compactness.md",
+   "N20-geometric-measure-theory/10-varifolds-allard/06-vrfd-excess.md",
+   "N20-geometric-measure-theory/10-varifolds-allard/07-vrfd-allard.md",
+   "N20-geometric-measure-theory/10-varifolds-allard/08-vrfd-singular.md",
+   "N20-geometric-measure-theory/10-varifolds-allard/09-vrfd-computing.md",
+   "N20-geometric-measure-theory/10-varifolds-allard/exercises.md",
+   "N20-geometric-measure-theory/10-varifolds-allard/index.md",
+   "N20-geometric-measure-theory/10-varifolds-allard/notes.md",
+   "N20-geometric-measure-theory/10-varifolds-allard/solutions.md",
+   "N20-geometric-measure-theory/10-varifolds-allard/summary.md",
+   "N20-geometric-measure-theory/11-minimizing-hypersurfaces/01-mnsr-opening.md",
+   "N20-geometric-measure-theory/11-minimizing-hypersurfaces/02-mnsr-minimizers.md",
+   "N20-geometric-measure-theory/11-minimizing-hypersurfaces/03-mnsr-graphs.md",
+   "N20-geometric-measure-theory/11-minimizing-hypersurfaces/04-mnsr-epsilon.md",
+   "N20-geometric-measure-theory/11-minimizing-hypersurfaces/05-mnsr-cones.md",
+   "N20-geometric-measure-theory/11-minimizing-hypersurfaces/06-mnsr-dimension-reduction.md",
+   "N20-geometric-measure-theory/11-minimizing-hypersurfaces/07-mnsr-low.md",
+   "N20-geometric-measure-theory/11-minimizing-hypersurfaces/08-mnsr-almost.md",
+   "N20-geometric-measure-theory/11-minimizing-hypersurfaces/09-mnsr-computing.md",
+   "N20-geometric-measure-theory/11-minimizing-hypersurfaces/exercises.md",
+   "N20-geometric-measure-theory/11-minimizing-hypersurfaces/index.md",
+   "N20-geometric-measure-theory/11-minimizing-hypersurfaces/notes.md",
+   "N20-geometric-measure-theory/11-minimizing-hypersurfaces/solutions.md",
+   "N20-geometric-measure-theory/11-minimizing-hypersurfaces/summary.md",
+   "N20-geometric-measure-theory/12-simons-cone-bernstein/01-scon-opening.md",
+   "N20-geometric-measure-theory/12-simons-cone-bernstein/02-scon-second-variation.md",
+   "N20-geometric-measure-theory/12-simons-cone-bernstein/03-scon-simons-identity.md",
+   "N20-geometric-measure-theory/12-simons-cone-bernstein/04-scon-stable-cones.md",
+   "N20-geometric-measure-theory/12-simons-cone-bernstein/05-scon-regularity.md",
+   "N20-geometric-measure-theory/12-simons-cone-bernstein/06-scon-simons-cone.md",
+   "N20-geometric-measure-theory/12-simons-cone-bernstein/07-scon-bernstein.md",
+   "N20-geometric-measure-theory/12-simons-cone-bernstein/08-scon-recent.md",
+   "N20-geometric-measure-theory/12-simons-cone-bernstein/09-scon-computing.md",
+   "N20-geometric-measure-theory/12-simons-cone-bernstein/exercises.md",
+   "N20-geometric-measure-theory/12-simons-cone-bernstein/index.md",
+   "N20-geometric-measure-theory/12-simons-cone-bernstein/notes.md",
+   "N20-geometric-measure-theory/12-simons-cone-bernstein/solutions.md",
+   "N20-geometric-measure-theory/12-simons-cone-bernstein/summary.md",
    "N20-geometric-measure-theory/99-back/01-n20-answers.md",
    "N20-geometric-measure-theory/99-back/02-n20-where-next.md"
   ],
@@ -37014,6 +37134,186 @@
    "n20-rcfb-tangent": {
     "file": "rcfb-tangent",
     "en": "Three discs of the same size with the same center x. In (a) a curve bends upward on both sides of x and many small segments lie around it. In (b) the curve is nearly straight and the segments are shorter. In (c) the curve looks like a straight line, and the segments are tiny."
+   },
+   "n20-fefl-annulus": {
+    "file": "fefl-annulus",
+    "en": "Two panels. (a) Two equal circles, one above the other, seen from the side as flat ellipses. Both are filled by shaded discs, and two curves that bend inward join them. (b) Three graphs over the distance h. A line for the cylinder rises from zero. A horizontal line belongs to the discs. The curve of the catenoid lies a little below the cylinder, crosses the line of the discs, and ends soon after it."
+   },
+   "n20-fefl-calibration": {
+    "file": "fefl-calibration",
+    "en": "Two panels. (a) A horizontal segment, the disc seen from the side, with seven equal arrows that point up from it at right angles. (b) An arc over the same segment, the dome, with the same seven arrows. At one point a dashed line shows the normal of the dome, which has an angle with the arrow."
+   },
+   "n20-fefl-center": {
+    "file": "fefl-center",
+    "en": "Two equal squares with a dot at the center. (a) A short curve near the right side. Rays from the center through its ends cut out a short thick piece of the right side. (b) The same curve next to the center. Its image is thick and covers the right side and almost half of the upper and the lower side."
+   },
+   "n20-fefl-cusp": {
+    "file": "fefl-cusp",
+    "en": "Two panels. (a) Two wavy graphs over the angle from zero to two pi. The first begins at the top and ends at the bottom. The second is its mirror image and begins at the bottom and ends at the top. They cross three times. (b) A curve over the radius r from zero to one. It begins at the height two and rises to 2.43. A dashed line at the height one belongs to a smooth surface."
+   },
+   "n20-fefl-deformation": {
+    "file": "fefl-deformation",
+    "en": "Two panels with a grid of squares. (a) The unit circle on the grid, with a dot in the center of each square. (b) The same circle, thin, and a thick closed path along the edges of the grid with sixteen edges. The regions between the two curves are shaded."
+   },
+   "n20-fefl-isoperimetric": {
+    "file": "fefl-isoperimetric",
+    "en": "Two panels, one above the other. (a) Two small circles far apart, seen from the side as narrow ellipses. Lines from the point halfway between them touch both circles and form a double cone, which is shaded. (b) The same circles, each filled by a shaded disc, and nothing between them."
+   },
+   "n20-fefl-opening": {
+    "file": "fefl-opening",
+    "en": "Three equal squares with horizontal lines. The first square has two thick lines, the second has five thinner lines, and the third has fourteen thin lines. Arrows point to the right."
+   },
+   "n20-fefl-slices": {
+    "file": "fefl-slices",
+    "en": "Two panels. (a) A curve that runs to the right, turns back, and runs to the right again. Below it is a horizontal axis. Over the place y prime it has three points with the signs plus, minus and plus, and over the place y one point with the sign plus. A shaded disc is drawn around the highest of the three points. (b) A graph that is zero, rises steeply to the height one at y prime, and falls to zero again."
+   },
+   "n20-fefl-square": {
+    "file": "fefl-square",
+    "en": "Two panels with the four corners of a square. The lower right and the upper left corner have the sign plus, the other two the sign minus. (a) Two horizontal sides with arrows from minus to plus. (b) Two vertical sides with arrows from minus to plus."
+   },
+   "n20-isop-bubble": {
+    "file": "isop-bubble",
+    "en": "In (a) two equal round regions that share a straight vertical wall. In (b) a large round region on the left and a small one on the right. The wall between them is an arc that bends to the left, into the large region. At the upper corner of each picture short straight lines show the three directions of the arcs, with angles of 120 degrees."
+   },
+   "n20-isop-eigenvalue": {
+    "file": "isop-eigenvalue",
+    "en": "Ten points show the first eigenvalue against the number of sides from 3 to 12. The first point is at 22.79 and the second at 19.74. The next points are lower, and they come close to a dashed line at 18.17, the value of the disc."
+   },
+   "n20-isop-equality": {
+    "file": "isop-equality",
+    "en": "In (a) a disc with nine vertical chords. Their midpoints lie on a horizontal line. In (b) a set with chords of the same lengths. The midpoints lie on a curve that goes down and then up like a wave, and the set is bent in the same way."
+   },
+   "n20-isop-knothe": {
+    "file": "isop-knothe",
+    "en": "In (a) a triangle with the corners (0, 0), (1, 0) and (1, 1). Vertical segments and rays from the corner at 0 divide it into 25 cells of equal area. In (b) the unit square with a grid of 25 equal squares. Two cells of (a), one at the corner 0, and their images in (b) are colored."
+   },
+   "n20-isop-opening": {
+    "file": "isop-opening",
+    "en": "Five figures stand in a row on one line: an equilateral triangle, a square, a regular hexagon, a regular polygon with 12 sides and a disc. Below them are the areas 1.899, 2.467, 2.849, 3.069 and 3.142."
+   },
+   "n20-isop-rearrangement": {
+    "file": "isop-rearrangement",
+    "en": "In (a) three superlevel sets of a function with two peaks. The largest is one region around both peaks, the middle one has two parts, and the smallest lies around the right peak. In (b) three discs with a common center. In (c) two curves over one axis: the solid one has a low peak on the left and a high peak on the right, and the dashed one has a single peak in the middle."
+   },
+   "n20-isop-steiner": {
+    "file": "isop-steiner",
+    "en": "Four pictures of the same area. The first is an L-shaped polygon. The second and the third are irregular polygons that are symmetric to a dashed line. The fourth, after six steps, is nearly round. Under them are the perimeters."
+   },
+   "n20-isop-sum": {
+    "file": "isop-sum",
+    "en": "In (a) a unit square and, next to it, a small disc of radius r. In (b) the square with a rectangle of width r on each side and a quarter of the disc at each corner. The square has the label 1, each rectangle the label r, and one quarter shows its radius r."
+   },
+   "n20-isop-wulff": {
+    "file": "isop-wulff",
+    "en": "Three pictures with an outer curve and a shaded shape inside. In (a) the outer curve consists of four arcs that meet at the middle of each side of the shape and pass through its corners. The shape is a square with horizontal and vertical sides. In (b) the outer curve has four lobes on the axes, and the shape is a square on its corner. In (c) the outer curve has four long lobes on the axes. The shape is like a square on its corner with slightly bent sides, and its corners end inside the lobes."
+   },
+   "n20-mnsr-blowup": {
+    "file": "mnsr-blowup",
+    "en": "Three circles of the same size with a curve through the center x. The part below the curve is shaded, and the tangent at x is dashed. In the first picture the curve bends down away from the tangent. In the second it is close to the tangent, and in the third the two lines almost agree."
+   },
+   "n20-mnsr-calibration": {
+    "file": "mnsr-calibration",
+    "en": "A curve in the shape of a hill with the region E below it shaded. Short arrows stand on the curve at right angles. Arrows with the same directions stand above and below them in the same columns. In the middle column they point up, and they lean outwards to the sides. A dashed curve leaves the hill, rises above it in the middle and comes back."
+   },
+   "n20-mnsr-cross": {
+    "file": "mnsr-cross",
+    "en": "Three discs of the same size. (a) A horizontal and a vertical line cross at the center. The upper right and the lower left quarter are shaded. (b) Only two caps are shaded, at the upper right and at the lower left. Each is cut off by a chord between the ends of the two lines. (c) A band from the lower left to the upper right is shaded, between two parallel chords. In (b) and (c) the old lines are dashed."
+   },
+   "n20-mnsr-density": {
+    "file": "mnsr-density",
+    "en": "(a) The region E below a wavy curve is shaded. A circle has its center x on the curve, and the curve meets it in two points. (b) The same region without the part in the circle. The lower arc of the circle, below the curve, is now drawn thick as a part of the boundary, and the old curve in the circle is dashed. (c) Two curves that rise from 0 over r from 0 to 1. The upper one ends near 1.57 and the lower one at 0.5."
+   },
+   "n20-mnsr-newton": {
+    "file": "mnsr-newton",
+    "en": "(a) A saddle surface over a square that is drawn with dashed lines on the floor. Its edge is highest in the middle of two opposite sides and lowest in the middle of the other two. (b) The square with the level lines of the surface. The two diagonals have the level 0. Four solid curves on the left and four on the right, four dashed ones above and four below bend towards the center. The point one half on the first axis is marked, between the center and the innermost solid curve on the right."
+   },
+   "n20-mnsr-opening": {
+    "file": "mnsr-opening",
+    "en": "(a) Two rays leave the point 0 with the angle theta between them. The points a and b lie on the rays at the same distance t from 0. The segment from a to b is dashed, and the set beyond it is shaded. (b) A curve over the angles from 0 to 180 degrees. It falls from 2 to 0, and at 60 degrees it has the height 1."
+   },
+   "n20-mnsr-reduction": {
+    "file": "mnsr-reduction",
+    "en": "(a) A cone with its vertex 0 on the left. It looks like a folded sheet that opens to the right, with two curved sides that rise from a thick ray. The point p lies on the ray in a small circle. (b) Two flat half-planes that meet in a thick line through p like an open book. The curve of the section through p is drawn darker: a corner with straight sides."
+   },
+   "n20-mnsr-scherk": {
+    "file": "mnsr-scherk",
+    "en": "(a) A saddle surface over a square that is drawn with dashed lines at the height 0. Two opposite sides of the surface rise steeply and two fall steeply. They end in level curves. At the four corners of the square the edge of the surface is a vertical segment. (b) Five shaded squares of a chessboard, one in the middle and four that touch it at its corners. In the middle square two diagonals are drawn, and curved level lines in the four triangles between them, solid ones above and below, dashed ones on the left and on the right. The signs of infinity stand outside its sides, plus above and below, minus on the left and on the right."
+   },
+   "n20-mnsr-touching": {
+    "file": "mnsr-touching",
+    "en": "(a) Two curves touch at a point x. The lower one bends down on both sides and the upper one bends up. The set E below the lower curve is shaded dark, and the set F below the upper curve has a light shade between the two curves. (b) The graph of the difference v - u over the same interval. It is a cup that is 0 at x and positive on both sides."
+   },
+   "n20-scon-blowdown": {
+    "file": "scon-blowdown",
+    "en": "Two panels with three curves each, for r = 1, 3 and 10. (a) Waves around a rising line. For larger r the waves are shorter and lower, and the curve for r = 10 is near the line. (b) Three curves with a lowest point above the origin, at the heights 1, one third and one tenth. They come near to the graph of |x|, which has a corner."
+   },
+   "n20-scon-cone": {
+    "file": "scon-cone",
+    "en": "Two panels. (a) A quarter plane with the coordinates |x| and |y|. The cone is the diagonal, and it meets the quarter of the unit circle at a marked point. The region above the diagonal is shaded and has the letter E. (b) Two circles of the same radius 1 over the root of 2, one in the plane of x and one in the plane of y."
+   },
+   "n20-scon-field": {
+    "file": "scon-field",
+    "en": "A quarter plane with the diagonal from the origin. Small arrows of the same length point to the right near the horizontal axis, down near the vertical axis, and at a right angle to the diagonal on the diagonal, from the upper region E to the lower one. The lower region has one color, the upper one another, and both are palest near the diagonal and darkest near the origin."
+   },
+   "n20-scon-foliation": {
+    "file": "scon-foliation",
+    "en": "A quarter plane with the diagonal from the origin. Below it six curves start on the horizontal axis at a right angle and bend toward the diagonal without meeting it or each other. Six mirror images start on the vertical axis above the diagonal."
+   },
+   "n20-scon-opening": {
+    "file": "scon-opening",
+    "en": "Three quarter planes, each with a straight diagonal from the origin. In (a) a curve starts at the point (0.64, 0) of the horizontal axis, at a right angle, and ends at (1, 1) on the diagonal. In (b) such a curve starts at (0.31, 0), comes near to the diagonal early and ends at (1, 1). In (c) a curve starts at (0.6, 0), bends toward the diagonal and stays below it."
+   },
+   "n20-scon-powers": {
+    "file": "scon-powers",
+    "en": "The horizontal axis is the dimension n from 2 to 9 and the vertical axis is the exponent. A shaded horizontal strip goes from minus the root of 2 to the root of 2. A falling line crosses it. The dots of the line for n from 3 to 7 are filled and lie in the strip. The dots for n = 2 above it and for n = 8 and 9 below it are hollow. At n = 7 two more dots lie in the strip on a dashed vertical line: a above the falling line and b below it."
+   },
+   "n20-scon-singular": {
+    "file": "scon-singular",
+    "en": "The horizontal axis is the dimension n from 2 to 13. Hollow dots at the heights n minus 1 rise from 1 to 12. Filled dots at the heights n minus 8 start at n = 8 with the height 0 and rise to 5. A double arrow at n = 11 between the two rows has the number 7. The part of the plane for n up to 7 is shaded and says that the singular set is empty."
+   },
+   "n20-scon-test": {
+    "file": "scon-test",
+    "en": "The horizontal axis is the dimension n from 3 to 10. A straight line has dots at the heights 1 to 8, and a parabola starts at 0 and has dots at the whole n. The line is higher for n up to 7. They cross at 7.83, marked by a dashed line, and from n = 8 on the parabola is higher."
+   },
+   "n20-scon-variation": {
+    "file": "scon-variation",
+    "en": "Two panels. (a) The two branches of the profile of a catenoid on both sides of its axis, and a dashed curve near each branch that is moved along the normal in the middle part and agrees with it near the ends. (b) Two parabolas with the vertex at the origin. The one for the narrow bump opens upward and the one for the wide bump opens downward."
+   },
+   "n20-vrfd-approximation": {
+    "file": "vrfd-approximation",
+    "en": "A curve runs from left to right above a horizontal line, which is the disc D. Most of the curve is nearly flat. In a first shaded strip it folds back like the letter S. In a second narrow strip it has a sharp peak. In both strips a dashed line joins the ends of the flat parts."
+   },
+   "n20-vrfd-decay": {
+    "file": "vrfd-decay",
+    "en": "A diagram with logarithmic scales. The radius goes from 0.01 to 1 and the excess from 0.0001 to 10. The line of the three segments is horizontal at the height 3. The line of the graph of the power three halves rises by less than two powers of ten, and the line of the minimal graph starts lowest and rises by almost four powers of ten."
+   },
+   "n20-vrfd-excess": {
+    "file": "vrfd-excess",
+    "en": "(a) A circle with a dashed horizontal line T through its center. A curve through the center stays close to the line. At one point its tangent is drawn, and the small angle with the line has the name beta. (b) The same circle and line. A wave with many short periods stays very close to the line, but its sides are steep."
+   },
+   "n20-vrfd-harmonic": {
+    "file": "vrfd-harmonic",
+    "en": "(a) Two curves in the shape of a cup over the interval from -1.3 to 1.3, both with the value 0 at 0 and the same values at the ends. The solid curve lies a little below the dashed one between. (b) Three curves of the difference over their intervals. Each is 0 at the ends and in the middle and has two equal dips. The dips are deep for the radius 1.3, small for 1 and hardly visible for 0.7."
+   },
+   "n20-vrfd-monotonicity": {
+    "file": "vrfd-monotonicity",
+    "en": "Three curves over r from 0 to 10. The curve of the plane is the horizontal line at height 1. The curve of the catenoid rises at once, reaches about 1.45 at r = 2 and then bends towards 2. The curve of the three half-planes stays at 1 up to r = 1 and then rises towards one and a half. Dashed lines mark the heights three halves and 2."
+   },
+   "n20-vrfd-network": {
+    "file": "vrfd-network",
+    "en": "Four points are the corners of a rectangle, and two free nodes are joined to them and to each other. (a) A square. The dashed network at the start is crooked. The solid one at the end has two triple points on a horizontal middle segment. (b) A narrow rectangle. The two triple points have come together, and the network looks like the two diagonals. (c) The same rectangle with a network whose middle segment is vertical, with a triple point near the upper side and one near the lower side."
+   },
+   "n20-vrfd-opening": {
+    "file": "vrfd-opening",
+    "en": "(a) Three segments leave a point p and end at the points a1, a2 and a3. The angles between them are 120 degrees. (b) The two diagonals of a square with a right angle at the center. (c) The four corners of the same square are joined by a network of five segments with two triple points and a horizontal segment in the middle."
+   },
+   "n20-vrfd-variation": {
+    "file": "vrfd-variation",
+    "en": "(a) A flat arc and above it a dashed arc with a higher bump. Arrows lead from points of the first arc to points of the second. The ends of both arcs are the same. (b) A circle. At six points a long arrow points to the center and a short gray arrow points outward. (c) A slanted segment from a to b. At each end an arrow continues the segment to the outside."
+   },
+   "n20-vrfd-zigzag": {
+    "file": "vrfd-zigzag",
+    "en": "Four pictures over the same segment. The first three show a zigzag line with 2, 4 and 8 teeth. All its sides rise or fall at 45 degrees, and the teeth get smaller. In the last picture the segment itself is drawn, and at seven of its points there is a small cross of two strokes at 45 degrees up and down."
    }
   },
   "glossario": "Libro universitario di analisi. calculus = analisi; limit = limite; continuous = continua; derivative = derivata; differentiable = derivabile (in più variabili: differenziabile); chain rule = regola della catena; product rule = regola del prodotto; mean value theorem = teorema di Lagrange (del valor medio); integral = integrale; antiderivative = primitiva; integration by parts = integrazione per parti; substitution = sostituzione; sequence = successione; series = serie; convergent/divergent = convergente/divergente; power series = serie di potenze; radius of convergence = raggio di convergenza; uniform convergence = convergenza uniforme; upper bound = maggiorante; least upper bound/supremum = estremo superiore; infimum = estremo inferiore; open/closed set = insieme aperto/chiuso; compact = compatto; neighbourhood = intorno; partial derivative = derivata parziale; gradient = gradiente; critical point = punto critico; saddle point = punto di sella; line integral = integrale di linea; curl/divergence = rotore/divergenza; ordinary/partial differential equation = equazione differenziale ordinaria/alle derivate parziali; initial value problem = problema di Cauchy; equilibrium = equilibrio; stable = stabile; flow = flusso; orbit = orbita; holomorphic = olomorfa; analytic = analitica; contour integral = integrale di contorno; residue = residuo; pole = polo; measure = misura; measurable = misurabile; almost everywhere = quasi ovunque; dominated convergence = convergenza dominata; Banach/Hilbert space = spazio di Banach/di Hilbert; bounded operator = operatore limitato; norm = norma; weak convergence = convergenza debole; Fourier series/transform = serie/trasformata di Fourier; distribution = distribuzione; heat/wave equation = equazione del calore/delle onde; harmonic function = funzione armonica; weak solution = soluzione debole; elliptic = ellittico; spectrum = spettro; ergodic = ergodico; current = corrente; rectifiable = rettificabile; pitfall = Attenzione."
@@ -41311,6 +41611,33 @@
    "T8-diophantine-approximation/06-linear-forms-in-logarithms/notes.md",
    "T8-diophantine-approximation/06-linear-forms-in-logarithms/solutions.md",
    "T8-diophantine-approximation/06-linear-forms-in-logarithms/summary.md",
+   "T8-diophantine-approximation/07-siegels-lemma/01-dsie-opening.md",
+   "T8-diophantine-approximation/07-siegels-lemma/02-dsie-siegel.md",
+   "T8-diophantine-approximation/07-siegels-lemma/03-dsie-index.md",
+   "T8-diophantine-approximation/07-siegels-lemma/04-dsie-polynomial.md",
+   "T8-diophantine-approximation/07-siegels-lemma/05-dsie-wronskian.md",
+   "T8-diophantine-approximation/07-siegels-lemma/06-dsie-thue.md",
+   "T8-diophantine-approximation/07-siegels-lemma/07-dsie-ineffective.md",
+   "T8-diophantine-approximation/07-siegels-lemma/08-dsie-more.md",
+   "T8-diophantine-approximation/07-siegels-lemma/exercises.md",
+   "T8-diophantine-approximation/07-siegels-lemma/index.md",
+   "T8-diophantine-approximation/07-siegels-lemma/notes.md",
+   "T8-diophantine-approximation/07-siegels-lemma/solutions.md",
+   "T8-diophantine-approximation/07-siegels-lemma/summary.md",
+   "T8-diophantine-approximation/08-roth/01-drot-opening.md",
+   "T8-diophantine-approximation/08-roth/02-drot-index.md",
+   "T8-diophantine-approximation/08-roth/03-drot-counting.md",
+   "T8-diophantine-approximation/08-roth/04-drot-polynomial.md",
+   "T8-diophantine-approximation/08-roth/05-drot-small-value.md",
+   "T8-diophantine-approximation/08-roth/06-drot-lemma.md",
+   "T8-diophantine-approximation/08-roth/07-drot-proof.md",
+   "T8-diophantine-approximation/08-roth/08-drot-places.md",
+   "T8-diophantine-approximation/08-roth/09-drot-beyond.md",
+   "T8-diophantine-approximation/08-roth/exercises.md",
+   "T8-diophantine-approximation/08-roth/index.md",
+   "T8-diophantine-approximation/08-roth/notes.md",
+   "T8-diophantine-approximation/08-roth/solutions.md",
+   "T8-diophantine-approximation/08-roth/summary.md",
    "T8-diophantine-approximation/99-back/01-t8-answers.md",
    "T8-diophantine-approximation/99-back/02-t8-where-next.md"
   ],
@@ -41534,6 +41861,78 @@
    "t8-front-chapter-graph": {
     "file": "front-chapter-graph",
     "en": "Eleven small boxes, one for each chapter of the book, with its number and a short title, in four labeled frames for the four parts. The boxes of Chapters 5, 7 and 8, which lead to the milestone, are shaded. Part I, on the left, has Chapter 1 at the top and Chapter 2 at the bottom. Part IV, a small frame beside it, has Chapter 11. Part II is a column with Chapters 5, 6, 4 and 3 from top to bottom. Part III, on the right, is a column with Chapters 7, 8, 9 and 10 from top to bottom and an arrow from each to the next. Arrows go down from 5 to 6 and up from 3 to 4. Arrows go right from 2 to 3 and from 5 to 7, and one goes from 6 to 9. An arrow runs above all frames from 1 to 7, and one runs below the boxes from 2 to 10. Arrows go from 1 down to 11 and from 3 up to 11."
+   },
+   "t8-drot-convergents": {
+    "file": "drot-convergents",
+    "en": "A plot of 44 points. The horizontal axis is the decimal logarithm of q from 0 to about 24, the vertical axis is the exponent from 1.9 to 3.5. Horizontal lines at 3, 2.5, 2.45 and 2. One point, 5/4 with the exponent 3.33, is above the line 3. All other points are below 2.5, and the later ones come close to the line 2 from above. The point for q_34 near 16.8 stands out with 2.16."
+   },
+   "t8-drot-counting": {
+    "file": "drot-counting",
+    "en": "A plot over m from 1 to 40 with a logarithmic vertical axis from 0.01 to 1. The points are the shares. They fall from 0.45 at m = 1 to 0.024 at m = 40. The solid curve exp(-m/50) falls slowly to 0.45. The dashed curve 10/m starts at 1 for m = 10 and falls to 0.25. All points are below both curves."
+   },
+   "t8-drot-cube-root": {
+    "file": "drot-cube-root",
+    "en": "Ten bars for the values 1 to 9 and at least 10, with one point for each bar. The first bar has the height 0.39 and its point is a little higher, at 0.415. The bars and the points fall quickly to the right. The last bar, for 10 and more, is the second highest with 0.16, and its point is at 0.138."
+   },
+   "t8-drot-degrees": {
+    "file": "drot-degrees",
+    "en": "Four shaded rectangles on a common base line, from left to right wider and lower. The widths are log q_1 to log q_4, the heights d_1 to d_4: a narrow tall one, two between, and a wide low one. A dashed rectangle of the width log q_1 stands around the first one and is a sixth higher."
+   },
+   "t8-drot-index": {
+    "file": "drot-index",
+    "en": "A box in perspective with 7 x 5 x 4 = 140 lattice points. The j_1 axis runs to the right up to 6, the j_2 axis to the back up to 4, the j_3 axis up to 3. A shaded triangle joins the points 6, 4 and 3 on the three axes. The 27 points between the corner 0 and the triangle are hollow, the other points are filled."
+   },
+   "t8-drot-induction": {
+    "file": "drot-induction",
+    "en": "A box on the left with P in the variables x_1 to x_m and the index theta. An arrow goes to a middle box with the Wronskian W, a constant times U V. From there two arrows go to the right. The upper one leads to U in x_1 to x_(m-1), the lemma for m - 1. The lower one leads to V in x_m, Gauss's lemma. Under the first two boxes stands: large index of P, large index of W."
+   },
+   "t8-drot-plan": {
+    "file": "drot-plan",
+    "en": "Four boxes in a row, joined by arrows from left to right: start with epsilon, variables m and omega, fractions p_h/q_h, degrees d_h and the polynomial P. From the last box one arrow goes up to a box with small values, ind P > epsilon/40, and one goes down to a box with Roth's lemma, ind P at most epsilon/40. Arrows from these two boxes meet at the word contradiction on the right."
+   },
+   "t8-drot-powers": {
+    "file": "drot-powers",
+    "en": "A plot over n from 1 to 200 with a logarithmic vertical axis from 0.001 to 1. The 200 points lie between 0.0045 and 0.5, most of them above 0.05, without a visible order. The point at n = 163 is the lowest. Two curves fall steeply at the left edge: 2^-n leaves the picture near n = 10, and (3/4)^n near n = 24."
+   },
+   "t8-drot-two-bounds": {
+    "file": "drot-two-bounds",
+    "en": "Two horizontal scales. The upper one runs from 0 to m = 259, with the middle m/2 marked. A point at 107.9 is the index at (alpha, ..., alpha). An arrow of the length 101.3 goes back from it to a point at 6.59. The lower scale enlarges the part from 0 to 8. It has the lower bound 6.59 on the right and the upper bound 0.025 of Roth's lemma at the left end, almost at 0."
+   },
+   "t8-dsie-curve": {
+    "file": "dsie-curve",
+    "en": "Axes with x from -2.5 to 6.5 and y from -2 to 4.6. The dashed line x = 1.26 y through the origin. The curve x^3 - 2y^3 = 1 crosses the x axis at x = 1 and comes closer and closer to the dashed line in both directions. Filled points at (1, 0) and (-1, -1) on the curve. Hollow points at (4, 3) and (5, 4) near it."
+   },
+   "t8-dsie-exponents": {
+    "file": "dsie-exponents",
+    "en": "Five sequences of points for the degrees n = 2 to 10, joined by lines. Liouville's exponent n rises fastest. Thue's n/2 + 1 rises with half the slope. Siegel's exponent, dashed, is equal to Thue's up to n = 6 and lies below it from n = 7 on. Dyson's square root of 2n grows slower. Roth's exponent is the constant 2. All five start at 2 for n = 2."
+   },
+   "t8-dsie-gaps": {
+    "file": "dsie-gaps",
+    "en": "Three horizontal lines for the cube roots of 2, 3 and 5, with a scale of log log q from q = 2 to 10^12. On each line the denominators of the good fractions are points. From each point with q above 32 a short bar goes to the right, and the next point always lies beyond it. The first bars are hidden under their points."
+   },
+   "t8-dsie-kernel": {
+    "file": "dsie-kernel",
+    "en": "A lattice of points in a plane, drawn true to scale. From the origin two arrows go to (1, 1, -1) and to (2, -1, 0). The parallelogram that they span is shaded. It has the area sqrt(14)."
+   },
+   "t8-dsie-newton-triangle": {
+    "file": "dsie-newton-triangle",
+    "en": "A grid of 77 points with i from 0 to 10 and j from 0 to 6. A line goes from (8, 0) to (0, 4.8). The 25 points below the line are hollow, the others are filled."
+   },
+   "t8-dsie-slice": {
+    "file": "dsie-slice",
+    "en": "Left: the unit square with a band along the diagonal from (0, 1) to (1, 0), between the lines x + y = 0.9 and x + y = 1.1. Right: the unit cube with a slab between two parallel hexagons, the sections x + y + z = 1.35 and x + y + z = 1.65."
+   },
+   "t8-dsie-two-solutions": {
+    "file": "dsie-two-solutions",
+    "en": "Axes for x - alpha from -0.05 to 0.05 and for y - alpha from -0.0002 to 0.0004. A box around the origin goes 0.036 to each side and 0.000084 up and down. A curve like a parabola touches the horizontal axis at the origin and opens upward. The point (5/4, 63/50) is on the curve inside the box, to the left of the origin."
+   },
+   "t8-dsie-unknowns": {
+    "file": "dsie-unknowns",
+    "en": "A table with 6 rows and 8 columns. The columns are g_0 to g_3 and h_0 to h_3, the rows are the coordinates at 1, alpha and alpha squared for j = 0 and for j = 1. The nonzero entries are small integers from -6 to 3. Empty cells are zeros."
+   },
+   "t8-dsie-wronskian": {
+    "file": "dsie-wronskian",
+    "en": "Two graphs over x from 1.24 to 1.28, with a vertical scale from -0.0005 to 0.0015. The dashed graph of P(x, alpha) touches the x axis at alpha = 1.2599 and stays above it. The solid graph of P(x, 63/50) lies a little lower and crosses the axis twice, at 5/4 and at about 1.2699."
    }
   },
   "glossario": "Libro universitario di teoria dei numeri. integer = intero; divisor = divisore; greatest common divisor = massimo comune divisore; prime = primo; coprime = coprimi; congruence = congruenza; residue class = classe di resto; quadratic residue = residuo quadratico; quadratic reciprocity = reciprocità quadratica; primitive root = radice primitiva; Chinese remainder theorem = teorema cinese del resto; continued fraction = frazione continua; Diophantine equation = equazione diofantea; Diophantine approximation = approssimazione diofantea; number field = campo di numeri; ring of integers = anello degli interi; algebraic integer = intero algebrico; ideal class group = gruppo delle classi di ideali; class number = numero di classi; unit = unità; norm/trace = norma/traccia; discriminant = discriminante; ramified = ramificato; split = si decompone; inert = inerte; valuation = valutazione; local field = campo locale; completion = completamento; Hensel's lemma = lemma di Hensel; elliptic curve = curva ellittica; point at infinity = punto all'infinito; rational point = punto razionale; rank = rango; torsion = torsione; height = altezza; zeta function = funzione zeta; Dirichlet series = serie di Dirichlet; L-function = funzione L; prime number theorem = teorema dei numeri primi; arithmetic function = funzione aritmetica; sieve = crivello; partial summation = sommazione per parti; lattice = reticolo; transcendental = trascendente; statement = enunciato; pitfall = Attenzione."
@@ -42183,6 +42582,33 @@
    "D14-computational-complexity/02-np-revisited/notes.md",
    "D14-computational-complexity/02-np-revisited/solutions.md",
    "D14-computational-complexity/02-np-revisited/summary.md",
+   "D14-computational-complexity/03-space-complexity/01-spcx-opening.md",
+   "D14-computational-complexity/03-space-complexity/02-spcx-classes.md",
+   "D14-computational-complexity/03-space-complexity/03-spcx-log-space.md",
+   "D14-computational-complexity/03-space-complexity/04-spcx-savitch.md",
+   "D14-computational-complexity/03-space-complexity/05-spcx-counting.md",
+   "D14-computational-complexity/03-space-complexity/06-spcx-tqbf.md",
+   "D14-computational-complexity/03-space-complexity/07-spcx-games.md",
+   "D14-computational-complexity/03-space-complexity/08-spcx-tree.md",
+   "D14-computational-complexity/03-space-complexity/09-spcx-williams.md",
+   "D14-computational-complexity/03-space-complexity/exercises.md",
+   "D14-computational-complexity/03-space-complexity/index.md",
+   "D14-computational-complexity/03-space-complexity/notes.md",
+   "D14-computational-complexity/03-space-complexity/solutions.md",
+   "D14-computational-complexity/03-space-complexity/summary.md",
+   "D14-computational-complexity/04-polynomial-hierarchy/01-phie-opening.md",
+   "D14-computational-complexity/04-polynomial-hierarchy/02-phie-levels.md",
+   "D14-computational-complexity/04-polynomial-hierarchy/03-phie-complete.md",
+   "D14-computational-complexity/04-polynomial-hierarchy/04-phie-oracles.md",
+   "D14-computational-complexity/04-polynomial-hierarchy/05-phie-few-questions.md",
+   "D14-computational-complexity/04-polynomial-hierarchy/06-phie-alternation.md",
+   "D14-computational-complexity/04-polynomial-hierarchy/07-phie-fortnow.md",
+   "D14-computational-complexity/04-polynomial-hierarchy/08-phie-two-oracles.md",
+   "D14-computational-complexity/04-polynomial-hierarchy/exercises.md",
+   "D14-computational-complexity/04-polynomial-hierarchy/index.md",
+   "D14-computational-complexity/04-polynomial-hierarchy/notes.md",
+   "D14-computational-complexity/04-polynomial-hierarchy/solutions.md",
+   "D14-computational-complexity/04-polynomial-hierarchy/summary.md",
    "D14-computational-complexity/99-back/01-d14-answers.md",
    "D14-computational-complexity/99-back/02-d14-where-next.md"
   ],
@@ -42262,6 +42688,78 @@
    "d14-tihi-zones": {
     "file": "tihi-zones",
     "en": "Two rows of cells, one above the other, with cell 0 in the middle of each row. On both sides of it follow zone 0 with six blocks of one cell, zone 1 with six blocks of two cells, and zone 2 with six blocks of four cells. Shaded blocks are full and white blocks are empty, and in each zone the full blocks are nearest to cell 0. In the upper row, after round 3, zones 0 and 1 have four full blocks on the left and two on the right, and zone 2 has three on each side. In the lower row, after round 4, zones 0 and 1 have three on each side, and zone 2 has four on the left and two on the right. In a darker shade: on the left two blocks of zone 1 above and one block of zone 2 below, and on the right one block of zone 2 above and two blocks of zone 1 below. Arrows join them."
+   },
+   "d14-phie-alternation": {
+    "file": "phie-alternation",
+    "en": "A game tree for the word 1011. At the top is the claim 1, 5, 0 in a box. An edge with the guess r 1 equals 1 goes down to a round node with the sign for all. It has two edges down, to the claims 1, 3, 1 and 3, 5, 2. Each of them has again an edge with the guess r 1 equals 1 to a round node with the sign for all, and this has two edges to leaves. The four leaves are the claims 1, 2, 1 and 2, 3, 0 and 3, 4, 1 and 4, 5, 1. Below them are the letters that they read: x 1 is 1, x 2 is 0, x 3 is 1 and x 4 is 1. At the left stand the names of the five rows: existential, universal, existential, universal, leaves."
+   },
+   "d14-phie-collapse": {
+    "file": "phie-collapse",
+    "en": "A shaded area holds, from below, P, then Sigma 1 on the left and Pi 1 on the right, then Delta 2, and at its top one class with the text Sigma 2 equals Pi 2 equals PH. Lines go up from each class to the next ones. Above the area, in gray, are Sigma 3 and Pi 3 and above them Sigma 4 and Pi 4. Dashed arrows go down from Sigma 4 to Sigma 3, from Pi 4 to Pi 3, and from Sigma 3 and Pi 3 to the class at the top of the area. Between them is the text equals Sigma 2. Gray texts at the left name the levels. Dots at the top show that the levels go on."
+   },
+   "d14-phie-exact": {
+    "file": "phie-exact",
+    "en": "Two copies of a cycle with five vertices, numbered 0 to 4 clockwise from the top. In the left copy the vertices 1 and 3 are filled, and no edge joins them. In the right copy the vertices 1, 3 and 4 are filled, and the edge from 3 to 4 is thick. Below the left copy: Statement 1, some set of 2 vertices is independent. Below the right copy: Statement 2, no set of 3 vertices is independent."
+   },
+   "d14-phie-levels": {
+    "file": "phie-levels",
+    "en": "A tower of classes, joined by lines that go up from a class to a larger one. At the bottom is P, which is Delta 1. Above it are Sigma 1, which is NP, on the left and Pi 1, which is coNP, on the right. Both have lines up to Delta 2 in the middle. Delta 2 has lines up to Sigma 2 on the left and Pi 2 on the right, and both have lines up to Delta 3. Above are Sigma 3 and Pi 3, then dots, then PH, and at the top PSPACE. Gray texts at the left name the levels."
+   },
+   "d14-phie-oracle-tree": {
+    "file": "phie-oracle-tree",
+    "en": "A tree that is read from top to bottom. The root asks if alpha is at least 3. Its left edge, for no, goes to the question if alpha is at least 2, and its right edge, for yes, to the question if alpha is at least 5. The left question has for no the question if alpha is at least 1, with the leaves 0 and 1, and for yes the leaf 2. The right question has for no the question if alpha is at least 4, with the leaves 3 and 4, and for yes the leaf 5. A thick path goes from the root to the left and then to the right, to the leaf 2."
+   },
+   "d14-phie-separation": {
+    "file": "phie-separation",
+    "en": "Three rows for the stages 1, 2 and 3 above a logarithmic axis of lengths from 1 to 100000. Each row names its stage and the length n i, and has a shaded bar from the length n i to the bound p i of n i: from 3 to 6, from 7 to 98 and from 99 to 39204. Filled dots at the left ends of the first two bars stand for the words 001 and 0000111. The third bar starts with an empty dot and the text no word is added. A thin dashed line goes down from the start of each bar to the axis."
+   },
+   "d14-phie-speedup": {
+    "file": "phie-speedup",
+    "en": "A long horizontal line for a run, with a brace above it and the text t steps, cut into k parts. Short vertical bars cut it into parts. They are named C start, C 1, C 2, C 3, then dots, C k minus 1 and C accept. The third part, from C 2 to C 3, is shaded. Dashed lines lead from its two ends to a longer line below, where C 2 goes to C 3 by an arrow with the text t over k steps. Beside the lower line is the text: the second player picks one of the parts."
+   },
+   "d14-phie-square": {
+    "file": "phie-square",
+    "en": "Two columns with the titles deterministic time and deterministic space. The left column has P, with the text equals AL, and above it EXP, with the text equals APSPACE. The right column has L at the bottom and above it PSPACE, with the text equals AP. An arrow goes up from L to P, one from P to PSPACE and one from PSPACE to EXP. The first and the third have the text alternating space, and the second has the text alternating time."
+   },
+   "d14-spcx-blocks": {
+    "file": "spcx-blocks",
+    "en": "A strip of tape with the five blocks -1 to 3 of four cells from left to right, and time from 0 to 28 steps downward, cut into the intervals 1 to 7. In each interval three blocks are shaded: -1 to 1 in the intervals 1, 2 and 7, 0 to 2 in the intervals 3 and 6, and 1 to 3 in the intervals 4 and 5. A line for the head goes from the block 0 first a little to the left, then to the right to the block 2, and back to the block -1. It stays in the shaded blocks. A dot marks the start of each interval."
+   },
+   "d14-spcx-classes": {
+    "file": "spcx-classes",
+    "en": "Six rounded boxes, one in the other, with left ends close together. From the smallest to the largest they are L, NL, P, NP, PSPACE and EXP, with the names from left to right. An arc above goes from NL to PSPACE, and an arc below goes from P to EXP. Each arc has the sign for not equal."
+   },
+   "d14-spcx-configurations": {
+    "file": "spcx-configurations",
+    "en": "Six white boxes in a row, joined by arrows from left to right, and five gray boxes in a second row below. Each box has a state and a number, and under them three cells with a frame around one cell. The white boxes are: state 0 and 1 with an empty tape; state 1 and 2 with the sign #; state 1 and 3 with # and a stroke; state 2 and 4; state 2 and 5; and the accepting state and 5. One gray box has an arrow to the third white box. The other four gray boxes form a row of their own."
+   },
+   "d14-spcx-geography": {
+    "file": "spcx-geography",
+    "en": "A directed graph from left to right. Three diamonds in a row belong to z, x and y. Each has a vertex a at the left, t at the top, f at the bottom and b at the right. Then comes a vertex c with arrows to two clause vertices, one above and one below. The upper one has arrows to the literals x and y, the lower one to not x and not y. Curved arrows lead from x and y back to the vertices t of x and of y, and from not x and not y back to the vertices f. A dark way goes through t of z, t of x, f of y, c, the upper clause and the literal x."
+   },
+   "d14-spcx-layers": {
+    "file": "spcx-layers",
+    "en": "Six circles with the numbers 1 to 6. The vertex 1 is at the left, 2 and 3 stand one above the other, then 4, 5 and 6 follow to the right. Arrows go from 1 to 2 and 3, from 2 and 3 to 4, from 4 to 5, in an arc from 5 to 2, and from 6 to 5. Four dashed boxes, one in the other, enclose 1; then 1, 2, 3; then 1 to 4; then 1 to 5. Their labels are r0 = 1, r1 = 3, r2 = 4 and r3 = 5."
+   },
+   "d14-spcx-maze": {
+    "file": "spcx-maze",
+    "en": "The same maze twice, with 12 by 8 square rooms, the room s at the top left and the room t at the bottom right. In the left picture a search has marked 60 rooms, with a dot in each except s and t. In the right picture a line with 24 steps goes from s to t through the open doors, and a ring marks the room after 12 steps."
+   },
+   "d14-spcx-registers": {
+    "file": "spcx-registers",
+    "en": "A table with the three rows X, Y and Z and 17 columns. The first column is 3, 1, 2. Then there are four rounds for lambda = 1 to 4, each with four columns: times lambda, plus the bits, Z minus f, and back. At the end of each round X is 3 and Y is 1. The row Z has 2, then 0 after the first round, 4 after the second, 1 after the third and 3 after the fourth. The cells that were written in the last step are shaded."
+   },
+   "d14-spcx-savitch": {
+    "file": "spcx-savitch",
+    "en": "A tree with four rows of boxes. At the top 1 to 8. Below it 1 to 4 and 4 to 8, then 1 to 2, 2 to 4, 4 to 6 and 6 to 8, and at the bottom the eight pairs from 1 to 1, 1 to 2, up to 7 to 8. The boxes 1 to 8, 4 to 8, 4 to 6 and 5 to 6 are dark, on one way from the top to the bottom. At the left stand the lengths: at most 8, 4, 2 and 1 edges."
+   },
+   "d14-spcx-tqbf": {
+    "file": "spcx-tqbf",
+    "en": "Left, a tree of boxes with 1, 2, 4 and 8 boxes in its four rows. The box at the top is for C and D, and the two boxes below it are for C, E and for E, D. Right, one box in each of four rows. The box at the top is for C and D, and the next one is for U and W. Between two rows stand two arrows. At the first two arrows stand the choices C, E and E, D for the pair U, W."
+   },
+   "d14-spcx-tree": {
+    "file": "spcx-tree",
+    "en": "A tree from left to right with circles that hold the numbers of intervals. The root 7 has the children 6 and 2. The upper way goes 7, 6, 5, 4, 3, 2, 1, each time with the state and with blocks: 0, 1; then 1, 2; then 1, 2, 3; then 1, 2; then 0, 1; then -1, 0, 1. From 6 a second edge with the block 0 goes to 3, and from there to 2 and 1. From 7 a second edge with the block -1 goes to 2, and from there to 1."
    }
   },
   "glossario": "Libro universitario di matematica discreta. counting = conteggio; permutation = permutazione; combination = combinazione; binomial coefficient = coefficiente binomiale; pigeonhole principle = principio dei cassetti; inclusion-exclusion = principio di inclusione-esclusione; recurrence = ricorrenza; generating function = funzione generatrice; partition = partizione; poset = insieme parzialmente ordinato; graph = grafo; directed graph = grafo orientato; vertex/edge = vertice/arco; degree = grado; path = cammino; cycle = ciclo; walk = passeggiata; tree = albero; spanning tree = albero ricoprente; forest = foresta; connected component = componente connessa; bipartite = bipartito; matching = accoppiamento; perfect matching = accoppiamento perfetto; colouring = colorazione; chromatic number = numero cromatico; planar = planare; clique = clique; independent set = insieme indipendente; flow = flusso; cut = taglio; random graph = grafo casuale; expected value = valore atteso; first/second moment method = metodo del primo/secondo momento; alteration = alterazione; code = codice; codeword = parola di codice; linear code = codice lineare; generator/parity-check matrix = matrice generatrice/di controllo; minimum distance = distanza minima; error-correcting = correttore di errori; algorithm = algoritmo; running time = tempo di esecuzione; divide and conquer = divide et impera; greedy = goloso; dynamic programming = programmazione dinamica; shortest path = cammino minimo; sorting = ordinamento; hash table = tabella hash; heap = heap; queue/stack = coda/pila; polynomial time = tempo polinomiale; reduction = riduzione; NP-complete = NP-completo; circuit = circuito; loop invariant = invariante del ciclo; invariant = invariante; double counting = doppio conteggio; coin = moneta; statement = enunciato; pitfall = Attenzione."
@@ -42877,6 +43375,261 @@
    "p8-vcu-symmetrization": {
     "file": "vcu-symmetrization",
     "en": "Two panels with eight columns. In (a) the upper row has full dots and the lower row open dots. In (b) the columns 2, 3, 5 and 8 have a minus sign, and there the open dot is in the upper row and the full dot below."
+   }
+  },
+  "glossario": "Libro universitario di probabilità e statistica. sample space = spazio campionario; event = evento; outcome = esito; probability = probabilità; conditional probability = probabilità condizionata; independent = indipendenti; random variable = variabile casuale; expected value/expectation = valore atteso; variance = varianza; standard deviation = deviazione standard; covariance = covarianza; correlation = correlazione; density = densità; distribution = distribuzione; cumulative distribution function = funzione di ripartizione; joint/marginal = congiunta/marginale; law of large numbers = legge dei grandi numeri; central limit theorem = teorema del limite centrale; moment generating function = funzione generatrice dei momenti; characteristic function = funzione caratteristica; almost surely = quasi certamente; convergence in probability/in distribution = convergenza in probabilità/in distribuzione; sigma-algebra = sigma-algebra; conditional expectation = valore atteso condizionato; martingale = martingala; stopping time = tempo d'arresto; filtration = filtrazione; Markov chain = catena di Markov; stationary distribution = distribuzione stazionaria; random walk = passeggiata casuale; Brownian motion = moto browniano; Poisson process = processo di Poisson; population = popolazione; sample = campione; parameter = parametro; statistic = statistica; estimator = stimatore; unbiased = non distorto; bias = distorsione; likelihood = verosimiglianza; maximum likelihood = massima verosimiglianza; confidence interval = intervallo di confidenza; hypothesis test = test d'ipotesi; null hypothesis = ipotesi nulla; p-value = valore p; power = potenza; regression = regressione; residual = residuo; least squares = minimi quadrati; prior/posterior = a priori/a posteriori; tail bound = maggiorazione della coda; concentration = concentrazione; sub-Gaussian = sub-gaussiana; coin = moneta; die/dice = dado/dadi; statement = enunciato; pitfall = Attenzione."
+ },
+ "F14-monoidal-categories": {
+  "file": [
+   "F14-monoidal-categories/00-front/01-f14-how-to-use.md",
+   "F14-monoidal-categories/00-front/02-f14-are-you-ready.md",
+   "F14-monoidal-categories/01-monoidal-categories/01-mnct-opening.md",
+   "F14-monoidal-categories/01-monoidal-categories/02-mnct-examples.md",
+   "F14-monoidal-categories/01-monoidal-categories/03-mnct-unit.md",
+   "F14-monoidal-categories/01-monoidal-categories/04-mnct-scalars.md",
+   "F14-monoidal-categories/01-monoidal-categories/05-mnct-functors.md",
+   "F14-monoidal-categories/01-monoidal-categories/06-mnct-equivalence.md",
+   "F14-monoidal-categories/01-monoidal-categories/07-mnct-cocycle.md",
+   "F14-monoidal-categories/01-monoidal-categories/exercises.md",
+   "F14-monoidal-categories/01-monoidal-categories/index.md",
+   "F14-monoidal-categories/01-monoidal-categories/notes.md",
+   "F14-monoidal-categories/01-monoidal-categories/solutions.md",
+   "F14-monoidal-categories/01-monoidal-categories/summary.md",
+   "F14-monoidal-categories/02-coherence/01-mlch-opening.md",
+   "F14-monoidal-categories/02-coherence/02-mlch-formal.md",
+   "F14-monoidal-categories/02-coherence/03-mlch-cayley.md",
+   "F14-monoidal-categories/02-coherence/04-mlch-strictification.md",
+   "F14-monoidal-categories/02-coherence/05-mlch-coherence.md",
+   "F14-monoidal-categories/02-coherence/06-mlch-limits.md",
+   "F14-monoidal-categories/02-coherence/07-mlch-functors.md",
+   "F14-monoidal-categories/02-coherence/08-mlch-rewriting.md",
+   "F14-monoidal-categories/02-coherence/exercises.md",
+   "F14-monoidal-categories/02-coherence/index.md",
+   "F14-monoidal-categories/02-coherence/notes.md",
+   "F14-monoidal-categories/02-coherence/solutions.md",
+   "F14-monoidal-categories/02-coherence/summary.md",
+   "F14-monoidal-categories/99-back/01-f14-answers.md",
+   "F14-monoidal-categories/99-back/02-f14-where-next.md"
+  ],
+  "alt": {
+   "f14-front-chapter-graph": {
+    "file": "front-chapter-graph",
+    "en": "Twelve small boxes, one for each chapter of the book, with its number and a short title, in four labeled frames for the four parts. The boxes of Chapters 10 and 11, which prove the milestone, are shaded. Part I, at the top left, is a column with Chapters 3, 2 and 1 from top to bottom. Part II, in the middle, is a column with Chapters 4, 5 and 6 from top to bottom. Part III, at the bottom, has Chapters 7 and 8 side by side. Part IV, on the right, is a square with Chapters 9 and 11 below and Chapters 10 and 12 above. Arrows go up from 1 to 2, from 2 to 3, from 9 to 10 and from 11 to 12. Arrows go right from 3 to 4, from 6 to 9 and from 9 to 11. Arrows go down from 4 to 5, from 5 to 6 and from 1 to 7. An arrow from 1 runs down between the frames of Parts I and II to 8, and one from 8 runs right below the frame of Part IV and up to 11."
+   },
+   "f14-mlch-associahedron": {
+    "file": "mlch-associahedron",
+    "en": "A graph with 14 points, each with its bracketing of a, b, c, d, e, and 21 edges. The outer face is a square, and inside it are two more squares with the letter s and six pentagons with the letter p. A solid route with three arrows goes from (((ab)c)d)e on the left through the middle to a(b(c(de))) on the right. A dashed route with six arrows between the same words goes up, around the outer square on its left and lower sides, and up again."
+   },
+   "f14-mlch-isbell": {
+    "file": "mlch-isbell",
+    "en": "Left: a table with the columns m = 0 to 3 and the rows n = 0 to 3. Its rows are 0, 1, 3, 7, then 2, 5, 11, 23, then 4, 9, 19, 39, then 6, 13, 27, 55. An arrow with the name f times g goes from 2 to 9. Right: from 2 = (0, 1) the map f times (g times 1) leads up to (1, 3) = 13, and the map (f times g) times 1 leads down to (1, 1) = 5."
+   },
+   "f14-mlch-ladder": {
+    "file": "mlch-ladder",
+    "en": "Two columns of three objects with arrows down. Both begin with N, the product of Lambda a, Lambda b and Lambda c, and an equality sign joins the two. The left column joins a and b by phi and then ab with c. The right column joins b and c and then a with bc. The last row is Lambda(alpha), from the left column to the right one."
+   },
+   "f14-mlch-module-functor": {
+    "file": "mlch-module-functor",
+    "en": "Two diagrams. Left, a pentagon: the upper way from ((FX)Y)Z goes by gamma times 1 to F(XY) Z, by gamma to F((XY)Z) and by F(alpha) to F(X(YZ)); the lower way goes by alpha to (FX)(YZ) and by gamma to F(X(YZ)). Right, a triangle: from (FX)I by gamma down to F(XI) and by F(rho) to FX, and directly by rho to FX."
+   },
+   "f14-mlch-routes": {
+    "file": "mlch-routes",
+    "en": "Seven horizontal lines for the measures 10 to 4. Both routes begin at (((ab)c)d)e on the line 10 and end at a(b(c(de))) on the line 4. The left route has the points ((ab)c)(de) at 7 and (ab)(c(de)) at 5, and its arrows have the numbers 3, 2 and 1. The right route is dashed and has five points between, one on each line."
+   },
+   "f14-mlch-strictify": {
+    "file": "mlch-strictify",
+    "en": "Two squares. Left: the functor Lambda goes from C on the upper left to E(C) on the upper right. The left arrow goes down to C and is the identity, the right arrow goes down to C and takes the value at I, and the lower side is an equality sign. Right, for one object: A goes to the pair of A times blank and alpha, this goes down to A times I, and the isomorphism rho leads from there to A."
+   },
+   "f14-mlch-words": {
+    "file": "mlch-words",
+    "en": "Left: a tree with the ends I, a, b, I, c on top. The first two ends join, the next two join, these two nodes join, and the result joins c at the root. The units are grey. Middle: the plain word a, b, c, with an arrow from each tree. Right: a tree with the ends a, b, c, in which b and c join first and then join a at the root."
+   },
+   "f14-mnct-brackets": {
+    "file": "mnct-brackets",
+    "en": "Two trees with the leaves x, y, z on top, and an arrow with the name alpha from the left tree to the right one. Left: x and y join at the pair (x, y), which then joins z at the root ((x, y), z). Right: y and z join at the pair (y, z), which then joins x at the root (x, (y, z))."
+   },
+   "f14-mnct-eckmann-hilton": {
+    "file": "mnct-eckmann-hilton",
+    "en": "Five squares in a row with equality signs between them. First: a above b. Second: a and e in the upper row, e and b in the lower row. Third: a and b side by side. Fourth: e and b in the upper row, a and e in the lower row. Fifth: b above a."
+   },
+   "f14-mnct-examples": {
+    "file": "mnct-examples",
+    "en": "A map of eight monoidal categories. Solid arrows go from representations, from graded spaces and from matrices to K-spaces, from sets to K-spaces with the name free, from sets to relations with the name graph, and from bimodules to functors on modules. A dashed arrow with the name U goes from K-spaces back to sets."
+   },
+   "f14-mnct-kelly": {
+    "file": "mnct-kelly",
+    "en": "A pentagon with the corners ((XI)A)B on top, (XI)(AB) on the right, X(I(AB)) below right, X((IA)B) below left and (X(IA))B on the left. Inside are (XA)B and X(AB), with arrows that remove I from the corners. Of the five faces, two are marked triangle, two are marked nat, and the last one, at the bottom, has a question mark."
+   },
+   "f14-mnct-lax": {
+    "file": "mnct-lax",
+    "en": "Left: a diagram with three rows and two columns. The left column goes from (FA FB)FC by phi times 1 to F(AB)FC and by phi to F((AB)C). The right column goes from FA(FB FC) by 1 times phi to FA F(BC) and by phi to F(A(BC)). The top arrow is alpha and the bottom arrow is F alpha. Right: a square from I FA by phi zero times 1 to FI FA, by phi to F(IA), and by F lambda to FA, with the other route lambda from I FA to FA."
+   },
+   "f14-mnct-mates": {
+    "file": "mnct-mates",
+    "en": "Above: a row of arrows from RX times RY by eta to RL(RX times RY) and by R psi to R(LRX times LRY), and an arrow down by R(epsilon times epsilon) to R(X times Y). A slanted arrow phi goes from the first object to the last. Below: the pair (v, w) goes to the basis vector e with index (v, w), to e_v tensor e_w, and to v tensor w."
+   },
+   "f14-mnct-pentagon-z2": {
+    "file": "mnct-pentagon-z2",
+    "en": "A pentagon whose corners show the product of four factors of degree 1 with five kinds of brackets. The route on top has the edges omega(0, 1, 1) = 1 and omega(1, 1, 0) = 1. The route at the bottom has the edges omega(1, 1, 1) = -1, omega(1, 0, 1) = 1 and omega(1, 1, 1) = -1."
+   }
+  },
+  "glossario": "Libro universitario di fondamenti. statement = enunciato; proof = dimostrazione; proof by contradiction = dimostrazione per assurdo; contrapositive = contronominale; converse = viceversa; if and only if = se e solo se; induction = induzione; strong induction = induzione forte; well-ordering = buon ordinamento; set = insieme; subset = sottoinsieme; union/intersection = unione/intersezione; power set = insieme delle parti; one-to-one/injective = iniettiva; onto/surjective = suriettiva; bijection = biiezione; equivalence class = classe di equivalenza; countable/uncountable = numerabile/più che numerabile; cardinal/ordinal = cardinale/ordinale; axiom of choice = assioma della scelta; truth table = tavola di verità; propositional/first-order logic = logica proposizionale/del primo ordine; quantifier = quantificatore; sound/soundness = corretto/correttezza; complete/completeness = completo/completezza; satisfiable = soddisfacibile; model = modello; compactness = compattezza; Turing machine = macchina di Turing; halting problem = problema dell'arresto; computable = calcolabile; decidable = decidibile; recursively enumerable = ricorsivamente enumerabile; reduction = riduzione; category = categoria; functor = funtore; natural transformation = trasformazione naturale; limit/colimit = limite/colimite; adjoint = aggiunto; monad = monade; type = tipo; term = termine; dependent type = tipo dipendente; forcing = forcing; generic filter = filtro generico; poset = insieme parzialmente ordinato; checker = verificatore; pitfall = Attenzione."
+ },
+ "N23-special-functions-asymptotics-approximation": {
+  "file": [
+   "N23-special-functions-asymptotics-approximation/00-front/01-n23-how-to-use.md",
+   "N23-special-functions-asymptotics-approximation/00-front/02-n23-are-you-ready.md",
+   "N23-special-functions-asymptotics-approximation/99-back/01-n23-answers.md",
+   "N23-special-functions-asymptotics-approximation/99-back/02-n23-where-next.md"
+  ],
+  "alt": {
+   "n23-front-chapter-graph": {
+    "file": "front-chapter-graph",
+    "en": "Thirteen small boxes, one for each chapter of the book, with its number and a short title, in five labeled frames for the five parts. The box of Chapter 4, which has all the sections on the shortest path to the milestone, is shaded. Part I, at the top left, has two columns: Chapter 3 above Chapter 2, and Chapter 4 above Chapter 1. Part V, below it, is a row with Chapters 12 and 13. Part II, in the middle, has Chapter 6 above Chapter 5. Part III, to its right, is a column with Chapters 9, 8 and 7 from top to bottom. Part IV, on the right, has Chapter 11 above Chapter 10. Arrows go up from 2 to 3, from 5 to 6, from 7 to 8 and from 8 to 9. Arrows go right from 1 to 5, from 8 to 10, from 9 to 11 and from 12 to 13. Two arrows leave 2. One runs above Chapter 1 to 6, and one runs below Parts I and II to 7. An arrow from 5 runs down to 7, and one from 6 runs down to 8. No arrow touches Chapter 4."
+   }
+  },
+  "glossario": "Libro universitario di analisi. calculus = analisi; limit = limite; continuous = continua; derivative = derivata; differentiable = derivabile (in più variabili: differenziabile); chain rule = regola della catena; product rule = regola del prodotto; mean value theorem = teorema di Lagrange (del valor medio); integral = integrale; antiderivative = primitiva; integration by parts = integrazione per parti; substitution = sostituzione; sequence = successione; series = serie; convergent/divergent = convergente/divergente; power series = serie di potenze; radius of convergence = raggio di convergenza; uniform convergence = convergenza uniforme; upper bound = maggiorante; least upper bound/supremum = estremo superiore; infimum = estremo inferiore; open/closed set = insieme aperto/chiuso; compact = compatto; neighbourhood = intorno; partial derivative = derivata parziale; gradient = gradiente; critical point = punto critico; saddle point = punto di sella; line integral = integrale di linea; curl/divergence = rotore/divergenza; ordinary/partial differential equation = equazione differenziale ordinaria/alle derivate parziali; initial value problem = problema di Cauchy; equilibrium = equilibrio; stable = stabile; flow = flusso; orbit = orbita; holomorphic = olomorfa; analytic = analitica; contour integral = integrale di contorno; residue = residuo; pole = polo; measure = misura; measurable = misurabile; almost everywhere = quasi ovunque; dominated convergence = convergenza dominata; Banach/Hilbert space = spazio di Banach/di Hilbert; bounded operator = operatore limitato; norm = norma; weak convergence = convergenza debole; Fourier series/transform = serie/trasformata di Fourier; distribution = distribuzione; heat/wave equation = equazione del calore/delle onde; harmonic function = funzione armonica; weak solution = soluzione debole; elliptic = ellittico; spectrum = spettro; ergodic = ergodico; current = corrente; rectifiable = rettificabile; pitfall = Attenzione."
+ },
+ "P5-information-theory": {
+  "file": [
+   "P5-information-theory/00-front/01-p5-how-to-use.md",
+   "P5-information-theory/00-front/02-p5-are-you-ready.md",
+   "P5-information-theory/01-entropy-chain-rule/01-entr-opening.md",
+   "P5-information-theory/01-entropy-chain-rule/02-entr-variables.md",
+   "P5-information-theory/01-entropy-chain-rule/03-entr-entropy.md",
+   "P5-information-theory/01-entropy-chain-rule/04-entr-chain-rule.md",
+   "P5-information-theory/01-entropy-chain-rule/05-entr-conditioning.md",
+   "P5-information-theory/01-entropy-chain-rule/06-entr-axioms.md",
+   "P5-information-theory/01-entropy-chain-rule/07-entr-concavity.md",
+   "P5-information-theory/01-entropy-chain-rule/08-entr-coins.md",
+   "P5-information-theory/01-entropy-chain-rule/exercises.md",
+   "P5-information-theory/01-entropy-chain-rule/index.md",
+   "P5-information-theory/01-entropy-chain-rule/notes.md",
+   "P5-information-theory/01-entropy-chain-rule/solutions.md",
+   "P5-information-theory/01-entropy-chain-rule/summary.md",
+   "P5-information-theory/02-divergence-information/01-mutu-opening.md",
+   "P5-information-theory/02-divergence-information/02-mutu-divergence.md",
+   "P5-information-theory/02-divergence-information/03-mutu-information.md",
+   "P5-information-theory/02-divergence-information/04-mutu-convexity.md",
+   "P5-information-theory/02-divergence-information/05-mutu-data-processing.md",
+   "P5-information-theory/02-divergence-information/06-mutu-contraction.md",
+   "P5-information-theory/02-divergence-information/07-mutu-pinsker.md",
+   "P5-information-theory/02-divergence-information/08-mutu-testing.md",
+   "P5-information-theory/02-divergence-information/09-mutu-max-entropy.md",
+   "P5-information-theory/02-divergence-information/exercises.md",
+   "P5-information-theory/02-divergence-information/index.md",
+   "P5-information-theory/02-divergence-information/notes.md",
+   "P5-information-theory/02-divergence-information/solutions.md",
+   "P5-information-theory/02-divergence-information/summary.md",
+   "P5-information-theory/99-back/01-p5-answers.md",
+   "P5-information-theory/99-back/02-p5-where-next.md"
+  ],
+  "alt": {
+   "p5-entr-binary": {
+    "file": "entr-binary",
+    "en": "The graph of h on the interval from 0 to 1: an arch that starts at 0, rises steeply, has its top 1 at 1/2, and falls to 0 at 1. Dots at 0.1, 0.2 and 0.5 have the heights 0.469, 0.722 and 1, with dashed lines to the axes."
+   },
+   "p5-entr-chain": {
+    "file": "entr-chain",
+    "en": "A long bar with a brace above it and the length 2.366. The upper half of the bar is cut into H(X) = 1 and H(Y | X) = 1.366. The lower half is cut into H(Y) = 1.581 and H(X | Y) = 0.785."
+   },
+   "p5-entr-coins": {
+    "file": "entr-coins",
+    "en": "A path of round nodes goes to the right without end. From each node a branch goes down to a box with a letter: b, a, b, a, b, a at the depths 1 to 6. Two rows of digits below give 0, 1, 0, 1, 0, 1 for a and 1, 0, 1, 0, 1, 0 for b."
+   },
+   "p5-entr-concave": {
+    "file": "entr-concave",
+    "en": "Three curves over the interval from 0 to 1. The lowest one is a dashed line from 0.469 to 0.722. The other two are arches with the same ends: the dashed upper bound, and the solid entropy of the mixture a little below it. At 1/2 they have dots at 0.595, 1.595 and 1.458."
+   },
+   "p5-entr-grouping": {
+    "file": "entr-grouping",
+    "en": "Two trees. In the left one, three branches leave the root and end at 1/2, 1/3 and 1/6. In the right one, two branches with the chance 1/2 leave the root. One of them ends at 1/2, and the other one splits again with the chances 2/3 and 1/3 and ends at 1/3 and 1/6."
+   },
+   "p5-entr-questions": {
+    "file": "entr-questions",
+    "en": "A tree that grows from left to right. Four round nodes in a row each have a branch down to a box, with the chances 1/2, 1/4, 1/8 and 1/16 after 1, 2, 3 and 4 questions. A fifth node splits two more times into four boxes with the chance 1/64 after 6 questions."
+   },
+   "p5-entr-simplex": {
+    "file": "entr-simplex",
+    "en": "A triangle with the letters a, b and c at its corners. Closed curves with the levels 1.5, 1.4, 1.2 and 1 lie around a dot in the centre, and the curve of the level 1 touches each edge at its middle. The levels 0.8 and 0.5 are three short arcs each, one around each corner."
+   },
+   "p5-entr-surprise": {
+    "file": "entr-surprise",
+    "en": "The falling curve log(1/p) for p from about 0.09 to 1, where it is 0. Three rectangles have one corner at the origin and the other corner on the curve: a tall one with width 1/8 and height 3, one with width 1/2 and height 1, and a flat one with width 0.9."
+   },
+   "p5-entr-table": {
+    "file": "entr-table",
+    "en": "Three bars of the same height next to each other, for Y = 1, 2, 3, with the widths 0.35, 0.35 and 0.3. The lower part of each bar is the chance of a, which is 6/7, 2/7 and 1/3, and the upper part is the chance of b. The numbers 0.592, 0.863 and 0.918 stand above the bars."
+   },
+   "p5-front-chapter-graph": {
+    "file": "front-chapter-graph",
+    "en": "Twelve small boxes, one for each chapter of the book, with its number and a short title, in four labeled frames for the four parts. The boxes of Chapters 1, 2, 4, 7, 8 and 9, which have sections on the shortest path to the milestone, are shaded. Part I, on the left, is a column with Chapters 1, 2 and 3 from top to bottom. Part II, at the top in the middle, is a row with Chapters 4, 5 and 6 from left to right. Part III, below it, is a row with Chapters 7, 8 and 9. Part IV, on the right, is a column with Chapters 11, 10 and 12 from top to bottom. Arrows go down from 1 to 2 and from 2 to 3. An arrow from 2 runs up to 4, and one from 2 runs down to 7. Arrows go right from 4 to 5, from 5 to 6, from 7 to 8 and from 8 to 9. An arrow from 4 runs between Parts II and III to 9, and an arrow from 9 runs up to 10. From 10 one arrow goes up to 11 and one goes down to 12."
+   },
+   "p5-mutu-bars": {
+    "file": "mutu-bars",
+    "en": "Three rows of bars with the same total length 2.366. The first row is one bar for H(X, Y). The second row is H(X) with the length 1 and then H(Y | X). The third row is H(X | Y) with the length 0.785 and then H(Y). Two dashed lines at 0.785 and 1 mark the part where the bars for H(X) and H(Y) lie over each other. It is I(X; Y)."
+   },
+   "p5-mutu-contraction": {
+    "file": "mutu-contraction",
+    "en": "Two decreasing curves for p from 0 to 0.5. Both start at the height 1 and end at the height 0. The curve for the factor is above the curve for the information. At p = 0.1 a dashed vertical line meets the curves at the heights 0.640 and 0.531."
+   },
+   "p5-mutu-divergence": {
+    "file": "mutu-divergence",
+    "en": "Two curves shaped like a valley with the lowest point 0 at 0.5. Left: the curve rises without bound at 0 and at 1, and a dot at b = 0.9 has the height 0.737. Right: the curve ends at the height 1 at both ends, and a dot at a = 0.9 has the height 0.531."
+   },
+   "p5-mutu-functions": {
+    "file": "mutu-functions",
+    "en": "Dots over the numbers 0 to 8. At 0 and 8 there is one dot at the height 0. The highest dot is at 4, on the dashed line at 0.531. Under it at 4 are more dots, the highest at 0.457 for the majority and the lowest at 0.198 for the parity. A line at 0.64 is above all dots."
+   },
+   "p5-mutu-maxent": {
+    "file": "mutu-maxent",
+    "en": "Three panels with six bars each for the faces 1 to 6. Mean 2.5: the bars fall from 0.348 to 0.054. Mean 3.5: all bars have the height 0.167. Mean 4.5: the bars rise from 0.054 to 0.348."
+   },
+   "p5-mutu-pinsker": {
+    "file": "mutu-pinsker",
+    "en": "Left: two curves shaped like a valley that touch at a = 0.5 with the height 0. The divergence reaches 1 at both ends, and the dashed parabola below it reaches 0.72. Right: the quotient is 1 at a = 0.5 and rises on both sides to 1.386 at the ends."
+   },
+   "p5-mutu-processing": {
+    "file": "mutu-processing",
+    "en": "Eleven bars for k from 0 to 10. Their heights fall from 1 over 0.531 and 0.320 to less than 0.01. A line of dots for the bound 0.64 to the power k starts at the same height 1 and stays a little above the bars."
+   },
+   "p5-mutu-stein": {
+    "file": "mutu-stein",
+    "en": "Two panels, each with two laws drawn as steps in the shape of a hill. The law under q is a little to the left of 0, and the law under p is a little to the right. Dashed vertical lines mark the means -0.029 and 0.029. Left: for n = 20 the axis has marks at -0.3 and 0.3, and the hills lie over each other for the most part. Right: for n = 200 the marks are at -0.1 and 0.1, and only the sides of the hills lie over each other."
+   },
+   "p5-mutu-xor": {
+    "file": "mutu-xor",
+    "en": "Two panels, each with a place for I(X; Y) and a place for I(X; Y | Z). Left: the first place has the height 0 and the second a bar of height 1. Right: the first place has a bar of height 1 and the second the height 0."
+   }
+  },
+  "glossario": "Libro universitario di probabilità e statistica. sample space = spazio campionario; event = evento; outcome = esito; probability = probabilità; conditional probability = probabilità condizionata; independent = indipendenti; random variable = variabile casuale; expected value/expectation = valore atteso; variance = varianza; standard deviation = deviazione standard; covariance = covarianza; correlation = correlazione; density = densità; distribution = distribuzione; cumulative distribution function = funzione di ripartizione; joint/marginal = congiunta/marginale; law of large numbers = legge dei grandi numeri; central limit theorem = teorema del limite centrale; moment generating function = funzione generatrice dei momenti; characteristic function = funzione caratteristica; almost surely = quasi certamente; convergence in probability/in distribution = convergenza in probabilità/in distribuzione; sigma-algebra = sigma-algebra; conditional expectation = valore atteso condizionato; martingale = martingala; stopping time = tempo d'arresto; filtration = filtrazione; Markov chain = catena di Markov; stationary distribution = distribuzione stazionaria; random walk = passeggiata casuale; Brownian motion = moto browniano; Poisson process = processo di Poisson; population = popolazione; sample = campione; parameter = parametro; statistic = statistica; estimator = stimatore; unbiased = non distorto; bias = distorsione; likelihood = verosimiglianza; maximum likelihood = massima verosimiglianza; confidence interval = intervallo di confidenza; hypothesis test = test d'ipotesi; null hypothesis = ipotesi nulla; p-value = valore p; power = potenza; regression = regressione; residual = residuo; least squares = minimi quadrati; prior/posterior = a priori/a posteriori; tail bound = maggiorazione della coda; concentration = concentrazione; sub-Gaussian = sub-gaussiana; coin = moneta; die/dice = dado/dadi; statement = enunciato; pitfall = Attenzione."
+ },
+ "P6-stochastic-calculus": {
+  "file": [
+   "P6-stochastic-calculus/00-front/01-p6-how-to-use.md",
+   "P6-stochastic-calculus/00-front/02-p6-are-you-ready.md",
+   "P6-stochastic-calculus/99-back/01-p6-answers.md",
+   "P6-stochastic-calculus/99-back/02-p6-where-next.md"
+  ],
+  "alt": {
+   "p6-front-chapter-graph": {
+    "file": "front-chapter-graph",
+    "en": "Twelve small boxes, one for each chapter of the book, with its number and a short title, in four labeled frames for the four parts. The boxes of Chapters 1, 2, 3, 5 and 12, which lead to the milestone, are shaded. Part I, on the left, is a column with Chapters 1, 2, 3 and 4 from top to bottom and an arrow from each to the next. Part II, at the bottom of the second column, has Chapter 6 above Chapter 5, with an arrow up from 5 to 6. Part III, at the top of the third column, has Chapters 8, 9 and 7 from top to bottom. Part IV, on the right, has Chapters 11, 12 and 10 from top to bottom. Arrows go right along the bottom row from 4 to 5 and from 5 to 10. An arrow goes from 3 up and right to 8. From 6, arrows go right to 7, up and right to 9, and down and right under 7 to 12. Arrows go from 7 and from 8 to 11."
+   }
+  },
+  "glossario": "Libro universitario di probabilità e statistica. sample space = spazio campionario; event = evento; outcome = esito; probability = probabilità; conditional probability = probabilità condizionata; independent = indipendenti; random variable = variabile casuale; expected value/expectation = valore atteso; variance = varianza; standard deviation = deviazione standard; covariance = covarianza; correlation = correlazione; density = densità; distribution = distribuzione; cumulative distribution function = funzione di ripartizione; joint/marginal = congiunta/marginale; law of large numbers = legge dei grandi numeri; central limit theorem = teorema del limite centrale; moment generating function = funzione generatrice dei momenti; characteristic function = funzione caratteristica; almost surely = quasi certamente; convergence in probability/in distribution = convergenza in probabilità/in distribuzione; sigma-algebra = sigma-algebra; conditional expectation = valore atteso condizionato; martingale = martingala; stopping time = tempo d'arresto; filtration = filtrazione; Markov chain = catena di Markov; stationary distribution = distribuzione stazionaria; random walk = passeggiata casuale; Brownian motion = moto browniano; Poisson process = processo di Poisson; population = popolazione; sample = campione; parameter = parametro; statistic = statistica; estimator = stimatore; unbiased = non distorto; bias = distorsione; likelihood = verosimiglianza; maximum likelihood = massima verosimiglianza; confidence interval = intervallo di confidenza; hypothesis test = test d'ipotesi; null hypothesis = ipotesi nulla; p-value = valore p; power = potenza; regression = regressione; residual = residuo; least squares = minimi quadrati; prior/posterior = a priori/a posteriori; tail bound = maggiorazione della coda; concentration = concentrazione; sub-Gaussian = sub-gaussiana; coin = moneta; die/dice = dado/dadi; statement = enunciato; pitfall = Attenzione."
+ },
+ "P7-mathematical-statistics": {
+  "file": [
+   "P7-mathematical-statistics/00-front/01-p7-how-to-use.md",
+   "P7-mathematical-statistics/00-front/02-p7-are-you-ready.md",
+   "P7-mathematical-statistics/99-back/01-p7-answers.md",
+   "P7-mathematical-statistics/99-back/02-p7-where-next.md"
+  ],
+  "alt": {
+   "p7-front-chapter-graph": {
+    "file": "front-chapter-graph",
+    "en": "Twelve small boxes, one for each chapter of the book, with its number and a short title, in four labeled frames for the four parts. The boxes of Chapters 10 and 12, with the main steps to the milestone, are shaded. Part I, on the left, is a square with Chapters 2 and 3 above and Chapters 1 and 4 below. Part II, in the middle at the top, has Chapters 5 and 6 side by side and Chapter 7 above 5. Part III, at the bottom, has Chapters 8 and 9 side by side, under 4 and 5. Part IV, on the right, is a column with Chapters 12, 11 and 10 from top to bottom. Arrows go up from 1 to 2, from 5 to 7, from 10 to 11 and from 11 to 12. Arrows go right from 1 to 4, from 2 to 3, from 3 to 5, from 5 to 6 and from 4 to 10. An arrow goes down from 4 to 8. An arrow from 4 runs right and then down to 9, and one from 6 runs down and then right to 10. An arrow from 2 runs around the left side of Part I down to 8."
    }
   },
   "glossario": "Libro universitario di probabilità e statistica. sample space = spazio campionario; event = evento; outcome = esito; probability = probabilità; conditional probability = probabilità condizionata; independent = indipendenti; random variable = variabile casuale; expected value/expectation = valore atteso; variance = varianza; standard deviation = deviazione standard; covariance = covarianza; correlation = correlazione; density = densità; distribution = distribuzione; cumulative distribution function = funzione di ripartizione; joint/marginal = congiunta/marginale; law of large numbers = legge dei grandi numeri; central limit theorem = teorema del limite centrale; moment generating function = funzione generatrice dei momenti; characteristic function = funzione caratteristica; almost surely = quasi certamente; convergence in probability/in distribution = convergenza in probabilità/in distribuzione; sigma-algebra = sigma-algebra; conditional expectation = valore atteso condizionato; martingale = martingala; stopping time = tempo d'arresto; filtration = filtrazione; Markov chain = catena di Markov; stationary distribution = distribuzione stazionaria; random walk = passeggiata casuale; Brownian motion = moto browniano; Poisson process = processo di Poisson; population = popolazione; sample = campione; parameter = parametro; statistic = statistica; estimator = stimatore; unbiased = non distorto; bias = distorsione; likelihood = verosimiglianza; maximum likelihood = massima verosimiglianza; confidence interval = intervallo di confidenza; hypothesis test = test d'ipotesi; null hypothesis = ipotesi nulla; p-value = valore p; power = potenza; regression = regressione; residual = residuo; least squares = minimi quadrati; prior/posterior = a priori/a posteriori; tail bound = maggiorazione della coda; concentration = concentrazione; sub-Gaussian = sub-gaussiana; coin = moneta; die/dice = dado/dadi; statement = enunciato; pitfall = Attenzione."

@@ -1,0 +1,7 @@
+{
+ "kit": "piccoli.js",
+ "sottotitolo": "Curve nello spazio e nel piano, superfici regolari, forme fondamentali, curvatura, geodetiche, teorema di Gauss-Bonnet, superfici minime e a curvatura costante, con tutte le dimostrazioni.",
+ "descrizione": "Un corso di geometria differenziale delle curve e delle superfici: triedro di Frenet, teoremi globali sulle curve piane, prima e seconda forma fondamentale, applicazione di Gauss, curvatura gaussiana e media, Theorema Egregium, trasporto parallelo e geodetiche, teorema di Gauss-Bonnet, superfici minime e superfici a curvatura costante, con figure interattive.",
+ "stampa": true,
+ "commenti": {}
+}
