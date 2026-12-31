@@ -277,7 +277,13 @@ const uni=p=>per(1/(mod(p)||1),p);
 const gradN=(f,p,h=1e-4)=>p.map((_,i)=>{const a=[...p],b=[...p];a[i]+=h;b[i]-=h;return(f(...a)-f(...b))/2/h});
 const pzz=(p,n=2)=>`(${p.map(x=>de(x,n)).join('; ')})`;
 const vuo_=(g,p,r=5.5)=>vuoto(g,...p,r);
-const mostra=(k,b)=>anima(k,b);
+// porta il comando k fino al valore a, in circa quattro secondi; se è già lì riparte dall'estremo opposto
+const mostra=(k,a)=>(F,b)=>{if(F.ferma){F.ferma();if(b)return}
+  const c=F.campi.find(c=>c.k==k),l=c.b-c.a,z=clamp(a,c.a,c.b),n=b&&b.textContent;let last=0,id,x;
+  if(Math.abs(F.v[k]-z)<l*.01)F.v[k]=z-c.a>l/2?c.a:c.b;
+  x=F.v[k];const v=(z-x)/Math.max(1,4*Math.abs(z-x)/l),r=c.s>=1?x=>c.a+Math.round((x-c.a)/c.s)*c.s:x=>x;if(b)b.textContent='Ferma';
+  F.ferma=()=>{cancelAnimationFrame(id);if(b)b.textContent=n;F.ferma=null};
+  const p=t=>{if(last){x+=v*Math.min(.1,(t-last)/1000);if((z-x)*v<=0){F.ferma();F.v[k]=z;F.agg();return}F.v[k]=r(x);F.agg()}last=t;id=requestAnimationFrame(p)};id=requestAnimationFrame(p)};
 COL.ax='mu';COL.fil='ink';
 const TR_='stroke-dasharray:5 5';
 const scri=(g,x,y,s,n=15,c='lab')=>g.scr(g.X(x),g.Y(y),s,n,c);
