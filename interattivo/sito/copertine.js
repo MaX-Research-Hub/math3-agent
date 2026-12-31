@@ -131,5 +131,19 @@ const DISEGNI={
   // un triangolo geodetico sulla sfera: i lati sono archi di cerchi massimi e gli angoli superano 180 gradi
   G8:['geometria','<path class="fi" d="M19 33C30 45 70 45 81 33M50 2C36 14 36 52 50 64M50 2C64 14 64 52 50 64"/><path class="pi" d="M50 10C66 15 74 28 73 44C60 51 40 51 27 44C26 28 34 15 50 10z"/><circle cx="50" cy="33" r="31"/><path d="M50 10C66 15 74 28 73 44C60 51 40 51 27 44C26 28 34 15 50 10z"/>'+[[50,10],[73,44],[27,44]].map(p=>punto(...p)).join('')],
   // la legge dei grandi numeri: la media di molti lanci si avvicina al valore atteso
-  P1:['dati',(()=>{const b=(k,s)=>linea(x=>[x,33+s*k/Math.sqrt((x-1)/4)],5,98).replace('<path','<path class="fi"');let S=0,L=[];[...'110100001101100101011010011001010110100110010110'].forEach((c,i)=>{const n=i+1;S+=c*2-1;L.push(`${f1(4+n*1.95)} ${f1(33-28*S/n)}`)});return b(28,1)+b(28,-1)+'<path class="fi" d="M2 33H98"/><path d="M'+L.join('L')+'"/>'})()]};
+  P1:['dati',(()=>{const b=(k,s)=>linea(x=>[x,33+s*k/Math.sqrt((x-1)/4)],5,98).replace('<path','<path class="fi"');let S=0,L=[];[...'110100001101100101011010011001010110100110010110'].forEach((c,i)=>{const n=i+1;S+=c*2-1;L.push(`${f1(4+n*1.95)} ${f1(33-28*S/n)}`)});return b(28,1)+b(28,-1)+'<path class="fi" d="M2 33H98"/><path d="M'+L.join('L')+'"/>'})()],
+  // la legge delle aree: due settori uguali spazzati in tempi uguali
+  C8:['funzioni',(()=>{const e=.7,a=44,b=a*Math.sqrt(1-e*e),F=[50-a*e,33],p=M=>{let E=M;for(let i=0;i<60;i++)E-=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));return[50-a*Math.cos(E),33-b*Math.sin(E)]},g=m=>{let d=`M${F[0]} ${F[1]}`;for(let i=0;i<=20;i++)d+='L'+p(m-.4+i*.04).map(f1).join(' ');return`<path class="pi" d="${d}z"/><path class="fi" d="${d}z"/>`};
+    return g(0)+g(Math.PI)+linea(t=>[50-a*Math.cos(t),33-b*Math.sin(t)],0,2*Math.PI)+punto(...F)+punto(...p(Math.PI+.4))})()],
+  // i numeri da 1 a 60 in righe da dieci: spiccano i primi
+  T1:['algebra',Array.from({length:60},(_,i)=>{const n=i+1,x=f1(6.4+i%10*9.7),y=f1(6+(i/10|0)*10.8);let p=n>1;for(let d=2;d*d<=n;d++)if(n%d==0)p=false;return`<circle class="${p?'pt':'pi'}" cx="${x}" cy="${y}" r="${p?4.2:2.2}"/>`}).join('')],
+  // la retta dei minimi quadrati tra i dati, con gli scarti
+  P2:['dati',(()=>{const D=[[10,52],[21,55],[31,37],[42,46],[53,27],[64,35],[75,17],[88,21]],n=D.length,s=f=>D.reduce((a,d)=>a+f(d),0),mx=s(d=>d[0])/n,my=s(d=>d[1])/n,b=s(d=>(d[0]-mx)*(d[1]-my))/s(d=>(d[0]-mx)**2),r=x=>my+b*(x-mx);
+    return'<path class="fi" d="'+D.map(([x,y])=>`M${x} ${y}V${f1(r(x))}`).join('')+`"/><path d="M2 ${f1(r(2))}L98 ${f1(r(98))}"/>`+D.map(([x,y])=>`<circle class="pt" cx="${x}" cy="${y}" r="4"/>`).join('')})()],
+  // il grafo di Petersen
+  D1:['algebra',(()=>{const v=(r,k)=>[50+r*1.15*Math.sin(k*Math.PI*.4),35-r*Math.cos(k*Math.PI*.4)],l=(a,b)=>`M${f1(a[0])} ${f1(a[1])}L${f1(b[0])} ${f1(b[1])}`,K=[0,1,2,3,4];
+    return`<path class="fi" d="${K.map(k=>l(v(30,k),v(15,k))+l(v(15,k),v(15,k+2))).join('')}"/><path d="${K.map(k=>l(v(30,k),v(30,k+1))).join('')}"/>`+K.map(k=>[30,15].map(r=>{const[x,y]=v(r,k);return`<circle class="pt" cx="${f1(x)}" cy="${f1(y)}" r="${r>20?4:3}"/>`}).join('')).join('')})()],
+  // la scacchiera senza due angoli opposti e una tessera del domino
+  D11:['algebra',(()=>{let q='';for(let r=0;r<6;r++)for(let c=0;c<6;c++)if((r+c)%2&&!(r+c==0||r+c==10))q+=`M${20+c*10} ${3+r*10}h10v10h-10z`;
+    return`<path class="pi" d="${q}"/><path class="fi" d="M30 3H80V53H70V63H20V13H30z"/><rect x="41" y="24" width="18" height="8" rx="2"/>`+'<circle class="pt" cx="45.5" cy="28" r="2"/><circle class="pt" cx="54.5" cy="28" r="2"/>'})()]};
 module.exports=v=>{const[ramo,d]=DISEGNI[v]||['algebra',assi(50,33)+'<path d="M8 52L92 14"/>'+punto(50,33)];return{ramo,disegno:`<svg viewBox="-3 -2 ${W+6} ${H+4}" aria-hidden="true">${d}</svg>`}};
