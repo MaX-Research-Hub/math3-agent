@@ -1,0 +1,7 @@
+{
+ "kit": "piccoli.js",
+ "sottotitolo": "Grafi di Cayley, quasi-isometrie, crescita, gruppi iperbolici, estremità, azioni su alberi, gruppi amenabili, proprietà (T), spazi CAT(0), gruppi delle classi di applicazioni e complessi cubici, con tutte le dimostrazioni.",
+ "descrizione": "Un corso di teoria geometrica dei gruppi: metrica delle parole, lemma di Švarc-Milnor, teorema di Gromov sulla crescita polinomiale, gruppi iperbolici, teorema di Stallings sulle estremità, teoria di Bass-Serre, gruppi amenabili e paradosso di Banach e Tarski, proprietà (T) ed espansori, spazi CAT(0), twist di Dehn, gruppi di Artin ad angoli retti e complessi cubici, con figure interattive.",
+ "stampa": true,
+ "commenti": {}
+}
