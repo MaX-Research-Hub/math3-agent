@@ -132,6 +132,9 @@ const DISEGNI={
   G8:['geometria','<path class="fi" d="M19 33C30 45 70 45 81 33M50 2C36 14 36 52 50 64M50 2C64 14 64 52 50 64"/><path class="pi" d="M50 10C66 15 74 28 73 44C60 51 40 51 27 44C26 28 34 15 50 10z"/><circle cx="50" cy="33" r="31"/><path d="M50 10C66 15 74 28 73 44C60 51 40 51 27 44C26 28 34 15 50 10z"/>'+[[50,10],[73,44],[27,44]].map(p=>punto(...p)).join('')],
   // la legge dei grandi numeri: la media di molti lanci si avvicina al valore atteso
   P1:['dati',(()=>{const b=(k,s)=>linea(x=>[x,33+s*k/Math.sqrt((x-1)/4)],5,98).replace('<path','<path class="fi"');let S=0,L=[];[...'110100001101100101011010011001010110100110010110'].forEach((c,i)=>{const n=i+1;S+=c*2-1;L.push(`${f1(4+n*1.95)} ${f1(33-28*S/n)}`)});return b(28,1)+b(28,-1)+'<path class="fi" d="M2 33H98"/><path d="M'+L.join('L')+'"/>'})()],
+  // la legge delle aree: due settori uguali spazzati in tempi uguali
+  C8:['funzioni',(()=>{const e=.7,a=44,b=a*Math.sqrt(1-e*e),F=[50-a*e,33],p=M=>{let E=M;for(let i=0;i<60;i++)E-=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));return[50-a*Math.cos(E),33-b*Math.sin(E)]},g=m=>{let d=`M${F[0]} ${F[1]}`;for(let i=0;i<=20;i++)d+='L'+p(m-.4+i*.04).map(f1).join(' ');return`<path class="pi" d="${d}z"/><path class="fi" d="${d}z"/>`};
+    return g(0)+g(Math.PI)+linea(t=>[50-a*Math.cos(t),33-b*Math.sin(t)],0,2*Math.PI)+punto(...F)+punto(...p(Math.PI+.4))})()],
   // i numeri da 1 a 60 in righe da dieci: spiccano i primi
   T1:['algebra',Array.from({length:60},(_,i)=>{const n=i+1,x=f1(6.4+i%10*9.7),y=f1(6+(i/10|0)*10.8);let p=n>1;for(let d=2;d*d<=n;d++)if(n%d==0)p=false;return`<circle class="${p?'pt':'pi'}" cx="${x}" cy="${y}" r="${p?4.2:2.2}"/>`}).join('')],
   // la retta dei minimi quadrati tra i dati, con gli scarti
