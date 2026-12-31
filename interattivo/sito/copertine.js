@@ -130,6 +130,7 @@ const DISEGNI={
   G7:['geometria','<path class="fi" d="M2 33H98M42 2V64M4 49L96 10"/>'+linea(t=>[42+36*(t*t-1),33-18*t*(t*t-1)],-1.45,1.45)+punto(42,33)],
   // un triangolo geodetico sulla sfera: i lati sono archi di cerchi massimi e gli angoli superano 180 gradi
   G8:['geometria','<path class="fi" d="M19 33C30 45 70 45 81 33M50 2C36 14 36 52 50 64M50 2C64 14 64 52 50 64"/><path class="pi" d="M50 10C66 15 74 28 73 44C60 51 40 51 27 44C26 28 34 15 50 10z"/><circle cx="50" cy="33" r="31"/><path d="M50 10C66 15 74 28 73 44C60 51 40 51 27 44C26 28 34 15 50 10z"/>'+[[50,10],[73,44],[27,44]].map(p=>punto(...p)).join('')],
+  G13:['geometria','<path class="fi" d="M20 4V48M38 4V48M56 4V48M74 4V48"/><path d="M4 58H96"/>'+linea(t=>[20+17*t*t,26+10*t],-2.05,2.05)+[[20,26],[38,15.7],[38,36.3],[56,11.4],[56,40.6],[74,8.2],[74,43.8],[20,58],[38,58],[56,58],[74,58]].map(p=>punto(...p)).join('')],
   // la legge dei grandi numeri: la media di molti lanci si avvicina al valore atteso
   P1:['dati',(()=>{const b=(k,s)=>linea(x=>[x,33+s*k/Math.sqrt((x-1)/4)],5,98).replace('<path','<path class="fi"');let S=0,L=[];[...'110100001101100101011010011001010110100110010110'].forEach((c,i)=>{const n=i+1;S+=c*2-1;L.push(`${f1(4+n*1.95)} ${f1(33-28*S/n)}`)});return b(28,1)+b(28,-1)+'<path class="fi" d="M2 33H98"/><path d="M'+L.join('L')+'"/>'})()],
   // la legge delle aree: due settori uguali spazzati in tempi uguali
