@@ -1,0 +1,39 @@
+/* Sezioni: porte della pagina iniziale, testate, filtri, schede, problemi. Si carica dopo casa.css. */
+.libri{--c:#ac0013}.applicazioni{--c:#17599c}.problemi{--c:#3b3638}.interattivi{--c:#1d6b45}
+.ds{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;overflow:visible}.ds .fi{stroke-width:1.2;stroke-opacity:.6}.ds .pt{fill:#fff;stroke:none}.ds .pi{fill:#ffffff40;stroke:none}
+.porte{padding:clamp(24px,4vw,40px) max(16px,5vw) 0}
+.porte ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.porte li{margin:0;display:grid}
+.porta{display:flex;align-items:center;gap:24px;background:var(--c);color:#fff;text-decoration:none;border-radius:6px;padding:26px 28px;font-family:Cabin,"Gill Sans",sans-serif;transition:transform .18s}
+.porta .ds{flex:0 1 150px;width:150px}.porta>span{flex:1 1 0;display:block}
+.porta strong{display:block;font-size:clamp(23px,2.6vw,30px);line-height:1.1;text-wrap:balance}.porta b{display:block;font-size:18px;line-height:1.3;margin:6px 0 2px}.porta span span{font-size:16px;line-height:1.4;display:block}
+.porta:hover{transform:translateY(-4px)}.porta:hover strong{text-decoration:underline;text-underline-offset:4px}
+.dopo{margin-top:16px;border:2px dashed var(--ln);border-radius:6px;padding:18px 28px;display:flex;flex-wrap:wrap;gap:10px 40px}
+.dopo h2{font-size:18px;line-height:1.4;margin:0;color:var(--mu);flex:0 0 auto}.dopo dl{margin:0;flex:1 1 300px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px 32px}.dopo dt{font:600 17px/1.4 Cabin,"Gill Sans",sans-serif}.dopo dd{margin:0;font-size:16px;line-height:1.45;color:var(--mu)}
+/* barra in alto */
+.sopra a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+/* testata di una sezione */
+.testa-s{background:var(--c);color:#fff;padding:clamp(22px,3.5vw,40px) max(16px,5vw)}.testa-s .dentro{display:flex;align-items:center;justify-content:space-between;gap:32px}
+.testa-s h1{font-size:clamp(32px,5vw,50px);margin:0 0 8px}.testa-s p{font-size:18px;line-height:1.5;max-width:36em;margin:0}.testa-s .ds{flex:0 0 clamp(120px,18vw,210px)}
+.testa-s+.libreria{margin-top:0}
+.sezione .corpo{padding:24px max(16px,5vw) 48px;max-width:none}.sezione .corpo>*{max-width:1080px;margin-inline:auto}
+/* filtri */
+.filtri{display:grid;gap:12px;margin-bottom:28px}.filtro{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.filtro>span{font:600 15px/1.3 Cabin,"Gill Sans",sans-serif;color:var(--mu);width:6em}
+.filtro button{font-size:16px;font-weight:600;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--ln);background:none;color:inherit;cursor:pointer}.filtro button:hover{border-color:var(--ink)}.filtro [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+/* schede con l'anteprima della figura */
+.schede{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:28px 20px}.schede li{margin:0}.schede [hidden],.schede li[hidden]{display:none}
+.schede a{display:block;color:inherit;text-decoration:none;font-family:Cabin,"Gill Sans",sans-serif}.schede strong{display:block;font-size:19px;line-height:1.25;margin-top:10px}.schede a:hover strong{text-decoration:underline;text-underline-offset:3px}
+.che{display:block;font-size:16px;line-height:1.4;margin-top:3px}.schede small{display:block;font-size:14.5px;line-height:1.4;color:var(--mu);margin-top:4px}
+.mini{display:flex;align-items:center;justify-content:center;height:150px;overflow:hidden;background:var(--pan);border-radius:6px;border-bottom:5px solid var(--c);padding:10px}.mini svg{width:100%;height:100%;max-width:100%;pointer-events:none}
+.vuoto{font:600 17px/1.5 Cabin,"Gill Sans",sans-serif}
+/* problemi */
+.gruppo+.gruppo{margin-top:36px}.gruppo h2{font-size:clamp(24px,3vw,30px);margin:0 0 8px}
+.lib{border-bottom:1px solid var(--ln);margin:0}.lib summary{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 0;color:inherit;font-size:18px;line-height:1.3;list-style:none}.lib summary::-webkit-details-marker{display:none}
+.lib summary i{flex:none;width:14px;height:30px;border-radius:2px;background:var(--c)}.lib summary span{flex:1}.lib summary small{flex:none;font-size:15px;font-weight:400;color:var(--mu)}.lib summary::after{content:"+";font-size:24px;width:20px;text-align:center;color:var(--mu)}.lib[open] summary::after{content:"−"}.lib summary:hover span{text-decoration:underline;text-underline-offset:3px}
+.lib>div{padding:0 0 18px 26px}.lib h3{font-size:17px;margin:14px 0 8px}.lib ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.lib li{margin:0}
+.lib li a{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:6px;background:var(--pan);color:inherit;text-decoration:none;font:600 16px/1 Cabin,"Gill Sans",sans-serif;font-variant-numeric:tabular-nums}.lib li a:hover{background:var(--ink);color:var(--bg)}.lib li small{color:var(--man);font-size:13px;letter-spacing:1px}.lib li a:hover small{color:inherit}
+/* una figura da sola */
+.sola main{padding:24px max(16px,5vw) 48px}.sola main>*{max-width:860px;margin-inline:auto}.sola h1{font-size:clamp(28px,4.4vw,42px);margin-bottom:16px}
+.da{margin-top:18px}.da a{display:inline-flex;align-items:center;min-height:44px;font:600 17px/1.35 Cabin,"Gill Sans",sans-serif}
+nav.giro{position:static;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;border:0;border-top:1px solid var(--ln);padding:14px 0 0;margin-top:20px;overflow:visible}nav.giro a{flex:0 1 auto;white-space:normal;padding:8px 0;font-size:17px}nav.giro small{display:block;font-weight:400;font-size:14px;color:var(--mu)}nav.giro .poi{margin-left:auto;text-align:right}
+@media(max-width:760px){.porte ul{grid-template-columns:minmax(0,1fr);gap:10px}.porta{padding:18px;gap:16px}.porta .ds{flex-basis:88px;width:88px}.dopo{padding:16px 18px}.testa-s .ds{display:none}.filtro{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(16px,5vw));padding:3px max(16px,5vw)}.filtro>span{position:sticky;left:0;display:none}.filtro button{flex:none}.lib>div{padding-left:0}.schede{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:22px 14px}.mini{height:112px}.schede strong{font-size:17px}.che{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.porta{transition:none}}
