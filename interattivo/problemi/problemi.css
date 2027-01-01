@@ -20,7 +20,7 @@
 .carta .testo{font-size:clamp(19px,2.6vw,22px);line-height:1.5;margin:0 0 18px}
 .passi{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:6px}.passi:empty{display:none}.passi li{margin:0;display:flex;gap:10px}.passi li::before{content:"✓";color:var(--ok);font-weight:700;flex:none}.passi li:has(.dato)::before{content:"→";color:var(--mu)}
 .conta{font:600 15px/1.4 Cabin,"Gill Sans",sans-serif;color:var(--mu);margin:0 0 4px}.chiede{font-size:18px;line-height:1.5;margin:0 0 12px}
-.campo{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-start}.riga-c{display:flex;align-items:center;gap:8px}.eti{font-size:19px;white-space:nowrap}
+.campo{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-start}.riga-c{display:flex;align-items:center;gap:8px}.eti{font-size:19px;white-space:nowrap;flex:none}
 .campo input[type=text]{font:21px/1.3 "Source Serif 4",Georgia,serif;height:52px;width:7.2em;max-width:100%;padding:0 12px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);color:inherit}.campo .larga{flex:1 1 100%}.campo .larga input[type=text]{width:100%;min-width:0;max-width:22em}.campo .larga .riga-c{width:100%}
 .campo input:focus{outline:3px solid var(--se);outline-offset:1px}.campo input:disabled{opacity:1;border-color:var(--ok);-webkit-text-fill-color:currentColor}.male input[type=text]{border-color:var(--man);border-width:3px}
 .leggo{font-size:20px;min-height:0;padding:6px 2px 0;color:var(--mu)}.leggo:empty{display:none}

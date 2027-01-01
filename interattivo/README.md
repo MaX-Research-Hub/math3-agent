@@ -92,13 +92,13 @@ Non serve Tectonic: se non c'è, `mhb` usa XeLaTeX. Un volume richiede da uno a 
 
 ## I problemi interattivi del liceo
 
-`problemi/` contiene i problemi in cui lo studente scrive la risposta. C'è un file per volume (`S14.js`, `S15.js`, `S18.js`, `S19.js`): il sito ne fa una pagina, per esempio `problemi-interattivi/secondo-grado.html`, e una scheda per ogni problema nel catalogo.
+`problemi/` contiene i problemi in cui lo studente scrive la risposta. C'è un file per volume (`S14.js`, `S15.js`, `S17.js`, `S18.js`, `S19.js`, `ANALITICA1.js`, `ANALISI2.js`): il sito ne fa una pagina, per esempio `problemi-interattivi/secondo-grado.html`, e una scheda per ogni problema nel catalogo.
 
-- `motore.js` legge le formule scritte dallo studente (`(-3±√5)/2`, `x²-5x+6`, `log_2 5`, `4·sin 50°`, `3π/4`), le confronta con la risposta giusta in qualunque forma equivalente e riconosce gli errori tipici. Funziona anche in Node.
+- `motore.js` legge le formule scritte dallo studente (`(-3±√5)/2`, `x²-5x+6`, `log_2 5`, `4·sin 50°`, `3π/4`), le confronta con la risposta giusta in qualunque forma equivalente e riconosce gli errori tipici. Legge anche equazioni di rette e circonferenze in qualunque forma (tipo `eqz`) e insiemi scritti con le disuguaglianze, come `x<-2 o 1≤x<3` (tipo `ins`). Funziona anche in Node.
 - I file dei volumi descrivono i problemi: le varianti dei dati (un elenco finito, in un ordine fisso), il testo, la risposta, i passaggi guidati, gli aiuti, la soluzione. Per ogni errore tipico c'è la spiegazione da mostrare.
 - `pagina.js` e `problemi.css` disegnano la pagina. L'indirizzo `#formula-37` apre il problema «formula» con i dati n. 37.
 
-Prima di pubblicare si controllano tutte le varianti: `prova.js` prova le risposte giuste in più forme, gli errori tipici e le uguaglianze scritte nei testi; `verifica.py` (S15, con SymPy) e `verifica_numeri.py` (S14, S18, S19, con mpmath) ricalcolano ogni risposta partendo solo dal testo stampato; `prova-pagina.js` risolve ogni problema nel browser, anche a 360 pixel con il testo ingrandito.
+Prima di pubblicare si controllano tutte le varianti: `prova.js` prova le risposte giuste in più forme, gli errori tipici e le uguaglianze scritte nei testi; `verifica.py` (S15, con SymPy) e `verifica_numeri.py` (S14, S18, S19, con mpmath) e `verifica_analisi.py` (ANALITICA1, S17, ANALISI2, con mpmath) ricalcolano ogni risposta partendo solo dal testo stampato; `prova-pagina.js` risolve ogni problema nel browser, anche a 360 pixel con il testo ingrandito.
 
 `VOL='S14 S18'` limita `prova.js` ad alcuni volumi, `SOLO='S14-tabella'` limita `prova-pagina.js` ad alcuni problemi.
 
@@ -106,6 +106,7 @@ Prima di pubblicare si controllano tutte le varianti: `prova.js` prova le rispos
 node problemi/prova.js /tmp/dati.json
 uv run --with sympy python problemi/verifica.py /tmp/dati.json
 uv run --with mpmath python problemi/verifica_numeri.py /tmp/dati.json
+uv run --with mpmath python problemi/verifica_analisi.py /tmp/dati.json
 node problemi/privata.js S14,S18,S19 /tmp/pagina.html   # una pagina sola, per una prova privata
 node problemi/prova-pagina.js /tmp/pagina.html
 ```
