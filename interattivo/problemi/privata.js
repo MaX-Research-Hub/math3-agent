@@ -2,7 +2,7 @@
 // Con più volumi i problemi sono divisi in gruppi e l'indirizzo comincia con il volume: #S18-curva-12.
 const fs=require('fs'),path=require('path'),[,,V,OUT]=process.argv,D=f=>fs.readFileSync(path.join(__dirname,f),'utf8'),VV=V.split(','),SITO='https://max-research-hub.github.io/matematica/';
 const tutti=JSON.parse(D('../sito/volumi.json')).gradi.flatMap(g=>g.volumi),conf=VV.map(v=>tutti.find(x=>x.v==v)),N=VV.reduce((n,v)=>n+require('./'+v+'.js').problemi.length,0),titoli=conf.map(c=>c.titolo).join(', ');
-const unisci=`{const C=${JSON.stringify(Object.fromEntries(conf.map(c=>[c.v,[c.titolo,SITO+c.pagina+'/']])))};window.PROBLEMI_I={v:'${VV.join('-')}',problemi:TUTTI.flatMap(V=>V.problemi.map(p=>({...p,id:V.v+'-'+p.id,tasti:V.tasti,gruppo:C[V.v][0],libro:C[V.v][1]})))}}`;
+const unisci=`{const C=${JSON.stringify(Object.fromEntries(conf.map(c=>[c.v,[c.titolo,SITO+c.pagina+'/']])))};window.PROBLEMI_I={v:'${VV.join('-')}',problemi:TUTTI.flatMap(V=>V.problemi.map(p=>({...p,id:V.v+'-'+p.id,tasti:p.tasti||V.tasti,gruppo:C[V.v][0],libro:C[V.v][1]})))}}`;
 // base.js misura quanto il telefono ingrandisce il testo (--z): qui basta quel pezzo
 const zoom=`{const f=()=>{const NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg'),t=document.createElementNS(NS,'text');s.style.cssText='position:absolute;visibility:hidden';t.style.font='16px Arial';t.textContent='mmmm';s.append(t);document.body.append(s);const c=document.createElement('canvas').getContext('2d');c.font='16px Arial';const z=t.getComputedTextLength()/c.measureText('mmmm').width;s.remove();if(z>1.02)document.documentElement.style.setProperty('--z',z.toFixed(3))};f()}`;
 fs.writeFileSync(OUT,`<!DOCTYPE html>

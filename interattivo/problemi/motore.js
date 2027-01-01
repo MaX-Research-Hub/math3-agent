@@ -4,7 +4,7 @@
 const MOTORE=(()=>{
 // ---- leggere una formula ----
 const APICI='⁰¹²³⁴⁵⁶⁷⁸⁹',REL='=<>≤≥≠',FINE={t:'fine'};
-const FUN=/^(arcsin|arccos|arctan|sin|sen|cos|tan|tg|log|ln)/i,PEDICI='₀₁₂₃₄₅₆₇₈₉';
+const FUN=/^(arcsin|arccos|arctan|sin|sen|cos|tan|tg|log|ln|abs)/i,PEDICI='₀₁₂₃₄₅₆₇₈₉';
 const errore=m=>{const e=Error(m);e.lettura=true;return e};
 function pezzi(s,grandi){const T=[];let i=0;
   s=s.replace(/radice\s*(quadrata\s*)?(di\s*)?|sqrt|rad/gi,'√').replace(/pi\s*greco|pi/gi,'π').replace(/<=/g,'≤').replace(/>=/g,'≥').replace(/\+\s*[-−]|\+\/-/g,m=>m.includes('/')?'±':m).replace(/[−–—]/g,'-').replace(/[*×∙⋅]/g,'·').replace(/[÷:]/g,'/').replace(/\[/g,'(').replace(/\]/g,')');
@@ -19,7 +19,7 @@ function pezzi(s,grandi){const T=[];let i=0;
     if('∛∜'.includes(c)){T.push({t:'√',i:c=='∛'?3:4});i++;continue}
     if(c=='°'){T.push({t:c});i++;continue}
     if(c=='_')throw errore('Dopo il segno _ scrivi la base del logaritmo, per esempio log_2(8).');
-    if(m=/^[a-zα-γ][₁₂]?/i.exec(s.slice(i))){T.push({t:'x',s:m[0].length>1||grandi?m[0]:c.toLowerCase()});i+=m[0].length;continue}
+    if(m=/^[a-zα-γ](?:[₁₂]|['’′]{1,2})?/i.exec(s.slice(i))){T.push({t:'x',s:m[0].length>1||grandi?m[0].replace(/['’]/g,'′'):c.toLowerCase()});i+=m[0].length;continue}
     if(APICI.includes(c)||c=='⁻'){let e='',neg=false;if(c=='⁻'){neg=true;i++}while(i<s.length&&APICI.includes(s[i]))e+=APICI.indexOf(s[i++]);if(!e)throw errore('Manca l’esponente.');T.push({t:'^'},...(neg?[{t:'-'}]:[]),{t:'n',s:e});continue}
     if('+-±·/^√()'.includes(c)||REL.includes(c)){T.push({t:c});i++;continue}
     throw errore(c==','||c=='.'?'C’è una virgola fuori posto.':`Non capisco il segno «${c}».`)}
@@ -56,7 +56,7 @@ function leggi(s,grandi){const T=pezzi(s,grandi);let i=0;const qui=()=>T[i]||FIN
 function val(a,E={},sg=1){const v=b=>val(b,E,sg);switch(a.t){case'n':return a.v;case'x':return a.n in E?E[a.n]:NaN;case'p':return v(a.a);case'neg':return-v(a.a);case'pmu':return sg*v(a.a);
   case'+':return v(a.a)+v(a.b);case'-':return v(a.a)-v(a.b);case'pm':return v(a.a)+sg*v(a.b);case'*':return v(a.a)*v(a.b);case'/':{const d=v(a.b);return d===0?NaN:v(a.a)/d}
   case'^':return Math.pow(v(a.a),v(a.b));case'r':{const x=v(a.a);return a.i==3?Math.cbrt(x):a.i==4?x**.25:Math.sqrt(x)}
-  case'c':return a.n=='π'?Math.PI:Math.E;case'deg':return v(a.a)*Math.PI/180;case'f':{const x=v(a.a);if(a.n=='ln'||a.n=='log'){const b=a.b?v(a.b):10;return x>0&&b>0&&b!=1?Math.log(x)/(a.n=='ln'?1:Math.log(b)):NaN}if(a.n=='tan'&&Math.abs(Math.cos(x))<1e-12)return NaN;return Math[a.n.replace('arc','a')](x)}}return NaN}
+  case'c':return a.n=='π'?Math.PI:Math.E;case'deg':return v(a.a)*Math.PI/180;case'f':{const x=v(a.a);if(a.n=='ln'||a.n=='log'){const b=a.b?v(a.b):10;return x>0&&b>0&&b!=1?Math.log(x)/(a.n=='ln'?1:Math.log(b)):NaN}if(a.n=='tan'&&Math.abs(Math.cos(x))<1e-12)return NaN;return Math[a.n.replace('arc','a')](x)}case'rel':return NaN}return NaN}
 const figli=a=>[a.a,a.b].filter(b=>b&&typeof b=='object');
 const cerca=(a,f)=>f(a)||figli(a).some(b=>cerca(b,f)),lettere=(a,S=new Set())=>{if(a.t=='x')S.add(a.n);figli(a).forEach(b=>lettere(b,S));return S};
 const valori=a=>cerca(a,b=>b.t=='pm'||b.t=='pmu')?[val(a,{},1),val(a,{},-1)]:[val(a)];
@@ -113,10 +113,33 @@ function formula(C,s){const l=C.lettera||'x';let a=leggi(pulita(s).replace(/=\s*
   return NO(`Controlla con un numero: per $${l}=${k}$ la tua espressione vale ${it(e(k))}, quella giusta ${it(h(k))}.`)}
 // espressione qualsiasi in una o più lettere: si confrontano i valori in alcuni punti. C.max: quante funzioni può contenere
 const PUNTI=[.37,.81,1.13,2.03,2.71,4.4];
-function espressione(C,s){const L=C.lettere||['x'],a=leggi(pulita(s)),V=a=>PUNTI.map((_,i)=>val(a,Object.fromEntries(L.map((l,j)=>[l,PUNTI[(i+2*j)%6]+j*.1]))));if(cerca(a,b=>b.t=='rel'))return NO('Scrivi solo l’espressione, senza l’uguale.');
+function espressione(C,s){const L=C.lettere||['x'],a=leggi(pulita(s)),V=a=>PUNTI.map((_,i)=>val(a,Object.fromEntries(L.map((l,j)=>[l,PUNTI[(i+2*j)%6]+j*.1+(C.da||0)]))));if(cerca(a,b=>b.t=='rel'))return NO('Scrivi solo l’espressione, senza l’uguale.');
   const alt=[...lettere(a)].filter(x=>!L.includes(x));if(alt.length)return NO(L.length>1?`Qui le lettere sono solo ${L.map(l=>`$${l}$`).join(' e ')}.`:`Qui l’unica lettera è $${L[0]}$.`);const p=V(a),g=V(leggi(C.giusta)),ug=(p,q)=>p.some((x,i)=>!Number.isNaN(x)&&!Number.isNaN(q[i]))&&p.every((x,i)=>Number.isNaN(x)||Number.isNaN(q[i])||vicino(x,q[i]));
   if(ug(p,g)){let n=0;cerca(a,b=>{if(b.t=='f')n++;return false});return C.max!==undefined&&n>C.max?NO('È giusto, ma si può scrivere in modo più semplice.'):SI}
   for(const[e,m]of C.errori||[]){const w=V(leggi(e));if(!ug(w,g)&&ug(p,w))return NO(m)}return NO(C.male||'')}
+// equazione di una retta o di una circonferenza, in x e y, scritta in qualunque forma. C.punti: [x,y,nome] da cui deve passare
+const QUI=[[.3,1.7],[2.1,-.9],[-1.3,.6],[3.7,2.9],[-2.2,-3.1],[.8,-4.3],[5.1,.4],[-.7,2.3]];
+function equazione(C,s){if(!String(s??'').trim())return NO('Scrivi una risposta.');const cosa=C.cosa||'retta',R=s=>{const a=leggi(s);return a.t=='rel'&&a.op=='='&&a.a.t!='rel'?a:null},a=R(s);if(!a)return NO('Scrivi un’equazione, con un solo segno di uguale.');
+  const alt=[...lettere(a)].filter(l=>l!='x'&&l!='y');if(alt.length)return NO('Le lettere dell’equazione sono solo $x$ e $y$.');if(!lettere(a).size)return NO('Nell’equazione servono $x$ e $y$.');
+  if(cerca(a,b=>b.t=='/'&&lettere(b.b).size))return NO('Scrivi l’equazione senza lettere al denominatore.');
+  const F=a=>(x,y)=>val(a.a,{x,y})-val(a.b,{x,y}),V=f=>QUI.map(p=>f(...p)),f=F(a),p=V(f),ug=(p,q)=>{const i=q.findIndex(t=>Math.abs(t)>.05),k=p[i]/q[i];return Math.abs(k)>1e-9&&p.every((t,j)=>Math.abs(t-k*q[j])<=1e-8*Math.max(1,Math.abs(t),Math.abs(k*q[j])))},g=V(F(R(C.giusta)));
+  if(p.some(Number.isNaN))return NO('Questa equazione non ha senso per tutti i punti.');
+  if(ug(p,g)){if(C.forma=='intera'){if(cerca(a,b=>b.t=='/'||b.t=='n'&&b.s.includes('.')))return NO('L’equazione è giusta, ma i coefficienti devono essere interi: moltiplica tutto per il denominatore.');if(!(nudo(a.b).t=='n'&&nudo(a.b).v===0))return NO('L’equazione è giusta, ma a destra dell’uguale deve restare 0.')}return SI}
+  for(const[e,m]of C.errori||[]){const w=V(F(R(e)));if(!ug(w,g)&&ug(p,w))return NO(m)}
+  const fuori=(C.punti||[]).find(([x,y])=>!vicino(f(num(x),num(y)),0));if(fuori)return NO(`Controlla sostituendo: la tua ${cosa} non passa per ${fuori[2]?`$${fuori[2]}$ `:''}($${fuori[0]}$; $${fuori[1]}$).`);return NO(C.male||'')}
+// C.liberi: gli estremi si possono comprendere o no (dove una funzione cresce)
+// insieme di numeri scritto con disuguaglianze: «x<-2 o 1<=x<3». Si confrontano gli estremi e un punto in ogni intervallo
+const pezziIns=s=>String(s).replace(/∞/g,'').split(/\s*(?:\boppure\b|∨|∪|;|(?<![a-z])o(?![a-z]))\s*/i);
+function insiemi(s,l='x'){return pezziIns(s).map(t=>t.split(/\s+e\s+|∧/i).map(u=>{let a=leggi(u);const T=[],O=[];while(a.t=='rel'){T.unshift(a.b);O.unshift(a.op);a=a.a}T.unshift(a);if(!O.length)throw errore(`Scrivi la risposta con i segni di disuguaglianza, per esempio $${l}>3$.`);
+    const k=T.findIndex(t=>nudo(t).t=='x'&&nudo(t).n==l);if(k<0||T.some((t,i)=>i!=k&&lettere(t).size))throw errore(`Scrivi ogni pezzo con $${l}$ da sola, per esempio $${l}>3$ oppure $1<${l}<4$.`);if(O.length>2||O.length==2&&(k!=1||O.some(o=>'=≠'.includes(o))||'<≤'.includes(O[0])!='<≤'.includes(O[1])))throw errore(`Due disuguaglianze insieme si scrivono così: $1<${l}<4$.`);
+    return O.map((o,i)=>{const d=k==i,v=val(T[d?i+1:i]);if(Number.isNaN(v))throw errore('C’è un numero che non esiste: controlla radici e divisioni.');const op=d?o:{'<':'>','≤':'≥','>':'<','≥':'≤'}[o]||o;return[op,v]})}).flat())}
+const dentro=(I,x)=>I.some(L=>L.every(([o,v])=>{const q=vicino(x,v);return o=='='?q:o=='≠'?!q:o=='≤'?q||x<v:o=='≥'?q||x>v:!q&&(o=='<'?x<v:x>v)}));
+function diversi(A,B){const E=[];for(const[,v]of[...A,...B].flat())if(!E.some(w=>vicino(v,w)))E.push(v);E.sort((a,b)=>a-b);const bello=(a,b)=>{for(const d of[1,2,10,100]){const k=Math.floor(a*d)+1;if(k/d<b&&!vicino(k/d,b))return k/d}return(a+b)/2},M=[E[0]-1,...E.slice(1).map((b,i)=>bello(E[i],b)),E[E.length-1]+1].map(x=>vicino(x,Math.round(x*100)/100)?x:Math.abs(x)>2?Math.round(x):x);
+  return{dentro:M.find(x=>dentro(A,x)!=dentro(B,x)),estremo:E.find(x=>dentro(A,x)!=dentro(B,x))}}
+function intervalli(C,s){if(!String(s??'').trim())return NO('Scrivi una risposta.');const l=C.lettera||'x',A=insiemi(s,l),B=insiemi(C.giusta,l),d=diversi(A,B);if(d.dentro===undefined&&(C.liberi||d.estremo===undefined))return SI;
+  for(const[e,m]of C.errori||[]){const W=insiemi(e,l),u=diversi(W,B),w=diversi(A,W);if((u.dentro!==undefined||u.estremo!==undefined)&&w.dentro===undefined&&(C.liberi||w.estremo===undefined))return NO(m)}
+  if(d.dentro===undefined)return NO(`Gli intervalli sono giusti, ma controlla gli estremi: ${it(d.estremo)} ${dentro(B,d.estremo)?'va compreso':'va escluso'}.`);
+  return NO(`Prova con $${l}$ uguale a ${it(d.dentro)}: ${dentro(B,d.dentro)?'va bene, ma nella tua risposta manca':'è nella tua risposta, ma non va bene'}.`)}
 // insieme di soluzioni. R={n: quante, v: [testi]}; C.eq: coefficienti dal grado 2 al grado 0, per la verifica
 const insieme=(A,B)=>A.length==B.length&&A.every(a=>B.some(b=>vicino(a,b)))&&B.every(b=>A.some(a=>vicino(a,b)));
 function soluzioni(C,R){const G=C.giuste.map(num),l=C.lettera||'x';if(R.n===null||R.n===undefined)return NO('Scegli prima quante sono le soluzioni.');
@@ -148,12 +171,12 @@ const DISEGNI={retta(C,V,P){const g=bersaglio(C),m=(P[1]-V[1])/(P[0]-V[0]),q=V[1
     if(vicino(m,C.m))return NO('La pendenza è giusta, ma la retta va spostata: guarda dove taglia l’asse $y$.');const[n,p]=fuori[0];return NO(`Il punto ${n} non sta sulla retta: per $x=${p[0]}$ l’equazione dà $y=${+g(p[0]).toFixed(2)}$.`)},
   onda(C,V,P){const q=2/C.B;if(V[1]!=C.D&&P[1]!=C.D+C.A)return NO(`Comincia dal punto rosso: la linea media è $y=${C.D}$.`);if(V[1]!=C.D)return NO(`La linea media è $y=${C.D}$: il punto rosso deve stare a quell’altezza.`);if(Math.abs(P[1]-V[1])!=C.A)return NO(`L’ampiezza è $${C.A}$: la cresta sta $${C.A}$ sopra la linea media.`);
     if(Math.abs(P[0]-V[0])!=q)return NO(`Il periodo è $360°/${C.B==.5?'(1/2)':C.B}=${360/C.B}°$. Dal punto sulla linea media alla cresta c’è un quarto di periodo: $${90/C.B}°$.`);return NO(C.h?`La forma è giusta, la posizione no: l’onda comincia a salire per $x=${C.h*45}°$.`:'La forma è giusta, la posizione no: per $x=0$ l’onda è sulla linea media e sta salendo.')}};
-const CORRETTORI={num:unNumero,fun:espressione,esp:formula,sol:soluzioni,punti,
+const CORRETTORI={num:unNumero,fun:espressione,esp:formula,eqz:equazione,ins:intervalli,sol:soluzioni,punti,
   scelta:(C,i)=>i===null||i===undefined?NO('Scegli una risposta.'):C.opzioni[i][1]===true?SI:NO(C.opzioni[i][1]||''),
   dis(C,R){if(!R.op)return NO('Scegli il segno.');const r=unNumero({giusta:C.giusta,errori:C.errori},R.v);if(!r.ok)return r.msg?r:NO(C.numero||'Il numero non è giusto. Trova prima il valore che annulla il discriminante.');if(R.op==C.op)return SI;
     const verso=o=>'<≤'.includes(o);return NO(verso(R.op)!=verso(C.op)?C.verso||'Il numero è giusto, il verso no: prova con un valore di $k$ e guarda se funziona.':C.uguale||'')},
   multi(C,R){for(const s of R)if(!String(s??'').trim())return NO('Riempi tutte le caselle.');if(C.scambio){const V=R.map(s=>num(senza(pulita(s),C.unita))),G=C.campi.map(c=>num(c.giusta));if(insieme(V,G)&&vicino(V[0]+V[1],G[0]+G[1]))return SI;return NO(C.dice?C.dice(V):'')}
-    const X=C.campi.map((c,i)=>[c,unNumero(c,R[i])]),k=X.filter(([,r])=>!r.ok);if(!k.length)return SI;return NO(k.map(([c,r])=>`${c.nome}: ${r.msg||'non è giusto.'}`).join(' '))},
+    const X=C.campi.map((c,i)=>[c,CORRETTORI[c.tipo||'num'](c,R[i])]),k=X.filter(([,r])=>!r.ok);if(!k.length)return SI;return NO(k.map(([c,r])=>`${c.nome}: ${r.msg||'non è giusto.'}`).join(' '))},
   griglia(C,R){const k=[];C.celle.forEach((g,i)=>{if(!String(R[i]??'').trim())k.push([i,'vuota']);else{const r=formula({giusta:g,male:'no'},R[i]);if(!r.ok)k.push([i,r.msg=='no'?'':r.msg])}});if(!k.length)return SI;if(k.some(x=>x[1]=='vuota'))return{...NO('Riempi tutte le caselle.'),celle:[]};
     const[i]=k[0],g=coef(leggi(C.celle[i])),p=coef(leggi(R[i]));return{...NO(`${k.length==1?'Una casella non è giusta':k.length+' caselle non sono giuste'}. ${p&&stesso(p,g.map(x=>-x))?'Guarda il segno: ':'Rivedi '}$${C.righe[i/C.colonne.length|0]}$ per $${C.colonne[i%C.colonne.length]}$.`),celle:k.map(x=>x[0])}},
   grafico(C,R){const{a,h,k}=C,[u,v]=R.V,[x,y]=R.P;if(C.curva){if(u==x)return NO('I due punti devono avere ascisse diverse.');const f=CURVE[C.curva](R.V,R.P),g=bersaglio(C);return PUNTI.every(x=>vicino(f(x),g(x))&&vicino(f(-x),g(-x)))?SI:DISEGNI[C.curva](C,R.V,R.P)}if(u==x)return NO('Il punto blu deve avere un’ascissa diversa da quella del vertice.');if(u==h&&v==k){const g=a*(x-h)**2+k;return y==g?SI:NO(`Il vertice è giusto. Il punto blu no: per $x=${x}$ l’equazione dà $y=${g}$.`)}
@@ -172,17 +195,19 @@ function radici(a,b,c){const D=b*b-4*a*c;if(D<0)return{D,x:[],pm:''};if(!D)retur
 // ---- formula → HTML e → parole per chi ascolta ----
 const cifre=s=>{const[a,b]=s.split('.');return(a.length>4?a.replace(/\B(?=(\d{3})+$)/g,'\u202f'):a)+(b?','+b:'')};
 const OP={'+':'+','-':'−',pm:'±','·':'·'};
-function html(a){const h=html,op=(x,o)=>`${h(a.a)} <span class="op">${o}</span>\u00a0${h(a.b)}`;switch(a.t){case'n':return cifre(a.s);case'c':return a.n=='e'?'<i>e</i>':'π';case'deg':return h(a.a)+'°';case'f':return`<span class="nb">${a.n}${a.b?`<sub>${a.b.t=='/'?h(a.b.a)+'/'+h(a.b.b):h(a.b)}</sub>`:''}${a.a.t=='p'?'':'\u2009'}${h(a.a)}</span>`;
+function html(a){const h=html,op=(x,o)=>`${h(a.a)} <span class="op">${o}</span>\u00a0${h(a.b)}`;switch(a.t){case'n':return cifre(a.s);case'c':return a.n=='e'?'<i>e</i>':'π';case'deg':return h(a.a)+'°';case'f':if(a.n=='abs')return`<span class="nb">|${h(nudo(a.a))}|</span>`;return`<span class="nb">${a.n}${a.b?`<sub>${a.b.t=='/'?h(a.b.a)+'/'+h(a.b.b):h(a.b)}</sub>`:''}${a.a.t=='p'?'':'\u2009'}${h(a.a)}</span>`;
   case'x':return a.n.length>1?`<i>${a.n[0]}</i>${a.n[1]}`:`<i>${a.n}</i>`;case'neg':case'pmu':{const m=a.t=='neg'?'−':'±';return cerca(a.a,b=>'+-'.includes(b.t))?m+h(a.a):`<span class="nb">${m}${h(a.a)}</span>`}
   case'+':case'-':case'pm':return op(a,OP[a.t]);case'rel':return op(a,a.op.replace('<','&lt;').replace('>','&gt;'));case'*':{let b=a.b;while(b.t=='*'||b.t=='^')b=b.a;return a.k?`${h(a.a)}\u2009·\u2009${h(a.b)}`:h(a.a)+(b.t=='f'?'\u2009':a.a.t=='/'?'\u200a':'')+h(a.b)}
   case'/':return`<span class="fz"><span>${h(nudo(a.a))}</span><span>${h(nudo(a.b))}</span></span>`;case'^':if(a.k)return h({...a.a,a:{t:'n',s:'0'}}).replace(/(<sub>.*<\/sub>)?\u20090<\/span>$/,(_,b='')=>`<sup>${h(a.b)}</sup>${b}${a.a.a.t=='p'?'':'\u2009'}${h(a.a.a)}</span>`);return`<span class="nb">${h(a.a)}<sup>${h(a.b)}</sup></span>`;case'r':return`<span class="rd">${a.i?`<sup class="ind">${a.i}</sup>`:''}<span>√</span><span>${h(a.a)}</span></span>`;
   case'p':{const g=cerca(a,b=>b.t=='/')?' class="pg"':'';return`<span class="nb"><span${g}>(</span>${h(a.a)}<span${g}>)</span></span>`}}}
-const voce=a=>{const v=voce;switch(a.t){case'n':return a.s.replace('.',',');case'c':return a.n=='e'?'e':'pi greco';case'deg':return v(a.a)+' gradi';case'f':return`${{sin:'seno',cos:'coseno',tan:'tangente',arcsin:'arcoseno',arccos:'arcocoseno',arctan:'arcotangente',ln:'logaritmo naturale',log:'logaritmo'}[a.n]}${a.b?' in base '+v(a.b):''} di ${v(a.a)}`;case'x':return a.n.replace('₁',' uno').replace('₂',' due');case'neg':return'meno '+v(a.a);case'pmu':return'più o meno '+v(a.a);case'+':return`${v(a.a)} più ${v(a.b)}`;case'-':return`${v(a.a)} meno ${v(a.b)}`;case'pm':return`${v(a.a)} più o meno ${v(a.b)}`;
+const voce=a=>{const v=voce;switch(a.t){case'n':return a.s.replace('.',',');case'c':return a.n=='e'?'e':'pi greco';case'deg':return v(a.a)+' gradi';case'f':return`${{sin:'seno',cos:'coseno',tan:'tangente',arcsin:'arcoseno',arccos:'arcocoseno',arctan:'arcotangente',ln:'logaritmo naturale',log:'logaritmo',abs:'valore assoluto'}[a.n]}${a.b?' in base '+v(a.b):''} di ${v(a.a)}`;case'x':return a.n.replace('₁',' uno').replace('₂',' due').replace('′′',' secondo').replace('′',' primo');case'neg':return'meno '+v(a.a);case'pmu':return'più o meno '+v(a.a);case'+':return`${v(a.a)} più ${v(a.b)}`;case'-':return`${v(a.a)} meno ${v(a.b)}`;case'pm':return`${v(a.a)} più o meno ${v(a.b)}`;
   case'rel':return`${v(a.a)} ${{'=':'uguale a','<':'minore di','>':'maggiore di','≤':'minore o uguale a','≥':'maggiore o uguale a','≠':'diverso da'}[a.op]} ${v(a.b)}`;case'*':return a.k?`${v(a.a)} per ${v(a.b)}`:`${v(a.a)} ${v(a.b)}`;case'/':return`${v(a.a)} fratto ${v(a.b)}`;case'^':return`${v(a.a)} alla ${v(a.b)}`;case'r':return`radice ${{3:'cubica ',4:'quarta '}[a.i]||''}di ${v(a.a)}`;case'p':return`aperta parentesi ${v(a.a)} chiusa parentesi`}};
 const mf=s=>{const a=leggi(s,true);return`<span class="mf${s.length<=20&&!/=.*=/.test(s)?' nb':''}" role="math" aria-label="${voce(a)}">${html(a)}</span>`};
+// anteprima di quello che scrive lo studente: anche più pezzi uniti da «o»
+const anteprima=s=>/[<>≤≥≠]/.test(s)?pezziIns(s).filter(t=>t.trim()).map(mf).join(' oppure '):mf(s);
 const testo=s=>String(s).replace(/\$([^$]+)\$([,.;:?!)»]*)/g,(_,f,p)=>p?`<span class="nb2">${mf(f)}${p}</span>`:mf(f));
 // ---- varianti: un ordine fisso, uguale per tutti, così «dati n. 7» è lo stesso su ogni telefono ----
 function mescola(L,max,seme=7){L=[...L];let s=seme;const r=()=>(s=(s*48271)%2147483647)/2147483647;for(let i=L.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[L[i],L[j]]=[L[j],L[i]]}return L.slice(0,max)}
 const da=(a,b,p=1)=>{const L=[];for(let i=a;i<=b;i+=p)L.push(i);return L};
-return{leggi,val,num,coef,correggi,pol,fr,rad,radici,mcd,conPar,mf,testo,mescola,da,vicino,html,CURVE,bersaglio}})();
+return{leggi,val,num,coef,correggi,pol,fr,rad,radici,mcd,conPar,mf,testo,mescola,da,vicino,html,CURVE,bersaglio,anteprima,insiemi,dentro}})();
 if(typeof module!='undefined')module.exports=MOTORE;

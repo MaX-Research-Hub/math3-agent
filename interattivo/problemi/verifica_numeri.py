@@ -15,9 +15,9 @@ from itertools import combinations
 from mpmath import acos, asin, atan, cos, e, findroot, log, mp, mpf, pi, sin, sqrt, tan
 
 mp.dps = 40
-FUN = {"sin": sin, "cos": cos, "tan": tan, "arcsin": asin, "arccos": acos, "arctan": atan}
+FUN = {"sin": sin, "cos": cos, "tan": tan, "arcsin": asin, "arccos": acos, "arctan": atan, "abs": abs}
 PEZZI = re.compile(
-    r"\s*(\d+\.\d+|\d+|arcsin|arccos|arctan|sin|cos|tan|log|ln|[a-zα-γ][₁₂]?|π|[-+·/^√()°_=≤≥<>:])"
+    r"\s*(\d+\.\d+|\d+|arcsin|arccos|arctan|abs|sin|cos|tan|log|ln|[a-zα-γ][₁₂]?|π|[-+·/^√()°_=≤≥<>:])"
 )
 
 
@@ -453,24 +453,30 @@ def s19(q, t, F, c):  # noqa: C901
     raise ValueError(d)
 
 
-dati = [q for q in json.load(open(sys.argv[1])) if q["v"] in ("S14", "S18", "S19")]
-buone, male = Counter(), []
-for q in dati:
-    t = q["testo"]
-    try:
-        ok = {"S14": s14, "S18": s18, "S19": s19}[q["v"]](q, t, re.findall(r"\$([^$]+)\$", t), q["finale"])
-    except Exception as x:
-        ok, t = False, f"{type(x).__name__} {x}: {t}"
-    if ok:
-        buone[f"{q['v']} {q['id']}"] += 1
-    else:
-        male.append((q["v"], q["id"], q["n"], t, q["finale"].get("giusta", q["finale"].get("giuste"))))
-print(sum(buone.values()), "risposte uguali,", len(male), "diverse")
-print(dict(buone))
-print(Counter((m[0], m[1]) for m in male) or "")
-visti = Counter()
-for m in male:
-    visti[m[:2]] += 1
-    if visti[m[:2]] < 3:
-        print(m)
-sys.exit(bool(male))
+def controlla(volumi):
+    """Passa ogni variante alla funzione del suo volume e stampa il conto; esce con 1 se qualcosa non torna."""
+    dati = [q for q in json.load(open(sys.argv[1])) if q["v"] in volumi]
+    buone, male = Counter(), []
+    for q in dati:
+        t = q["testo"]
+        try:
+            ok = volumi[q["v"]](q, t, re.findall(r"\$([^$]+)\$", t), q["finale"])
+        except Exception as x:
+            ok, t = False, f"{type(x).__name__} {x}: {t}"
+        if ok:
+            buone[f"{q['v']} {q['id']}"] += 1
+        else:
+            male.append((q["v"], q["id"], q["n"], t, q["finale"].get("giusta", q["finale"].get("giuste"))))
+    print(sum(buone.values()), "risposte uguali,", len(male), "diverse")
+    print(dict(buone))
+    print(Counter((m[0], m[1]) for m in male) or "")
+    visti = Counter()
+    for m in male:
+        visti[m[:2]] += 1
+        if visti[m[:2]] < 3:
+            print(m)
+    sys.exit(bool(male))
+
+
+if __name__ == "__main__":
+    controlla({"S14": s14, "S18": s18, "S19": s19})
