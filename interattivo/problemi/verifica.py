@@ -1,5 +1,7 @@
 """Ricalcola con SymPy la risposta di ogni variante, partendo solo dal testo stampato.
 
+Qui c'è S15; gli altri volumi sono in verifica_numeri.py.
+
 uso: node problemi/prova.js dati.json && python3 problemi/verifica.py dati.json
 """
 
@@ -106,7 +108,7 @@ def identita(q):
     return True
 
 
-dati = json.load(open(sys.argv[1]))
+dati = [q for q in json.load(open(sys.argv[1])) if q["v"] == "S15"]
 buone, male = Counter(), []
 for q in dati:
     if prova(q) and identita(q):
